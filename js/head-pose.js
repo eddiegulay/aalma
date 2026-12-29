@@ -47,10 +47,12 @@ export function bodyMove(w) {
   if (!L && !R && !b && !g) return null;
   return (p, k, m, j) => { const B = m[j], l = m[j + 1] * B, r = m[j + 2] * B; p[k] += -.28 * (L * l - R * r) + .0022 * b * (l - r); p[k + 1] += L * (l + .10 * B) + R * (r + .10 * B) + b * B * (.0026 + .0028 * (m[j + 1] + m[j + 2])) + .007 * g * m[j + 4]; p[k + 2] += b * B * .005 * m[j + 3] - .10 * (L * l + R * r); };
 }
+// the jaw is not a hinge: it slides forward as it opens
+function slideJaw(h) { const q = h.shapes.jawOpen; if (!q || h.jawSlides) return; h.jawSlides = true; q.move = Float32Array.from(q.move); for (let j = 0; j < q.at.length; j++) q.move[j * 3 + 2] += PHYSICS.jaw.forward * Math.max(0, -q.move[j * 3 + 1]); }
 function joinOf(h) { const j = new Float32Array(h.count).fill(1); for (let i = 0; i < h.count; i++) { const y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605; if (y < 1.585 && light < .36) j[i] = 0; else { const wide = Math.abs(h.surface[i * 3] + h.offset[i * 3]); j[i] = (y < 1.54 ? soft(1.478, 1.536, y) : 1) * (h.part[i] === 4 && y < 1.575 ? soft(.066, .058, wide) : 1); } } return j; }
 export class Poser {
   worn = 0; air = 0;
-  constructor(head) { if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; this.layers = { ...LAYERS }; this.flesh = new Flesh(head); this.lips = new Lips(head); }
+  constructor(head) { slideJaw(head); if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; this.layers = { ...LAYERS }; this.flesh = new Flesh(head); this.lips = new Lips(head); }
   // Turn one point with the head. Two thirds of the turn is at the base of the skull and one third lower in the neck, as in a person.
   frameOf({ neck = [0, 0, 0], chest = [0, 0, 0], travel = [0, 0, 0] }) {
     const { head: a, neckLower: b, chestUpper: c } = this.h.pivots, A = turn(neck.map((v, i) => v * S[i])), B = turn(neck.map((v, i) => v * (1 - S[i]))), C = turn(chest);
@@ -72,7 +74,7 @@ export class Poser {
       const { at, move } = s, k = v * s.scale; for (let j = 0, m = 0; j < at.length; j++) { const p = at[j] * 3; pos[p] += move[m++] * k; pos[p + 1] += move[m++] * k; pos[p + 2] += move[m++] * k; }
     }
     for (const name in now.pulls) { const [x, y] = now.pulls[name], q = h.pulls[name]; if (q && (x || y)) for (let j = 0; j < q.at.length; j++) { const p = q.at[j] * 3; pos[p] += x * q.weight[j]; pos[p + 1] += y * q.weight[j]; } }   // points moved by hand
-    const flesh = this.flesh, on = this.layers; if (on.skin) flesh.settle(pos); if (on.contact) { this.lips.touch(pos, now.time, now.shut); this.lidsOverBall(weights); }
+    const flesh = this.flesh, on = this.layers; if (on.skin) flesh.settle(pos); if (on.contact) { this.lips.touch(pos, now.time, now.shut, now.press); this.lidsOverBall(weights); }
     const shift = bodyMove(weights), body = h.body; if (shift) for (let j = 0; j < body.at.length; j++) shift(pos, body.at[j] * 3, body.mask, j * 5);
     // the eyeball sits slightly in front of the lids in this kind of head, so tuck it back as the lids close
     const shut = [0, weights.eyeBlinkLeft || 0, weights.eyeBlinkRight || 0].map(b => Math.min(1, Math.max(0, (b - 0.25) / 0.6)));

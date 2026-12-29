@@ -112,7 +112,7 @@ export class Face {
     for (const e of ['Left', 'Right']) { const down = w['eyeLookDown' + e] || 0; add('eyeWide' + e, .25 * (w['eyeLookUp' + e] || 0)); w['eyeWide' + e] *= 1 - shut; const lid = T.eyes.lidWithEye * down; w['eyeBlink' + e] = lid + (1 - lid) * shut; }   // the lids travel with the eyes
     if (tongue) {
       // m, b and p always bring the lips together, whatever the speech model or the mood says
-      const c = tongue.shut * k; if (c > 0) { w.mouthClose = (w.mouthClose || 0) + ((w.jawOpen || 0) - (w.mouthClose || 0)) * c; for (const n of ['mouthLowerDownLeft', 'mouthLowerDownRight', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'mouthFunnel']) if (w[n]) w[n] *= 1 - .9 * c; add('mouthPressLeft', .12 * c); add('mouthPressRight', .12 * c); }
+      const c = tongue.shut * k; if (c > 0) { w.mouthClose = (w.mouthClose || 0) + ((w.jawOpen || 0) - (w.mouthClose || 0)) * c; for (const n of ['mouthLowerDownLeft', 'mouthLowerDownRight', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'mouthFunnel']) if (w[n]) w[n] *= 1 - .9 * c; const press = .14 * c * (tongue.press ?? 1); add('mouthPressLeft', press); add('mouthPressRight', press); }
       w.tongueUp = tongue.tip[0] * k; w.tongueOut = Math.max(0, tongue.tip[1] - .55) * 2 * k; w.tongueBack = Math.max(0, tongue.body[1] - .3) * k;
     }
     // Nothing on the face but the lips, the jaw and the lids may move abruptly. Each part is eased twice, in its own time, so it starts and
@@ -121,7 +121,7 @@ export class Face {
     if (L.muscle) for (const e of ['Left', 'Right']) { const up = w['browOuterUp' + e] || 0, low = w['browDown' + e] || 0, both = Math.min(up, low) * P.against.brow; if (both > 0) { w['browOuterUp' + e] = up - both; w['browDown' + e] = low - both; } }
     for (const n in this.hand) if (this.hand[n]) w[n] = (w[n] || 0) + this.hand[n];
     for (const n in w) w[n] = Math.max(0, Math.min(1, w[n]));
-    return { time: now, shut: tongue ? tongue.shut * k : 0, weights: w, pulls: this.pulls, neck, chest, travel: [mix('travel', 0) * .6 + sway, mix('travel', 1) * .6 + .0008 * this.air, mix('travel', 2) * .6 + lean] };
+    return { time: now, shut: tongue ? tongue.shut * k : 0, press: tongue?.press, weights: w, pulls: this.pulls, neck, chest, travel: [mix('travel', 0) * .6 + sway, mix('travel', 1) * .6 + .0008 * this.air, mix('travel', 2) * .6 + lean] };
   }
 }
 // The motion between two of the 25 frames a second, read at the voice's own time, on a smooth curve through four of them

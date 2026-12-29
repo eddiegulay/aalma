@@ -71,8 +71,8 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 - Brow raises are timed to the stressed word, as in people: https://pmc.ncbi.nlm.nih.gov/articles/PMC9854528/
 - The eyes jump, rest and hold on the viewer. They turn back by as much as the head turns.
 - The eyes often look away about when a line starts, come back once the thought is formed, and are back on the viewer about two seconds before the end.
-- Smiles come in bouts, before the words and at pauses. Lip corners move first, then the cheeks, then the lower lids, and a smile fades slower than it comes.
-- Skin has weight. Cheeks lag, settle and swell where they are squeezed, and the light on them follows. On m, b and p the lips really meet, and they part a little late.
+- Smiles come in bouts, before the words and at pauses. Lip corners, cheeks and lower lids are driven together, as measured in people, and a smile fades slower than it comes.
+- Skin has weight. Cheeks lag, settle and swell where they are squeezed, and the light on them follows. On m, b and p the lips really meet, p hardest and m softest, and they part from the middle outwards. Skin at the jaw swings about 16 times a second and is still again in an eighth of a second, so what you see is firmness, not wobble. The jaw slides forward as it opens, and soft skin hangs by a fraction of a millimetre when the head tips.
 - She turns up to about 40 degrees each way. The front picture gave poor depth, so `tools/build_sides.py` slides each spot along the line of sight onto the true surface, and adds what the picture never saw. Facing you, nothing of it shows.
 - Her hands rest in front of her. On a few stressed words one or both open, arrive just before the word, wait, and go home slowly. The wrist leads, the hand follows, the fingers come last. Times are in `js/timing.js`.
 - The voice model names each sound about 80 ms after it is heard, so its times are moved earlier. Without that, lips closed late on m, b and p.

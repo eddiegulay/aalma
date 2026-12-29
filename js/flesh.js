@@ -20,7 +20,7 @@ export class Flesh {
     const nodes = []; for (const i of all) { const g = gap(i) ** 2; if (nodes.every(n => d2(n, i) > g)) nodes.push(i); }
     const n = this.n = nodes.length; this.node = Uint16Array.from(nodes); const f = this.f = k => new Float32Array(n * k);
     this.rest = f(3); this.q = f(3); this.push = f(3); this.world = f(3); this.was = f(3); this.at = f(3); this.v = f(3); this.normal0 = f(3); this.normal = f(3); this.dip0 = f(1); this.lit = f(1).fill(1); this.squeeze = f(1); this.tmp = f(3); this.k = f(1); this.c = f(1); this.bulge = f(1); this.slip = f(1); this.sway = f(3);
-    nodes.forEach((v, i) => { const [x, y, z] = [p[v * 3], p[v * 3 + 1], p[v * 3 + 2]], [hz, damp, b, s] = regionOf(x, y, z), w = 6.2832 * hz; this.rest.set([x, y, z], i * 3); this.k[i] = w * w; this.c[i] = 2 * damp * w; this.bulge[i] = b * maskOf(x, y, z); this.slip[i] = s * maskOf(x, y, z); });
+    this.hang = f(1); nodes.forEach((v, i) => { const [x, y, z] = [p[v * 3], p[v * 3 + 1], p[v * 3 + 2]], [hz, damp, b, s] = regionOf(x, y, z), w = 6.2832 * hz; this.rest.set([x, y, z], i * 3); this.k[i] = w * w; this.c[i] = 2 * damp * w; this.bulge[i] = b * maskOf(x, y, z); this.slip[i] = s * maskOf(x, y, z); this.hang[i] = P.sag * (1 - P.link) * maskOf(x, y, z) * near01(1.70, 1.62, y) * near01(1.575, 1.60, y) * (.12 + .88 * near01(.012, .046, Math.abs(x))); });
     // ---- six neighbours each, in order round the point, and never across the mouth
     const K = this.K = 6; this.nb = new Uint16Array(n * K); this.len = f(K);
     const lip = i => sides[nodes[i]];
@@ -55,11 +55,12 @@ export class Flesh {
   swing(move, time) {
     const { h, n, node, q, push, world, was, at, v, k: stiff, c: damp, nb, K, sway } = this;
     for (let i = 0; i < n; i++) { const o = i * 3; world[o] = q[o] + push[o]; world[o + 1] = q[o + 1] + push[o + 1]; world[o + 2] = q[o + 2] + push[o + 2]; move(world, o, h.headWeight[node[i]] / 65535, h.neckWeight[node[i]] / 65535); }
+    const up = this.up ??= new Float32Array(6), a = h.pivots.head; up.set(a); up.set([a[0], a[1] + 1, a[2]], 3); move(up, 0, 1, 0); move(up, 3, 1, 0); const lean = [up[3] - up[0], up[4] - up[1] - 1, up[5] - up[2]];   // how the head stands against its own weight
     if (time === undefined || !this.started) { at.set(world); was.set(world); v.fill(0); sway.fill(0); this.started = time !== undefined; this.time = time; this.left = 0; return; }
     const gone = Math.max(0, time - this.time); this.time = time; if (gone > 1) { at.set(world); was.set(world); v.fill(0); sway.fill(0); this.left = 0; return; }
     // whole steps only. What is left over waits for the next frame, and the goal is read at each step's own moment
     const span = Math.min(P.most, gone), before = this.left, total = before + span, steps = Math.floor(total / P.step + 1e-6), dt = P.step; this.left = total - steps * dt; if (span) { const g = this.goal ??= new Float32Array(n * 3).fill(NaN); if (g[0] !== g[0]) g.set(was);
-      for (let s = 1; s <= steps; s++) { const f = Math.min(1, Math.max(0, (s * dt - before) / span)); for (let i = 0; i < n; i++) { const L = P.link / K; for (let c = 0; c < 3; c++) { const o = i * 3 + c, to = was[o] + (world[o] - was[o]) * f, e = at[o] - to; let pull = 0; for (let m = 0; m < K; m++) pull += sway[nb[i * K + m] * 3 + c]; const gv = (to - g[o]) / dt; v[o] = (v[o] + dt * (stiff[i] * (L * pull - e) + damp[i] * gv)) / (1 + dt * damp[i] + dt * dt * stiff[i]); at[o] += v[o] * dt; g[o] = to; } } for (let o = 0; o < n * 3; o++) sway[o] = at[o] - g[o]; } was.set(world); }
+      for (let s = 1; s <= steps; s++) { const f = Math.min(1, Math.max(0, (s * dt - before) / span)); for (let i = 0; i < n; i++) { const L = P.link / K; for (let c = 0; c < 3; c++) { const o = i * 3 + c, to = was[o] + (world[o] - was[o]) * f, e = at[o] - to; let pull = 0; for (let m = 0; m < K; m++) pull += sway[nb[i * K + m] * 3 + c]; const gv = (to - g[o]) / dt; v[o] = (v[o] + dt * (stiff[i] * (L * pull - e + this.hang[i] * lean[c]) + damp[i] * gv)) / (1 + dt * damp[i] + dt * dt * stiff[i]); at[o] += v[o] * dt; g[o] = to; } } for (let o = 0; o < n * 3; o++) sway[o] = at[o] - g[o]; } was.set(world); }
   }
   shade() {   // from the face's own shape only. Her light was painted for the front, so a turn of the head leaves it alone
     const { n, normal0, normal, dip0, lit, sun, tmp } = this, L = P.light; if (this.dip === undefined) this.dip = this.f(1); for (let o = 0; o < n * 3; o++) tmp[o] = this.q[o] + this.push[o] + this.sway[o]; this.shape(tmp, normal, this.dip); let any = 0;
