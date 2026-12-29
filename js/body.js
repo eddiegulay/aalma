@@ -14,7 +14,7 @@ import { Cloth } from './cloth.js';
 export const HANDS = {
   rest: { at: [.082, 1.068, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
   open: { at: [.215, 1.165, .285], to: [.34, .10, .94], palm: [-.80, .58, .10], elbow: [.38, -.80, -.46], curl: [.22, .15, .21, .29, .37], spread: .045 },
-  offer: { at: [.165, 1.130, .300], to: [.42, -.04, .90], palm: [-.62, .76, .20], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
+  offer: { at: [.165, 1.130, .300], to: [.29, -.01, .955], palm: [-.62, .78, .19], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
   beat: { at: [.150, 1.190, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
   self: { at: [.115, 1.265, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
   small: { at: [.120, 1.120, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
@@ -51,7 +51,7 @@ export class Body {
   pose({ chest = [0, 0, 0], travel = [0, 0, 0], hips = [0, 0, 0], hipTilt = 0, pivot = [0, 1.3608, -.0248], neck = [0, 0, 0], up = [0, 0], L = HANDS.rest, R = HANDS.rest } = {}) {
     const id = this.id, share = JT.spine; for (const n in share) { const s = share[n], k = s[0], T = M.vec(chest.map((v, c) => v * s[c] + (c === 2 ? hipTilt * (1 - k) : 0))), i = id[n]; this.put(i, T, V.add(V.add(V.add(M.on(T, V.sub(this.J[i], pivot)), pivot), hips, 1 - k), travel, k)); }
     this.child(id.Neck, M.vec(neck.map(v => v * JT.neck))); const top = this.R[id.Spine2], over = p => V.add(V.add(M.on(top, V.sub(p, pivot)), pivot), travel);
-    for (const s of ['L', 'R']) {
+    this.back = top; for (const s of ['L', 'R']) {
       const a = this.side[s], h = s === 'L' ? L : R, m = a.m, mir = v => [v[0] * m, v[1], v[2]], G = JT.girdle, from = mir(G.from), root = over(from), goal = over(mir(this.place(h.at))), pole = M.on(top, mir(h.elbow)), J = this.J, shrug = up[s === 'L' ? 0 : 1] / JT.collarbone.length;
       // one raise of the arm lifts the collarbone, swings it back and turns the shoulder blade. They depend on each other, so it settles in a few rounds
       let high = .4, out = .5, S, E, W, turn, blade; for (let round = 0; round < 4; round++) {
@@ -62,13 +62,20 @@ export class Body {
       } a.high = high; a.blade = blade; a.turn = turn; a.root = root; this.put(a.i.C, turn, V.add(root, M.on(turn, V.sub(J[a.i.C], from))));
       const plane = V.unit(V.cross(V.sub(E, S), V.sub(W, E))), ax = V.unit(V.sub(W, E)), up1 = M.mul(M.frame(V.sub(E, S), plane), a.upper), low = M.mul(M.frame(ax, plane), a.lower); let to = V.unit(M.on(top, mir(h.to))), palm = M.on(top, mir(h.palm));
       // a wrist bends only so far, and a palm turns only so far from thumb-up
-      { const b = Math.acos(Math.max(-1, Math.min(1, V.dot(to, ax)))), most = V.dot(palm, ax) < 0 ? JT.wrist.forward : JT.wrist.back; a.wrist = b; if (b > most) { const t = M.about(V.cross(to, ax), b - most); to = M.on(t, to); palm = M.on(t, palm); } }
-      { const n0 = plane.map(v => v * m), p = V.sub(palm, ax.map(v => v * V.dot(palm, ax))), t = -m * Math.atan2(V.dot(V.cross(n0, p), ax), V.dot(n0, p)), ok = Math.max(-JT.forearm.down, Math.min(JT.forearm.up, t)); a.palmTurn = t; if (ok !== t) { const r = M.about(ax, -m * (ok - t)); to = M.on(r, to); palm = M.on(r, palm); } }
+      { const b = Math.acos(Math.max(-1, Math.min(1, V.dot(to, ax)))), most = V.dot(palm, ax) < 0 ? JT.wrist.forward : JT.wrist.back; a.wrist = b; a.stop = b > most ? 'wrist' : ''; if (b > most) { const t = M.about(V.cross(to, ax), b - most); to = M.on(t, to); palm = M.on(t, palm); } }
+      { const n0 = plane.map(v => v * m), p = V.sub(palm, ax.map(v => v * V.dot(palm, ax))), t = -m * Math.atan2(V.dot(V.cross(n0, p), ax), V.dot(n0, p)), ok = Math.max(-JT.forearm.down, Math.min(JT.forearm.up, t)); a.palmTurn = t; if (ok !== t) { a.stop = 'palm'; const r = M.about(ax, -m * (ok - t)); to = M.on(r, to); palm = M.on(r, palm); } }
       const hand = M.mul(M.frame(to, palm), a.hand), rel = M.mul(hand, M.flip(low)), sinT = (rel[7] - rel[5]) * ax[0] + (rel[2] - rel[6]) * ax[1] + (rel[3] - rel[1]) * ax[2], roll = Math.atan2(sinT / 2, (rel[0] + rel[4] + rel[8] - 1) / 2); a.roll = roll;
       this.put(a.i.S, up1, S); this.roller[s].forEach((i, k) => this.put(i, k ? M.mul(M.about(ax, roll * JT.forearm.share[k]), low) : low, E)); this.put(a.i.H, hand, W);
       a.fingers.forEach((f, k) => { const g = h.curl[k], fan = m * ((k - 2.2) * -h.spread * (k ? JT.finger : JT.thumb).fan + (k ? JT.finger.close[k - 1] : 0)); f.j.forEach((i, n) => { const p = this.parents[i], turn = M.about(M.on(this.R[p], f.axis), k ? bend(k - 1, g)[n] : g * JT.thumb.bend[n]), fanned = n ? turn : M.mul(turn, M.about(M.on(this.R[p], f.side), fan)); this.child(i, fanned); }); });
     }
     this.over = over; return this;
+  }
+  // for the blueprint: the bones under the jacket, as lines. The collarbone and the blade move with the arm; the two forearm bones cross as the palm turns
+  bones(s) {
+    const a = this.side[s], m = a.m, B = JT.bladeShape, G = JT.girdle, top = this.back, at = this.at, J = this.J, tip0 = V.add(J[a.i.S], [0, G.below, 0]), from = [G.from[0] * m, G.from[1], G.from[2]], tip = V.add(a.root, M.on(a.turn, V.sub(tip0, from)));
+    const face = M.about([0, 1, 0], m * B.turnedIn), lean = M.about([1, 0, 0], B.tipped), turn = M.mul(top, M.mul(face, M.mul(lean, M.about([0, 0, 1], m * (B.turnedUp + a.blade))))), p = (x, y) => V.add(tip, M.on(turn, [-m * x, -y, 0]));
+    const W = at[a.i.H], E = at[a.i.E], ax = V.unit(V.sub(W, E)), across = (d, k) => { const q = V.unit(V.sub(d, ax.map(v => v * V.dot(d, ax)))); return q.map(v => v * k); }, thumb = V.sub(at[a.fingers[1].j[0]], at[a.fingers[4].j[0]]), hinge = V.cross(V.sub(E, at[a.i.S]), V.sub(W, E)).map(v => v * m);
+    return { collar: [a.root, tip], blade: [p(0, 0), p(B.wide, .012), p(B.wide * .82, B.tall), p(.012, .040), p(0, 0)], ridge: [tip, p(B.wide * .97, .038)], ulna: [V.add(E, across(hinge, .016)), V.add(W, across(thumb, -.017))], radius: [V.add(E, across(hinge, -.014), 1), V.add(W, across(thumb, .017))] };
   }
   // for the blueprint: where the points you can hold are, and her net
   mark(name, s) {

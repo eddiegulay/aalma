@@ -101,4 +101,11 @@ for p, n, t, u, k, who, s_, ax, E, tb in limb:
     dd, ii = cKDTree(P[who]).query(p, k=6); dense = np.zeros((len(p), nbone)); [np.add.at(dense, (np.arange(len(p)), WI[who[ii[:, j]], m]), WW[who[ii[:, j]], m] / (dd[:, j] + .003)) for j in range(6) for m in range(4)]; dense /= dense.sum(1, keepdims=True); uv = np.stack([u[:, 0], 1 - u[:, 1]], 1)
     if k == 4: f_ = ss(tb - .002, tb - .030, (p - E) @ ax)[:, None]; fore = np.zeros(nbone); fore[bi[s_ + ' Forearm']] = 1; dense = dense * (1 - f_) + fore * f_; uv = U[who[ii[:, 0]]]
     o = np.argsort(-dense, 1)[:, :4]; w = np.take_along_axis(dense, o, 1); w /= w.sum(1, keepdims=True); T = np.concatenate([T, t + len(P)]); P = np.concatenate([P, p]); N = np.concatenate([N, n]); U = np.concatenate([U, uv]); WI = np.concatenate([WI, o.astype(np.uint8)]); WW = np.concatenate([WW, w]); kind = np.concatenate([kind, np.full(len(p), k, np.uint8)])
+# ---- arms as long as measured in women, for a head of 223 mm and a body of 7.5 heads: 266 and 254 mm between the joints
+ARM = (.159 * 7.5 * .223, .152 * 7.5 * .223)
+for s_, sgn in (('L', 1), ('R', -1)):
+    S_, E_, H_ = (J[bi[f'{s_} {n}']].copy() for n in ('UpperArm', 'Forearm', 'Hand')); d1, d2 = E_ - S_, H_ - E_; g1, g2 = ARM[0] / np.linalg.norm(d1) - 1, ARM[1] / np.linalg.norm(d2) - 1; print(s_, 'arm grows', round(g1, 3), round(g2, 3))
+    on_ = np.zeros(len(P)); grp = np.array([n.startswith(s_ + ' ') and any(q in n for q in ('UpperArm', 'Forearm', 'Hand', 'Finger')) for n in [b.replace('Bip01 ', '') for b in bones['bones']]]); [np.add.at(on_, np.arange(len(P)), WW[:, q] * grp[WI[:, q]]) for q in range(4)]
+    def grow(p): a = np.clip((p - S_) @ d1 / (d1 @ d1), 0, 1); b = np.clip((p - E_) @ d2 / (d2 @ d2), 0, 1); return a[:, None] * d1 * g1 + b[:, None] * d2 * g2
+    P = P + grow(P) * on_[:, None]; m = [i for i, n in enumerate(bones['bones']) if grp[i]]; J[m] = J[m] + grow(J[m])
 used = np.unique(T); re = np.full(len(P), -1); re[used] = np.arange(len(used)); T = re[T]; np.savez('body.npz.tmp.npz', P=P[used], N=N[used], U=U[used], WI=WI[used], WW=WW[used], kind=kind[used], T=T, J=J); print(len(used), len(T), {int(k): int((kind[used] == k).sum()) for k in np.unique(kind)})
