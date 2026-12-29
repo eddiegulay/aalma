@@ -18,8 +18,10 @@ export const TIMING = {
   neck: { nod: .30, turn: .73, tilt: .30 },   // how much of each movement the top of the neck does; the base of the neck does the rest
   // Hands rest in front of her and move on a few of the stressed words. Times are from people talking (docs/research/body-spec.json); how often is kept low, because she is composed
   // none: share of those words left alone. apart: seconds before the next one. before: the hand arrives this far ahead of the stress. kinds: beat, small, open, offer
-  hands: { none: .38, apart: 2.7, before: [-.05, .14], up: [.74, .98], hold: [.15, 1.0], down: [.9, 1.15], size: { calm: .7, concern: .7, warm: .9, happy: 1 }, both: .32, right: .68, kinds: [.46, .26, .14, .14], weak: .45, lag: [.06, .20], less: [.80, .97], vary: { at: .014, to: .14, curl: .10, spread: .03 } },   // lag and less: the second hand comes a little later and goes a little less far. vary: how much one gesture's shape differs from the next (our own choice)
+  hands: { none: .38, apart: 2.7, before: [-.05, .14], up: [.74, .98], hold: [.15, 1.0], down: [.9, 1.15], size: { calm: .7, concern: .7, warm: .9, happy: 1 }, both: .26, right: .68, kinds: [.46, .26, .14, .14], weak: .45, drift: .0007, lag: [.06, .20], less: [.80, .97], vary: { at: .014, to: .14, curl: .10, spread: .03 } },   // lag and less: the second hand comes a little later and goes a little less far. vary: how much one gesture's shape differs from the next (our own choice). drift *: a raised hand floats at 1 to 3.5 cycles a second and never shakes; how far, in metres, is our own setting
   body: { chestFollows: [.10, .24, .20], later: .7, shoulderOnWord: .15, lean: 1.3, sway: 1.8, shiftShare: .34, shift: [.007, .012] },
+  // Standing. every *: seconds between changes, uneven. sway *: metres. The rest is our own choice, kept small. patience: how long a change waits for a pause. Angles in radians
+  posture: { every: 20, least: 6, most: 48, first: [5, 11], patience: 5, takes: [1.9, 2.9], shift: .017, drop: .002, head: .55, tilt: .016, hipTilt: .030, turn: .020, nod: .008, sway: .0022, swayTalking: .7 },
   lipsByMood: { calm: 1, warm: 1.06, happy: 1.2, concern: .86 },   // how far the lips and jaw open
   steady: { lips: .8, corners: 1.5, brows: 2.4, lids: 2, head: 6, chest: 8 },   // smoothing of the speech model, in its own frames of 0.04 s
 };

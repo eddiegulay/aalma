@@ -2,6 +2,7 @@
 // breath, a smile that comes and goes, and small reactions while the person types.
 import { TIMING as T } from './timing.js';
 import { LAYERS, PHYSICS as P } from './physics.js';
+import { Posture } from './posture.js';
 import { jerk, strokesAt, feeling } from './acting.js';
 export const MOODS = {   // smile: how much, at rest. The rest are shapes under everything else
   calm:    { smile: T.smile.rest.calm, shapes: {} },
@@ -28,7 +29,7 @@ class Muscle {   // pulls at one speed, lets go at a slower one, and can start l
 export class Face {
   constructor(names, random = Math.random) {
     Object.assign(this, { names, random, mood: 'warm', talk: 0, last: null, hand: {}, pulls: {}, handNeck: [0, 0, 0], mode: 'idle', feel: {}, glow: 0, glowUntil: 0, own: null, heard: '', layers: { ...LAYERS }, nextSmile: 7 });
-    this.smile = new Muscle(); this.lean = new Spring(); this.neck = [new Spring(), new Spring(), new Spring()]; this.follow = [new Spring(), new Spring()]; this.interest = new Spring(); this.sway = new Spring(); this.head = [new Weight(), new Weight(), new Weight()]; this.calmed = {}; this.tip = new Spring(); this.sag = new Spring(); this.air = .3; this.breath = { at: -9, from: .3 }; this.nextSwallow = 14;
+    this.smile = new Muscle(); this.lean = new Spring(); this.neck = [new Spring(), new Spring(), new Spring()]; this.follow = [new Spring(), new Spring()]; this.interest = new Spring(); this.sway = new Spring(); this.head = [new Weight(), new Weight(), new Weight()]; this.calmed = {}; this.tip = new Spring(); this.sag = new Spring(); this.air = .3; this.breath = { at: -9, from: .3 }; this.nextSwallow = 14; this.stand = new Posture(random);
     this.pose = { from: [0, 0, 0], neck: [0, 0, 0], at: -9, over: 1, lean: 0 }; this.gaze = { from: [0, 0], to: [0, 0], at: -9, over: .04, rest: 2, away: false }; this.blinks = []; this.nextBlink = 1.2; this.lastBlink = -9; this.nextPose = 1.5; this.done = {};
   }
   span(a, b) { return a + this.random() * (b - a); }
@@ -102,12 +103,12 @@ export class Face {
     const since = now - this.breath.at; if (speech || since < 1) { this.air = since < T.breath.in ? this.breath.from + (1 - this.breath.from) * jerk(since / T.breath.in) : Math.max(0, this.air - dt * T.breath.out); this.calm = now; }
     else { const n = T.breath.quiet, [lo, hi] = T.breath.quietDepth, c = ((now - (this.calm ?? now)) % n) / n, goal = c < .15 ? lo : c < .52 ? lo + (hi - lo) * ease((c - .15) / .37) : hi - (hi - lo) * ease((c - .52) / .48); this.air += (goal - this.air) * (1 - Math.exp(-dt / .35)); }
     // ---- the body under the head: it leans and turns a little with it, later and less. Shoulders settle unevenly, rise with a laugh and sink when sad
-    const lean = this.lean.to(this.pose.lean || 0, dt, T.body.lean), sway = this.sway.to(this.pose.sway || 0, dt, T.body.sway), tip = this.tip.to(this.pose.tip || 0, dt, 1.2), sag = this.sag.to(this.mood === 'concern' || glow < -.3 ? 1 : 0, dt, .9);
+    const stand = this.stand.at(now, !!speech), lean = this.lean.to(this.pose.lean || 0, dt, T.body.lean), sway = this.sway.to(this.pose.sway || 0, dt, T.body.sway), tip = this.tip.to(this.pose.tip || 0, dt, 1.2), sag = this.sag.to(this.mood === 'concern' || glow < -.3 ? 1 : 0, dt, .9);
     w.breathIn = this.air; add('shoulderUpLeft', Math.max(0, .10 * tip) + .10 * smile * (.5 + .5 * wave(now, 7)) + .05 * keen); add('shoulderUpRight', Math.max(0, -.10 * tip) + .10 * smile * (.5 + .5 * wave(now, 7)) + .05 * keen); add('shoulderDownLeft', .4 * sag); add('shoulderDownRight', .4 * sag);
     if (this.mode === 'idle' && !speech && now > this.nextSwallow) { this.nextSwallow = now + this.span(16, 34); this.act(now, [{ from: .05, up: .25, hold: .08, down: .4, shapes: { swallow: 1, mouthPressLeft: .16, mouthPressRight: .16 } }]); }
-    if (this.bodyYaw === undefined) this.bodyYaw = [new Spring(), new Spring(), new Spring()]; const [cx, cy, cz] = this.bodyYaw.map((q, i) => q.to(neck[i] * T.body.chestFollows[i], dt, T.body.later)), chest = [mix('chest', 0) * .7 + cx - .006 * (this.air - .3), mix('chest', 1) * .7 + cy, mix('chest', 2) * .7 + cz - sway * 1.2];
+    if (this.bodyYaw === undefined) this.bodyYaw = [new Spring(), new Spring(), new Spring()]; const [cx, cy, cz] = this.bodyYaw.map((q, i) => q.to(neck[i] * T.body.chestFollows[i], dt, T.body.later)), chest = [mix('chest', 0) * .7 + cx - .006 * (this.air - .3), mix('chest', 1) * .7 + cy, mix('chest', 2) * .7 + cz - sway * 1.2].map((v, i) => v + stand.chest[i]);
     // ---- the eyes stay on the listener while the head moves: turn them back by as much as the head has turned
-    const yaw = look[0] - (neck[1] + chest[1] - this.handNeck[1] * .35) / DEG - sway * 57, up = look[1] + (neck[0] + chest[0] - this.handNeck[0] * .35) / DEG, side = (n, v) => add(n, Math.max(0, Math.min(1, v)));
+    const yaw = look[0] - (neck[1] + chest[1] - this.handNeck[1] * .35) / DEG - (sway + stand.travel[0]) * 57, up = look[1] + (neck[0] + chest[0] - this.handNeck[0] * .35) / DEG, side = (n, v) => add(n, Math.max(0, Math.min(1, v)));
     side('eyeLookOutLeft', yaw / 25.8); side('eyeLookInRight', yaw / 12.9); side('eyeLookInLeft', -yaw / 12.9); side('eyeLookOutRight', -yaw / 25.8); for (const e of ['Left', 'Right']) { side('eyeLookUp' + e, up / 12.9); side('eyeLookDown' + e, -up / 14.7); }
     for (const e of ['Left', 'Right']) { const down = w['eyeLookDown' + e] || 0; add('eyeWide' + e, .25 * (w['eyeLookUp' + e] || 0)); w['eyeWide' + e] *= 1 - shut; const lid = T.eyes.lidWithEye * down; w['eyeBlink' + e] = lid + (1 - lid) * shut; }   // the lids travel with the eyes
     if (tongue) {
@@ -121,7 +122,7 @@ export class Face {
     if (L.muscle) for (const e of ['Left', 'Right']) { const up = w['browOuterUp' + e] || 0, low = w['browDown' + e] || 0, both = Math.min(up, low) * P.against.brow; if (both > 0) { w['browOuterUp' + e] = up - both; w['browDown' + e] = low - both; } }
     for (const n in this.hand) if (this.hand[n]) w[n] = (w[n] || 0) + this.hand[n];
     for (const n in w) w[n] = Math.max(0, Math.min(1, w[n]));
-    return { time: now, shut: tongue ? tongue.shut * k : 0, press: tongue?.press, weights: w, pulls: this.pulls, neck, chest, travel: [mix('travel', 0) * .6 + sway, mix('travel', 1) * .6 + .0008 * this.air, mix('travel', 2) * .6 + lean] };
+    return { time: now, shut: tongue ? tongue.shut * k : 0, press: tongue?.press, weights: w, pulls: this.pulls, neck, chest, hips: stand.hips, hipTilt: stand.tilt, travel: [mix('travel', 0) * .6 + sway, mix('travel', 1) * .6 + .0008 * this.air, mix('travel', 2) * .6 + lean].map((v, i) => v + stand.travel[i]) };
   }
 }
 // The motion between two of the 25 frames a second, read at the voice's own time, on a smooth curve through four of them

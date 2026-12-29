@@ -4,7 +4,7 @@
 import { EYE } from './head-gl.js';
 const TYPES = { int16: Int16Array, uint16: Uint16Array, uint8: Uint8Array };
 // a few dark spots belong to the hairline or the nostrils and only sit well from the front. As she turns they would drift onto clear skin
-function stray(h, i) { if (h.part[i]) return false; const [x, y] = [0, 1].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]), light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605, a = Math.abs(x); return light < .655 && a < .056 && y > 1.730 && y < 1.752 && h.surface[i * 3 + 2] > .045 || light < .62 && a < .028 && y > 1.6525 && y < 1.675 || light < .42 && a > .070 && a < .086 && y > 1.674 && y < 1.694 && h.surface[i * 3 + 2] + h.offset[i * 3 + 2] > -.006; }
+function stray(h, i) { if (h.part[i]) return false; const [x, y] = [0, 1].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]), light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605, a = Math.abs(x); return light < .655 && a < .056 && y > 1.730 && y < 1.752 && h.surface[i * 3 + 2] > .045 || light < .62 && a < .028 && y > 1.6525 && y < 1.675 || light < .50 && a > .068 && a < .092 && y > 1.655 && y < 1.703 && h.surface[i * 3 + 2] + h.offset[i * 3 + 2] > -.012; }
 // A few of the added spots still carry a bit of hair colour on bare skin. They take the colour of the added skin around them. Added spots never show from the front, so the front stays as it was
 const BARE = [[0, .060, 1.722, 1.756, .035, 1], [.050, .095, 1.655, 1.708, -.05, .06]];
 function evenSkin(h, n0) {

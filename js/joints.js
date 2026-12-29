@@ -1,7 +1,7 @@
 // Her skeleton below the head, in one table: how a bend is shared between joints and how far each one goes. Radians, metres, and shares from 0 to 1.
 // Values marked * were measured on people: docs/research/body-spec.json
 export const JOINTS = {
-  spine: { Pelvis: 0, Spine: .25, Spine1: .6, Spine2: 1 },   // how much of the chest's turn has happened by each joint, from the hips up
+  spine: { Pelvis: [0, 0, 0], Spine: [.25, .05, .25], Spine1: [.6, .50, .6], Spine2: [1, 1, 1] },   // how much of the chest's bend, turn and tilt has happened by each joint, from the hips up. * The low back bends but hardly turns
   neck: .35,                                                 // how much of the head's turn the base of the neck does
   collarbone: { length: .11, raise: .020, drop: .5, breath: .0035 },   // length: what lifts the shoulder. The rest: how high a full lift, a full drop (share of a lift) and a breath go
   arm: { straight: .985 },                                   // an arm never locks: the most of its length it uses
