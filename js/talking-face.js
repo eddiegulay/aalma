@@ -15,7 +15,7 @@ import { Blueprint } from './blueprint.js';
 const RATE = 24000, FPS = 25, root = new URL('../', import.meta.url).href;
 // the head, in bytes. Written by tools/sizes.py whenever a file changes
 const HEAD = {"models/head/head.json": 12273, "models/head/head.bin": 2296716, "models/head/sides.json": 729, "models/head/sides.bin": 941316};
-const BODY = {"models/body/body.json": 2693, "models/body/body.bin": 1232768, "models/body/color.jpg": 248415, "models/body/normal.jpg": 76455};
+const BODY = {"models/body/body.json": 2693, "models/body/body.bin": 1222280, "models/body/color.jpg": 248415, "models/body/normal.jpg": 76455};
 export const VOICE_FILE = 'talking-face-voice.bin', VOICE_SIZE = 92883406, VOICE_HASH = 'b55079baeaca8b5dc9645bbf757ddf973c00f0f509cfa430cd1f5bd13b2a9376';
 
 // The voice is one file on the person's own computer: "TFVOICE1", the length of the model, the length of the voice style, then both.

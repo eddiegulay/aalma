@@ -16,13 +16,13 @@ export const TIMING = {
   // blink: 0.30 s in all. Gaps are uneven like a person's, many short and a few long: [middle of the log, spread]
   blink: { close: .042, hold: .073, open: .185, openCurve: 9.3, slow: { close: .06, hold: .12, open: .25 }, gapTalking: [1.95, .7], gapQuiet: [.865, .89], gapMost: 9, gapAtLeast: 1.2, depth: [.86, 1], slowShareQuiet: .12, slowShareAtEnd: .15, withLook: [[10, .875], [6, .55], [3, .2]], beforeSmileEnds: .7 },
   eyes: { jump: .0247, jumpPerDegree: .0028, rest: [.8, 2.2], spots: [[-1.3, .3], [1.3, .3], [0, -1.8]], drift: .25, awayFor: [.9, 1.6], awaySizeQuiet: [4, 8], awayShareQuiet: .16,
-    startAwayShare: .73, startAwayIfLongerThan: 2.4, startAwaySize: [5, 11], startBack: [.8, 1.7], startWays: [.21, .30], talkAwayFirst: [2.8, 4.2], talkAwayEvery: [3.8, 5.8], talkAwayFor: [1.2, 2.2], talkAwaySize: [4, 10], talkWays: [.14, .29], backBeforeEnd: [1.9, 2.6],   // ways: share up, share down. The rest go sideways
-     headFollows: [.25, .13], headFollowTime: .45, lidWithEye: .34 },
+    startAwayShare: .73, startAwayIfLongerThan: 2.4, startAwaySize: [5, 11], startBack: [.8, 1.7], startWays: [.21, .30], talkAwayFirst: [2.8, 4.2], talkAwayEvery: [3.2, 5.2], talkAwayFor: [1.2, 2.2], talkAwaySize: [6, 13], talkWays: [.14, .29], backBeforeEnd: [1.9, 2.6],   // ways: share up, share down. The rest go sideways
+     headFollows: [.25, .13], headFollowTime: .45, lidWithEye: .34, lidPlay: .30 },
   head: { weight: [8, 10.7, 6.2], settle: .8, glide: 2.6, glideTilt: .62, glideTiltLater: .32, wordsApart: 1.15, nod: { size: [2.6, 4.2], up: [.38, .48], hold: .06, down: [.56, .76], after: .1 }, rest: { over: [1.1, 1.6], turn: 2.8, nod: [-1.2, 1.1], tilt: 1.8 }, restEveryQuiet: [4, 8], fromVoice: .4, phraseEnd: { share: .26, size: [2.6, 3.8], up: [.36, .46], down: [.52, .7], again: .34, more: .08, next: .55, fade: .85 } },
   // Each stressed word is decided once for all of her. still: share where nothing moves. hand: share of the rest that a free hand takes. together: how often the face joins the hand.
   // faceAlone: how often the face answers a word without a hand. nod, brow: what the face does then; the rest gather the brow. bothOnBest: nod and brow together on the strongest word
   moments: { still: .34, hand: .92, together: .45, faceAlone: .55, nod: .06, brow: .54, headWithBrow: .35, bothOnBest: .20 },
-  brow: { lift: [.40, .55], up: [.30, .38], hold: [.16, .28], down: [.5, .7], after: .06, inner: .8, otherSide: [.74, .92], lids: .18, gather: [.2, .26] },
+  brow: { lift: [.42, .60], up: [.30, .38], hold: [.16, .28], down: [.5, .7], after: .06, inner: .8, otherSide: [.74, .92], lids: .30, gather: [.2, .26] },
   // A smile comes in bouts. base: what is left between them. size: of a bout. In talk one lasts about two seconds, and it can start before the words
   smile: { rest: { calm: .10, warm: .30, happy: .50, concern: 0 }, whileTalking: .45, swell: .3, otherSide: .92, bout: { calm: [.14, .22], warm: [.36, .54], happy: [.55, .8], concern: [0, 0] }, up: [.6, 1], hold: [.5, 1.3], down: [1.1, 1.8], beforeWords: .5, atPause: .4, apart: 3, quietEvery: [9, 18] },
   // A movement travels over the face. Each part eases in and out with its own time, so neighbours follow and never start together
@@ -66,7 +66,7 @@ export const PHYSICS = {
   // Muscles. * Lip corners, cheeks and lower lids are driven together. It lets go slower than it pulls
   smile: { up: .55, down: 1.25, cheekLater: .005, lidLater: .005, otherSideLater: .06, wobble: .05, wobbles: .78, corner: .80, dimple: .50, wide: .55, cheek: 1, lid: .40, most: .9 },
   against: { frown: 1.2, brow: .5 },     // opposite muscles give way to each other
-  jaw: { forward: .24 },             // * the jaw slides forward as it opens. The head's own shape has part of that; this is the rest, as a share of how far each point drops
+  jaw: { forward: .24, more: 1.08, fromLip: .11, lipLeft: .74 },             // * the jaw slides forward as it opens. The head's own shape has part of that; this is the rest, as a share of how far each point drops
   head: { force: 95, most: [.30, .70, .26] },   // most: how far she nods, turns and tilts, in radians. force: degrees a second each second: the most the neck can push, so a larger move takes longer
 };
 // Her clothes. loose: 0 sits firmly on her, 1 hangs free
@@ -106,12 +106,12 @@ export const JOINTS = {
 // Where a hand can be, for the left side; the right is its mirror. at: the wrist, in metres. to: where the fingers point. palm: which way the palm faces.
 // elbow: which way the elbow points. curl: thumb to little finger, 0 straight to 1 closed
 export const HANDS = {
-  rest: { at: [.082, 1.068, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
-  open: { at: [.215, 1.165, .285], to: [.34, .10, .94], palm: [-.80, .58, .10], elbow: [.38, -.80, -.46], curl: [.22, .15, .21, .29, .37], spread: .045 },
-  offer: { at: [.165, 1.130, .300], to: [.29, -.01, .955], palm: [-.62, .78, .19], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
-  beat: { at: [.150, 1.190, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
-  self: { at: [.115, 1.265, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
-  small: { at: [.120, 1.120, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
+  rest: { at: [.082, 1.042, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
+  open: { at: [.215, 1.139, .285], to: [.34, .10, .94], palm: [-.80, .58, .10], elbow: [.38, -.80, -.46], curl: [.22, .15, .21, .29, .37], spread: .045 },
+  offer: { at: [.165, 1.104, .300], to: [.29, -.01, .955], palm: [-.62, .78, .19], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
+  beat: { at: [.150, 1.164, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
+  self: { at: [.115, 1.239, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
+  small: { at: [.120, 1.094, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
 };
 
 // ---- where the measured ones come from

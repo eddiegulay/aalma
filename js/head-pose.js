@@ -86,7 +86,7 @@ export class Poser {
     }
     if (this.worn) { const j = h.join ??= joinOf(h), k = this.worn; for (let i = 0; i < last; i++) if (j[i] < 1) this.opacity[i] *= 1 - k * (1 - j[i]); }   // with the body on, her neck runs down into its collar and the painted jacket goes
     if (on.skin) flesh.give(pos, flesh.sway);
-    const part = Math.min(1, Math.max(0, open - .04) / .22); if (h.seam && part !== this.parted) { this.parted = part; for (const e of h.seam) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * part; }
+    const part = Math.min(1, Math.max(0, open - .004) / .10); if (h.seam && part !== this.parted) { this.parted = part; for (const e of h.seam) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * part; }
     const much = 1; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
     return this;
   }

@@ -28,7 +28,7 @@ const FS3 = `#version 300 es
 precision highp float; in vec2 t; uniform sampler2D s, dim; uniform highp sampler2D deep; uniform float show; out vec4 o;
 void main(){ vec2 e=1./vec2(textureSize(s,0)), h=1./vec2(textureSize(dim,0)); vec4 c=texture(s,t); if(c.a>.0){ c=c*.44+(texture(s,t+vec2(e.x,0))+texture(s,t-vec2(e.x,0))+texture(s,t+vec2(0,e.y))+texture(s,t-vec2(0,e.y)))*.14; float z=texture(deep,t).r*5.7, shade=0., n=1e-4;
     for(int x=0;x<4;x++) for(int y=0;y<4;y++){ vec2 u=t+(vec2(x,y)-1.5)*h; float w=exp(-abs(texture(deep,u).r*5.7-z)*140.); shade+=texture(dim,u).r*w; n+=w; } shade/=n;
-    float warm=smoothstep(.12,.30,c.r-c.b); c.rgb*=mix(vec3(1.),mix(mix(vec3(.14,.15,.18),vec3(.52,.53,.57),smoothstep(.35,.65,c.g)),vec3(.44,.25,.19),warm),shade*.9); } o=c*show; }`;
+    float warm=smoothstep(.12,.30,c.r-c.b); c.rgb*=mix(vec3(1.),mix(mix(vec3(.14,.15,.18),vec3(.52,.53,.57),smoothstep(.35,.65,c.g)),vec3(.44,.25,.19),warm),shade*mix(.9,.5,warm)); } o=c*show; }`;
 const VS2 = `#version 300 es
 layout(location=0) in vec2 q; out vec2 t; void main(){ t=q*.5+.5; gl_Position=vec4(q,0,1); }`;
 const FS2 = `#version 300 es

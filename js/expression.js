@@ -61,6 +61,8 @@ export class Face {
     this.talk += Math.max(-dt / .35, Math.min(dt / .2, (speech ? 1 : 0) - this.talk)); const k = ease(Math.max(0, Math.min(1, this.talk))), s = this.speech, w = {}, add = (n, v) => { w[n] = (w[n] || 0) + v; };
     // the speech model: lips and jaw as heard, brows and cheeks at part strength. Its own blinks and gaze are replaced below
     if (s) this.names.forEach((n, i) => { const v = s.weights[i] * k; if (/^eye(Blink|Look)/.test(n)) return; w[n] = v * (/Frown/.test(n) ? .32 : /^brow/.test(n) ? .7 : /^eye/.test(n) ? .8 : /Dimple/.test(n) ? .7 : 1); });
+    // the speech model opens her lips more than her jaw. Part of that goes to the jaw, so her chin drops with her mouth
+    if (s) { const J = P.jaw, x = ((w.mouthLowerDownLeft || 0) + (w.mouthLowerDownRight || 0)) / 2; w.jawOpen = (w.jawOpen || 0) * J.more + x * J.fromLip; w.mouthLowerDownLeft = (w.mouthLowerDownLeft || 0) * J.lipLeft; w.mouthLowerDownRight = (w.mouthLowerDownRight || 0) * J.lipLeft; }
     // the plan: fire what has come due, once each
     if (plan) {
       if (this.done.plan !== plan) this.done = { plan, look: 0, pose: 0, blink: 0, breath: 0 };
@@ -86,6 +88,8 @@ export class Face {
     add('cheekSquintLeft', cheekL * M.cheek * hold); add('cheekSquintRight', cheekR * M.cheek * hold); add('eyeSquintLeft', lidL * M.lid); add('eyeSquintRight', lidR * M.lid * 1.05);
     const goal = { ...m.shapes }; if (glow < 0) for (const [n, v] of [['browInnerUp', .5], ['browDownLeft', .15], ['browDownRight', .15], ['mouthFrownLeft', .15], ['mouthFrownRight', .15]]) goal[n] = (goal[n] || 0) - glow * v; for (const n of new Set([...Object.keys(this.feel), ...Object.keys(goal)])) { this.feel[n] = (this.feel[n] || 0) + ((goal[n] || 0) - (this.feel[n] || 0)) * (dt ? 1 - Math.exp(-dt / .8) : 1); add(n, this.feel[n]); }
     const keen = this.interest.to(this.mode === 'listen' ? 1 : 0, dt, .6); add('browInnerUp', .10 * keen); add('browOuterUpLeft', .16 * keen); add('browOuterUpRight', .12 * keen); add('eyeWideLeft', .06 * keen); add('eyeWideRight', .06 * keen); add('browOuterUpLeft', Math.max(0, .05 * wave(now, 9))); add('browInnerUp', Math.max(0, .06 * wave(now, 11)));
+    // her lids are never fixed: they open and narrow a little with her thoughts, one eye a touch more than the other
+    { const v = T.eyes.lidPlay * wave(now * 1.7, 13) + T.eyes.lidPlay * .5 * wave(now * .8, 17); add('eyeWideLeft', Math.max(0, v)); add('eyeWideRight', Math.max(0, v * .86)); add('eyeSquintLeft', Math.max(0, -v * .8)); add('eyeSquintRight', Math.max(0, -v)); }
     // ---- blinks: down fast, up slower. The brow, the lower lid and the head give a little too
     let shut = 0; this.blinks = this.blinks.filter(b => now - b.at < .9); for (const b of this.blinks) { const x = now - b.at, { close: d, hold: h, open: u } = b.slow ? T.blink.slow : T.blink; shut = Math.max(shut, b.size * (x < d ? jerk(x / d) : x < d + h ? 1 : x < d + h + u * 1.6 ? Math.exp(-T.blink.openCurve * .5 * (x - d - h) / u) : 0)); }
     add('browDownLeft', .06 * shut); add('browDownRight', .06 * shut); add('cheekSquintLeft', .06 * shut); add('cheekSquintRight', .06 * shut);
