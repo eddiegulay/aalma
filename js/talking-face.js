@@ -1,7 +1,10 @@
 // The whole chain behind one call:  face.say('any text')
 // A language model or voice agent can call say() later in place of the text box. Nothing else has to change.
 import { parseHead, Poser } from './head-pose.js';
-import { HeadView } from './head-gl.js';
+import { HeadView, camera } from './head-gl.js';
+import { Body } from './body.js';
+import { Hands } from './hands.js';
+import { JOINTS } from './joints.js';
 import { addSides } from './sides.js';
 import { Face, between } from './expression.js';
 import { fetcher } from './parts.js';
@@ -9,9 +12,10 @@ import { guessLanguage, splitText } from './text.js';
 import { tongueTrack, REST } from './tongue.js';
 import { plan, steady } from './acting.js';
 import { Blueprint } from './blueprint.js';
-const RATE = 24000, FPS = 25, root = new URL('../', import.meta.url).href;
+const JT = JOINTS.collarbone, RATE = 24000, FPS = 25, root = new URL('../', import.meta.url).href;
 // the head, in bytes. Written by tools/sizes.py whenever a file changes
 const HEAD = {"models/head/head.json": 12273, "models/head/head.bin": 2296716, "models/head/sides.json": 729, "models/head/sides.bin": 941316};
+const BODY = {"models/body/body.json": 2621, "models/body/body.bin": 447992, "models/body/color.jpg": 244632, "models/body/normal.jpg": 76455};
 export const VOICE_FILE = 'talking-face-voice.bin', VOICE_SIZE = 92883406, VOICE_HASH = 'b55079baeaca8b5dc9645bbf757ddf973c00f0f509cfa430cd1f5bd13b2a9376';
 
 // The voice is one file on the person's own computer: "TFVOICE1", the length of the model, the length of the voice style, then both.
@@ -50,10 +54,16 @@ export class TalkingFace extends EventTarget {
   tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
   async showHead() {   // small, so the face is there first
     const get = fetcher(root, HEAD, (share, again) => this.tell('loading', { share, again })), read = b => JSON.parse(new TextDecoder().decode(b)), [meta, bin, side, sides] = await Promise.all([get('models/head/head.json').then(read), get('models/head/head.bin'), get('models/head/sides.json').then(read), get('models/head/sides.bin')]);
-    const head = addSides(parseHead(meta, bin), side, sides); this.poser = new Poser(head); this.view = new HeadView(this.canvas, head); this.face = new Face(head.names); if (this.plan) this.blueprint = new Blueprint(this.plan, this.poser, this.face);
+    const head = addSides(parseHead(meta, bin), side, sides); this.poser = new Poser(head); this.view = new HeadView(this.canvas, head); this.face = new Face(head.names); this.hands = new Hands(this.face); if (this.plan) this.blueprint = new Blueprint(this.plan, this.poser, this.face);
     let failed = 0; const loop = () => { requestAnimationFrame(loop); if (failed > 20) return; try { this.frame(); failed = 0; } catch (e) { if (!failed++) console.error(e); if (failed > 20) this.tell('trouble', e.message); } }; loop();
     this.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.tell('trouble', 'the graphics stopped'); });
   }
+  // Her body comes after the face, so the face is never kept waiting. Then the camera moves back to her waist
+  async dress() {
+    const get = fetcher(root, BODY, () => {}), [meta, bin, color, normal] = await Promise.all(['body.json', 'body.bin', 'color.jpg', 'normal.jpg'].map(n => get('models/body/' + n))), pic = b => createImageBitmap(new Blob([b], { type: 'image/jpeg' })), pictures = { color: await pic(color), normal: await pic(normal) };
+    const body = new Body(JSON.parse(new TextDecoder().decode(meta)), bin); this.view.wear(body, pictures); this.body = body; if (this.blueprint) this.blueprint.wear(body, this.hands); this.tell('dressed');
+  }
+  far = 1; zoom = 0;   // far: 0 close up, 1 to the waist
   startMotion() {   // the lip motion parts, needed for any line that is not recorded
     return this.moving ??= (async () => { const h = new Helper(), names = await h.do('loadMotion'); this.face.names = names; return this.motion = h; })().catch(e => { this.moving = null; throw e; });
   }
@@ -119,7 +129,9 @@ export class TalkingFace extends EventTarget {
     }
     // one pose, drawn by either view or both, so they always show the same moment
     const act = this.act && { plan: this.act.plan, t: this.ctx.currentTime - (this.ctx.outputLatency || this.ctx.baseLatency || 0) + 0.03 - this.act.start }; if (act && act.t > act.plan.end + 4) this.act = null;   // the end of a gesture can outlast the voice
-    this.poser.pose(this.state = this.face.at(now, m, tongue, act)); const T = tongue || { ...REST, sound: '' }, by = this.face.hand; this.tongue = { ...T, tip: [Math.max(T.tip[0], by.tongueUp || 0), Math.max(T.tip[1], by.tongueOut ? .55 + by.tongueOut / 2 : 0)] };
-    if (this.show !== 'blueprint') this.view.draw(this.poser); if (this.show !== 'face') this.blueprint?.draw(this.state, this.tongue, !!m);
+    this.state = this.face.at(now, m, tongue, act); const dt = Math.min(.1, now - (this.seen ?? now)); this.seen = now;
+    if (this.body) { const w = this.state.weights; this.poser.worn = Math.min(1, this.poser.worn + dt / .5); this.zoom += (this.far - this.zoom) * (1 - Math.exp(-dt / .55)); if (Math.abs(this.far - this.zoom) < .001) this.zoom = this.far; this.poser.air = w.breathIn || 0; this.body.pose({ chest: this.state.chest, travel: this.state.travel, neck: this.state.neck, up: ['Left', 'Right'].map(e => JT.raise * ((w['shoulderUp' + e] || 0) - JT.drop * (w['shoulderDown' + e] || 0)) + JT.breath * (w.breathIn || 0)), ...this.hands.at(now, dt, act, this.state) }); }
+    this.lens = camera(this.zoom); this.poser.pose(this.state); const T = tongue || { ...REST, sound: '' }, by = this.face.hand; this.tongue = { ...T, tip: [Math.max(T.tip[0], by.tongueUp || 0), Math.max(T.tip[1], by.tongueOut ? .55 + by.tongueOut / 2 : 0)] };
+    if (this.show !== 'blueprint') this.view.draw(this.poser, this.lens); if (this.show !== 'face') this.blueprint?.draw(this.state, this.tongue, !!m, this.lens);
   }
 }

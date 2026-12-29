@@ -13,6 +13,14 @@
 <link rel="modulepreload" href="./js/acting.js">
 <link rel="modulepreload" href="./js/timing.js">
 <link rel="modulepreload" href="./js/parts.js">
+<link rel="modulepreload" href="./js/body.js">
+<link rel="modulepreload" href="./js/joints.js">
+<link rel="modulepreload" href="./js/hands.js">
+<link rel="modulepreload" href="./js/sides.js">
+<link rel="modulepreload" href="./js/physics.js">
+<link rel="modulepreload" href="./js/flesh.js">
+<link rel="modulepreload" href="./js/lips.js">
+<link rel="modulepreload" href="./js/motion.js">
 <style>
 *{box-sizing:border-box;min-width:0}
 :root{--ink:#142426;--panel:#f7f5f1;--line:#c9c4ba;--go:#c2412d;--plan:#10354f}
@@ -24,9 +32,10 @@ body{margin:0;color-scheme:light;background:#b9cdd0;color:var(--ink);font:16px/1
 [data-show=both] #stage{grid-template-columns:repeat(2,minmax(0,1fr))}[data-show=both] #plan{grid-area:1/2}
 #top{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
 #made{margin:0;font-size:14px}[data-show=blueprint] #made{color:#dcebf5}
-#show{display:flex;border:0;margin:0;padding:3px;border-radius:10px;background:#fff;pointer-events:auto}
-#show label{gap:0;font-weight:500}#show input{position:absolute;opacity:0;width:1px;height:1px}
-#show span{padding:7px 14px;border-radius:8px;cursor:pointer}#show :checked+span{background:var(--plan);color:#fff}#show :focus-visible+span{outline:3px solid #1d6f7a;outline-offset:2px}
+#sees{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.seg{display:flex;border:0;margin:0;padding:3px;border-radius:10px;background:#fff;pointer-events:auto}
+#show label,#far label{gap:0;font-weight:500}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+#sees span{padding:7px 14px;border-radius:8px;cursor:pointer}#sees :checked+span{background:var(--plan);color:#fff}#sees :focus-visible+span{outline:3px solid #1d6f7a;outline-offset:2px}
 #state{position:absolute;left:0;right:0;bottom:14px;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:6px 14px;border-radius:8px;background:#142426;color:#fff;font-size:15px;text-align:center}
 #state:empty{display:none}
 [data-voice=on] #load{display:none}
@@ -50,12 +59,12 @@ label{display:flex;align-items:center;gap:8px;font-size:15px}select{font:inherit
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #1d6f7a;outline-offset:2px}
 @media(min-width:900px){form{padding:16px max(16px,calc(50vw - 440px)) 18px}}
-@media(max-width:760px){body{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}#panel{grid-area:2/1;width:auto;height:30vh;height:30dvh}form{grid-area:3/1;padding:10px 12px 12px;gap:8px}textarea{height:52px}#go{min-width:88px}[data-show=both] #stage{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}[data-show=both] #plan{grid-area:2/1}#top{left:10px;right:10px}#made{font-size:13px;line-height:1.2}#show span{padding:6px 10px}}
+@media(max-width:760px){body{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}#panel{grid-area:2/1;width:auto;height:30vh;height:30dvh}form{grid-area:3/1;padding:10px 12px 12px;gap:8px}textarea{height:52px}#go{min-width:88px}[data-show=both] #stage{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}[data-show=both] #plan{grid-area:2/1}#top{left:10px;right:10px}#made{font-size:13px;line-height:1.2}#sees span{padding:6px 10px}}
 </style></head><body data-show="face">
 <main id="stage"><canvas id="face" role="img" aria-label="A realistic face that speaks what you type"></canvas><canvas id="plan" role="img" aria-label="The same face as a blueprint, with points you can drag. The sliders beside it do the same."></canvas>
-  <div id="top"><p id="made">AI-made face and voice</p><fieldset id="show" aria-label="View"><label><input type="radio" name="show" value="face" checked><span>Face</span></label><label><input type="radio" name="show" value="blueprint"><span>Blueprint</span></label><label><input type="radio" name="show" value="both"><span>Both</span></label></fieldset></div>
+  <div id="top"><p id="made">AI-made face and voice</p><div id="sees"><fieldset id="far" class="seg" aria-label="How close" hidden><label><input type="radio" name="far" value="0"><span>Close up</span></label><label><input type="radio" name="far" value="1" checked><span>Waist up</span></label></fieldset><fieldset id="show" class="seg" aria-label="View"><label><input type="radio" name="show" value="face" checked><span>Face</span></label><label><input type="radio" name="show" value="blueprint"><span>Blueprint</span></label><label><input type="radio" name="show" value="both"><span>Both</span></label></fieldset></div></div>
   <p id="state" role="status">Loading the face</p></main>
-<aside id="panel" aria-label="Move the face by hand"><p>Drag a point, or use a slider. Small points pull the skin near them. The orange line shows what the face is doing now.</p><div class="tools"><label><input type="checkbox" id="mirror" checked> Move both sides</label><button type="button" class="try" id="reset">Reset</button></div><div id="controls"></div></aside>
+<aside id="panel" aria-label="Move the face by hand"><p>Drag a point, or use a slider. Close up, small points pull the skin near them. From the waist up, move her elbows, hands and fingers. The orange line shows what the face is doing now.</p><div class="tools"><label><input type="checkbox" id="mirror" checked> Move both sides</label><button type="button" class="try" id="reset">Reset</button></div><div id="controls"></div></aside>
 <form id="form">
   <textarea id="text" maxlength="1200" aria-label="What should the face say?" placeholder="Type what the face should say">Hello. You type a line, and I say it for you.</textarea>
   <button id="go" disabled>Speak</button>
@@ -71,6 +80,9 @@ label{display:flex;align-items:center;gap:8px;font-size:15px}select{font:inherit
 <script type="module">
 import { TalkingFace } from './js/talking-face.js';
 import { CONTROLS } from './js/blueprint.js';
+import { PHYSICS } from './js/physics.js';
+import { HANDS } from './js/body.js';
+const MOST = PHYSICS.head.most;
 const $ = id => document.getElementById(id), state = t => { $('state').textContent = t; };
 const face = window.face = new TalkingFace($('face'), $('plan'));
 let ready = false, talking = false, head = false, loaded = '';
@@ -112,17 +124,18 @@ const rows = [];
 for (const [group, items] of CONTROLS) {
   const h = document.createElement('h2'); h.textContent = group; $('controls').append(h);
   for (const [label, plus, minus] of items) {
-    const head = typeof plus === 'number', row = document.createElement('label'), box = document.createElement('div'), input = document.createElement('input'), live = document.createElement('b');
-    row.className = 'c'; row.append(label, box); box.append(input, live); Object.assign(input, { type: 'range', min: minus || head ? -100 : 0, max: 100, value: 0 }); $('controls').append(row); rows.push({ plus, minus, head, input, live });
-    input.addEventListener('input', () => { const v = input.value / 100; if (head) face.face.handNeck[plus] = v * (plus === 1 ? .30 : .24); else { for (const n of plus) face.face.hand[n] = Math.max(0, v); for (const n of minus || []) face.face.hand[n] = Math.max(0, -v); } });
+    const head = typeof plus === 'number', limb = plus.hand && plus, row = document.createElement('label'), box = document.createElement('div'), input = document.createElement('input'), live = document.createElement('b');
+    row.className = 'c'; row.append(label, box); box.append(input, live); Object.assign(input, { type: 'range', min: minus || head || limb ? -100 : 0, max: 100, value: 0 }); $('controls').append(row); rows.push({ plus, minus, head, limb, input, live });
+    input.addEventListener('input', () => { const v = input.value / 100; if (limb) { for (const s of face.blueprint.mirror ? ['L', 'R'] : ['L']) for (const i of limb.i === 'all' ? [0, 1, 2, 3, 4] : [limb.i]) face.hands.set(s, limb.hand, i, v * limb.most); } else if (head) face.face.handNeck[plus] = v * MOST[plus]; else { for (const n of plus) face.face.hand[n] = Math.max(0, v); for (const n of minus || []) face.face.hand[n] = Math.max(0, -v); } });
   }
 }
-const place = () => { const f = face.face; for (const r of rows) r.input.value = 100 * (r.head ? f.handNeck[r.plus] / (r.plus === 1 ? .30 : .24) : Math.max(...r.plus.map(n => f.hand[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => f.hand[n] || 0))); };
-setInterval(() => { const s = face.state; if (!s || document.body.dataset.show === 'face') return; for (const r of rows) { const v = r.head ? s.neck[r.plus] / (r.plus === 1 ? .30 : .24) : Math.max(...r.plus.map(n => s.weights[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => s.weights[n] || 0)), two = r.minus || r.head, a = Math.min(1, Math.abs(v)) * (two ? 50 : 100); r.live.style.left = (two ? (v < 0 ? 50 - a : 50) : 0) + '%'; r.live.style.width = a + '%'; } }, 66);
-$('reset').addEventListener('click', () => { face.face.hand = {}; face.face.pulls = {}; face.face.handNeck = [0, 0, 0]; place(); });
+const place = () => { const f = face.face; for (const r of rows) r.input.value = 100 * (r.limb ? face.hands.get('L', r.limb.hand, r.limb.i === 'all' ? 2 : r.limb.i) / r.limb.most : r.head ? f.handNeck[r.plus] / MOST[r.plus] : Math.max(...r.plus.map(n => f.hand[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => f.hand[n] || 0))); };
+setInterval(() => { const s = face.state; if (!s || document.body.dataset.show === 'face') return; for (const r of rows) { const v = r.limb ? (n => (r.limb.i === null ? r.limb.hand === 'palm' ? face.hands.get('L', 'palm', null) : n.spread - .05 : r.limb.i === 'all' ? n.curl[2] - .34 : n[r.limb.hand][r.limb.i] - HANDS.rest[r.limb.hand][r.limb.i]) / r.limb.most)(face.hands.now.L) : r.head ? s.neck[r.plus] / MOST[r.plus] : Math.max(...r.plus.map(n => s.weights[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => s.weights[n] || 0)), two = r.minus || r.head || r.limb, a = Math.min(1, Math.abs(v)) * (two ? 50 : 100); r.live.style.left = (two ? (v < 0 ? 50 - a : 50) : 0) + '%'; r.live.style.width = a + '%'; } }, 66);
+$('reset').addEventListener('click', () => { face.face.hand = {}; face.face.pulls = {}; face.face.handNeck = [0, 0, 0]; face.hands.hand = {}; place(); });
 $('mirror').addEventListener('change', e => { face.blueprint.mirror = e.target.checked; });
+for (const r of document.querySelectorAll('[name=far]')) r.addEventListener('change', () => { face.far = +r.value; });
 for (const r of document.querySelectorAll('[name=show]')) r.addEventListener('change', () => { document.body.dataset.show = face.show = r.value; });
-try { await face.showHead(); face.blueprint.changed = place; face.mood = $('mood').value; head = true; buttons(); state(''); fetch('samples/asha.json').then(r => { $('asha').hidden = !r.ok; }, () => {});   // her recording is private, so not every copy has it
+try { await face.showHead(); face.blueprint.changed = place; face.mood = $('mood').value; head = true; buttons(); state(''); face.dress().then(() => { $('far').hidden = false; }, e => console.error(e)); fetch('samples/asha.json').then(r => { $('asha').hidden = !r.ok; }, () => {});   // her recording is private, so not every copy has it
   face.findEra().then(e => { if (e) state(`Swahili speaks with Era, ${e.voice}`); else if (face.eraNote) console.info('Era: ' + face.eraNote); }, e => console.error(e));
   const mine = await face.findVoice(); if (mine) await load(mine); } catch (e) { console.error(e); state('The face could not load: ' + e.message + '. Reload the page to try again.'); }
 </script></body></html>

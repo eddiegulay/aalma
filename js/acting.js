@@ -12,6 +12,7 @@ const WORDS = {
   no: list("no not never none nothing cannot can't don't won't isn't doesn't didn't hapana si sio siyo hakuna kamwe hata bila"),
   unsure: list('maybe perhaps possibly think guess wonder probably might labda huenda pengine nadhani sijui'),
   strong: list('very really so must always every all only most huge important never today now sana kweli kabisa lazima kila yote wote tu muhimu leo sasa mno'),
+  me: list('i i\'m i\'ll i\'ve me my mine myself mimi yangu wangu langu zangu changu ni'.replace(' ni', '')),
   you: list('you your yours yourself wewe yako wako lako zako ninyi yenu wenu'),
 };
 export function feeling(text) {   // -1 sad to 1 glad, from the words alone
@@ -46,6 +47,12 @@ export function plan({ audio, rate = 24000, sounds, text, mood = 'warm', last = 
     if (kind === 'gather') stroke(b.at + .1, .42, .25, .75, { browDownLeft: s * T.brow.gather[one ? 1 : 0], browDownRight: s * T.brow.gather[one ? 0 : 1], eyeSquintLeft: .14, eyeSquintRight: .14, cheekSquintLeft: .10 }, null);
     if (best && R() < .5) blinks.push({ at: b.at + span(.35, .55), slow: true });
   });
+  // ---- the hands: one or both open on a word that matters, arrive just ahead of it, wait, and go home slowly
+  const D = T.hands, hands = []; let free = -9; for (const b of strong) {
+    const best = b.p === top; if (b.at < free || (!best && R() < D.none)) continue; const n = Math.round(b.w * words.length / count), near = k => [n - 1, n, n + 1].some(i => words[i] && WORDS[k].has(words[i])), up = of(D.up), hold = of(D.hold), r = R();
+    let kind = best ? (r < .55 ? 'open' : 'offer') : r < .4 ? 'beat' : r < .75 ? 'small' : 'offer', side = best || R() < D.both ? 'both' : R() < D.right ? 'R' : 'L'; if (near('glad')) { kind = 'open'; side = 'both'; } else if (near('me') && !hands.some(h => h.kind === 'self')) { kind = 'self'; side = 'R'; } else if (near('you')) kind = 'offer'; else if (near('no')) { kind = 'small'; side = 'both'; }
+    hands.push({ from: b.at - up - D.before, up, hold, down: of(D.down), kind, side, late: R() < .5 ? 'L' : 'R', size: Math.min(1, D.size[mood] ?? .9) * (best ? 1 : span(.7, .95)) }); free = b.at + hold + D.apart;
+  }
   // ---- what the words mean
   const when = i => sounds.find(q => q.w >= Math.round(i * count / Math.max(1, words.length)))?.from ?? first; let mark = 0;
   // smiles come and go in bouts: before the first word, on glad words, at some pauses, and after the last word. at: when it is at its fullest
@@ -73,7 +80,7 @@ export function plan({ audio, rate = 24000, sounds, text, mood = 'warm', last = 
   for (let t = from + of(e.talkAwayFirst); t < stop - e.backBeforeEnd[1] - 1; t += of(e.talkAwayEvery)) looks.push({ at: t, to: away(e.talkAwaySize, e.talkWays) }, { at: Math.min(t + of(e.talkAwayFor), stop - of(e.backBeforeEnd)), to: null });
   looks.push({ at: Math.max(first, stop - of(e.backBeforeEnd)), to: null }); blinks.push({ at: stop + span(.05, .2), slow: R() < T.blink.slowShareAtEnd });
   if (last && !ask) { bout(stop + 1.3, 1, 1.4); stroke(stop + 1.2, .9, .9, 2, { browOuterUpLeft: .10 * life, browOuterUpRight: .085 * life }, null); }
-  return { glide, sway: T.head.glide * life, breaths, strokes, looks: looks.sort((a, b) => a.at - b.at), poses: poses.sort((a, b) => a.at - b.at), blinks: blinks.sort((a, b) => a.at - b.at), feel: feeling(text), beats: strong.map(b => b.at), first, stop, end };
+  return { hands, glide, sway: T.head.glide * life, breaths, strokes, looks: looks.sort((a, b) => a.at - b.at), poses: poses.sort((a, b) => a.at - b.at), blinks: blinks.sort((a, b) => a.at - b.at), feel: feeling(text), beats: strong.map(b => b.at), first, stop, end };
 }
 // The sum of every stroke at time t
 export function strokesAt(p, t) {

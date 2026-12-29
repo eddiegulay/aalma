@@ -16,6 +16,8 @@ export const TIMING = {
   ease: { mouthSmile: .070, mouthDimple: .095, cheekSquint: .115, eyeSquint: .150, noseSneer: .10, mouthFrown: .09, browInnerUp: .070, browOuterUp: .105, browDown: .085, eyeWide: .08, cheekPuff: .08, shoulder: .14 },
   breath: { in: .58, before: .60, out: .30, quiet: 3.8, quietDepth: [.12, .62] },
   neck: { nod: .30, turn: .73, tilt: .30 },   // how much of each movement the top of the neck does; the base of the neck does the rest
+  // Hands rest in front of her and open on a few of the stressed words. none: share of those words left alone. apart: seconds before the next one. before: the hand is there just ahead of the word
+  hands: { none: .3, apart: 2.1, before: .06, up: [.55, .75], hold: [.35, .85], down: [.85, 1.2], size: { calm: .7, concern: .7, warm: .9, happy: 1 }, both: .45, right: .65 },
   body: { chestFollows: [.10, .24, .20], later: .7, shoulderOnWord: .15, lean: 1.3, sway: 1.8, shiftShare: .34, shift: [.007, .012] },
   lipsByMood: { calm: 1, warm: 1.06, happy: 1.2, concern: .86 },   // how far the lips and jaw open
   steady: { lips: .8, corners: 1.5, brows: 2.4, lids: 2, head: 6, chest: 8 },   // smoothing of the speech model, in its own frames of 0.04 s

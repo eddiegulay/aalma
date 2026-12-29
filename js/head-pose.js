@@ -47,7 +47,9 @@ export function bodyMove(w) {
   if (!L && !R && !b && !g) return null;
   return (p, k, m, j) => { const B = m[j], l = m[j + 1] * B, r = m[j + 2] * B; p[k] += -.28 * (L * l - R * r) + .0022 * b * (l - r); p[k + 1] += L * (l + .10 * B) + R * (r + .10 * B) + b * B * (.0026 + .0028 * (m[j + 1] + m[j + 2])) + .007 * g * m[j + 4]; p[k + 2] += b * B * .005 * m[j + 3] - .10 * (L * l + R * r); };
 }
+function joinOf(h) { const j = new Float32Array(h.count).fill(1); for (let i = 0; i < h.count; i++) { const y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605; if (y < 1.585 && light < .36) j[i] = 0; else { const wide = Math.abs(h.surface[i * 3] + h.offset[i * 3]); j[i] = (y < 1.54 ? soft(1.478, 1.536, y) : 1) * (h.part[i] === 4 && y < 1.575 ? soft(.066, .058, wide) : 1); } } return j; }
 export class Poser {
+  worn = 0; air = 0;
   constructor(head) { if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; this.layers = { ...LAYERS }; this.flesh = new Flesh(head); this.lips = new Lips(head); }
   // Turn one point with the head. Two thirds of the turn is at the base of the skull and one third lower in the neck, as in a person.
   frameOf({ neck = [0, 0, 0], chest = [0, 0, 0], travel = [0, 0, 0] }) {
@@ -86,6 +88,7 @@ export class Poser {
       const key = Math.round(w1 * 24) * 25 + Math.round(w2 * 24), R = turns[key] ??= turn([0, 1, 2].map(q => neck[q] * (S[q] * w1 + (1 - S[q]) * w2) + chest[q])), a = i * 9, src = h.axes; if (m && g !== 4) this.opacity[i] *= 1 - show * (1 - h.sideShow[i]);
       for (let c = a; c < a + 9; c += 3) { let x = src[c], y = src[c + 1], z = src[c + 2]; if (m) { const gr = 1 + m * (h.sideGrow[i] - 1), t = h.sideTurn; x = x * gr + m * t[c]; y = y * gr + m * t[c + 1]; z = z * gr + m * t[c + 2]; } axes[c] = R[0] * x + R[1] * y + R[2] * z; axes[c + 1] = R[3] * x + R[4] * y + R[5] * z; axes[c + 2] = R[6] * x + R[7] * y + R[8] * z; }
     }
+    if (this.worn) { const j = h.join ??= joinOf(h), k = this.worn; for (let i = 0; i < last; i++) if (j[i] < 1) this.opacity[i] *= 1 - k * (1 - j[i]); }   // with the body on, her neck runs down into its collar and the painted jacket goes
     if (on.skin) flesh.give(pos, flesh.sway);
     const much = show; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
     return this;
@@ -105,6 +108,8 @@ export class Poser {
     return out;
   }
   turnSkin(list, out) { const move = this.frameOf(this.now), h = this.h; list.forEach((v, i) => move(out, i * 3, h.headWeight[v] / 65535, h.neckWeight[v] / 65535)); return out; }
+  // where the neck's two joints are now: low in the neck, and at the base of the skull
+  neckLine() { const move = this.frameOf(this.now), { neckLower: b, head: a } = this.h.pivots; return [[b, 0, 0], [a, 0, 1]].map(([p, w1, w2]) => { const q = [...p]; move(q, 0, w1, w2); return q; }); }
   // The chest, shoulders and neck as a grid, for the blueprint. The head file has no net there, so one is laid over its points
   bodyGrid() {
     if (this.grid) return this.grid; const { h } = this, dx = .0125, dy = .0115, cols = 31, rows = 13, y0 = 1.578, P = [], W = [], M = [], id = new Map(), lines = [];

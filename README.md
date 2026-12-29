@@ -47,8 +47,9 @@ From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck =
 | Sounds to tongue places | `js/tongue.js` | Estimated, see above |
 | Muscles, soft skin, lips that touch, the weight of the head | `js/flesh.js`, `js/lips.js`, `js/expression.js` | 650 points on springs between skin and bone. Every number is in `js/physics.js`, and each layer has its own switch there |
 | Her sides | `js/sides.js`, `tools/build_sides.py` | Used only as she turns |
+| Her body, arms and hands | `js/body.js`, `js/hands.js`, `js/joints.js`, `tools/body/` | 43 joints. The sharing and limits of each joint are one table in `js/joints.js`. The body is fetched after the face, so the face never waits |
 | The extra points | `js/skin.js`, `tools/spread.py` | 40 points with a soft edge, and expressions spread wider over the skin |
-| The blueprint | `js/blueprint.js` | Net, points, sliders, shoulders and breath, side drawing |
+| The blueprint | `js/blueprint.js` | Net, bones, points and sliders for face, shoulders, elbows, hands and every finger, side drawing |
 | Motion to a head, neck and shoulders | `js/head-pose.js`, `js/head-gl.js` | 20,000 soft points from a LAM head, drawn with WebGL 2 |
 
 ## Adding a language model or voice agent later
@@ -73,6 +74,7 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 - Smiles come in bouts, before the words and at pauses. Lip corners move first, then the cheeks, then the lower lids, and a smile fades slower than it comes.
 - Skin has weight. Cheeks lag, settle and swell where they are squeezed, and the light on them follows. On m, b and p the lips really meet, and they part a little late.
 - She turns up to about 40 degrees each way. The front picture gave poor depth, so `tools/build_sides.py` slides each spot along the line of sight onto the true surface, and adds what the picture never saw. Facing you, nothing of it shows.
+- Her hands rest in front of her. On a few stressed words one or both open, arrive just before the word, wait, and go home slowly. The wrist leads, the hand follows, the fingers come last. Times are in `js/timing.js`.
 - The voice model names each sound about 80 ms after it is heard, so its times are moved earlier. Without that, lips closed late on m, b and p.
 - This head was made with weak expressions, so smiles and brows are strengthened in `js/head-pose.js`.
 
@@ -90,6 +92,7 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 
 - Head "Jane": github.com/NavodPeiris/gsplat-talkinghead, MIT. **The origin of the portrait is unknown.** The author does not say who it shows or how it was made, so settle that before using it in a product.
 - LAM head format: github.com/aigc3d/LAM, Apache 2.0. Built on the FLAME head model, which has its own licence for commercial use.
+- Body, jacket and hands: `Business_Female_01` from Microsoft Rocketbox, MIT. See `tools/body/README.md`.
 - Kokoro: Apache 2.0. callable-lipsync: Apache 2.0. ONNX Runtime: MIT. phonemizer: Apache 2.0. **It contains eSpeak NG, which is GPL 3**, and that affects how a product built on this can be shared.
 
 - The new person in `person/`, not on the page yet: ICT FaceKit (MIT) and Microsoft Rocketbox (MIT). See `person/README.md`.
