@@ -1,4 +1,5 @@
 // Moves the soft coloured points of the head: face shapes, eyes, tongue, then the turn of the head and neck.
+import { pullPoints } from './skin.js';
 const TYPES = { float32: Float32Array, int16: Int16Array, uint16: Uint16Array };
 export function parseHead(meta, buffer) {
   const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); };
@@ -41,7 +42,7 @@ export function bodyMove(w) {
   return (p, k, m, j) => { const B = m[j], l = m[j + 1] * B, r = m[j + 2] * B; p[k] += -.28 * (L * l - R * r) + .0022 * b * (l - r); p[k + 1] += L * (l + .10 * B) + R * (r + .10 * B) + b * B * (.0026 + .0028 * (m[j + 1] + m[j + 2])) + .007 * g * m[j + 4]; p[k + 2] += b * B * .005 * m[j + 3] - .10 * (L * l + R * r); };
 }
 export class Poser {
-  constructor(head) { bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; }
+  constructor(head) { if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; }
   // Turn one point with the head. Two thirds of the turn is at the base of the skull and one third lower in the neck, as in a person.
   frameOf({ neck = [0, 0, 0], chest = [0, 0, 0], travel = [0, 0, 0] }) {
     const { head: a, neckLower: b, chestUpper: c } = this.h.pivots, A = turn(neck.map(v => v * 0.65)), B = turn(neck.map(v => v * 0.35)), C = turn(chest);
@@ -60,6 +61,7 @@ export class Poser {
       const v = weights[name], s = h.shapes[name]; if (!s || Math.abs(v) < 1e-3) continue;
       const { at, move } = s, k = v * s.scale; for (let j = 0, m = 0; j < at.length; j++) { const p = at[j] * 3; pos[p] += move[m++] * k; pos[p + 1] += move[m++] * k; pos[p + 2] += move[m++] * k; }
     }
+    for (const name in now.pulls) { const [x, y] = now.pulls[name], q = h.pulls[name]; if (q && (x || y)) for (let j = 0; j < q.at.length; j++) { const p = q.at[j] * 3; pos[p] += x * q.weight[j]; pos[p + 1] += y * q.weight[j]; } }   // points moved by hand
     const shift = bodyMove(weights), body = h.body; if (shift) for (let j = 0; j < body.at.length; j++) shift(pos, body.at[j] * 3, body.mask, j * 5);
     // the eyeball sits slightly in front of the lids in this kind of head, so tuck it back as the lids close
     const shut = [0, weights.eyeBlinkLeft || 0, weights.eyeBlinkRight || 0].map(b => Math.min(1, Math.max(0, (b - 0.25) / 0.6)));
@@ -81,6 +83,7 @@ export class Poser {
     if (!list.parts) { const where = new Map([...list].map((v, i) => [v, i])); list.parts = {}; for (const n in h.shapes) { const s = h.shapes[n], at = [], mv = []; s.at.forEach((v, j) => { const i = where.get(v); if (i !== undefined) { at.push(i * 3); mv.push(s.move[j * 3] * s.scale, s.move[j * 3 + 1] * s.scale, s.move[j * 3 + 2] * s.scale); } }); if (at.length) list.parts[n] = { at, mv }; } list.out = new Float32Array(list.length * 3); }
     const out = list.out; list.forEach((v, i) => { out[i * 3] = h.surface[v * 3]; out[i * 3 + 1] = h.surface[v * 3 + 1]; out[i * 3 + 2] = h.surface[v * 3 + 2]; });
     for (const n in w) { const s = list.parts[n], k = w[n]; if (!s || Math.abs(k) < 1e-3) continue; for (let j = 0; j < s.at.length; j++) { out[s.at[j]] += s.mv[j * 3] * k; out[s.at[j] + 1] += s.mv[j * 3 + 1] * k; out[s.at[j] + 2] += s.mv[j * 3 + 2] * k; } }
+    for (const n in this.now.pulls) { const [x, y] = this.now.pulls[n], q = this.h.pulls[n]; if (!q || !(x || y)) continue; q.lists ??= new Map(); let l = q.lists.get(list); if (!l) { const where = new Map([...list].map((v, i) => [v, i])); l = []; q.at.forEach((v, j) => { const i = where.get(v); if (i !== undefined) l.push([i * 3, q.weight[j]]); }); q.lists.set(list, l); } for (const [i, k] of l) { out[i] += x * k; out[i + 1] += y * k; } }
     return out;
   }
   turnSkin(list, out) { const move = this.frameOf(this.now), h = this.h; list.forEach((v, i) => move(out, i * 3, h.headWeight[v] / 65535, h.neckWeight[v] / 65535)); return out; }

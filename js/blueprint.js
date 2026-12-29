@@ -2,6 +2,7 @@
 // Drag a point and the face follows. The point's own travel in the head decides how far a shape opens.
 import { EYE, FOV } from './head-gl.js';
 import { SPELL } from './tongue.js';
+import { EXTRA_NAMES } from './skin.js';
 const LR = ['Left', 'Right'], both = n => LR.map(s => n + s);
 // what each point does when pulled up, down, away from the middle of the face, or towards it
 const POINTS = {
@@ -23,9 +24,11 @@ const INK = '#dcebf5', DIM = 'rgba(150,196,226,.34)', FAR = 'rgba(150,196,226,.1
 export class Blueprint {
   constructor(canvas, poser, face) {
     this.c = canvas; this.g = canvas.getContext('2d'); this.poser = poser; this.face = face; this.mirror = true; const h = poser.h;
-    const used = [...new Set([...h.net, ...h.profileTop, ...h.profileLow, ...Object.values(h.marks)])], where = new Map(used.map((v, i) => [v, i]));
+    const used = [...new Set([...h.net, ...h.profileTop, ...h.profileLow, ...Object.values(h.marks), ...Object.values(h.pulls).map(q => q.v)])], where = new Map(used.map((v, i) => [v, i]));
     this.list = Uint16Array.from(used); this.net = Uint16Array.from(h.net, v => where.get(v)); this.top = [...h.profileTop].map(v => where.get(v)); this.low = [...h.profileLow].map(v => where.get(v));
     this.chin = { at: Math.max(0, [...h.profileLow].indexOf(h.marks.chin)), rest: h.surface[h.marks.chin * 3 + 1], back: h.surface[h.marks.chin * 3 + 2] }; this.points = []; for (const name in h.marks) { const m = name.match(/^(.*?)(Left|Right)?$/); if (POINT_NAMES[m[1]]) this.points.push({ name, kind: m[1], side: m[2] || '', v: h.marks[name], i: where.get(h.marks[name]) }); }
+    // the extra points: small, and each pulls the skin around it with a soft edge
+    for (const name in h.pulls) { const m = name.match(/^(.*?)(Left|Right)?$/), v = h.pulls[name].v; this.points.push({ name, kind: 'pull', base: m[1], side: m[2] || '', v, i: where.get(v) }); }
     const grid = poser.bodyGrid(); for (const name in grid.marks) { const m = name.match(/^(.*?)(Left|Right)?$/); this.points.push({ name, kind: m[1], side: m[2] || '', body: grid.marks[name] }); }
     canvas.addEventListener('pointerdown', e => this.grab(e)); canvas.addEventListener('pointermove', e => this.drag(e)); for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { this.held = null; });
     canvas.addEventListener('pointerleave', () => { this.over = null; }); canvas.addEventListener('dblclick', e => { const p = this.find(e); if (p) this.clear(p); });
@@ -33,11 +36,13 @@ export class Blueprint {
   at(e) { const r = this.c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   find(e) { const [x, y] = this.at(e), far = e.pointerType === 'touch' ? 26 : 14; let best = null, d = far; for (const p of this.points) { const k = Math.hypot(p.x - x, p.y - y); if (k < d) { d = k; best = p; } } return best; }
   shapesOf(p) { const s = Object.values(POINTS[p.kind] || (p.kind === 'chin' ? { a: 'jawOpen', b: 'jawLeft', c: 'jawRight' } : {})); return s.flatMap(n => n.includes('*') ? (this.mirror ? both(n.slice(0, -1)) : [n.replace('*', p.side)]) : [n]); }
-  clear(p) { if (p.kind === 'forehead') this.face.handNeck = [0, 0, 0]; else if (p.kind === 'eye') for (const n of ['Up', 'Down', 'In', 'Out']) for (const s of LR) this.face.hand[`eyeLook${n}${s}`] = 0; else for (const n of this.shapesOf(p)) this.face.hand[n] = 0; this.changed?.(); }
-  grab(e) { const p = this.find(e); if (!p) return; e.preventDefault(); this.c.setPointerCapture(e.pointerId); const [x, y] = this.at(e); this.held = { p, x, y, hand: { ...this.face.hand }, neck: [...this.face.handNeck] }; }
+  pull(p, x, y) { const P = this.face.pulls, most = .012, c = v => Math.max(-most, Math.min(most, v)); P[p.name] = [c(x), c(y)]; if (this.mirror && p.side) P[p.base + (p.side === 'Left' ? 'Right' : 'Left')] = [c(-x), c(y)]; }
+  clear(p) { if (p.kind === 'pull') this.pull(p, 0, 0); else if (p.kind === 'forehead') this.face.handNeck = [0, 0, 0]; else if (p.kind === 'eye') for (const n of ['Up', 'Down', 'In', 'Out']) for (const s of LR) this.face.hand[`eyeLook${n}${s}`] = 0; else for (const n of this.shapesOf(p)) this.face.hand[n] = 0; this.changed?.(); }
+  grab(e) { const p = this.find(e); if (!p) return; e.preventDefault(); this.c.setPointerCapture(e.pointerId); const [x, y] = this.at(e); this.held = { p, x, y, hand: { ...this.face.hand }, pulled: this.face.pulls[p.name] || [0, 0], neck: [...this.face.handNeck] }; }
   drag(e) {
     this.over = this.find(e); this.c.style.cursor = this.held ? 'grabbing' : this.over ? 'grab' : ''; if (!this.held) return;
     const { p, x, y, hand, neck } = this.held, [X, Y] = this.at(e), m = this.metre, dx = (X - x) / m, up = (y - Y) / m, H = this.face.hand;
+    if (p.kind === 'pull') { this.pull(p, this.held.pulled[0] + dx, this.held.pulled[1] + up); return this.changed?.(); }
     if (p.kind === 'forehead') { this.face.handNeck = [Math.max(-.45, Math.min(.45, neck[0] - up * 8)), Math.max(-.6, Math.min(.6, neck[1] + dx * 8)), neck[2]]; return this.changed?.(); }
     // one pull works a pair of opposite shapes as a single line from -1 to 1
     const pull = (plus, minus, move, axis, dir = 1) => { const val = n => n ? hand[n[0]] || 0 : 0, reach = n => p.body !== undefined ? .02 : n ? Math.max(.0025, Math.abs(this.poser.reach(p.v, n[0].replace(/(Left|Right)$/, s => p.side || s))[axis])) : .008, from = val(plus) - val(minus), to = Math.max(minus ? -1 : 0, Math.min(plus ? 1 : 0, from + dir * move / reach(from + dir * move >= 0 ? plus : minus))); for (const n of plus || []) H[n] = Math.max(0, to); for (const n of minus || []) H[n] = Math.max(0, -to); };
@@ -50,17 +55,18 @@ export class Blueprint {
     const { c, g } = this, r = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight; if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
     g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
     g.beginPath(); for (let x = W / 2 % 28; x < W; x += 28) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = H / 2 % 28; y < H; y += 28) { g.moveTo(0, y); g.lineTo(W, y); } g.strokeStyle = 'rgba(150,196,226,.07)'; g.lineWidth = 1; g.stroke();
-    const flat = this.poser.skin(this.list), side = this.sideShape(flat), p = this.poser.turnSkin(this.list, flat), f = H / 2 / Math.tan(FOV * Math.PI / 360), sx = i => mid + f * (p[i * 3] - EYE[0]) / (EYE[2] - p[i * 3 + 2]), sy = i => H / 2 - f * (p[i * 3 + 1] - EYE[1]) / (EYE[2] - p[i * 3 + 2]); this.metre = f / .91; const S = Math.max(150, Math.min(270, W * .36, H * .5)), mid = Math.max(W / 2, Math.min(W - .25 * H, S + 14 + .24 * H));   // keep the face clear of the side drawing
+    const flat = this.poser.skin(this.list), side = this.sideShape(flat); for (const q of this.points) if (q.kind === 'pull') { const r = this.poser.h.surface, a = q.i * 3, b = q.v * 3; q.moved = Math.min(1, Math.max(0, Math.hypot(flat[a] - r[b], flat[a + 1] - r[b + 1], flat[a + 2] - r[b + 2]) - .0008) / .005); }
+    const p = this.poser.turnSkin(this.list, flat), f = H / 2 / Math.tan(FOV * Math.PI / 360), sx = i => mid + f * (p[i * 3] - EYE[0]) / (EYE[2] - p[i * 3 + 2]), sy = i => H / 2 - f * (p[i * 3 + 1] - EYE[1]) / (EYE[2] - p[i * 3 + 2]); this.metre = f / .91; const S = Math.max(150, Math.min(270, W * .36, H * .5)), mid = Math.max(W / 2, Math.min(W - .25 * H, S + 14 + .24 * H));   // keep the face clear of the side drawing
     const X = this.X ??= new Float32Array(this.list.length), Y = this.Y ??= new Float32Array(this.list.length); for (let i = 0; i < X.length; i++) { X[i] = sx(i); Y[i] = sy(i); }
     for (const near of [false, true]) { g.beginPath(); for (let k = 0; k < this.net.length; k += 2) { const a = this.net[k], b = this.net[k + 1]; if ((p[a * 3 + 2] > .055) === near) { g.moveTo(X[a], Y[a]); g.lineTo(X[b], Y[b]); } } g.strokeStyle = near ? DIM : FAR; g.lineWidth = .8; g.stroke(); }
     // neck, chest and shoulders: the grid moves with the same body
     const grid = this.poser.turnGrid(), o = grid.out, gx = i => mid + f * (o[i * 3] - EYE[0]) / (EYE[2] - o[i * 3 + 2]), gy = i => H / 2 - f * (o[i * 3 + 1] - EYE[1]) / (EYE[2] - o[i * 3 + 2]); g.beginPath(); for (let k = 0; k < grid.lines.length; k += 2) { const a = grid.lines[k], b = grid.lines[k + 1]; g.moveTo(gx(a), gy(a)); g.lineTo(gx(b), gy(b)); } g.strokeStyle = 'rgba(150,196,226,.32)'; g.lineWidth = .8; g.stroke();
     // each point grows and warms with how hard its shapes are working right now
     for (const q of this.points) {
-      if (q.body !== undefined) { q.x = gx(q.body); q.y = Math.min(H - 8, gy(q.body)); } else { q.x = X[q.i]; q.y = Y[q.i]; } const work = Math.min(1, q.kind === 'forehead' ? Math.hypot(...state.neck) * 3 : q.kind === 'eye' ? Math.max(...['Up', 'Down', 'In', 'Out'].map(n => state.weights[`eyeLook${n}${q.side}`] || 0)) * 2 : Math.max(0, ...this.shapesOf(q).filter(n => !q.side || !/(Left|Right)$/.test(n) || n.endsWith(q.side)).map(n => state.weights[n] || 0))), on = this.held?.p === q || this.over === q, R = 3.6 + work * 4 + (on ? 2 : 0);
-      g.beginPath(); g.arc(q.x, q.y, R, 0, 7); g.fillStyle = work > .12 || on ? HOT : '#10354f'; g.globalAlpha = on ? 1 : .35 + .65 * Math.max(work, .35); g.fill(); g.globalAlpha = 1; g.strokeStyle = on ? '#fff' : work > .12 ? HOT : INK; g.lineWidth = 1.4; g.stroke();
+      if (q.body !== undefined) { q.x = gx(q.body); q.y = Math.min(H - 8, gy(q.body)); } else { q.x = X[q.i]; q.y = Y[q.i]; } const work = q.kind === 'pull' ? q.moved : Math.min(1, q.kind === 'forehead' ? Math.hypot(...state.neck) * 3 : q.kind === 'eye' ? Math.max(...['Up', 'Down', 'In', 'Out'].map(n => state.weights[`eyeLook${n}${q.side}`] || 0)) * 2 : Math.max(0, ...this.shapesOf(q).filter(n => !q.side || !/(Left|Right)$/.test(n) || n.endsWith(q.side)).map(n => state.weights[n] || 0))), on = this.held?.p === q || this.over === q, small = q.kind === 'pull', R = (small ? 1.9 + work * 1.8 : 3.6 + work * 4) + (on ? 2.5 : 0);
+      g.beginPath(); g.arc(q.x, q.y, R, 0, 7); g.fillStyle = work > .12 || on ? HOT : small ? '#9cc4de' : '#10354f'; g.globalAlpha = on ? 1 : small && work <= .12 ? .8 : .35 + .65 * Math.max(work, .35); g.fill(); g.globalAlpha = 1; g.strokeStyle = on ? '#fff' : work > .12 ? HOT : INK; g.lineWidth = 1.4; if (!small || on) g.stroke();
     }
-    const q = this.held?.p || this.over; if (q) { g.font = '600 14px Figtree,system-ui,sans-serif'; const t = (this.mirror || !q.side ? '' : q.side + ' ') + (this.mirror || !q.side ? POINT_NAMES[q.kind] : POINT_NAMES[q.kind].toLowerCase()), w = g.measureText(t).width + 16, x = Math.min(W - w - 6, q.x + 14), y = Math.max(8, q.y - 34); g.fillStyle = HOT; g.beginPath(); g.roundRect(x, y, w, 25, 5); g.fill(); g.fillStyle = '#0c2a40'; g.fillText(t, x + 8, y + 17); }
+    const q = this.held?.p || this.over; if (q) { g.font = '600 14px Figtree,system-ui,sans-serif'; const t = (this.mirror || !q.side ? '' : q.side + ' ') + (n => this.mirror || !q.side ? n : n.toLowerCase())(q.kind === 'pull' ? EXTRA_NAMES[q.base] : POINT_NAMES[q.kind]), w = g.measureText(t).width + 16, x = Math.min(W - w - 6, q.x + 14), y = Math.max(8, q.y - 34); g.fillStyle = HOT; g.beginPath(); g.roundRect(x, y, w, 25, 5); g.fill(); g.fillStyle = '#0c2a40'; g.fillText(t, x + 8, y + 17); }
     this.drawSide(side, tongue, speaking, S, H);
   }
   // The profile comes from the same moving face. y and z of the points down the middle, before the head turns.
