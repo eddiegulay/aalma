@@ -68,7 +68,7 @@ export class Poser {
       const { at, move } = s, k = v * s.scale; for (let j = 0, m = 0; j < at.length; j++) { const p = at[j] * 3; pos[p] += move[m++] * k; pos[p + 1] += move[m++] * k; pos[p + 2] += move[m++] * k; }
     }
     for (const name in now.pulls) { const [x, y] = now.pulls[name], q = h.pulls[name]; if (q && (x || y)) for (let j = 0; j < q.at.length; j++) { const p = q.at[j] * 3; pos[p] += x * q.weight[j]; pos[p + 1] += y * q.weight[j]; } }   // points moved by hand
-    const flesh = this.flesh, on = this.layers; if (on.skin) flesh.settle(pos); if (on.contact) { this.lips.touch(pos, now.time, now.shut, now.press); this.lidsOverBall(weights); }
+    const flesh = this.flesh, on = this.layers; if (on.skin) flesh.settle(pos); if (on.contact) { this.lips.touch(pos, now.time, now.shut, now.press); this.lidsOverBall(weights); } this.lips.edges(pos);
     const shift = bodyMove(weights), body = h.body; if (shift) for (let j = 0; j < body.at.length; j++) shift(pos, body.at[j] * 3, body.mask, j * 5);
     // the eyeball sits slightly in front of the lids in this kind of head, so tuck it back as the lids close
     const shut = [0, weights.eyeBlinkLeft || 0, weights.eyeBlinkRight || 0].map(b => Math.min(1, Math.max(0, (b - 0.25) / 0.6)));
@@ -78,7 +78,7 @@ export class Poser {
     const turns = [], last = this.count = show || !h.first ? count : h.first;   // the added spots cost nothing while she faces you
     for (let i = 0; i < last; i++) {
       const k = i * 3, g = h.part[i], full = h.opacity[i] / 65535, w1 = h.headWeight[i] / 65535, w2 = h.neckWeight[i] / 65535;
-      if (g === 3) this.opacity[i] = full * inside; else if (g === 4) this.opacity[i] = full * show; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
+      if (g === 3) this.opacity[i] = full * inside; else if (g === 4) this.opacity[i] = full * show; else if (g === 5) this.opacity[i] = full * Math.max(0, 1 - m * 2.5); else if (g === 6) this.opacity[i] = inside ? full * inside * this.lips.seen(pos[k], pos[k + 1]) : 0; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
       move(pos, k, w1, w2);
       // the soft spot's own direction turns by its share of the neck's two joints. Spots with nearly the same share use the same turn
       const key = Math.round(w1 * 24) * 25 + Math.round(w2 * 24), R = turns[key] ??= shared(now, w1, w2), a = i * 9, src = h.axes; if (m && g !== 4) this.opacity[i] *= 1 - show * (1 - h.sideShow[i]);
@@ -86,7 +86,8 @@ export class Poser {
     }
     if (this.worn) { const j = h.join ??= joinOf(h), k = this.worn; for (let i = 0; i < last; i++) if (j[i] < 1) this.opacity[i] *= 1 - k * (1 - j[i]); }   // with the body on, her neck runs down into its collar and the painted jacket goes
     if (on.skin) flesh.give(pos, flesh.sway);
-    const much = show; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
+    const part = Math.min(1, Math.max(0, open - .04) / .22); if (h.seam && part !== this.parted) { this.parted = part; for (const e of h.seam) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * part; }
+    const much = 1; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
     return this;
   }
   // A lid slides over a ball. Its shape moves each point along a straight line, which would cut through the eye half way, so lift it by the arc

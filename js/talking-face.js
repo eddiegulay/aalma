@@ -5,6 +5,7 @@ import { HeadView, camera } from './head-gl.js';
 import { Body } from './body.js';
 import { Hands } from './hands.js';
 import { addSides } from './sides.js';
+import { addDetails } from './details.js';
 import { Face, between } from './expression.js';
 import { fetcher } from './parts.js';
 import { guessLanguage, splitText } from './text.js';
@@ -53,7 +54,7 @@ export class TalkingFace extends EventTarget {
   tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
   async showHead() {   // small, so the face is there first
     const get = fetcher(root, HEAD, (share, again) => this.tell('loading', { share, again })), read = b => JSON.parse(new TextDecoder().decode(b)), [meta, bin, side, sides] = await Promise.all([get('models/head/head.json').then(read), get('models/head/head.bin'), get('models/head/sides.json').then(read), get('models/head/sides.bin')]);
-    const head = addSides(parseHead(meta, bin), side, sides); this.poser = new Poser(head); this.view = new HeadView(this.canvas, head); this.face = new Face(head.names); this.hands = new Hands(this.face); if (this.plan) this.blueprint = new Blueprint(this.plan, this.poser, this.face);
+    const head = addSides(addDetails(parseHead(meta, bin)), side, sides); this.poser = new Poser(head); this.view = new HeadView(this.canvas, head); this.face = new Face(head.names); this.hands = new Hands(this.face); if (this.plan) this.blueprint = new Blueprint(this.plan, this.poser, this.face);
     let failed = 0; const loop = () => { requestAnimationFrame(loop); if (failed > 20) return; try { this.frame(); failed = 0; } catch (e) { if (!failed++) console.error(e); if (failed > 20) this.tell('trouble', e.message); } }; loop();
     this.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.tell('trouble', 'the graphics stopped'); });
   }

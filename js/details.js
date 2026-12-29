@@ -1,0 +1,61 @@
+// The small things a single front picture could not give her: a whole row of teeth, loose hairs at her outline,
+// and a clean edge where spots had taken the colour of the wall behind her. Her face itself is left alone.
+const FULL = 65535;
+function rand(seed) { let s = seed; return () => (s = (s * 48271) % 2147483647) / 2147483647; }
+const spotAt = (h, i, c) => h.surface[i * 3 + c] + h.offset[i * 3 + c], tone = (h, i) => (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / (3 * FULL);
+const spread = (h, i) => { const a = h.axes, k = i * 9, l = [0, 3, 6].map(q => Math.hypot(a[k + q], a[k + q + 1], a[k + q + 2])).sort((x, y) => x - y); return l; };
+// spots that carry the wall's colour, the pale threads under her jaw, and the old teeth, which had holes between them
+function clean(h) {
+  const n = h.count;
+  for (let i = 0; i < n; i++) {
+    if (h.part[i]) continue; const x = spotAt(h, i, 0), y = spotAt(h, i, 1), z = spotAt(h, i, 2), r = h.color[i * 3] / FULL, g = h.color[i * 3 + 1] / FULL, b = h.color[i * 3 + 2] / FULL, l = (r + g + b) / 3, [thin, , long] = spread(h, i);
+    if (z < -.08 && y > 1.55 && g >= r - .02) { if (y < 1.68) h.opacity[i] = 0; else { h.color[i * 3] = .30 * FULL; h.color[i * 3 + 1] = .235 * FULL; h.color[i * 3 + 2] = .18 * FULL; } }
+    else if (z < -.05 && y > 1.55 && y < 1.69 || y > 1.55 && y < 1.67 && Math.abs(x) > .05 && z < .01 && g > r - .012 && l < .6) h.opacity[i] = 0;                                   // hidden behind her neck; they showed past her jaw
+    else if (y < 1.612 && y > 1.565 && l > .85 && g > .9 && long > thin * 12) h.opacity[i] = 0;     // pale threads along the jaw
+    else if (Math.abs(x) > .049 && y > 1.53 && y < 1.606 && z < .002 && l > .44 && r - b < .20) { const k = l / .60; h.color[i * 3] = .74 * k * FULL; h.color[i * 3 + 1] = .565 * k * FULL; h.color[i * 3 + 2] = .465 * k * FULL; }   // the rim of her neck
+    else if (Math.abs(x) < .0145 && y > 1.6212 && y < 1.6285 && z < .0905 && z > .08 && Math.max(r, g, b) - Math.min(r, g, b) < .2 && l > .62) h.opacity[i] = 0;
+  }
+}
+const shapeOf = () => ({ surface: [], axes: [], color: [], opacity: [], part: [], low: [] });
+function put(o, p, axes, color, opacity, part, low = 0) { o.surface.push(...p); o.axes.push(...axes); o.color.push(...color.map(v => Math.max(0, Math.min(1, v)) * FULL)); o.opacity.push(opacity * FULL); o.part.push(part); o.low.push(low); }
+const TEETH = [[.0084, .0098], [.0066, .0088], [.0074, .0096], [.0068, .0082], [.0066, .0076], [.0090, .0070]];   // width and height, from the middle out
+const LOWER = [[.0053, .0082], [.0058, .0082], [.0067, .0092], [.0069, .0080], [.0070, .0075]];
+// one row of teeth along a curve. Each tooth is a rounded tile of soft spots, darker towards the cheeks, with a fine shade between neighbours
+function row(o, list, { edge, z0, bend, dir, low, bright }) {
+  for (const m of [-1, 1]) {
+    let s = 0; list.forEach(([w, tall], t) => {
+      const at = d => { let x = 0, step = d / 24; for (let k = 0; k < 24; k++) x += step / Math.hypot(1, 2 * bend * x); return x; };
+      const COLS = 5, ROWS = 6; for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+        const u = (c + .5) / COLS, v = (r + .35) / ROWS, side = Math.abs(u - .5) * 2, x = at(s + w * (.06 + .88 * u)), slope = 2 * bend * x, L = Math.hypot(1, slope);
+        const round = (1 - v) ** 3 * side ** 3 * .0011 + (t === 2 ? (1 - v) ** 2 * side * .0012 : 0), belly = .0007 * (1 - side * side) * (1 - .4 * Math.abs(v - .4));
+        const y = edge + dir * (tall * v + round + (t === 1 ? .0006 : 0) + x * x * (dir > 0 ? 3.2 : -1.5)), z = z0 - bend * x * x + belly, deep = Math.exp(-((x / .0205) ** 4)), lit = bright * (.30 + .70 * deep) * (1 - .10 * side ** 4) * (1 - .10 * v), warm = .5 * v + .25 * (t === 2);
+        const tan = [m / L, 0, -slope / L], nor = [m * slope / L, 0, 1 / L], a = w / COLS * .62, b = tall / ROWS * .62;
+        put(o, [m * x, y, z], [tan[0] * a, 0, tan[2] * a, 0, b, 0, nor[0] * .0004, 0, nor[2] * .0004], [lit * (.905 - .01 * warm), lit * (.875 - .045 * warm), lit * (.825 - .10 * warm)], v < .12 ? .80 : .93, 6, low);
+      }
+      s += w; const x = at(s), z = z0 - bend * x * x - .0001; for (let r = 0; r < 3; r++) put(o, [m * x, edge + dir * (tall * (.30 + .22 * r) + x * x * (dir > 0 ? 3.2 : -1.5)), z + .0004], [.00016, 0, 0, 0, tall * .14, 0, 0, 0, .0002], [.40, .27, .23], .34 * bright, 6, low);
+      const xm = at(s - w / 2), zg = z0 - bend * xm * xm; put(o, [m * xm, edge + dir * (tall * 1.05 + .0012), zg - .0002], [w * .42, 0, 0, 0, .0016, 0, 0, 0, .0005], [.62 * bright, .33 * bright, .31 * bright], .85, 6, low);   // gum
+    });
+  }
+  for (let r = 0; r < 3; r++) put(o, [0, edge + dir * list[0][1] * (.30 + .22 * r), z0 + .0004], [.00014, 0, 0, 0, list[0][1] * .14, 0, 0, 0, .0002], [.42, .29, .25], .30 * bright, 6, low);
+}
+// loose hairs at the outline of her head. Each is a short curve of thin spots that starts inside the hair and takes its colour
+function hairs(o, h) {
+  const r = rand(11), rim = []; for (let i = 0; i < h.base; i++) { const x = spotAt(h, i, 0), y = spotAt(h, i, 1); if (h.part[i] || y < 1.69 || Math.hypot(x, y - 1.71) < .082 || h.opacity[i] < 20000 || h.color[i * 3] < h.color[i * 3 + 2] + 2600 || tone(h, i) > .52) continue; const a = Math.atan2(x, y - 1.71), R = Math.hypot(x, y - 1.71), k = Math.round((a + 1.9) / 3.8 * 90); if (k >= 0 && k <= 90 && (!rim[k] || R > rim[k].R)) rim[k] = { R, a, i, z: spotAt(h, i, 2) }; }
+  for (let n = 0; n < 150; n++) {
+    const q = rim[Math.floor(r() * 91)]; if (!q) continue; const back = r() < .5 ? -1 : 1, len = .008 + .020 * r() * r(), rise = .0006 + .0032 * r() * r(), a0 = q.a + (r() - .5) * .04, c = [0, 1, 2].map(k => h.color[q.i * 3 + k] / FULL * (.85 + .45 * r())), wide = .00007 + .00004 * r(), S = 7;
+    let prev = null; for (let s = 0; s <= S; s++) { const u = s / S, a = a0 + back * len * u / q.R, R = q.R - .0020 + rise * Math.sin(Math.PI * Math.min(1, u * .8)) + .0012 * u, p = [Math.sin(a) * R, 1.71 + Math.cos(a) * R, q.z + (r() - .5) * .001]; if (prev) { const d = p.map((v, k) => (v - prev[k]) * .42), l = Math.hypot(...d), t = d.map(v => v / l); put(o, p.map((v, k) => (v + prev[k]) / 2), [...d, -t[1] * wide, t[0] * wide, 0, 0, 0, wide], c, .55 * (1 - u * .75), 5); } prev = p; }
+  }
+}
+export function addDetails(h) {
+  h.base = h.count; clean(h); const o = shapeOf();
+  row(o, LOWER, { edge: 1.6196, z0: .0850, bend: 30, dir: -1, low: 1, bright: .72 }); row(o, TEETH, { edge: 1.6212, z0: .0890, bend: 24, dir: 1, low: 0, bright: .87 }); hairs(o, h);
+  const more = o.part.length, n0 = h.count, n = n0 + more, grow = (name, w, from) => { const b = new h[name].constructor(n * w); b.set(h[name]); for (let j = 0; j < more * w; j++) b[n0 * w + j] = from(j); h[name] = b; };
+  grow('surface', 3, j => o.surface[j]); grow('offset', 3, () => 0); grow('axes', 9, j => o.axes[j]); grow('color', 3, j => o.color[j]); grow('opacity', 1, j => o.opacity[j]); grow('part', 1, j => o.part[j]); grow('headWeight', 1, () => FULL); grow('neckWeight', 1, () => FULL);
+  // the lower row goes with the jaw
+  const p = h.surface, jaw = h.shapes.jawOpen; let chin = -1, best = 9; jaw.at.forEach((v, j) => { const d = Math.abs(p[v * 3]) + Math.abs(p[v * 3 + 1] - 1.612) + Math.abs(p[v * 3 + 2] - .095); if (h.part[v] === 0 && d < best) { best = d; chin = v; } });
+  for (const name of ['jawOpen', 'jawForward', 'jawLeft', 'jawRight']) { const s = h.shapes[name], j = s ? s.at.indexOf(chin) : -1; if (j < 0) continue; const m = [0, 1, 2].map(c => s.move[j * 3 + c] * .92), at = [], mv = []; o.low.forEach((v, q) => { if (v) { at.push(n0 + q); mv.push(...m); } }); const A = new s.at.constructor(s.at.length + at.length), M = new s.move.constructor(s.move.length + mv.length); A.set(s.at); A.set(at, s.at.length); M.set(s.move); M.set(mv, s.move.length); s.at = A; s.move = M; }
+  // the dark seam between closed lips: as the mouth opens, the part that sits on the lower lip takes the lip's own colour
+  const down = new Map(); jaw.at.forEach((v, j) => down.set(v, -jaw.move[j * 3 + 1] * jaw.scale)); const lip = [], dark = []; for (let i = 0; i < h.base; i++) { const x = Math.abs(spotAt(h, i, 0)), y = spotAt(h, i, 1); if (h.part[i] || x > .026 || y < 1.612 || y > 1.632 || spotAt(h, i, 2) < .078) continue; const d = down.get(i) || 0, l = tone(h, i); if (d > .010 && l < .46) dark.push(i); else if (d > .010 && l > .46 && h.color[i * 3] > h.color[i * 3 + 1] * 1.5) lip.push(i); }
+  h.seam = dark.map(i => { const near = lip.map(j => [Math.hypot(...[0, 1, 2].map(c => spotAt(h, i, c) - spotAt(h, j, c))), j]).sort((a, b) => a[0] - b[0]).slice(0, 12); return { i, was: [0, 1, 2].map(c => h.color[i * 3 + c]), clean: [0, 1, 2].map(c => near.reduce((s, q) => s + h.color[q[1] * 3 + c], 0) / (near.length || 1) * .74) }; });
+  h.count = n; return h;
+}

@@ -34,9 +34,9 @@ layout(location=0) in vec2 q; out vec2 t; void main(){ t=q*.5+.5; gl_Position=ve
 const FS2 = `#version 300 es
 precision highp float; in vec2 t; uniform sampler2D s; uniform float time; out vec4 o;
 float grain(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+time)*43758.5453)-.5; }
-void main(){   // crisper edges and a trace of camera grain, so skin does not look airbrushed
+void main(){   // crisper detail inside her, never at her outline, where it would draw a pale line, and a trace of camera grain, so skin does not look airbrushed
   vec2 d=1.4/vec2(textureSize(s,0)); vec4 c=texture(s,t), b=(texture(s,t+vec2(d.x,0))+texture(s,t-vec2(d.x,0))+texture(s,t+vec2(0,d.y))+texture(s,t-vec2(0,d.y)))*.25;
-  vec3 k=c.rgb+(c.rgb-b.rgb)*.9; k+=grain(gl_FragCoord.xy)*.022*c.a; o=vec4(clamp(k,0.,c.a),c.a); }`;
+  vec3 k=c.rgb+(c.rgb-b.rgb*c.a/max(b.a,.02))*.9*smoothstep(.5,.92,b.a); k+=grain(gl_FragCoord.xy)*.022*c.a; o=vec4(clamp(k,0.,c.a),c.a); }`;
 
 export const { eye: EYE, fov: FOV } = VIEW.close, WAIST = VIEW.waist;
 // the camera, from close up (0) to the waist (1). It moves back along a curve so she shrinks evenly
