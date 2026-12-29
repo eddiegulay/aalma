@@ -132,6 +132,6 @@ export class TalkingFace extends EventTarget {
     this.state = this.face.at(now, m, tongue, act); const dt = Math.min(.1, now - (this.seen ?? now)); this.seen = now;
     if (this.body) { const w = this.state.weights; this.poser.worn = Math.min(1, this.poser.worn + dt / .5); this.zoom += (this.far - this.zoom) * (1 - Math.exp(-dt / .55)); if (Math.abs(this.far - this.zoom) < .001) this.zoom = this.far; this.poser.air = w.breathIn || 0; this.body.pose({ chest: this.state.chest, travel: this.state.travel, neck: this.state.neck, up: ['Left', 'Right'].map(e => JT.raise * ((w['shoulderUp' + e] || 0) - JT.drop * (w['shoulderDown' + e] || 0)) + JT.breath * (w.breathIn || 0)), ...this.hands.at(now, dt, act, this.state) }); }
     this.lens = camera(this.zoom); this.poser.pose(this.state); const T = tongue || { ...REST, sound: '' }, by = this.face.hand; this.tongue = { ...T, tip: [Math.max(T.tip[0], by.tongueUp || 0), Math.max(T.tip[1], by.tongueOut ? .55 + by.tongueOut / 2 : 0)] };
-    if (this.show !== 'blueprint') this.view.draw(this.poser, this.lens); if (this.show !== 'face') this.blueprint?.draw(this.state, this.tongue, !!m, this.lens);
+    this.view.draw(this.poser, this.lens); if (this.show !== 'face') this.blueprint?.draw(this.state, this.tongue, !!m, dt);
   }
 }

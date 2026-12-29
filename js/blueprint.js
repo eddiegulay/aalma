@@ -67,13 +67,14 @@ export class Blueprint {
     this.changed?.();
   }
   flat(p) { const { eye, f, mid, H } = this.lens, z = eye[2] - p[2]; return [mid + f * (p[0] - eye[0]) / z, H / 2 - f * (p[1] - eye[1]) / z]; }   // a place in the room, on the drawing
-  draw(state, tongue, speaking, lens = camera(0)) {
-    const { eye, fov } = lens;
+  far = 1; zoom = 0;   // its own camera: 0 the face, 1 to the waist. It never moves the one that shows her
+  draw(state, tongue, speaking, dt = 0) {
+    const goal = this.body ? this.far : 0; this.zoom += (goal - this.zoom) * (1 - Math.exp(-dt / .3)); if (Math.abs(goal - this.zoom) < .002) this.zoom = goal; const { eye, fov } = camera(this.zoom);
     const { c, g } = this, r = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight; if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
     g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
     g.beginPath(); for (let x = W / 2 % 28; x < W; x += 28) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = H / 2 % 28; y < H; y += 28) { g.moveTo(0, y); g.lineTo(W, y); } g.strokeStyle = 'rgba(150,196,226,.07)'; g.lineWidth = 1; g.stroke();
     const flat = this.poser.skin(this.list), side = this.sideShape(flat); for (const q of this.points) if (q.kind === 'pull') { const r = this.poser.h.surface, a = q.i * 3, b = q.v * 3; q.moved = Math.min(1, Math.max(0, Math.hypot(flat[a] - r[b], flat[a + 1] - r[b + 1], flat[a + 2] - r[b + 2]) - .0008) / .005); }
-    const p = this.poser.turnSkin(this.list, flat), f = H / 2 / Math.tan(fov * Math.PI / 360), sx = i => mid + f * (p[i * 3] - eye[0]) / (eye[2] - p[i * 3 + 2]), sy = i => H / 2 - f * (p[i * 3 + 1] - eye[1]) / (eye[2] - p[i * 3 + 2]), away = Math.max(0, Math.min(1, (eye[2] - 1) / 1.62)); this.metre = f / (eye[2] - .09 - .12 * away); const S = Math.max(150, Math.min(270, W * .36, H * .5)) * (1 - .3 * away), room = .24 + .09 * away, mid = Math.max(W / 2, Math.min(W - (room + .01) * H, S + 14 + room * H));   // keep the face clear of the side drawing
+    const p = this.poser.turnSkin(this.list, flat), f = Math.min(H, W * (1.02 + .1 * this.zoom)) / 2 / Math.tan(fov * Math.PI / 360), sx = i => mid + f * (p[i * 3] - eye[0]) / (eye[2] - p[i * 3 + 2]), sy = i => H / 2 - f * (p[i * 3 + 1] - eye[1]) / (eye[2] - p[i * 3 + 2]), away = Math.max(0, Math.min(1, (eye[2] - 1) / 1.62)); this.metre = f / (eye[2] - .09 - .12 * away); const S = Math.max(150, Math.min(270, W * .36, H * .5)) * (1 - .3 * away), room = .24 + .09 * away, mid = W / 2 + (Math.max(W / 2, Math.min(W - (room + .01) * H, S + 14 + room * H)) - W / 2) * (1 - away);   // keep the face clear of the side drawing
     this.lens = { eye, f, mid, H }; const X = this.X ??= new Float32Array(this.list.length), Y = this.Y ??= new Float32Array(this.list.length); for (let i = 0; i < X.length; i++) { X[i] = sx(i); Y[i] = sy(i); }
     for (const near of [false, true]) { g.beginPath(); for (let k = 0; k < this.net.length; k += 2) { const a = this.net[k], b = this.net[k + 1]; if ((p[a * 3 + 2] > .055) === near) { g.moveTo(X[a], Y[a]); g.lineTo(X[b], Y[b]); } } g.strokeStyle = near ? DIM : FAR; g.lineWidth = .8; g.stroke(); }
     // neck, chest and shoulders: the grid moves with the same body
@@ -86,7 +87,7 @@ export class Blueprint {
       g.beginPath(); g.arc(q.x, q.y, R, 0, 7); g.fillStyle = work > .12 || on ? HOT : small ? '#9cc4de' : '#10354f'; g.globalAlpha = on ? 1 : small && work <= .12 ? .8 : .35 + .65 * Math.max(work, .35); g.fill(); g.globalAlpha = 1; g.strokeStyle = on ? '#fff' : work > .12 ? HOT : INK; g.lineWidth = 1.4; if (!small || on) g.stroke();
     }
     const q = this.held?.p || this.over; if (q) { g.font = '600 14px system-ui,sans-serif'; const t = (this.mirror || !q.side ? '' : q.side + ' ') + (n => this.mirror || !q.side ? n : n.toLowerCase())(q.kind === 'pull' ? EXTRA_NAMES[q.base] : q.kind === 'tip' ? POINT_NAMES.tip[q.f] : POINT_NAMES[q.kind]), w = g.measureText(t).width + 16, x = Math.min(W - w - 6, q.x + 14), y = Math.max(8, q.y - 34); g.fillStyle = HOT; g.beginPath(); g.roundRect(x, y, w, 25, 5); g.fill(); g.fillStyle = '#0c2a40'; g.fillText(t, x + 8, y + 17); }
-    this.drawSide(side, tongue, speaking, S, H);
+    if (away < .5) this.drawSide(side, tongue, speaking, S, H);
   }
   // Her jacket and hands as a net, then the bones that carry them
   drawBody(H) {
