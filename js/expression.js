@@ -27,7 +27,7 @@ export class Face {
   }
   span(a, b) { return a + this.random() * (b - a); }
   of(r) { return this.span(...r); }
-  blink(now, slow = false) { if (now - this.lastBlink < T.blink.gapAtLeast) return; this.lastBlink = now; this.blinks.push({ at: now, slow, size: this.of(T.blink.depth) }); this.nextBlink = now + this.of(T.blink.every); }
+  blink(now, slow = false) { if (now - this.lastBlink < T.blink.gapAtLeast) return; this.lastBlink = now; this.blinks.push({ at: now, slow, size: this.of(T.blink.depth) }); const [mid, wide] = this.talk > .3 ? T.blink.gapTalking : T.blink.gapQuiet, z = Math.sqrt(-2 * Math.log(1 - this.random())) * Math.cos(6.2832 * this.random()); this.nextBlink = now + Math.min(T.blink.gapMost, Math.max(T.blink.gapAtLeast + .3, Math.exp(mid + wide * z))); }
   // to: degrees away from the listener's eyes, right and up. null means look at them
   look(now, to) {
     const away = !!to, g = this.gaze, now2 = this.gazeAt(now), goal = to || [this.span(-1, 1) * T.eyes.drift, this.span(-.9, .6) * T.eyes.drift], far = Math.hypot(goal[0] - now2[0], goal[1] - now2[1]); if (far < .25) return;
@@ -81,7 +81,7 @@ export class Face {
     const goal = { ...m.shapes }; if (glow < 0) for (const [n, v] of [['browInnerUp', .5], ['browDownLeft', .15], ['browDownRight', .15], ['mouthFrownLeft', .15], ['mouthFrownRight', .15]]) goal[n] = (goal[n] || 0) - glow * v; for (const n of new Set([...Object.keys(this.feel), ...Object.keys(goal)])) { this.feel[n] = (this.feel[n] || 0) + ((goal[n] || 0) - (this.feel[n] || 0)) * (dt ? 1 - Math.exp(-dt / .8) : 1); add(n, this.feel[n]); }
     const keen = this.interest.to(this.mode === 'listen' ? 1 : 0, dt, .6); add('browInnerUp', .10 * keen); add('browOuterUpLeft', .16 * keen); add('browOuterUpRight', .12 * keen); add('eyeWideLeft', .06 * keen); add('eyeWideRight', .06 * keen); add('browOuterUpLeft', Math.max(0, .05 * wave(now, 9))); add('browInnerUp', Math.max(0, .06 * wave(now, 11)));
     // ---- blinks: down fast, up slower. The brow, the lower lid and the head give a little too
-    let shut = 0; this.blinks = this.blinks.filter(b => now - b.at < .9); for (const b of this.blinks) { const x = now - b.at, { close: d, hold: h, open: u } = b.slow ? T.blink.slow : T.blink; shut = Math.max(shut, b.size * (x < d ? jerk(x / d) : x < d + h ? 1 : 1 - ease(Math.min(1, (x - d - h) / u)))); }
+    let shut = 0; this.blinks = this.blinks.filter(b => now - b.at < .9); for (const b of this.blinks) { const x = now - b.at, { close: d, hold: h, open: u } = b.slow ? T.blink.slow : T.blink; shut = Math.max(shut, b.size * (x < d ? jerk(x / d) : x < d + h ? 1 : x < d + h + u * 1.6 ? Math.exp(-T.blink.openCurve * .5 * (x - d - h) / u) : 0)); }
     add('browDownLeft', .06 * shut); add('browDownRight', .06 * shut); add('cheekSquintLeft', .06 * shut); add('cheekSquintRight', .06 * shut);
     // ---- the head: where it rests, the strokes on top, a little of the speech model, and slow drift
     const look = this.gazeAt(now), fx = this.follow[0].to(look[0] * T.eyes.headFollows[0] * DEG, dt, T.eyes.headFollowTime), fy = this.follow[1].to(-look[1] * T.eyes.headFollows[1] * DEG, dt, T.eyes.headFollowTime), pose = this.poseAt(now), mix = (a, i) => (s ? s[a][i] * k : 0), drift = [wave(now, 1) * .006, wave(now, 2) * .010, wave(now, 3) * .006];

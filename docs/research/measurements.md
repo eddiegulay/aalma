@@ -16,13 +16,30 @@ So the model drives the lips and jaw. Rules in `js/acting.js` and `js/expression
 
 ## How fast the face moves
 
-| | First version | Natural version | Calm version |
+| | First version | Natural version | Calm version | Calm, with measured timings |
+|---|---|---|---|---|
+| Head, top speed in degrees a second | 123 | 56 | 12 | 13 |
+| Head changes direction, per 10 seconds | 90.7 | 16.5 | 6.7 | 6.8 |
+| Brow, fast end, in full raises a second | 1.20 | 2.68 | 0.93 | 1.00 |
+| Blinks a minute | 25 | 39 | 22 | 27 |
+| Gap between the lips on m, b, p | 0 | 0 | 0 | 0 |
+
+## Timings taken from the research
+
+`js/timing.js` now follows `motion-spec.json` where people were measured. Blinks and eye jumps run at real speed, because slow ones are what look artificial. The head, brows and smile stay on the slow side of what was measured, so she stays calm.
+
+| | Before | Now | Measured in people |
 |---|---|---|---|
-| Head, top speed in degrees a second | 123 | 56 | 12 |
-| Head changes direction, per 10 seconds | 90.7 | 16.5 | 6.7 |
-| Brow, fast end, in full raises a second | 1.20 | 2.68 | 0.93 |
-| Blinks a minute | 25 | 39 | 22 |
-| Gap between the lips on m, b, p | 0 | 0 | 0 |
+| One blink | 0.41 s | 0.30 s | 0.30 s |
+| Gap between blinks | even | many short, a few long | uneven |
+| A 5 degree eye jump | 0.063 s | 0.039 s | 0.039 s |
+| Breath in before talking | 0.34 s | 0.58 s | 0.58 s |
+| Nod, start to lowest | 2 to 3.2 degrees | 2.6 to 4.2 | 4.05 |
+| Brow up | 0.34 to 0.44 s | 0.30 to 0.38 s | 0.27 s |
+| Opens a longer line with a look away | 40% | 55% | 73% |
+| Top of the neck's share of a turn, nod, tilt | 65% each | 73%, 30%, 30% | 73%, 21%, 16% |
+
+The neck shares for a nod and a tilt sit between the old value and the measured one, because people were only measured at their full range, not in small talking movements.
 
 ## Sound and picture
 

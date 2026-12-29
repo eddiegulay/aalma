@@ -3,6 +3,7 @@
 Every paper and page behind how Aalma moves. One page each: the citation, the licence, who was measured, how much could be read, and what it is used for.
 
 - [Findings](findings.md): what the papers say, by topic.
+- [Motion values](motion-spec.json) and [how to read them](motion-spec.md). The "present timings" compared there are the old head's, from before these values were used. [Measurements](measurements.md) has the timings in use now.
 - [Digest](../digest/README.md): the parts taken from each paper.
 
 229 sources. 189 were open in full, 30 only as an abstract, 10 only as another paper citing the study.

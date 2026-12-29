@@ -1,5 +1,7 @@
 // Moves the soft coloured points of the head: face shapes, eyes, tongue, then the turn of the head and neck.
 import { pullPoints } from './skin.js';
+import { TIMING as T } from './timing.js';
+const S = [T.neck.nod, T.neck.turn, T.neck.tilt];   // the top of the neck's share of a nod, a turn and a tilt
 const TYPES = { float32: Float32Array, int16: Int16Array, uint16: Uint16Array };
 export function parseHead(meta, buffer) {
   const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); };
@@ -45,7 +47,7 @@ export class Poser {
   constructor(head) { if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; }
   // Turn one point with the head. Two thirds of the turn is at the base of the skull and one third lower in the neck, as in a person.
   frameOf({ neck = [0, 0, 0], chest = [0, 0, 0], travel = [0, 0, 0] }) {
-    const { head: a, neckLower: b, chestUpper: c } = this.h.pivots, A = turn(neck.map(v => v * 0.65)), B = turn(neck.map(v => v * 0.35)), C = turn(chest);
+    const { head: a, neckLower: b, chestUpper: c } = this.h.pivots, A = turn(neck.map((v, i) => v * S[i])), B = turn(neck.map((v, i) => v * (1 - S[i]))), C = turn(chest);
     return (p, k, w1, w2) => {
       let x = p[k], y = p[k + 1], z = p[k + 2], u, v, w;
       if (w1 > 0) { u = x - a[0]; v = y - a[1]; w = z - a[2]; x += (A[0] * u + A[1] * v + A[2] * w - u) * w1; y += (A[3] * u + A[4] * v + A[5] * w - v) * w1; z += (A[6] * u + A[7] * v + A[8] * w - w) * w1; }
@@ -72,7 +74,7 @@ export class Poser {
       if (g === 3) this.opacity[i] = full * inside; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
       move(pos, k, w1, w2);
       // small turns add up, so one combined turn is enough for the blob's own direction
-      const m = 0.65 * w1 + 0.35 * w2, rx = neck[0] * m + chest[0], ry = neck[1] * m + chest[1], rz = neck[2] * m + chest[2], a = i * 9, src = h.axes;
+      const m = i => S[i] * w1 + (1 - S[i]) * w2, rx = neck[0] * m(0) + chest[0], ry = neck[1] * m(1) + chest[1], rz = neck[2] * m(2) + chest[2], a = i * 9, src = h.axes;
       for (let c = a; c < a + 9; c += 3) { const x = src[c], y = src[c + 1], z = src[c + 2]; axes[c] = x - rz * y + ry * z; axes[c + 1] = y + rz * x - rx * z; axes[c + 2] = z - ry * x + rx * y; }
     }
     return this;
