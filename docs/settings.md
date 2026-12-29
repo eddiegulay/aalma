@@ -4,7 +4,7 @@ Written by `tools/settings.mjs` from [js/settings.js](../js/settings.js). Do not
 
 Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means anywhere from a to b. "Our own" means nobody measured it for us: we set it by eye and kept it calm.
 
-33 settings are the measured value, 33 are guided by one, 5 are calmer than one on purpose, and 266 are our own.
+33 settings are the measured value, 33 are guided by one, 5 are calmer than one on purpose, and 273 are our own.
 
 ## ENERGY
 
@@ -20,8 +20,10 @@ Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means
 | setting | value | from |
 | --- | --- | --- |
 | `close.eye` | [0, 1.664, 1] | our own |
+| `close.look` | 1.664 | our own |
 | `close.fov` | 18.5 | our own |
-| `waist.eye` | [0, 1.402, 2.62] | our own |
+| `waist.eye` | [0, 1.645, 2.62] | our own |
+| `waist.look` | 1.418 | our own |
 | `waist.fov` | 19.9 | our own |
 
 ## TIMING
@@ -58,14 +60,15 @@ Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means
 | `eyes.startBack` | [0.8, 1.7] | our own |
 | `eyes.startWays` | [0.21, 0.3] | our own |
 | `eyes.talkAwayFirst` | [2.8, 4.2] | our own |
-| `eyes.talkAwayEvery` | [3.8, 5.8] | [motion](research/motion-spec.md) eyes, away every talking: 4.75 seconds between look-aways. Ours is guided by it, not equal |
+| `eyes.talkAwayEvery` | [3.2, 5.2] | [motion](research/motion-spec.md) eyes, away every talking: 4.75 seconds between look-aways. Ours is guided by it, not equal |
 | `eyes.talkAwayFor` | [1.2, 2.2] | [motion](research/motion-spec.md) eyes, away time talking: 1.96 seconds. Ours is guided by it, not equal |
-| `eyes.talkAwaySize` | [4, 10] | [motion](research/motion-spec.md) eyes, away angle: [0, 15] degrees, evenly spread. Ours is guided by it, not equal |
+| `eyes.talkAwaySize` | [6, 13] | [motion](research/motion-spec.md) eyes, away angle: [0, 15] degrees, evenly spread. Ours is guided by it, not equal |
 | `eyes.talkWays` | [0.14, 0.29] | our own |
 | `eyes.backBeforeEnd` | [1.9, 2.6] | [motion](research/motion-spec.md) eyes, back before turn end: 2.41 seconds before the last word ends. Ours is guided by it, not equal |
 | `eyes.headFollows` | [0.25, 0.13] | [motion](research/motion-spec.md) eyes, head share: {sideways:0.23, up_down:0.11} share of the look. Ours is guided by it, not equal |
 | `eyes.headFollowTime` | 0.45 | our own |
 | `eyes.lidWithEye` | 0.34 | our own |
+| `eyes.lidPlay` | 0.2 | our own |
 | `head.weight` | [8, 10.7, 6.2] | our own |
 | `head.settle` | 0.8 | our own |
 | `head.glide` | 2.6 | our own |
@@ -99,14 +102,14 @@ Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means
 | `moments.brow` | 0.54 | our own |
 | `moments.headWithBrow` | 0.35 | our own |
 | `moments.bothOnBest` | 0.2 | our own |
-| `brow.lift` | [0.4, 0.55] | our own |
+| `brow.lift` | [0.42, 0.6] | our own |
 | `brow.up` | [0.3, 0.38] | [motion](research/motion-spec.md) brow, rise time: 0.27 seconds. **Ours is calmer on purpose** |
 | `brow.hold` | [0.16, 0.28] | our own |
 | `brow.down` | [0.5, 0.7] | [motion](research/motion-spec.md) brow, fall time: {watching_clips_s:[1, 1]} seconds. Ours is guided by it, not equal |
 | `brow.after` | 0.06 | our own |
 | `brow.inner` | 0.8 | our own |
 | `brow.otherSide` | [0.74, 0.92] | [motion](research/motion-spec.md) brow, two sides: {left_over_right:1.3} ratio. Ours is guided by it, not equal |
-| `brow.lids` | 0.18 | our own |
+| `brow.lids` | 0.3 | our own |
 | `brow.gather` | [0.2, 0.26] | our own |
 | `smile.rest.calm` | 0.1 | our own |
 | `smile.rest.warm` | 0.3 | our own |
@@ -268,7 +271,11 @@ Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means
 | `against` | {frown:1.2, brow:0.5} | [physics](research/physics-spec.md) muscles, smile quiets frown: {lag:0.022, lasts:2} seconds. Ours is guided by it, not equal |
 | `against.frown` | 1.2 | our own |
 | `against.brow` | 0.5 | our own |
+| `jaw.cheek` | [0.01, 0.008] | our own |
 | `jaw.forward` | 0.24 | [physics](research/physics-spec.md) jaw, slides as it opens: 0.55 millimetres forward for each degree of opening. Ours is guided by it, not equal |
+| `jaw.more` | 1.08 | our own |
+| `jaw.fromLip` | 0.11 | our own |
+| `jaw.lipLeft` | 0.74 | our own |
 | `head.force` | 95 | our own |
 | `head.most` | [0.3, 0.7, 0.26] | our own |
 
@@ -346,39 +353,39 @@ Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means
 
 | setting | value | from |
 | --- | --- | --- |
-| `rest.at` | [0.082, 1.068, 0.205] | our own |
+| `rest.at` | [0.082, 1.047, 0.205] | our own |
 | `rest.to` | [-0.86, -0.4, 0.3] | our own |
 | `rest.palm` | [-0.3, -0.35, -0.88] | our own |
 | `rest.elbow` | [0.42, -0.62, -0.66] | our own |
 | `rest.curl` | [0.25, 0.29, 0.3, 0.34, 0.37] | [body](research/body-spec.md) hand, rest pose: {index:[27, 26, 10], middle:[32, 27, 10], ring:[24, 32, 8], little:[29, 34, 12], thumb:[47, 43, 9]} degrees of bend: base, middle, end joint (thumb: root, base, end). Ours is guided by it, not equal |
 | `rest.spread` | 0.05 | our own |
-| `open.at` | [0.215, 1.165, 0.285] | our own |
-| `open.to` | [0.34, 0.1, 0.94] | our own |
-| `open.palm` | [-0.8, 0.58, 0.1] | our own |
+| `open.at` | [0.15, 1.15, 0.27] | our own |
+| `open.to` | [-0.25, 0.22, 0.94] | our own |
+| `open.palm` | [-0.62, 0.76, 0.1] | our own |
 | `open.elbow` | [0.38, -0.8, -0.46] | our own |
-| `open.curl` | [0.22, 0.15, 0.21, 0.29, 0.37] | our own |
-| `open.spread` | 0.045 | our own |
-| `offer.at` | [0.165, 1.13, 0.3] | our own |
-| `offer.to` | [0.29, -0.01, 0.955] | our own |
-| `offer.palm` | [-0.62, 0.78, 0.19] | our own |
+| `open.curl` | [0.2, 0.23, 0.25, 0.28, 0.32] | our own |
+| `open.spread` | 0.004 | our own |
+| `offer.at` | [0.12, 1.115, 0.285] | our own |
+| `offer.to` | [-0.15, 0.05, 0.98] | our own |
+| `offer.palm` | [-0.35, 0.92, 0.1] | our own |
 | `offer.elbow` | [0.4, -0.8, -0.45] | our own |
-| `offer.curl` | [0.22, 0.16, 0.22, 0.29, 0.37] | our own |
-| `offer.spread` | 0.04 | our own |
-| `beat.at` | [0.15, 1.19, 0.27] | our own |
-| `beat.to` | [-0.3, 0.52, 0.8] | our own |
-| `beat.palm` | [-0.88, -0.08, -0.46] | our own |
+| `offer.curl` | [0.18, 0.19, 0.21, 0.24, 0.28] | our own |
+| `offer.spread` | 0.004 | our own |
+| `beat.at` | [0.105, 1.17, 0.255] | our own |
+| `beat.to` | [-0.55, 0.35, 0.75] | our own |
+| `beat.palm` | [-0.8, -0.1, -0.55] | our own |
 | `beat.elbow` | [0.46, -0.76, -0.46] | our own |
-| `beat.curl` | [0.32, 0.32, 0.44, 0.52, 0.58] | our own |
-| `beat.spread` | 0.035 | our own |
-| `self.at` | [0.115, 1.265, 0.2] | our own |
+| `beat.curl` | [0.26, 0.33, 0.36, 0.39, 0.43] | our own |
+| `beat.spread` | 0 | our own |
+| `self.at` | [0.115, 1.244, 0.2] | our own |
 | `self.to` | [-0.82, 0.46, -0.1] | our own |
 | `self.palm` | [-0.1, -0.1, -0.99] | our own |
 | `self.elbow` | [0.62, -0.74, -0.25] | our own |
 | `self.curl` | [0.2, 0.14, 0.16, 0.2, 0.26] | our own |
 | `self.spread` | 0.08 | our own |
-| `small.at` | [0.12, 1.12, 0.245] | our own |
-| `small.to` | [-0.45, 0.1, 0.88] | our own |
-| `small.palm` | [-0.72, 0.52, -0.44] | our own |
+| `small.at` | [0.1, 1.1, 0.24] | our own |
+| `small.to` | [-0.62, 0.1, 0.78] | our own |
+| `small.palm` | [-0.62, 0.45, -0.6] | our own |
 | `small.elbow` | [0.44, -0.74, -0.5] | our own |
-| `small.curl` | [0.27, 0.23, 0.32, 0.4, 0.47] | our own |
-| `small.spread` | 0.04 | our own |
+| `small.curl` | [0.22, 0.27, 0.3, 0.33, 0.37] | our own |
+| `small.spread` | 0.002 | our own |

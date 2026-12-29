@@ -60,7 +60,7 @@ function even(h) {
   for (const [i, c] of out) for (const q of [0, 1, 2]) h.color[i * 3 + q] = c[q];
 }
 // a neck is slimmer than the jaw above it. The picture gave her one as wide
-function slimNeck(h) { const s = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }; for (let i = 0; i < h.count; i++) { const y = spotAt(h, i, 1), z = spotAt(h, i, 2); if (h.part[i] || y > 1.618) continue; const k = .105 * s(1.618, 1.588, y) * s(1.515, 1.545, y) * (1 - h.headWeight[i] / FULL) * s(.062, .040, z); if (k > .001) { h.offset[i * 3] -= spotAt(h, i, 0) * k; for (const c of [0, 3, 6]) h.axes[i * 9 + c] *= 1 - k; } } }
+export function slimNeck(h, side = 0) { const s = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }; for (let i = 0; i < h.count; i++) { const y = spotAt(h, i, 1), z = spotAt(h, i, 2); if (h.part[i] !== side || y > 1.618) continue; const k = .105 * s(1.618, 1.588, y) * s(1.515, 1.545, y) * (1 - h.headWeight[i] / FULL) * s(.062, .040, z); if (k > .001) { h.offset[i * 3] -= spotAt(h, i, 0) * k; for (const c of [0, 3, 6]) h.axes[i * 9 + c] *= 1 - k; } } }
 export function addDetails(h) {
   h.base = h.count; clean(h); even(h); slimNeck(h); const o = shapeOf();
   row(o, LOWER, { edge: 1.6196, z0: .0850, bend: 30, dir: -1, low: 1, bright: .72 }); row(o, TEETH, { edge: 1.6212, z0: .0890, bend: 24, dir: 1, low: 0, bright: .845 }); hairs(o, h);

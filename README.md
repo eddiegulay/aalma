@@ -46,6 +46,7 @@ From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck =
 | Sound times for Era | `js/guess-times.js` | Estimated |
 | Sounds to tongue places | `js/tongue.js` | Estimated, see above |
 | Muscles, soft skin, lips that touch, the weight of the head | `js/flesh.js`, `js/lips.js`, `js/expression.js` | 650 points on springs between skin and bone. Every number is in `js/settings.js`, and each layer has its own switch there |
+| What one front picture could not give her | `js/details.js` | A whole row of teeth, loose hairs, clean lip corners when her mouth opens, an even jaw line and a slimmer neck. Her face from the front is left alone |
 | Her sides | `js/sides.js`, `tools/build_sides.py` | Used only as she turns |
 | Her body, arms and hands | `js/skeleton.js`, `js/body.js`, `js/hands.js`, `tools/body/` | One skeleton for head, neck, body and hands, and both views draw it. 43 joints in the body. The body is fetched after the face, so the face never waits |
 | Her clothes as cloth | `js/cloth.js`, `CLOTH` in `js/settings.js` | About 2,100 points on springs over the body. They hang, swing, settle and fold. 1.4 ms a frame |
@@ -80,6 +81,8 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 - Her blazer and shirt are cloth over the body: firm at the shoulders, loose at the elbows and hem. A sleeve falls away from a raised arm, and folds rise only where the cloth is squeezed.
 - The voice model names each sound about 80 ms after it is heard, so its times are moved earlier. Without that, lips closed late on m, b and p.
 - This head was made with weak expressions, so smiles and brows are strengthened in `js/head-pose.js`.
+
+- One lamp, high and in front, lights all of her. Her head, arms and hands cast shadows on her neck, her jacket and each other.
 
 ## What was swapped, and why
 

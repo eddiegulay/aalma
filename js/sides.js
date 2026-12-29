@@ -1,7 +1,7 @@
 // Her sides. The head was made from one front picture, so the depth of each soft spot was a guess. Here every spot that shows
 // slides along the line of sight onto the true surface and tilts to lie on it. Along that line the front cannot change.
 // Spots the picture never saw (behind the ears, the back of the hair, under the jaw) are added and appear only as she turns.
-import { atEdge } from './details.js';
+import { atEdge, slimNeck } from './details.js';
 import { EYE } from './head-gl.js';
 const TYPES = { int16: Int16Array, uint16: Uint16Array, uint8: Uint8Array };
 // a few dark spots belong to the hairline or the nostrils and only sit well from the front. As she turns they would drift onto clear skin
@@ -36,5 +36,5 @@ export function addSides(h, meta, buffer) {
   // the added spots follow the face through the spot they hang on: the skin under the jaw opens with it
   const hung = new Map(); host.forEach((v, j) => hung.has(v) ? hung.get(v).push(n0 + j) : hung.set(v, [n0 + j]));
   for (const s of Object.values(h.shapes)) { const a = [], m = []; s.at.forEach((v, j) => { for (const i of hung.get(v) || []) { a.push(i); m.push(s.move[j * 3], s.move[j * 3 + 1], s.move[j * 3 + 2]); } }); if (!a.length) continue; const A = new s.at.constructor(s.at.length + a.length), M = new s.move.constructor(s.move.length + m.length); A.set(s.at); A.set(a, s.at.length); M.set(s.move); M.set(m, s.move.length); s.at = A; s.move = M; }
-  evenSkin(h, n0); h.first = n0; h.count = n; return h;
+  slimNeck(h, 4); evenSkin(h, n0); h.first = n0; h.count = n; return h;
 }
