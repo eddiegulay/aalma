@@ -1,0 +1,238 @@
+# How real faces move
+
+What researchers measured about blinks, eyes, heads, breathing and expressions, so Aalma's face can be steered by rules and still look alive. Read and checked on 29 December 2026.
+
+## Short answer
+
+Papers point to the same few causes when a face looks robotic.
+
+- **Even timing.** Blinks that open and close at the same speed scored lowest, 3.73 of 7. The recorded shape, fast shut and slow open, scored 4.57 ([Trutoiu 2011](https://la.disneyresearch.com/wp-content/uploads/Modeling-and-Animating-Eye-Blinks-Paper.pdf)).
+- **Constant speed.** The same smiles looked less real when played at constant speed: 42.9 against 47.7 of 100 ([Trutoiu 2014](https://sites.pitt.edu/~jeffcohn/biblio/TAP2014_trutoiu.pdf)).
+- **A still head.** Taking head motion away cut naturalness from 3.4 to 2.32 of 5 ([Mariooryad 2012](https://msp.utdallas.edu/publications/Mariooryad_2012_2.pdf)).
+- **A head tied too tightly to the voice.** Machine-made head motion matched the speech at 0.93. In real people it was 0.78 ([Mariooryad 2012](https://msp.utdallas.edu/publications/Mariooryad_2012_2.pdf)).
+- **A still upper face.** With no brow and lid movement, fear dropped from 4.30 to 3.60 of 9 for familiarity ([Tinwell 2011](https://vbn.aau.dk/ws/files/63140615/Facial_expression_of_emotion_and_perception.pdf)).
+- **Random eyes.** They scored no better than still eyes. Eyes that followed measured patterns beat both ([Lee 2002](https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf)).
+- **Perfect evenness.** A little left and right difference raised naturalness from 2.45 to 3.11 on a male character ([Hauser 2024](https://par.nsf.gov/servlets/purl/10584344)).
+
+No measured face, lip, head or blink movement for Swahili speakers turned up.
+
+## How this was done
+
+- **Search:** six topics, each read from the papers themselves where they were open.
+- **Sources:** 229 papers and official pages. 189 were open in full, 30 only as an abstract, and 10 only through a later paper that cites them.
+- **Second pass:** every source was opened again and its numbers compared. 28 of 400 findings were corrected.
+- **Labels:** "abstract" and "cited" mark what could not be read in full. Where studies disagree, both are kept.
+
+## Blinks
+
+| What | Measured | Source |
+|---|---|---|
+| How often, talking | 26 a minute. Normal range in conversation 10.5 to 32.5 | [Bentivoglio 1997](https://scilit.net/publications/4970d8a142cd82bf5d8297f233fde1ca), [Doughty 2001](https://scilit.net/publications/297a9d8bcac35c3019707d09a6d71789), abstracts |
+| How often, quiet | 17 a minute. Reading 4.5 | [Bentivoglio 1997](https://scilit.net/publications/4970d8a142cd82bf5d8297f233fde1ca), abstract |
+| Closing | 0.042 s | [Talens-Estarelles 2021](https://d-nb.info/1250326990/34), 32 adults, 250 pictures a second |
+| Staying shut | 0.073 s | [Talens-Estarelles 2021](https://d-nb.info/1250326990/34) |
+| Opening | 0.185 s | [Talens-Estarelles 2021](https://d-nb.info/1250326990/34) |
+| Whole blink | 0.30 s | [Talens-Estarelles 2021](https://d-nb.info/1250326990/34) |
+| Not fully shut | 37.9% of blinks | [Talens-Estarelles 2021](https://d-nb.info/1250326990/34) |
+| Left against right | 0.006 s apart at most | [Kassem 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC3327295), asked-for and reflex blinks |
+
+- **Gaps are uneven.** Most are short and a few are long ([Borges 2010](https://www.scielo.br/j/abo/a/9ZfmGDHcWGrXv9fJ9p9YsKB/?lang=en)). A steady rhythm was not the common pattern: 62% of 50 people had this lopsided spread ([Nomura 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6207319/), cited).
+- **They land on something.** 71% of blinks in conversation came within 0.375 s of another act. Chance would give 23% ([Ford 2013](https://researchportal.plymouth.ac.uk/en/publications/modelling-the-human-blink-a-computational-model-for-use-within-hu/), abstract).
+- **They go with big looks.** 87.5% of looks over 10 degrees came with a blink while driving ([Cardona 2013](https://core.ac.uk/download/41774567.pdf)).
+- **Listeners blink at phrase ends,** most often 0.05 s after ([Hömke 2017](https://pure.mpg.de/pubman/item/item_2375489_8/component/file_2404568/H%C3%B6mke_Holler_Levinson_2017.pdf)).
+- **Length viewers like:** 7 to 9 pictures at 30 a second scored best. 11 and 13 scored lower ([Trutoiu 2011](https://la.disneyresearch.com/wp-content/uploads/Modeling-and-Animating-Eye-Blinks-Paper.pdf)).
+
+**Where studies disagree**
+
+- **Closing time:** 0.063 s ([Nystrom 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11133197/)) and 0.072 s ([Alsaeedi 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6427357)), both cited, against 0.042 s.
+- **Whole blink:** about 0.20 s by phone video ([Schuhmann 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11292012/)). Studies mark the start and end differently.
+- **Full closure:** many real blinks stay partly open, yet viewers preferred full ones ([Trutoiu 2011](https://la.disneyresearch.com/wp-content/uploads/Modeling-and-Animating-Eye-Blinks-Paper.pdf)).
+
+## Eyes
+
+| What | Measured | Source |
+|---|---|---|
+| Jump time | 0.025 s plus 0.0028 s a degree | [Harwood 1999](https://pmc.ncbi.nlm.nih.gov/articles/PMC6782780), 10 adults |
+| Jump speed shape | Almost even on both sides up to 10 degrees | [Harwood 1999](https://pmc.ncbi.nlm.nih.gov/articles/PMC6782780) |
+| Look away while talking | 1.96 s long, 4.75 s apart | [Andrist 2013](https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf), 24 pairs |
+| Look away while listening | 1.14 s long, 7.21 s apart | [Andrist 2013](https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf) |
+| Start of a turn | 73% begin with a look away, 1.03 s before the voice | [Andrist 2013](https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf) |
+| Time off the partner's face | 29% talking, 10% listening | [Rogers 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5844880/), 49 people |
+| Head joins a look | 0.063 s after the eyes | [Goossens 1997](https://www.mbfys.ru.nl/~goossens/Papers/expbrainres_1997.pdf), 7 adults |
+| Eyes hold still as the head turns | They cancel 97% of it | [Mossman 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4506627/), 60 adults |
+| Upper lid follows the eye down | 7.3 degrees for 9.2 of the eye | [Wouters 1995](https://core.ac.uk/download/18513071.pdf), 10 people |
+
+- **Direction depends on the reason.** Thinking goes up most, 39%. Ordinary look-aways go sideways, 58% ([Andrist 2013](https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf)).
+- **Eye to eye is brief:** 0.36 s at a time, though people face each other for 2.2 s ([Rogers 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5844880/)).
+- **A comfortable direct look** lasts about 3.3 s ([Binetti 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4968459)), 428 people judging clips.
+
+**Where studies disagree**
+
+- **Look-away length:** a median of 0.92 s in Dutch conversation, from 0.04 to 16 s ([Nota 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358)).
+- **Upward looks:** only 3% in job interviews ([Acarturk 2021](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8188832/)).
+- **When the head joins:** some people keep still for wide looks ([Stahl 1999](https://link.springer.com/doi/10.1007/s002210050715), abstract). Others move the head for small ones ([Goossens 1997](https://www.mbfys.ru.nl/~goossens/Papers/expbrainres_1997.pdf)).
+
+## The resting face
+
+| What | Measured | Source |
+|---|---|---|
+| Left against right | 0.80 mm | [Darby 2015](https://core.ac.uk/download/478200692.pdf), 40 adults |
+| Mouth corners | About 1 mm uneven | [Mathis 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6046633), 54 adults |
+| Mouth line | Tilts 1.6 degrees | [Choi 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4807152), 585 dental patients |
+| Teeth | 2.1 mm apart | [Vinnakota 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5000567), 53 adults |
+| Head, trying to stand still | Moves 8.6 mm a second | [Gonzalez-Sanchez 2018](https://frontiersin.org/articles/10.3389/fpsyg.2018.01382/pdf), 71 adults |
+| A held smile | Shifts 0.36 mm a minute | [Schutte 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11045549/), 10 people |
+
+- **A resting face can read as unhappy.** Over 60% of the labels people gave older neutral faces were negative ([Adams 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4927908), cited), and "neutral" was not offered as an answer.
+- **No paper followed a resting face picture by picture,** so its smallest movements stay unmeasured.
+
+## Head
+
+| What | Measured | Source |
+|---|---|---|
+| Turn in seated talk | The middle half spans 5.9 degrees | [Archer-Boyd 2023](https://www.isca-archive.org/interspeech_2023/archerboyd23_interspeech.pdf), 8 adults |
+| Nod in seated talk | The middle half runs from 5.5 degrees down to 0.3 up | [Archer-Boyd 2023](https://www.isca-archive.org/interspeech_2023/archerboyd23_interspeech.pdf) |
+| Range in one neutral line | 9.5 degrees on the largest axis, 2.3 on the others | [Busso 2007](https://msp.utdallas.edu/publications/Busso_2007.pdf), one actress |
+| One movement | 0.93 s, SD 0.58, up to 7 s | [Paggio 2015](https://ep.liu.se/ecp/105/012/ecp16105012.pdf), 2,795 movements |
+| Against its words | Starts 0.05 s before, ends 0.28 s after | [Paggio 2015](https://ep.liu.se/ecp/105/012/ecp16105012.pdf) |
+| Listener nod | 0.0706 rad, about 4 degrees | [Kato 2026](https://arxiv.org/pdf/2607.12329), 8,581 nods |
+| Single nod with a word | 0.33 s for a down-nod, 0.51 s for an up-nod | [Boholm 2011](https://core.ac.uk/download/14490248.pdf) |
+| Main rhythm | 1 to 2 a second, slower than the mouth's 3 to 4 | [Pedersen 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9295967/), about 4,000 speakers |
+
+- **Not every strong word gets one.** About half of strongly stressed words came with a head movement ([Ambrazaitis 2015](https://lup.lub.lu.se/search/files/4039262/8570221.pdf)), and 42% of pitch accents with a nod ([Graf 2002](https://www.cstr.ed.ac.uk/downloads/publications/2002/paper.vtts.pdf)).
+- **Timing is loose.** The lowest point falls about 63% through the word, with a spread as wide as the word ([Carignan 2024](https://discovery.ucl.ac.uk/id/eprint/10197905/1/1720_1_10.0028585.pdf)).
+- **Repeated nods fade.** Each is a little smaller, and the last drops most ([Mori 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12097566/)).
+- **Mood changes speed.** Happy and angry lines moved the head about twice as fast as neutral ones ([Busso 2007](https://msp.utdallas.edu/publications/Busso_2007.pdf)).
+- **More is not better.** Natural head motion helped listeners. Doubling it helped no more than removing it ([Munhall 2004](https://www.queensu.ca/psychology/sites/psycwww/files/uploaded_files/Faculty/Kevin%20Munhall/Munhall_Psyc_Sci.pdf)).
+
+**Where studies disagree**
+
+- **Talking or listening:** older work found movement mostly while speaking ([Tiede 2019](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02459/pdf), cited). A later one found more movement peaks while listening ([Danner 2021](https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2021.779814/pdf)).
+- **Turn range:** the seated study gives 11.6 degrees in its abstract and 5.9 in its results, with no reason.
+
+## Neck, shoulders and breathing
+
+| What | Measured | Source |
+|---|---|---|
+| Where a turn happens | 73% at the top joint pair of the neck | [Zhou 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6938025), full turns |
+| Where a nod happens | Spread down the neck, 21% at the top | [Zhou 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6938025), full nods |
+| Chest joins a look | From 45 degrees, 0.55 s after the head | [Sidenmark 2019](https://core.ac.uk/download/231902082.pdf), 20 adults |
+| Posture shifts | 0.06 to 0.07 a second, about 0.34 at a new topic | [Cassell 2001](https://web.media.mit.edu/~cynthiab/Readings/Cassell-TR2001-24.pdf), standing people |
+| Quiet breath | 16 a minute: 1.6 s in, 2.2 s out | [Tamiya 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8563798), 48 young men |
+| Breath while talking | 0.58 s in, then 4.35 s of talk | [Wang 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2945274), 16 adults |
+| Upper chest, quiet | Rises 1.9 mm | [Takashima 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5300799), 15 men |
+
+- **Shrugs are rare:** 102 in 2 hours 40 minutes ([Beaupoil-Hourdel 2017](https://scispace.com/pdf/developing-communicative-postures-3e6p0knhkj.pdf)). One-sided ones are as common as two-sided ([Betz 2025](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1509988/pdf)).
+- **Seeing a character breathe** changed ratings only slightly, and not always for the better ([Bernardet 2019](https://www.arishapiro.com/SpeechBreathingwithstudy_VHCIE2019.pdf)).
+
+## Expressions
+
+| What | Measured | Source |
+|---|---|---|
+| Real smile | 0.93 s up, 2.97 s held, 1.10 s down | [Guo 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/), 297 people |
+| Smile on request | 0.57 s up, 1.84 s held, 0.68 s down | [Guo 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/) |
+| Mouth widening, real smile | 5.0 to 5.5 mm, 19 mm a second at the fastest | [Straulino 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12330870/) |
+| Mouth widening, on request | 8.2 to 9.7 mm, 34 to 48 mm a second | [Straulino 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12330870/) |
+| Smile in conversation | 1.8 s, median | [Nota 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358), 34 pairs |
+| Brow raise in conversation | 0.64 s, median | [Nota 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358) |
+| Quick brow raise with speech | 0.376 s | [Cavé 1996](https://www.isca-archive.org/icslp_1996/cave96_icslp.pdf), 10 speakers |
+| Strength of an ordinary reaction | 23% of the strongest possible | [Li 2024](https://arxiv.org/html/2409.00017v1), 35 people holding back |
+
+- **The cheek follows the lips.** Where it moved next, it came 11 pictures later at 30 a second ([Schmidt 2001](https://sites.pitt.edu/~jeffcohn/biblio/SchmidtCohn2001.pdf)).
+- **A held smile wobbles,** with under one small peak a second ([Guo 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/)).
+- **Few stressed words get a brow:** about 14% ([Ambrazaitis 2015](https://lup.lub.lu.se/search/files/4039262/8570221.pdf)). When one does, the head moves too 73% of the time ([Ambrazaitis 2015](https://core.ac.uk/download/83695173.pdf)).
+- **Bigger smiles move faster** as well as longer ([Schmidt 2003](https://sites.pitt.edu/~kschmidt/schmidtetal03.pdf)).
+
+**Where studies disagree**
+
+- **Sides:** no average difference ([Schmidt 2006](https://sites.pitt.edu/~kschmidt/schmidt06DS.pdf)), the left first ([Straulino 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10525663/)), or real smiles slightly less even ([Guo 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/)).
+- **Smile rise:** 0.5 to 0.67 s in studies that timed only the longest unbroken rise ([Schmidt 2003](https://sites.pitt.edu/~kschmidt/schmidtetal03.pdf)).
+- **Slow or fast:** most expressions on a robot face looked less natural the slower they came. Sadness was the exception ([Sato 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8855677/)).
+
+## Passing from one expression to the next
+
+- **Falls outlast rises.** Unposed face movements took 9 to 22 pictures to rise and 20 to 46 to fall ([Mavadati 2016](https://openaccess.thecvf.com/content_cvpr_2016_workshops/w28/papers/Mavadati_Extended_DISFA_Dataset_CVPR_2016_paper.pdf)).
+- **Overlap is short.** Two face movements shared the stage for more than 2 s only rarely ([Scherer 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6434775)).
+- **Feeling comes before the words.** Smiles that began first led by about 0.9 s, brows by 0.2 to 0.3 s ([Nota 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358)). In performed lines, expression lingered up to 2.4 s after the voice ([Livingstone 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4440649)).
+- **Some parts travel together:** blinks with looks, frowns with squints, raised brows with wide eyes ([Nota 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358)).
+- **Order is not fixed.** Five actors each used their own ([Fiorentini 2012](https://iris.unito.it/retrieve/e27ce427-eb09-2581-e053-d805fe0acbaa/Fiorentini%2c%20Schmidt%2c%20Viviani%2c%202012.pdf)).
+
+No paper timed one expression passing straight into another.
+
+## Easing
+
+- **One smooth hump of speed.** Tongue and voice box movements peak at 1.7 to 1.9 times their mean speed ([Munhall 1985](https://scispace.com/pdf/characteristics-of-velocity-profiles-of-speech-movements-43msgh9ucf.pdf)). The minimum jerk curve gives 1.875 ([Tiseo 2021](https://arxiv.org/pdf/2012.00453), cited).
+- **Not always even.** Jaws speed up faster than they slow ([Ostry 1989](https://www.psych.mcgill.ca/labs/mcl/pdf/aob1989p685.pdf)). A real smile pushes hardest 37% of the way and brakes hardest at 55% ([Straulino 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12330870/)).
+- **A single spring starts too fast.** It reaches top speed earlier than real lips do ([Stern 2024](https://arxiv.org/pdf/2410.08351)).
+- **Viewers pick the real timing.** They chose it over any stand-in 69 to 89% of the time ([Dobs 2014](https://www.staff.ncl.ac.uk/q.c.vuong/pdfs/Dobs2014.pdf)).
+- **Straight blends can pass.** They were picked more often for three mouth actions, though not clearly for any one alone ([Cosker 2015](https://discovery-pp.ucl.ac.uk/1475185/1/FAA_2015%20paper.pdf)).
+
+## Lips, and mixing speech with feeling
+
+| What | Measured | Source |
+|---|---|---|
+| One lip or jaw stroke | 4.9 mm at about 70 mm a second | [Huber 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC3454449), 30 adults |
+| Closed to closed again | 0.22 s | [Huber 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC3454449) |
+| Closing for b or m | 0.094 s | [Stern 2024](https://arxiv.org/pdf/2410.08351), 24 speakers |
+| Sound early, noticed | 0.045 s | [ITU-R 1998](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf) |
+| Sound late, noticed | 0.125 s | [ITU-R 1998](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf) |
+
+- **Lips do not slow down before they shut.** They meet near top speed ([Löfqvist 2005](https://pmc.ncbi.nlm.nih.gov/articles/PMC1479427), cited).
+- **Smoothing shows.** With the quick part of lip motion removed, 74% preferred the real one. With half removed, 45% did ([Serrano 2026](https://arxiv.org/pdf/2610.03436)).
+- **Too little movement is disliked more than too much** ([Aldeneh 2022](https://ar5iv.labs.arxiv.org/html/2203.10117)).
+- **The upper face carries feeling.** Happy and angry speech more than doubled upper face movement ([Busso 2006](https://msp.utdallas.edu/publications/Busso_2006.pdf)).
+- **A smile spreads the lips on every vowel,** least on "oo" ([Keough](https://jcaa.caa-aca.ca/index.php/jcaa/article/download/2797/2520/3451)).
+
+## More facial points
+
+| Points tracked | Median error in face shape | Source |
+|---|---|---|
+| 68 | 1.10 mm | [Wood 2022](https://ar5iv.labs.arxiv.org/html/2204.02776) |
+| 320 | 1.00 mm | [Wood 2022](https://ar5iv.labs.arxiv.org/html/2204.02776) |
+| 703 | 0.95 mm | [Wood 2022](https://ar5iv.labs.arxiv.org/html/2204.02776) |
+
+- **The gain flattens.** Hand-placed markers gave no significant gain beyond 35 or 40 ([Reverdy 2015](https://core.ac.uk/download/49415268.pdf)).
+- **Placement counts.** Chosen spots beat standard layouts at every number tried ([Le 2013](https://graphics.cs.uh.edu/wp-content/uploads/papers/2013/2013-TVCG-FacialMarkerOptimization.pdf)).
+- **Large rigs use far more shapes.** MetaHuman lists 669 shapes and 713 joints ([Epic Games 2026](https://dev.epicgames.com/documentation/metahuman/platform-support-and-lod-specifications-for-metahumans?lang=en-US)). Digital Emily used about 75 shapes ([Alexander 2009](https://vgl.ict.usc.edu/Research/DigitalEmily/DigitalEmily_CVMP2009.pdf)). ARKit has 52 ([Apple Inc. 2026](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation.md)).
+- **Skin splits at the lips and eyes.** Plain smooth spreading is wrong there ([Bickel 2007](https://cdfg.mit.edu/pdf/journal/2007-bickel-multi-scale-capture-of-facial-geometry-and-motion.pdf)).
+
+These figures are about accuracy. No study tested whether more points look smoother to a viewer.
+
+## What viewers notice
+
+- **Jitter:** 90% accepted brow shake up to 0.1 mm when looking closely, and 0.6 mm in conversation ([Wilczkowiak 2024](https://www.microsoft.com/en-us/research/uploads/prod/2024/01/2024-ANIVAE-Workshop-AvatarFacialNoiseEvaluationEcologicalValidity.pdf)).
+- **Tiny eye movement:** 0.07 to 0.14 degrees looked best, not none and not the full recorded amount ([Jörg 2018](https://www.uni-bamberg.de/fileadmin/cg/publications/joerg18/Joerg18_jitterAdjustment.pdf)).
+- **Face and voice that don't match:** a human face with a machine voice was rated eeriest ([Mitchell 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3485769)).
+- **Does motion make eeriness worse?** Not in one study of bodies ([Piwek 2014](https://uwe-repository.worktribe.com/output/820875), abstract). A review found no qualifying test ([Kätsyri 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4392592)).
+
+## Rules against learned systems
+
+- **Level in one test.** Nods and brows from published rules scored as well as a learned model with 90 viewers ([Lee 2012](https://ict.usc.edu/pubs/Modeling%20Speaker%20Behavior-%20A%20Comparison%20of%20Two%20Approaches.pdf)).
+- **A mix did well.** A system of rules plus learned timing compared favourably with two fully learned ones. Viewers called those "too smoothed", and spoke of "static eyes" and "robotic" heads ([Pan 2024](https://dgp.toronto.edu/projects/s3-conversational-gaze/S3_Gaze_Animation/paper_pdf.pdf)).
+- **Learned eyes beat older rules** by a wide margin in one test run by their own authors ([Le 2012](https://graphics.cs.uh.edu/wp-content/uploads/papers/2012/2012-TVCG-headEyeMotionGenerator-preprint.pdf)).
+- **Head motion counts more than lip scores.** Over 17 video systems, head movement tracked viewers' votes at 0.76. Lip sync scores did not reliably track them ([Quignon 2025](https://arxiv.org/pdf/2511.04520v2)).
+
+## African and Swahili speakers
+
+- **Movement:** eight searches found no measured face, lip, head or blink movement for Swahili speakers, and no talking face judged by African viewers.
+- **Malawi:** 98 students blinked 16 times a minute, close to the usual figure ([Mbamba 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9899223)).
+- **Namibia:** ǂĀkhoe Haiǁom speakers looked at the person in 21% of questions, against 88% in Japanese ([Stivers 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608)).
+- **Tanzania:** Hadza participants matched still, posed faces to the expected feeling less often than people in the US ([Gendron 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7051983)). No movement was involved.
+- **Mozambique:** moving faces helped Mwani children no more than still ones ([Crivelli 2016](https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/bc7de37a-7c0b-4654-a165-ec465f33d487/content)).
+- **Cameroon and Nigeria:** hand gestures land very close to vowel starts ([Franich 2024](https://par.nsf.gov/servlets/purl/10644458)). Heads were not measured.
+
+## What the sources recommend
+
+- **Trutoiu and colleagues:** use curved timing for smiles, recorded if possible. They add that ease-in and ease-out may be enough, but did not test it ([Trutoiu 2014](https://sites.pitt.edu/~jeffcohn/biblio/TAP2014_trutoiu.pdf)).
+- **JALI's authors:** m, b and p must close the lips, f and v must bring the lower lip to the teeth, and s, z, sh, ch and j must nearly shut the jaw ([Edwards 2016](https://dgp.toronto.edu/~elf/JALISIG16.pdf)).
+- **Cosker and colleagues:** not every movement needs a curved path ([Cosker 2010](https://researchportal.bath.ac.uk/en/publications/perception-of-linear-and-nonlinear-motion-properties-using-a-facs/), abstract).
+- **Birkholz and colleagues:** ten equal smoothing steps in a row give a natural speed curve ([Birkholz 2011](https://www.vocaltractlab.de/publications/birkholz-2011-ieee.pdf)).
+- **Bickel and colleagues:** treat skin as a thin shell that can part at the mouth and eyes ([Bickel 2007](https://cdfg.mit.edu/pdf/journal/2007-bickel-multi-scale-capture-of-facial-geometry-and-motion.pdf)).
+- **Pedersen and colleagues:** at 25 pictures a second, treat face movement above 8 a second as noise ([Pedersen 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9295967/)).
+
+## What could not be found or read
+
+- **Not found:** peak head speed in talk, the length of a shrug, shoulder rise in millimetres, average brow size in speech, and how far away people look in degrees.
+- **No open copy reached, so not used:** VanderWerf 2003 and Cummins 2012 on blinks, Frank 1993 and Ross 2013 on smiles, and Hyde 2014 and Garau 2003 on avatars.
+- **Abstract only:** Evinger 1994, Collewijn 1988, Stahl 1999, Boker 2009, Hodgins 2010 and Yan 2013, among others.
+- **Narrow samples.** Most people measured were from Europe, North America or Japan. Several head and speech figures rest on one speaker.

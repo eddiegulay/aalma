@@ -1,0 +1,4480 @@
+{
+ "about": {
+  "name": "Aalma motion spec",
+  "date": "2026-12-29",
+  "units": "seconds, degrees, millimetres, shares from 0 to 1, unless a value says otherwise. Head angles in code are radians: multiply degrees by 0.0174533.",
+  "status": {
+   "measured": "the number was measured on people or viewers in the source",
+   "paper_suggestion": "a model setting, rule or advice from the source",
+   "derived": "worked out here from measured numbers; the working is shown"
+  },
+  "how_to_read": "\"use\" is the value. \"variation\" is how it spreads. \"studies_disagree\" keeps the other findings. Sources are listed at the end by key, with who was measured and how.",
+  "names": "Names stay the same from now on. New ones may be added.",
+  "checked": "Each source was opened twice, in separate passes, and its numbers compared. 28 findings were corrected in the second pass."
+ },
+ "blink": {
+  "rate_talking": {
+   "use": 26,
+   "unit": "blinks per minute",
+   "status": "measured",
+   "variation": {
+    "range_95": [
+     10.5,
+     32.5
+    ],
+    "note": "pooled studies of conversation (Doughty 2001)"
+   },
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "studies_disagree": [
+    "32.4 +/- 12.4 in conversation (Chidi-Egboka 2023)",
+    "23.05 (SEM 2.07) talking (Brych 2021)",
+    "30.5 (SD 20.4) for listeners in conversation (Homke 2017)",
+    "40.1 (deviation 15.4) in one web video set (Zhuang 2025)"
+   ],
+   "limits": "Bentivoglio and Doughty were readable as abstracts only.",
+   "sources": [
+    "B:blink_bent_1",
+    "B:blink_doug_1",
+    "B:blink_chidi_1",
+    "B:blink_bry_1",
+    "B:blink_hom17_3",
+    "P:zhuang2025_2"
+   ]
+  },
+  "rate_quiet": {
+   "use": 17,
+   "unit": "blinks per minute",
+   "status": "measured",
+   "variation": {
+    "range_95": [
+     8.0,
+     21.0
+    ],
+    "note": "looking straight ahead (Doughty 2001)"
+   },
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "studies_disagree": [
+    "16.04 (SD 6.4), Malawian students, the one African sample found (Mbamba 2023)",
+    "14.5 (SD 7.7) (Xie 2026)",
+    "median 8.2 watching silent video, people from 0.2 to 59 (Pitigoi 2024)"
+   ],
+   "sources": [
+    "B:blink_bent_1",
+    "B:blink_doug_1",
+    "B:blink_mal_1",
+    "B:blink_xie_1",
+    "B:blink_piti_1"
+   ]
+  },
+  "gap_talking": {
+   "use": {
+    "distribution": "lognormal",
+    "mu": 0.44,
+    "sigma": 0.89,
+    "median_s": 1.55,
+    "mean_s": 2.31
+   },
+   "unit": "seconds",
+   "status": "derived",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "working": "Mean gap = 60 / 26 = 2.31 s. Spread = SD of the log gap in healthy people, 0.84 and 0.89 (Johnston 2013, Tables 2 and 3); 0.89 used. mu = ln(2.31) - 0.89^2 / 2 = 0.44; median = exp(mu) = 1.55 s.",
+   "studies_disagree": [
+    "Mean gap in conversation 1.5 +/- 0.6 s (Chidi-Egboka 2023)"
+   ],
+   "limits": "The spread was measured watching television, not talking. No paper gave mu and sigma for talking. In 50 people, 62% had this skewed shape, 22% no peak, 12% two peaks (Ponder and Kennedy 1927, cited).",
+   "sources": [
+    "B:blink_bent_1",
+    "B:blink_john_1",
+    "B:blink_bor_1",
+    "B:blink_nom_1",
+    "B:blink_chidi_1"
+   ]
+  },
+  "gap_quiet": {
+   "use": {
+    "distribution": "lognormal",
+    "mu": 0.865,
+    "sigma": 0.89,
+    "median_s": 2.38,
+    "mean_s": 3.53
+   },
+   "unit": "seconds",
+   "status": "derived",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "working": "Mean gap = 60 / 17 = 3.53 s; same log spread 0.89; mu = 0.865; median 2.38 s.",
+   "studies_disagree": [
+    "Mean gap 5.97 s watching television (Johnston 2013)"
+   ],
+   "sources": [
+    "B:blink_bent_1",
+    "B:blink_john_1",
+    "B:blink_bor_1"
+   ]
+  },
+  "close_time": {
+   "use": 0.0416,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "ci_95": [
+     0.037,
+     0.0462
+    ]
+   },
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "studies_disagree": [
+    "0.0715 +/- 0.0047 (Bologna 2009, cited in Alsaeedi 2019)",
+    "0.063 (Caffier 2003, cited in Nystrom 2024)",
+    "0.075 to 0.100 and 0.050 to 0.130 (reviews in Willett 2023)"
+   ],
+   "limits": "Studies place the start and end of a phase differently.",
+   "sources": [
+    "B:blink_tal_1",
+    "B:blink_als_1",
+    "B:blink_nys_1",
+    "B:blink_wil_2"
+   ]
+  },
+  "closed_time": {
+   "use": 0.073,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "ci_95": [
+     0.0593,
+     0.0866
+    ]
+   },
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "studies_disagree": [
+    "0.0137 +/- 0.0033 (Bologna 2009, cited)",
+    "0.010 to 0.050 (review, cited)"
+   ],
+   "sources": [
+    "B:blink_tal_2",
+    "B:blink_als_1",
+    "B:blink_wil_2"
+   ]
+  },
+  "open_time": {
+   "use": 0.185,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "ci_95": [
+     0.1567,
+     0.2133
+    ]
+   },
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "studies_disagree": [
+    "0.1715 +/- 0.0138 (Bologna 2009, cited)",
+    "0.138 (Caffier 2003, cited)"
+   ],
+   "sources": [
+    "B:blink_tal_3",
+    "B:blink_als_1",
+    "B:blink_nys_1"
+   ]
+  },
+  "total_time": {
+   "use": 0.2997,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "ci_95": [
+     0.2612,
+     0.3381
+    ]
+   },
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "studies_disagree": [
+    "0.200 +/- 0.043 (Schuhmann 2024, phone video)",
+    "median about 0.198 in videos of people talking (Dziemianko 2009, about 30 fps)",
+    "median 0.170 to 0.192, people from 0.078 to 0.392 (Pitigoi 2024, time the pupil is hidden)"
+   ],
+   "sources": [
+    "B:blink_tal_4",
+    "B:blink_schu_1",
+    "B:blink_dz_1",
+    "B:blink_piti_2",
+    "B:blink_als_1"
+   ]
+  },
+  "longest_that_looks_natural": {
+   "use": 0.3,
+   "unit": "seconds",
+   "status": "derived",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "working": "7 and 9 frames at 30 fps scored 4.46 and 4.47 of 7; 11 and 13 frames scored 3.94 and 3.57 (Trutoiu 2011). 9 / 30 = 0.300 s; 11 / 30 = 0.367 s.",
+   "limits": "43 viewers, computer characters.",
+   "sources": [
+    "B:blink_tru_2"
+   ]
+  },
+  "curve": {
+   "use": "fast close, slow open, long tail",
+   "unit": "shape",
+   "status": "measured",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "limits": "Scores of 7: recorded-shape curve 4.57, uneven ease 4.28, even ease 4.04, uneven straight line 3.92, even straight line 3.73. Closing speed 139 mm/s against opening 40 mm/s in natural blinks.",
+   "sources": [
+    "B:blink_tru_1",
+    "B:blink_tal_5",
+    "B:blink_kwon_1"
+   ]
+  },
+  "open_curve": {
+   "use": {
+    "function": "1 - exp(-k x), x = share of opening time",
+    "k": 9.3
+   },
+   "unit": "shape",
+   "status": "derived",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "working": "Voluntary blinks (Kwon 2013): closing 0.076 s, closed 0.058 s, 97% open again at 0.299 s, opening 0.438 s in all. So 97% open after (0.299 - 0.076 - 0.058) / 0.438 = 0.38 of the opening; k = -ln(0.03) / 0.377 = 9.3.",
+   "limits": "From voluntary blinks. The curve starts at full speed, so a first frame or two of easing is needed.",
+   "sources": [
+    "B:blink_kwon_1"
+   ]
+  },
+  "share_not_fully_closed": {
+   "use": 0.379,
+   "unit": "share",
+   "status": "measured",
+   "variation": {
+    "ci_95": [
+     0.277,
+     0.481
+    ]
+   },
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "studies_disagree": [
+    "About 42%: 7.4 of 12.7 a minute closed fully (Schuhmann 2024)",
+    "As many as 50% (Trutoiu 2011, one actor)",
+    "Viewers still rated fully closed blinks as more natural (Trutoiu 2011)"
+   ],
+   "sources": [
+    "B:blink_tal_6",
+    "B:blink_schu_2",
+    "B:blink_sfo_1",
+    "B:blink_tru_3"
+   ]
+  },
+  "left_right_gap": {
+   "use": {
+    "typical": 0.0006,
+    "most": 0.0057
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "limits": "Voluntary and reflex blinks. Far below one drawn frame, so both lids can share one clock.",
+   "sources": [
+    "B:blink_kas_1"
+   ]
+  },
+  "with_gaze_shift": {
+   "use": {
+    "share_over_10_deg": 0.875,
+    "share_over_33_deg": 0.97
+   },
+   "unit": "share",
+   "status": "measured",
+   "trigger": "a look or head turn of that size starts; the blink starts with it",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "limits": "The 10 degree figure is from people driving. The 33 degree figure is a muscle signal, abstract only.",
+   "sources": [
+    "B:blink_card_1",
+    "B:blink_evi94_1",
+    "B:blink_evi94_2"
+   ]
+  },
+  "near_other_acts": {
+   "use": {
+    "share": 0.71,
+    "window_s": [
+     -0.375,
+     0.375
+    ],
+    "by_chance": 0.23
+   },
+   "unit": "share",
+   "status": "measured",
+   "trigger": "start or stop of speech, gaze shifts, nods, brow moves",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "limits": "Abstract only. It says the acts co-occur within the window; it does not say start or end.",
+   "sources": [
+    "B:blink_ford_1"
+   ]
+  },
+  "listener_after_phrase_end": {
+   "use": {
+    "mode": 0.052,
+    "median": 0.02
+   },
+   "unit": "seconds after the speaker's phrase end",
+   "status": "measured",
+   "trigger": "only when Aalma listens: the other person ends a phrase",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "sources": [
+    "B:blink_hom17_1",
+    "B:blink_nak_1"
+   ]
+  },
+  "listener_long": {
+   "use": {
+    "from_s": 0.41,
+    "share": 0.148
+   },
+   "unit": "seconds, share",
+   "status": "measured",
+   "trigger": "only when Aalma listens; with a nod it reads as \"understood\"",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "limits": "61 of 411 listener blinks. The paper also calls the 0.410 s cut the longest 25%, which does not fit its own counts. A 0.607 s avatar blink with a nod made speakers answer more briefly.",
+   "sources": [
+    "B:blink_hom17_2",
+    "B:blink_hom18_1"
+   ]
+  },
+  "before_smile_ends": {
+   "use": 0.7,
+   "unit": "seconds before the smile has gone",
+   "status": "measured",
+   "trigger": "a smile is fading",
+   "controls": "eyeBlinkLeft, eyeBlinkRight",
+   "limits": "22 smiles of women; chance level 1.3 s.",
+   "sources": [
+    "B:blink_smi_1",
+    "B:blink_smi_2"
+   ]
+  },
+  "lower_lid_needed": {
+   "use": false,
+   "unit": "yes or no",
+   "status": "measured",
+   "limits": "Viewers rated blinks the same with and without lower lid motion, p = .31, 20 viewers.",
+   "sources": [
+    "B:blink_tru_4"
+   ]
+  }
+ },
+ "eyes": {
+  "jump_time": {
+   "use": {
+    "base_s": 0.0247,
+    "per_degree_s": 0.0028
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "base_across_people": [
+     0.0203,
+     0.0304
+    ],
+    "per_degree_across_people": [
+     0.00222,
+     0.00337
+    ]
+   },
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "studies_disagree": [
+    "0.025 + 0.0024 per degree, used in the Eyes Alive model (Lee 2002)"
+   ],
+   "limits": "Measured from 4 to 20 degrees, 10 adults.",
+   "sources": [
+    "G:har_1",
+    "G:lee_6"
+   ]
+  },
+  "jump_curve": {
+   "use": {
+    "peak_over_mean_speed": 1.65,
+    "speeding_up_share": {
+     "up_to_10_deg": 0.45,
+     "from_50_deg": 0.2
+    }
+   },
+   "unit": "shape",
+   "status": "measured",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "limits": "The shares come from an abstract, 3 people.",
+   "sources": [
+    "G:har_2",
+    "G:col_2"
+   ]
+  },
+  "jump_size": {
+   "use": {
+    "distribution": "exponential",
+    "scale_deg": 6.9,
+    "most_deg": {
+     "talking": 27.5,
+     "listening": 22.7
+    }
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "studies_disagree": [
+    "Same paper: mean 15.64 (SD 11.86) talking, 13.83 (SD 8.88) listening. It does not reconcile the two."
+   ],
+   "limits": "One woman, one 9 minute talk, 30 fps.",
+   "sources": [
+    "G:lee_1",
+    "G:lee_2"
+   ]
+  },
+  "jump_direction": {
+   "use": {
+    "right": 15.54,
+    "up_right": 6.46,
+    "up": 17.69,
+    "up_left": 7.44,
+    "left": 16.8,
+    "down_left": 7.89,
+    "down": 20.38,
+    "down_right": 7.79
+   },
+   "unit": "percent",
+   "status": "measured",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "limits": "One person. Angles are printed as 0, 45, 90 degrees and so on; the names left and right are our reading.",
+   "sources": [
+    "G:lee_3"
+   ]
+  },
+  "away_time_talking": {
+   "use": 1.96,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "distribution": "normal",
+    "sd": 0.32,
+    "note": "the authors used normal curves"
+   },
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "studies_disagree": [
+    "median 0.92, middle half spans 1.24, from 0.04 to 16 (Nota 2021, 34 Dutch pairs)",
+    "0.93 +/- 0.80 (Lee 2002, one person)",
+    "0.83 (SD 1.23) when answering interview questions (Acarturk 2021)"
+   ],
+   "sources": [
+    "G:and_1",
+    "G:nota_1",
+    "G:lee_4",
+    "G:aca_2"
+   ]
+  },
+  "away_every_talking": {
+   "use": 4.75,
+   "unit": "seconds between look-aways",
+   "status": "measured",
+   "variation": {
+    "distribution": "normal",
+    "sd": 1.39
+   },
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "studies_disagree": [
+    "14 looks a minute, 1.8 s at and 2.1 s away (earlier studies, as used by Garau 2001)"
+   ],
+   "sources": [
+    "G:and_1",
+    "P:garau2001_2"
+   ]
+  },
+  "away_share": {
+   "use": {
+    "talking": 0.29,
+    "listening": 0.1
+   },
+   "unit": "share of time off the partner's face",
+   "status": "measured",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "limits": "49 people, 4 minute first meetings, Australia.",
+   "sources": [
+    "G:rog_1"
+   ]
+  },
+  "away_time_listening": {
+   "use": 1.14,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "distribution": "normal",
+    "sd": 0.27
+   },
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "studies_disagree": [
+    "0.43 +/- 0.24 (Lee 2002)",
+    "0.286 (SD 0.300) for interviewers (Acarturk 2021)"
+   ],
+   "sources": [
+    "G:and_2",
+    "G:lee_5",
+    "G:aca_1"
+   ]
+  },
+  "away_every_listening": {
+   "use": 7.21,
+   "unit": "seconds between look-aways",
+   "status": "measured",
+   "variation": {
+    "distribution": "normal",
+    "sd": 1.88
+   },
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "sources": [
+    "G:and_2",
+    "G:lee_5"
+   ]
+  },
+  "away_at_turn_start": {
+   "use": {
+    "share_of_turns": 0.731,
+    "starts_before_speech_s": 1.03,
+    "starts_sd": 0.39,
+    "back_after_speech_starts_s": 1.27,
+    "back_sd": 0.51
+   },
+   "unit": "seconds, share",
+   "status": "measured",
+   "trigger": "a new line is about to be spoken",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "studies_disagree": [
+    "Eyes back 0.74 to 0.78 s after speech starts (Ho 2015)"
+   ],
+   "sources": [
+    "G:and_4",
+    "G:ho_1"
+   ]
+  },
+  "back_before_turn_end": {
+   "use": 2.41,
+   "unit": "seconds before the last word ends",
+   "status": "measured",
+   "variation": {
+    "sd": 0.56
+   },
+   "trigger": "the end of the line is known",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "sources": [
+    "G:and_4",
+    "G:ho_2"
+   ]
+  },
+  "away_time_thinking": {
+   "use": 3.54,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 1.26
+   },
+   "trigger": "a pause while an answer is being made; starts 1.32 s before the thinking event, ends 2.23 s after",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "sources": [
+    "G:and_3"
+   ]
+  },
+  "away_direction": {
+   "use": {
+    "ordinary": {
+     "up": 13.7,
+     "down": 28.8,
+     "side": 57.5
+    },
+    "turn_start": {
+     "up": 21.3,
+     "down": 29.5,
+     "side": 49.2
+    },
+    "thinking": {
+     "up": 39.3,
+     "down": 29.4,
+     "side": 31.3
+    }
+   },
+   "unit": "percent",
+   "status": "measured",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "studies_disagree": [
+    "Only 3% upward in interviews (Acarturk 2021)"
+   ],
+   "sources": [
+    "G:and_5",
+    "G:aca_2"
+   ]
+  },
+  "away_angle": {
+   "use": [
+    0,
+    15
+   ],
+   "unit": "degrees, evenly spread",
+   "status": "paper_suggestion",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "limits": "An avatar setting, not a measurement. No measured angle for look-aways was found.",
+   "sources": [
+    "P:garau2001_2"
+   ]
+  },
+  "face_to_face_run": {
+   "use": {
+    "both_faces_s": 2.2,
+    "sd": 1.0,
+    "eye_to_eye_s": 0.36,
+    "eye_to_eye_sd": 0.2
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "sources": [
+    "G:rog_2",
+    "G:rog_3"
+   ]
+  },
+  "longest_comfortable_look": {
+   "use": 3.3,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "spread": 0.71
+   },
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "limits": "428 museum visitors, 56 nationalities, judging video clips.",
+   "sources": [
+    "G:bin_1"
+   ]
+  },
+  "stay_on_one_part": {
+   "use": {
+    "most_parts_s": 1.0,
+    "nose_forehead_s": 0.5
+   },
+   "unit": "seconds, at most",
+   "status": "measured",
+   "trigger": "while looking at the partner, eyes move between eyes and mouth",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "sources": [
+    "G:rog_4",
+    "G:rog_1"
+   ]
+  },
+  "tiny_jitter": {
+   "use": [
+    0.07,
+    0.14
+   ],
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "limits": "The amount viewers set as most natural; 6 of 20 wanted none in one clip. Real eye scatter with the head held is about 0.07 degrees a side.",
+   "sources": [
+    "P:jorg2018_1",
+    "G:ck_4"
+   ]
+  },
+  "head_starts_later": {
+   "use": 0.063,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 0.036
+   },
+   "trigger": "any look large enough to move the head",
+   "controls": "neck",
+   "studies_disagree": [
+    "0.150 in a headset (Sidenmark 2019)",
+    "0.140 sideways, 0.070 up and down in a headset (Hu 2019)"
+   ],
+   "sources": [
+    "G:goo_1",
+    "H:sidenmark_2",
+    "G:hu_1"
+   ]
+  },
+  "head_share": {
+   "use": {
+    "sideways": 0.23,
+    "up_down": 0.11
+   },
+   "unit": "share of the look",
+   "status": "measured",
+   "controls": "neck",
+   "studies_disagree": [
+    "0.43 +/- 0.20 for seen targets (Goossens 1997)",
+    "0.77 of what lies beyond the eyes-only zone (Stahl 1999, abstract)"
+   ],
+   "limits": "Single-jump looks. Three-jump looks: 0.44 and 0.30.",
+   "sources": [
+    "G:fan_2",
+    "G:goo_2",
+    "G:sta_2"
+   ]
+  },
+  "eyes_only_zone": {
+   "use": 18,
+   "unit": "degrees either side",
+   "status": "derived",
+   "working": "Stahl 1999 gives a full width of 35.8 degrees (SD 31.9); half is 17.9.",
+   "studies_disagree": [
+    "The head moved even for small looks (Goossens 1997)"
+   ],
+   "limits": "People differ hugely.",
+   "sources": [
+    "G:sta_1",
+    "G:fan_1",
+    "G:goo_2"
+   ]
+  },
+  "head_turn_time": {
+   "use": [
+    0.2,
+    0.8
+   ],
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "neck",
+   "limits": "Grows with the size of the look. Around 0.4 s is the figure the paper cites from earlier work.",
+   "sources": [
+    "G:fan_3"
+   ]
+  },
+  "hold_target_when_head_moves": {
+   "use": {
+    "gain": 0.97,
+    "delay_s": 0.0086
+   },
+   "unit": "share, seconds",
+   "status": "measured",
+   "variation": {
+    "gain_sd": 0.09
+   },
+   "trigger": "every head movement from any cause: turn the eyes back by gain x head angle",
+   "controls": "eyeLookIn, eyeLookOut, eyeLookUp, eyeLookDown (Left, Right)",
+   "sources": [
+    "G:mos_1",
+    "G:cs_1"
+   ]
+  },
+  "lid_follows": {
+   "use": {
+    "ratio": [
+     0.79,
+     0.88
+    ],
+    "delay_s": 0.006
+   },
+   "unit": "lid angle over eye angle",
+   "status": "derived",
+   "trigger": "eyes move up or down",
+   "controls": "eyeBlink, eyeWide",
+   "working": "7.3 / 9.2 = 0.79 at a 10 degree target; 32.0 / 36.2 = 0.88 at 40 degrees (Wouters 1995).",
+   "sources": [
+    "B:blink_wou_2",
+    "B:blink_wou_3",
+    "B:blink_mas_1"
+   ]
+  }
+ },
+ "rest": {
+  "size_uneven": {
+   "use": {
+    "whole_face_mm": 0.8,
+    "sd": 0.17,
+    "mouth_corners_mm": 1.0
+   },
+   "unit": "millimetres left against right",
+   "status": "measured",
+   "controls": "a fixed offset, not a movement",
+   "limits": "Still photos.",
+   "sources": [
+    "G:dar_1",
+    "G:mat_1"
+   ]
+  },
+  "mouth_line_tilt": {
+   "use": 1.6,
+   "unit": "degrees",
+   "status": "measured",
+   "variation": {
+    "sd": 1.0
+   },
+   "limits": "585 Korean orthodontic patients.",
+   "sources": [
+    "G:cho_1"
+   ]
+  },
+  "teeth_gap": {
+   "use": 2.09,
+   "unit": "millimetres",
+   "status": "measured",
+   "variation": {
+    "sd": 0.64,
+    "range": [
+     1.24,
+     3.67
+    ]
+   },
+   "trigger": "quiet, lips together",
+   "controls": "jawOpen with mouthClose",
+   "studies_disagree": [
+    "2.52 +/- 1.32 (Bhandari 2025, abstract)"
+   ],
+   "sources": [
+    "G:vin_1",
+    "G:bha_1"
+   ]
+  },
+  "held_smile_drift": {
+   "use": 0.36,
+   "unit": "millimetres a minute",
+   "status": "measured",
+   "variation": {
+    "sd": 0.24
+   },
+   "controls": "mouthSmile, cheekSquint",
+   "limits": "10 people, one photo a minute. No paper measured a resting face frame by frame.",
+   "sources": [
+    "G:sch_1"
+   ]
+  },
+  "neutral_reads_negative": {
+   "use": 0.6,
+   "unit": "share of labels",
+   "status": "measured",
+   "limits": "Cited study of 14 elderly faces with no neutral option, so it overstates.",
+   "sources": [
+    "G:ada_1"
+   ]
+  },
+  "head_wobble": {
+   "use": {
+    "seated_deg": 0.18,
+    "standing_deg": 0.37
+   },
+   "unit": "degrees, SD on one axis, trying to keep still",
+   "status": "derived",
+   "controls": "neck",
+   "working": "11 and 22 minutes of arc in the review; divided by 60.",
+   "sources": [
+    "G:ck_4"
+   ]
+  },
+  "head_drift_speed": {
+   "use": 8.57,
+   "unit": "millimetres a second",
+   "status": "measured",
+   "variation": {
+    "sd": 1.66,
+    "people": [
+     5.98,
+     13.96
+    ]
+   },
+   "controls": "travel",
+   "studies_disagree": [
+    "4 to 9 (Jensenius 2014, 3 people)"
+   ],
+   "limits": "Standing. No seated figure was found.",
+   "sources": [
+    "G:gon_1",
+    "G:jen_1"
+   ]
+  },
+  "drift_period": {
+   "use": [
+    8,
+    22
+   ],
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "travel, neck",
+   "limits": "3 people, wide variance, and the authors warn against generalising.",
+   "sources": [
+    "G:jen_3"
+   ]
+  }
+ },
+ "head": {
+  "pose_range": {
+   "use": {
+    "turn": {
+     "middle": -1.05,
+     "iqr": 5.87
+    },
+    "nod": {
+     "middle": -2.38,
+     "iqr_from": -5.54,
+     "iqr_to": 0.31
+    },
+    "tilt": {
+     "middle": 1.45,
+     "iqr_from": -2.85,
+     "iqr_to": 6.68
+    }
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "studies_disagree": [
+    "The abstract of the same paper gives 11.6 for the turn spread and does not explain the gap",
+    "4.72 RMS while answering a question (Smith 2014, 10 mothers)"
+   ],
+   "limits": "8 adults in seated talk, some with background noise. Nod: negative is down.",
+   "sources": [
+    "H:archer_1",
+    "H:smith_1"
+   ]
+  },
+  "range_in_a_sentence": {
+   "use": {
+    "largest_axis": 9.54,
+    "other_axes": [
+     2.31,
+     2.27
+    ]
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "One actress, neutral lines. The paper never says which axis is nod, turn or tilt.",
+   "sources": [
+    "H:busso_2",
+    "H:busso_1"
+   ]
+  },
+  "speed_typical": {
+   "use": {
+    "mean": 9.6,
+    "sd": 8.4
+   },
+   "unit": "degrees a second",
+   "status": "derived",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "Neutral lines: 0.08 (SD 0.07) degrees per sample x 120 samples a second.",
+   "limits": "The paper does not say that its sample is the 120 fps capture frame. One actress.",
+   "sources": [
+    "H:busso_3"
+   ]
+  },
+  "mood_multiplier": {
+   "use": {
+    "neutral": 1,
+    "sad": 1.4,
+    "happy": 1.9,
+    "angry": 2.25
+   },
+   "unit": "times the neutral speed",
+   "status": "derived",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "0.11, 0.15 and 0.18 divided by 0.08.",
+   "limits": "One actress, acted moods.",
+   "sources": [
+    "H:busso_3"
+   ]
+  },
+  "speed_limit_rule": {
+   "use": {
+    "function": "peak = 1.875 x size / time"
+   },
+   "unit": "degrees a second",
+   "status": "derived",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "Smooth stroke, peak over mean 1.875. A 5.87 degree turn in 0.93 s: 1.875 x 5.87 / 0.93 = 11.8. A 4.05 degree nod in 0.94 s, half down and half up: 1.875 x 4.05 / 0.47 = 16.2. The same nod in 0.33 s: 1.875 x 4.05 / 0.165 = 46.",
+   "limits": "No paper gave a peak head speed for talking. A fixed cap below 16 cuts an average nod short.",
+   "sources": [
+    "H:paggio15_1",
+    "H:archer_1",
+    "H:kato_1",
+    "H:mori_3",
+    "E:tis_1"
+   ]
+  },
+  "speed_when_turning_to_look": {
+   "use": {
+    "function": "peak = 3.9 x size + 16; time = 0.0130 x size + 0.228"
+   },
+   "unit": "degrees a second, seconds",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "One person turning to targets on request, faster than relaxed talk. A 5 degree turn: 36 degrees a second, 0.29 s.",
+   "sources": [
+    "G:goo_3"
+   ]
+  },
+  "movement_time": {
+   "use": {
+    "distribution": "lognormal",
+    "mean_s": 0.93,
+    "sd_s": 0.58,
+    "mu": -0.237,
+    "sigma": 0.573
+   },
+   "unit": "seconds",
+   "status": "derived",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "Mean 0.93 and SD 0.58 are measured (2,795 movements, up to 7 s). The log-normal shape is our choice: sigma^2 = ln(1 + (0.58/0.93)^2), mu = ln(0.93) - sigma^2 / 2.",
+   "sources": [
+    "H:paggio15_1"
+   ]
+  },
+  "start_against_word": {
+   "use": {
+    "start_s": -0.05,
+    "start_sd": 0.4,
+    "end_s": 0.28,
+    "end_sd": 0.64
+   },
+   "unit": "seconds; start against the first sound, end against the last",
+   "status": "measured",
+   "trigger": "the word a movement belongs to",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "sources": [
+    "H:paggio15_2"
+   ]
+  },
+  "how_often": {
+   "use": {
+    "any_movement_every_s": 1.32,
+    "nod_every_s": 5.8
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "studies_disagree": [
+    "5.6 s in the same paper's text"
+   ],
+   "limits": "12 Danish adults in first meetings.",
+   "sources": [
+    "H:paggio_1"
+   ]
+  },
+  "speed_peaks": {
+   "use": {
+    "speaking": [
+     1.18,
+     1.4
+    ],
+    "listening": [
+     2.48,
+     2.6
+    ]
+   },
+   "unit": "peaks a second",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "studies_disagree": [
+    "Hadar 1983, cited: moving in 89.9% of frames while speaking and 12.8% in pauses and while listening"
+   ],
+   "limits": "4 pairs. Counts peaks, not size.",
+   "sources": [
+    "H:danner_1",
+    "H:hadar_1"
+   ]
+  },
+  "main_rhythm": {
+   "use": [
+    1,
+    2
+   ],
+   "unit": "times a second",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "About 4,000 speakers; the whole face and head together.",
+   "sources": [
+    "E:ped_1",
+    "H:graf_1"
+   ]
+  },
+  "on_strong_words": {
+   "use": {
+    "any_head_movement": 0.51,
+    "nod_on_pitch_accent": 0.42
+   },
+   "unit": "share of words",
+   "status": "measured",
+   "trigger": "stressed word",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "Swedish newsreaders; American read sentences.",
+   "sources": [
+    "X:ambr_1",
+    "H:graf_2"
+   ]
+  },
+  "nod_place_in_word": {
+   "use": {
+    "start": 0.007,
+    "fastest_down": 0.326,
+    "lowest": 0.626,
+    "sd": 0.66
+   },
+   "unit": "share of the word",
+   "status": "measured",
+   "trigger": "stressed word; pitch peak at 0.28",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "French read sentences. The SD is as large as the word, so exact alignment every time is not what people do.",
+   "sources": [
+    "H:carignan_1",
+    "H:carignan_2"
+   ]
+  },
+  "nod_size": {
+   "use": 4.05,
+   "unit": "degrees, start to lowest",
+   "status": "derived",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "0.0706 rad x 57.3 = 4.05.",
+   "limits": "Mean of 8,581 listener nods, Japan. No spread given.",
+   "sources": [
+    "H:kato_1"
+   ]
+  },
+  "nod_time": {
+   "use": {
+    "single_down_s": 0.33,
+    "single_down_sd": 0.105,
+    "single_up_s": 0.511,
+    "single_up_sd": 0.29,
+    "repeated_s": [
+     1.2,
+     1.23
+    ]
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "studies_disagree": [
+    "One plotted single nod took 0.94 s (Mori 2025)"
+   ],
+   "limits": "Swedish feedback nods made with words.",
+   "sources": [
+    "H:boholm_1",
+    "H:mori_3"
+   ]
+  },
+  "nod_cycles": {
+   "use": {
+    "one": 0.51,
+    "two": 0.328,
+    "three_or_more": 0.162,
+    "extra_time_each_s": 0.32
+   },
+   "unit": "share, seconds",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "studies_disagree": [
+    "Repeated nods lead in German, 74.5 to 86% (Wlodarczak)"
+   ],
+   "sources": [
+    "H:kato_1",
+    "H:mori_1",
+    "H:wlod_1"
+   ]
+  },
+  "nod_fade": {
+   "use": {
+    "each_next": 0.91,
+    "last_again": 0.6
+   },
+   "unit": "times the one before",
+   "status": "derived",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "exp(-0.098) = 0.91 and exp(-0.509) = 0.60 from the paper's model.",
+   "sources": [
+    "H:mori_2"
+   ]
+  },
+  "link_to_voice": {
+   "use": {
+    "real": 0.78,
+    "sd": 0.13,
+    "machine_made": 0.93
+   },
+   "unit": "correlation",
+   "status": "measured",
+   "trigger": "pitch and loudness",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "Head motion that follows the voice more tightly than about 0.78 is tighter than the people measured. Five women.",
+   "sources": [
+    "P:mariooryad2012_3",
+    "H:munhall_1",
+    "H:smith_2",
+    "H:yehia_1"
+   ]
+  },
+  "shake_ceiling": {
+   "use": 10,
+   "unit": "times a second",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "Clips rated natural had 92% of head motion below 10 a second.",
+   "sources": [
+    "P:ma2011_2"
+   ]
+  },
+  "size_viewers_prefer": {
+   "use": {
+    "best": 1.0,
+    "worse": [
+     0,
+     2
+    ]
+   },
+   "unit": "times the real size",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "No head motion cut naturalness from 3.4 to 2.32 of 5 (Mariooryad 2012). Doubled motion lost the gain in understanding (Munhall 2004).",
+   "sources": [
+    "H:munhall_2",
+    "P:mariooryad2012_1",
+    "H:busso_5"
+   ]
+  },
+  "phrase_end_nods": {
+   "use": {
+    "phrase_end_with_pause": 0.57,
+    "mid_phrase_no_pause": 0.015
+   },
+   "unit": "share of phrase breaks with a nod",
+   "status": "derived",
+   "trigger": "pause that ends a phrase, speaker goes on",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "35 of 61 and 2 of 137.",
+   "limits": "One Japanese speaker.",
+   "sources": [
+    "H:ishi_1"
+   ]
+  },
+  "follow_partner": {
+   "use": 0.6,
+   "unit": "seconds later",
+   "status": "measured",
+   "trigger": "only when listening with a camera: slow moves follow the partner",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "sources": [
+    "H:hale_2"
+   ]
+  }
+ },
+ "neck": {
+  "turn_split": {
+   "use": {
+    "top_joints": 0.73,
+    "lower_neck": 0.27
+   },
+   "unit": "share of the turn",
+   "status": "measured",
+   "variation": {
+    "sd": 0.17
+   },
+   "controls": "the 0.65 / 0.35 split in head-pose.js",
+   "limits": "Full-range turns, 10 adults. No figure exists for small turns.",
+   "sources": [
+    "H:zhou_1"
+   ]
+  },
+  "nod_split": {
+   "use": {
+    "top_joints": 0.21,
+    "lower_neck": 0.79
+   },
+   "unit": "share of the nod",
+   "status": "derived",
+   "controls": "the 0.65 / 0.35 split in head-pose.js",
+   "working": "C0-1 6.6% + C1-2 14.5% = 21.1%.",
+   "limits": "Full-range nods. Small nods may use the top more; no measurement found.",
+   "sources": [
+    "H:zhou_2"
+   ]
+  },
+  "tilt_split": {
+   "use": {
+    "top_joints": 0.16,
+    "lower_neck": 0.84
+   },
+   "unit": "share of the tilt",
+   "status": "derived",
+   "controls": "the 0.65 / 0.35 split in head-pose.js",
+   "working": "C0-1 2.9% + C1-2 13.2% = 16.1%.",
+   "limits": "Full-range tilts.",
+   "sources": [
+    "H:zhou_3"
+   ]
+  },
+  "side_effect_of_turn": {
+   "use": 0.18,
+   "unit": "degrees in the other directions per degree of turn",
+   "status": "derived",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "working": "25.1 / 140.7.",
+   "limits": "Full-range turns, 91 adults.",
+   "sources": [
+    "H:meisingset_2",
+    "H:meisingset_1"
+   ]
+  },
+  "fastest": {
+   "use": {
+    "nod": 116,
+    "turn": 159,
+    "tilt": 86
+   },
+   "unit": "degrees a second, full range at an easy pace",
+   "status": "measured",
+   "controls": "neck [nod, turn, tilt], radians in code",
+   "limits": "A ceiling, not a talking speed.",
+   "sources": [
+    "H:meisingset_1",
+    "H:roijezon_1"
+   ]
+  }
+ },
+ "body": {
+  "joins_turn": {
+   "use": {
+    "from_deg": 45,
+    "later_s": 0.55
+   },
+   "unit": "degrees, seconds",
+   "status": "measured",
+   "trigger": "large look or turn",
+   "controls": "chest",
+   "studies_disagree": [
+    "0.30 s standing, targets of 45 degrees or more"
+   ],
+   "limits": "In a headset.",
+   "sources": [
+    "H:sidenmark_1"
+   ]
+  },
+  "shift_rate": {
+   "use": {
+    "per_s": 0.065,
+    "at_topic_change_per_s": 0.34,
+    "inside_topic_per_s": 0.045,
+    "time_s": 2.5
+   },
+   "unit": "posture shifts",
+   "status": "measured",
+   "trigger": "new topic or new turn",
+   "controls": "chest, travel",
+   "limits": "Standing people. 0.065 and 0.045 are midpoints of monologue and dialogue.",
+   "sources": [
+    "H:cassell_1",
+    "H:cassell_2",
+    "H:cassell_4"
+   ]
+  },
+  "sway_when_finding_words": {
+   "use": {
+    "talking": 0.79,
+    "still": 0.37
+   },
+   "unit": "centimetres, RMS, at the seat",
+   "status": "measured",
+   "controls": "chest, travel",
+   "limits": "21 adults, mean age 71. Pressure under the seat, not chest travel.",
+   "sources": [
+    "H:harley_1"
+   ]
+  },
+  "shrug": {
+   "use": {
+    "every_s": 94,
+    "one_sided": 118,
+    "two_sided": 108
+   },
+   "unit": "seconds; counts",
+   "status": "derived",
+   "controls": "shoulder",
+   "working": "2 h 40 min = 9,600 s / 102 shrugs = 94 s.",
+   "limits": "No paper gave a shrug's length or the rise of a shoulder in millimetres.",
+   "sources": [
+    "H:shrug_1",
+    "H:shrug_2"
+   ]
+  }
+ },
+ "breath": {
+  "quiet_rate": {
+   "use": 16,
+   "unit": "breaths a minute",
+   "status": "measured",
+   "variation": {
+    "iqr": [
+     11.9,
+     18.6
+    ]
+   },
+   "controls": "breath, chest",
+   "limits": "48 young men, seated.",
+   "sources": [
+    "H:tamiya_1"
+   ]
+  },
+  "quiet_in_out": {
+   "use": {
+    "in_s": 1.6,
+    "out_s": 2.2
+   },
+   "unit": "seconds, medians",
+   "status": "measured",
+   "variation": {
+    "in_iqr": [
+     1.35,
+     2.15
+    ],
+    "out_iqr": [
+     1.85,
+     2.68
+    ]
+   },
+   "controls": "breath, chest",
+   "sources": [
+    "H:tamiya_1"
+   ]
+  },
+  "talk_in": {
+   "use": 0.58,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 0.08
+   },
+   "trigger": "pause before a breath group",
+   "controls": "breath, chest",
+   "limits": "16 adults, North American English.",
+   "sources": [
+    "H:wang_1"
+   ]
+  },
+  "talk_out": {
+   "use": 4.35,
+   "unit": "seconds of talk on one breath",
+   "status": "measured",
+   "variation": {
+    "sd": 0.72
+   },
+   "controls": "breath, chest",
+   "studies_disagree": [
+    "4.88 (SD 1.93) counted over all breath groups"
+   ],
+   "sources": [
+    "H:wang_1"
+   ]
+  },
+  "speech_starts_in_out_breath": {
+   "use": 0.25,
+   "unit": "share of the out-breath gone, at most, in over half of cases",
+   "status": "measured",
+   "trigger": "speech start",
+   "controls": "breath",
+   "sources": [
+    "H:rochet_1"
+   ]
+  },
+  "listening_cycle": {
+   "use": [
+    2.94,
+    3.44
+   ],
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "breath, chest",
+   "sources": [
+    "H:rochet_2"
+   ]
+  },
+  "chest_travel": {
+   "use": {
+    "up_mm": 1.94,
+    "up_sd": 1.07,
+    "forward_mm": 1.91,
+    "forward_sd": 1.37
+   },
+   "unit": "millimetres",
+   "status": "measured",
+   "controls": "chest",
+   "limits": "15 men, seated, quiet breathing. The shoulder itself was not measured.",
+   "sources": [
+    "H:takashima_1"
+   ]
+  }
+ },
+ "smile": {
+  "rise_time": {
+   "use": {
+    "whole_s": 0.93,
+    "sd": 0.55,
+    "main_part_s": [
+     0.52,
+     0.67
+    ]
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "studies_disagree": [
+    "0.83 (12 to 17 frames at 20 fps) for unposed lip corner pull (DISFA)"
+   ],
+   "limits": "Guo timed the whole rise. The Pittsburgh studies timed only the longest unbroken rise. On-request smiles rise in 0.54 to 0.57 s and look posed.",
+   "sources": [
+    "X:guo18_1",
+    "X:schmidt03_2",
+    "X:schmidt06_1",
+    "X:schmidt09_2",
+    "X:schmidt01_1",
+    "X:cohn04_1",
+    "X:disfa_1"
+   ]
+  },
+  "hold_time": {
+   "use": 2.97,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 1.55
+   },
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "sources": [
+    "X:guo18_1"
+   ]
+  },
+  "fall_time": {
+   "use": 1.1,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 0.89
+   },
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "studies_disagree": [
+    "1.45 (DISFA, from frames at 20 fps)",
+    "0.56 (SD 0.25), longest unbroken fall only (Schmidt 2006)"
+   ],
+   "sources": [
+    "X:guo18_1",
+    "X:disfa_1",
+    "X:schmidt06_1",
+    "X:schmidt03_3"
+   ]
+  },
+  "whole_time_in_talk": {
+   "use": 1.8,
+   "unit": "seconds, median",
+   "status": "measured",
+   "variation": {
+    "iqr": 2.04,
+    "range": [
+     0.04,
+     160
+    ]
+   },
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "studies_disagree": [
+    "Polite smiles 2.02 (SD 0.80), amused 4.07 (SD 2.43) (Ambadar 2009)",
+    "5.00 (SD 1.98) for smiles at a video (Guo 2018)"
+   ],
+   "sources": [
+    "X:nota_1",
+    "X:ambadar_1",
+    "X:guo18_1"
+   ]
+  },
+  "widening": {
+   "use": {
+    "real_mm": [
+     4.99,
+     5.53
+    ],
+    "on_request_mm": [
+     8.16,
+     9.72
+    ]
+   },
+   "unit": "millimetres, corner to corner",
+   "status": "measured",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "limits": "Padua, 17 and 25 adults.",
+   "sources": [
+    "X:straul25_1"
+   ]
+  },
+  "speed_limit": {
+   "use": 19.3,
+   "unit": "millimetres a second, peak widening",
+   "status": "measured",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "limits": "Two groups gave 19.31 and 19.28. On-request smiles peak at 34 to 48.",
+   "sources": [
+    "X:straul25_2",
+    "X:guo18_2"
+   ]
+  },
+  "rise_curve": {
+   "use": {
+    "hardest_push_at": 0.367,
+    "hardest_brake_at": 0.554
+   },
+   "unit": "share of the rise",
+   "status": "measured",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "limits": "So the fastest moment falls between, and a slow finish follows. On request: 0.288 and 0.513.",
+   "sources": [
+    "X:straul25_3"
+   ]
+  },
+  "main_rise": {
+   "use": 0.53,
+   "unit": "seconds",
+   "status": "derived",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "working": "Smooth stroke: 1.875 x 5.5 mm / 19.3 mm/s = 0.53 s. This matches the 0.52 to 0.67 s that other groups timed.",
+   "sources": [
+    "X:straul25_1",
+    "X:straul25_2",
+    "E:tis_1"
+   ]
+  },
+  "wobble": {
+   "use": {
+    "peaks_per_s": 0.78,
+    "sd": 0.43
+   },
+   "unit": "small peaks a second",
+   "status": "measured",
+   "trigger": "while a smile is held",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "limits": "The paper's table and results give this; its discussion says the opposite about direction.",
+   "sources": [
+    "X:guo18_3",
+    "X:disfa_3"
+   ]
+  },
+  "cheek_later": {
+   "use": 0.37,
+   "unit": "seconds after the lip corners",
+   "status": "derived",
+   "controls": "cheekSquint after mouthSmile",
+   "working": "11 frames / 30 fps.",
+   "studies_disagree": [
+    "No fixed order in 5 actors (Fiorentini 2012)"
+   ],
+   "limits": "The 62 smiles where the cheek was the next part to move.",
+   "sources": [
+    "X:schmidt01_2",
+    "X:schmidt09_4",
+    "X:fior_1"
+   ]
+  },
+  "start_before_words": {
+   "use": 0.9,
+   "unit": "seconds before the words, when it starts first",
+   "status": "measured",
+   "trigger": "line with a glad meaning; when it starts late, median 0.59 to 0.67 s in",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "studies_disagree": [
+    "Up to 0.5 s before and up to 2.4 s after a sung or spoken line (Livingstone 2014)"
+   ],
+   "sources": [
+    "X:nota_2",
+    "X:living_1"
+   ]
+  },
+  "two_sides": {
+   "use": {
+    "size_ratio_left_right": 1.04,
+    "time_gap_s": 0.169,
+    "time_gap_sd": 0.163
+   },
+   "unit": "ratio, seconds without sign",
+   "status": "measured",
+   "controls": "mouthSmile, mouthDimple, cheekSquint, eyeSquint (Left, Right)",
+   "studies_disagree": [
+    "No side leads on average (Schmidt 2006)",
+    "The left reaches top speed first (Straulino 2023)"
+   ],
+   "limits": "Healthy faces differ by 5.9% at full effort; one study proposes over 10% as a sign of a problem.",
+   "sources": [
+    "X:schmidtas_1",
+    "X:schmidt09_3",
+    "X:schmidt06_3",
+    "X:guihard_1",
+    "X:guo18_4",
+    "X:straul23_1"
+   ]
+  }
+ },
+ "brow": {
+  "talk_raise_time": {
+   "use": {
+    "mean_s": 0.376,
+    "median_s": 0.64,
+    "median_iqr_s": 0.99
+   },
+   "unit": "seconds, up and down",
+   "status": "measured",
+   "trigger": "stressed word",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "limits": "0.376: quick rises of 3 mm or more, 10 French speakers. 0.64: all brow raises in Dutch conversation.",
+   "sources": [
+    "X:cave_1",
+    "X:nota_1"
+   ]
+  },
+  "rise_time": {
+   "use": 0.27,
+   "unit": "seconds",
+   "status": "measured",
+   "trigger": "stressed word",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "studies_disagree": [
+    "0.738 (SD 0.543) unasked raises in an interview (Schmidt 2009)",
+    "0.47 to 0.64 unposed, watching clips (DISFA)"
+   ],
+   "sources": [
+    "X:gast_1",
+    "X:schmidt09_1",
+    "X:disfa_1"
+   ]
+  },
+  "fall_time": {
+   "use": {
+    "watching_clips_s": [
+     1.0,
+     1.0
+    ]
+   },
+   "unit": "seconds",
+   "status": "derived",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "working": "AU1 19.92 and AU2 20.05 frames / 20 fps.",
+   "limits": "No fall time was found for brows in speech. A 0.376 s movement with a 0.27 s rise leaves about 0.11 s.",
+   "sources": [
+    "X:disfa_1"
+   ]
+  },
+  "share_of_strong_words": {
+   "use": 0.14,
+   "unit": "share",
+   "status": "measured",
+   "variation": {
+    "with_the_word_before_or_after": [
+     0.19,
+     0.2
+    ],
+    "weak_words": 0.036
+   },
+   "trigger": "stressed word",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "limits": "4 Swedish newsreaders.",
+   "sources": [
+    "X:ambr_1"
+   ]
+  },
+  "head_moves_too": {
+   "use": 0.73,
+   "unit": "share of brow words",
+   "status": "measured",
+   "trigger": "a brow move on a word",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right); neck",
+   "limits": "49 of 67.",
+   "sources": [
+    "X:ambr2_1"
+   ]
+  },
+  "before_stress": {
+   "use": {
+    "mean_s": -0.063,
+    "sd_s": 0.458
+   },
+   "unit": "seconds against the pitch accent",
+   "status": "measured",
+   "trigger": "stressed word",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "limits": "Flecha-Garcia 2010, cited. The spread is far wider than the lead.",
+   "sources": [
+    "X:gast_2"
+   ]
+  },
+  "before_turn": {
+   "use": 0.49,
+   "unit": "seconds before the voice starts",
+   "status": "measured",
+   "trigger": "a new line starts",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "limits": "Moves made in silence, French interviews. One speaker did the opposite.",
+   "sources": [
+    "X:guait_1"
+   ]
+  },
+  "size_counted": {
+   "use": 3,
+   "unit": "millimetres",
+   "status": "measured",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "limits": "The smallest rise these studies count as a brow movement, not an average. No average size in speech was found.",
+   "sources": [
+    "X:cave_1"
+   ]
+  },
+  "mood_multiplier": {
+   "use": {
+    "neutral": 1,
+    "sad": 1.4,
+    "happy": 2.4,
+    "angry": 2.4
+   },
+   "unit": "times neutral",
+   "status": "derived",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "working": "0.07, 0.12 and 0.12 divided by 0.05.",
+   "limits": "One actress; values are rounded in the paper.",
+   "sources": [
+    "X:busso_1"
+   ]
+  },
+  "two_sides": {
+   "use": {
+    "left_over_right": 1.3
+   },
+   "unit": "ratio",
+   "status": "derived",
+   "controls": "browInnerUp, browOuterUp, browDown (Left, Right)",
+   "working": "123.23 / 94.45.",
+   "studies_disagree": [
+    "Size gap 0.05 and time gap 0.074 s (Schmidt 2009)"
+   ],
+   "limits": "During smiles, 57 Korean adults, very wide spread.",
+   "sources": [
+    "X:park_1",
+    "X:cave_3",
+    "X:schmidt09_3"
+   ]
+  }
+ },
+ "face": {
+  "signal_time_in_talk": {
+   "use": {
+    "brow_raise": [
+     0.64,
+     0.99
+    ],
+    "frown": [
+     0.96,
+     1.32
+    ],
+    "eye_widening": [
+     0.68,
+     0.76
+    ],
+    "squint": [
+     0.92,
+     1.12
+    ],
+    "smile": [
+     1.8,
+     2.04
+    ],
+    "pressed_lips": [
+     0.62,
+     0.56
+    ],
+    "mouth_corners_down": [
+     0.62,
+     0.6
+    ],
+    "nose_wrinkle": [
+     0.52,
+     0.58
+    ]
+   },
+   "unit": "seconds: median, then the width of the middle half",
+   "status": "measured",
+   "controls": "all",
+   "limits": "34 Dutch pairs. All are skewed, so log-normal spreads fit better than even ones (our reading).",
+   "sources": [
+    "X:nota_1"
+   ]
+  },
+  "rise_and_fall": {
+   "use": {
+    "browInnerUp": [
+     0.47,
+     1.0
+    ],
+    "browOuterUp": [
+     0.64,
+     1.0
+    ],
+    "browDown": [
+     0.63,
+     2.31
+    ],
+    "cheekSquint": [
+     0.87,
+     1.22
+    ],
+    "mouthSmile": [
+     0.83,
+     1.45
+    ]
+   },
+   "unit": "seconds: rise, fall",
+   "status": "derived",
+   "controls": "as named",
+   "working": "Frames in Table 3 / 20 fps.",
+   "limits": "27 people watching clips, not talking. The paper states 20 fps only for its posed set.",
+   "sources": [
+    "X:disfa_1",
+    "X:disfa_2"
+   ]
+  },
+  "fall_over_rise": {
+   "use": [
+    1.4,
+    3.7
+   ],
+   "unit": "times",
+   "status": "derived",
+   "controls": "all",
+   "working": "AU6 24.34 / 17.43 = 1.4 up to AU4 46.19 / 12.50 = 3.7.",
+   "sources": [
+    "X:disfa_1"
+   ]
+  },
+  "everyday_strength": {
+   "use": {
+    "ordinary": 0.23,
+    "leaked": 0.08
+   },
+   "unit": "share of the strongest possible",
+   "status": "measured",
+   "controls": "all",
+   "limits": "35 people in China who were holding back.",
+   "sources": [
+    "X:li_1"
+   ]
+  },
+  "words_start_after": {
+   "use": {
+    "before_s": [
+     0.2,
+     0.9
+    ],
+    "after_s_most": 2.4
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "trigger": "mood comes in ahead of the line and leaves after it",
+   "controls": "all",
+   "sources": [
+    "X:nota_2",
+    "X:living_1"
+   ]
+  },
+  "travel_together": {
+   "use": [
+    [
+     "blink",
+     "look away"
+    ],
+    [
+     "frown",
+     "squint",
+     "nose wrinkle"
+    ],
+    [
+     "brow raise",
+     "eye widening"
+    ]
+   ],
+   "unit": "groups",
+   "status": "measured",
+   "controls": "all",
+   "sources": [
+    "X:nota_3"
+   ]
+  },
+  "two_feelings_overlap": {
+   "use": 2,
+   "unit": "seconds, at most, usually",
+   "status": "measured",
+   "controls": "all",
+   "limits": "Pairs of face parts in acted sounds.",
+   "sources": [
+    "X:scherer_1"
+   ]
+  },
+  "mild_unevenness": {
+   "use": {
+    "best_level": 0.33,
+    "score_even": 2.45,
+    "score_uneven": 3.11
+   },
+   "unit": "share of a strong unevenness; naturalness",
+   "status": "measured",
+   "controls": "all",
+   "studies_disagree": [
+    "Even faces scored better for some feelings, such as sadness (Wang 2017)"
+   ],
+   "sources": [
+    "P:hauser2024_1",
+    "P:hauser2024_2",
+    "P:wang2017_1"
+   ]
+  }
+ },
+ "transition": {
+  "next_starts_while_last_fades": {
+   "use": {
+    "rise_s": [
+     0.5,
+     1.1
+    ],
+    "fall_s": [
+     1.0,
+     2.3
+    ]
+   },
+   "unit": "seconds",
+   "status": "derived",
+   "trigger": "mood changes",
+   "controls": "all mood shapes",
+   "working": "No paper timed one expression passing into another. Since falls outlast rises, a new rise started at the same moment as the old fall ends first, and the two overlap. Rise and fall are the unposed values above.",
+   "sources": [
+    "X:disfa_1",
+    "X:guo18_1",
+    "X:scherer_1"
+   ]
+  }
+ },
+ "easing": {
+  "base_curve": {
+   "use": {
+    "function": "10 t^3 - 15 t^4 + 6 t^5",
+    "peak_over_mean_speed": 1.875
+   },
+   "unit": "shape, t from 0 to 1",
+   "status": "paper_suggestion",
+   "controls": "all but the mouth shapes the lip model owns",
+   "limits": "Minimum jerk, a model of arm movement (people: 1.805 +/- 0.153). Tongue and voice box movements measured 1.7 to 1.9, eye jumps 1.65.",
+   "sources": [
+    "E:shar_1",
+    "E:tis_1",
+    "E:fh_1",
+    "E:mun85_1",
+    "G:har_2"
+   ]
+  },
+  "straight_line_cost": {
+   "use": {
+    "constant_speed": 42.86,
+    "real_timing": 47.65
+   },
+   "unit": "how real a smile looked, of 100",
+   "status": "measured",
+   "studies_disagree": [
+    "Straight blends won for three single mouth actions, though not significantly one by one (Cosker 2015)"
+   ],
+   "limits": "Ease-in ease-out was not tested; its authors say it may be enough. With head motion the effect held only for real smiles.",
+   "sources": [
+    "P:trutoiu2014_1",
+    "X:trut14_2",
+    "P:dobs2014_1",
+    "P:cosker2015_1"
+   ]
+  },
+  "chained_filter": {
+   "use": {
+    "stages": 10,
+    "tau_s": [
+     0.01,
+     0.02
+    ]
+   },
+   "unit": "count, seconds",
+   "status": "paper_suggestion",
+   "controls": "any follower that is one spring today",
+   "limits": "Ten equal low-pass steps in a row give a bell-shaped speed. A single critically damped spring reaches top speed too early (Stern 2024). The tau values are starting guesses in one speech model.",
+   "sources": [
+    "E:birk_1",
+    "E:stern_2"
+   ]
+  },
+  "speeding_up_share": {
+   "use": {
+    "jaw_opening": 0.42,
+    "jaw_closing": 0.36,
+    "lip_closing": 0.55
+   },
+   "unit": "share of the movement",
+   "status": "measured",
+   "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+   "studies_disagree": [
+    "Jaw speeds up quickly, lips a little late"
+   ],
+   "sources": [
+    "E:ost_1",
+    "E:stern_1"
+   ]
+  }
+ },
+ "lips": {
+  "stroke": {
+   "use": {
+    "open_mm": 4.86,
+    "close_mm": 4.73,
+    "open_mm_s": 67.9,
+    "close_mm_s": 74.1,
+    "cycle_s": 0.22
+   },
+   "unit": "millimetres, peak millimetres a second, seconds",
+   "status": "measured",
+   "variation": {
+    "open_mm_sd": 3.2,
+    "close_mm_sd": 3.14,
+    "cycle_sd": 0.04
+   },
+   "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+   "limits": "30 adults, normal loudness, mean of lower lip, jaw and upper lip. The upper lip moves about a third as far as the lower.",
+   "sources": [
+    "E:hub_2",
+    "E:hub_1"
+   ]
+  },
+  "no_slowing_into_closure": {
+   "use": true,
+   "unit": "yes or no",
+   "status": "measured",
+   "trigger": "m, b, p",
+   "controls": "mouthClose, jawOpen",
+   "limits": "Lips are near top speed when they meet (cited study). Closing lasts about 0.094 s.",
+   "sources": [
+    "E:lof_3",
+    "E:lof_1",
+    "E:stern_1"
+   ]
+  },
+  "must_close": {
+   "use": {
+    "m b p": "lips shut",
+    "f v": "lower lip to upper teeth",
+    "s z sh ch j": "jaw nearly shut"
+   },
+   "unit": "hard limits",
+   "status": "paper_suggestion",
+   "trigger": "sound timings",
+   "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+   "sources": [
+    "E:jali_2"
+   ]
+  },
+  "ease_time": {
+   "use": {
+    "in_s": 0.12,
+    "out_s": 0.12,
+    "pucker_s": 0.15,
+    "hold_share_of_sound": 0.75
+   },
+   "unit": "seconds",
+   "status": "paper_suggestion",
+   "controls": "mouthClose, mouthPucker",
+   "studies_disagree": [
+    "Rounding starts earlier the more consonants come before it (Noiray 2011)"
+   ],
+   "limits": "Only for shapes added by rule, such as a forced lip closure. The lip model already has its own timing.",
+   "sources": [
+    "E:jali_1",
+    "E:chan_2",
+    "E:chan_3",
+    "E:noi_1"
+   ]
+  },
+  "smoothing_limit": {
+   "use": {
+    "sigma_s": 0.05,
+    "prefer_real": 0.741,
+    "half_of_that_prefer_real": 0.453
+   },
+   "unit": "seconds; share of viewers",
+   "status": "measured",
+   "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+   "limits": "97 viewers. Smoothing of 0.050 s was noticed; taking out only half as much of the quick part was not.",
+   "sources": [
+    "E:ser_1",
+    "E:ped_2"
+   ]
+  },
+  "smoothing_loss": {
+   "use": {
+    "at_0.032_s": {
+     "3.5_a_second": 0.78,
+     "5_a_second": 0.6
+    },
+    "at_0.050_s": {
+     "3.5_a_second": 0.55,
+     "5_a_second": 0.29
+    }
+   },
+   "unit": "share of the movement kept",
+   "status": "derived",
+   "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+   "working": "A Gaussian keeps exp(-2 pi^2 f^2 sigma^2). 3.5 a second is the middle of the measured mouth rhythm of 3 to 4; mouths move at 2 to 7.",
+   "sources": [
+    "E:ped_1",
+    "E:chan_1"
+   ]
+  },
+  "model_is_flat_already": {
+   "use": [
+    0.15,
+    0.6
+   ],
+   "unit": "share of the quick part lost by speech-driven models",
+   "status": "measured",
+   "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+   "limits": "4 published models, not the one in Aalma. Too little lip movement was disliked more than too much.",
+   "sources": [
+    "E:ser_2",
+    "E:ald_1"
+   ]
+  },
+  "sync": {
+   "use": {
+    "noticed_sound_early_s": 0.045,
+    "noticed_sound_late_s": 0.125,
+    "rejected_early_s": 0.09,
+    "rejected_late_s": 0.185
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "the 0.03 s offset in talking-face.js",
+   "limits": "Broadcast tests.",
+   "sources": [
+    "E:itu_1",
+    "E:schw_1",
+    "E:chan_3"
+   ]
+  },
+  "mood_multiplier": {
+   "use": {
+    "neutral": 1,
+    "sad": 0.78,
+    "happy": 1.33,
+    "angry": 1.48
+   },
+   "unit": "times neutral",
+   "status": "derived",
+   "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+   "working": "3.68, 6.24 and 6.94 divided by 4.69.",
+   "studies_disagree": [
+    "Happy close to neutral in one man (Lee 2005)",
+    "Happy made one vowel less open (Nordstrand 2003)"
+   ],
+   "limits": "One actress.",
+   "sources": [
+    "X:busso_1",
+    "X:lee_1",
+    "X:nord_1",
+    "X:living_1"
+   ]
+  },
+  "smile_on_vowels": {
+   "use": {
+    "spread": "more on every vowel, least on u",
+    "stick_out": "less on a and i, no change on u"
+   },
+   "unit": "direction",
+   "status": "measured",
+   "trigger": "smile while speaking",
+   "controls": "mouthSmile against mouthPucker",
+   "studies_disagree": [
+    "Rounded vowels stuck out less in one man's held smiles (Fagel 2009)"
+   ],
+   "sources": [
+    "X:keough_1",
+    "X:fagel_1"
+   ]
+  }
+ },
+ "points": {
+  "landmark_error": {
+   "use": {
+    "68": 1.1,
+    "320": 1.0,
+    "703": 0.95
+   },
+   "unit": "millimetres, median error of the face shape",
+   "status": "measured",
+   "limits": "Still shape, not smoothness.",
+   "sources": [
+    "E:wood_1"
+   ]
+  },
+  "marker_count_flattens": {
+   "use": [
+    30,
+    40
+   ],
+   "unit": "well-placed points",
+   "status": "measured",
+   "studies_disagree": [
+    "Error still fell from 40 to 100 points in plots (Le 2013)"
+   ],
+   "limits": "4 actors. Fine wrinkles missed at any count.",
+   "sources": [
+    "E:rev_1",
+    "E:le_1"
+   ]
+  },
+  "spread": {
+   "use": {
+    "measure_along": "the skin surface",
+    "split_at": [
+     "between the lips",
+     "between the eyelids"
+    ]
+   },
+   "unit": "rule",
+   "status": "paper_suggestion",
+   "limits": "No paper gave a spread radius in millimetres.",
+   "sources": [
+    "E:cong_1",
+    "E:bic_2"
+   ]
+  },
+  "other_systems": {
+   "use": {
+    "ARKit_shapes": 52,
+    "MediaPipe_points": 478,
+    "FLAME_surface_points": 5023,
+    "MetaHuman_shapes": 669,
+    "MetaHuman_joints": 713,
+    "MetaHuman_surface_points": 24000,
+    "Digital_Emily_shapes": 75,
+    "MPEG4_points": 84
+   },
+   "unit": "counts",
+   "status": "measured",
+   "limits": "Product and paper figures, not a test of what looks real.",
+   "sources": [
+    "E:apple_1",
+    "E:mpf_1",
+    "E:ring_1",
+    "E:epic_1",
+    "E:em_1",
+    "E:mpeg_1",
+    "E:lew_1"
+   ]
+  }
+ },
+ "viewer": {
+  "jitter_accepted": {
+   "use": {
+    "brow_close_look_mm": 0.1,
+    "brow_in_talk_mm": 0.6,
+    "mouth_close_look_mm": 0.05,
+    "mouth_in_talk_mm": 0.25
+   },
+   "unit": "millimetres RMS, accepted by 90%",
+   "status": "measured",
+   "limits": "56 people, avatar in a headset.",
+   "sources": [
+    "P:wilczkowiak2024_1"
+   ]
+  },
+  "upper_face_must_move": {
+   "use": {
+    "fear_full": 4.3,
+    "fear_without": 3.6
+   },
+   "unit": "familiarity of 9",
+   "status": "measured",
+   "limits": "129 male students.",
+   "sources": [
+    "P:tinwell2011_1",
+    "P:amadou2025_1",
+    "P:ding2026_2"
+   ]
+  },
+  "brow_and_head_together": {
+   "use": 0.576,
+   "unit": "share who preferred them driven together",
+   "status": "measured",
+   "variation": {
+    "ci_95": [
+     0.54,
+     0.612
+    ]
+   },
+   "sources": [
+    "P:mariooryad2012_2"
+   ]
+  },
+  "eyes_random_equals_still": {
+   "use": {
+    "p": 0.7178
+   },
+   "unit": "no difference between random and still eyes; both below modelled eyes",
+   "status": "measured",
+   "limits": "12 viewers.",
+   "sources": [
+    "P:lee2002_1",
+    "P:garau2001_1"
+   ]
+  }
+ },
+ "with_the_lip_model": {
+  "about": "How the rules and the speech-to-lips model share the face without fighting over the mouth.",
+  "rules": [
+   {
+    "rule": "one_owner",
+    "do": "The lip model alone sets jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch. Rules may hold a closure or scale these, never add a second movement to them.",
+    "controls": "jawOpen, mouthClose, mouthLowerDown, mouthUpperUp, mouthPucker, mouthFunnel, mouthRoll, mouthPress, mouthShrug, mouthStretch",
+    "status": "derived",
+    "working": "In neutral speech the lower face moves over 4 times as much as the upper, and feeling shows most in the upper face (Busso 2006).",
+    "sources": [
+     "X:busso2_1",
+     "X:busso_2"
+    ]
+   },
+   {
+    "rule": "scale_not_add",
+    "do": "For mood, multiply the model's jaw and lip opening by lips.mood_multiplier. Do not add a second opening.",
+    "controls": "jawOpen, mouthLowerDown, mouthUpperUp",
+    "status": "derived",
+    "working": "See lips.mood_multiplier.",
+    "sources": [
+     "X:busso_1"
+    ]
+   },
+   {
+    "rule": "smile_gives_way_to_rounding",
+    "do": "smile_from_rules x (1 - r), where r is mouthPucker + mouthFunnel, held between 0 and a limit below 1, so some smile stays on \"u\".",
+    "controls": "mouthSmile, mouthDimple, mouthPucker, mouthFunnel",
+    "status": "derived",
+    "working": "Smiled \"u\" still spreads, but far less than \"a\" or \"i\" (t = 4.75 against 12.64 and 18.08, Keough). No paper gives the share in millimetres, so the limit is ours to tune; the code uses 0.75 now.",
+    "sources": [
+     "X:keough_1",
+     "X:fagel_1"
+    ]
+   },
+   {
+    "rule": "smile_fills_the_gap_only",
+    "do": "Before adding a smile, subtract what the model already gives: add max(0, wanted - model). The model gives 0.06 on average and 0.36 at most.",
+    "controls": "mouthSmile",
+    "status": "derived",
+    "working": "Our own measurement of the lip model (tiny-output-range.txt). Words change how far lip corners rise during 70% of the voice (Livingstone 2014), so the model's part stays.",
+    "sources": [
+     "X:living_2"
+    ]
+   },
+   {
+    "rule": "closure_wins",
+    "do": "On m, b and p the closure overrides smile, mood and smoothing, with no slowing down before contact.",
+    "controls": "mouthClose, jawOpen, mouthLowerDown, mouthUpperUp",
+    "status": "paper_suggestion",
+    "sources": [
+     "E:jali_2",
+     "E:lof_3"
+    ]
+   },
+   {
+    "rule": "brows_from_rules",
+    "do": "Treat the model's brows as a small extra. Its two sides move as one (correlation 1.00) and it almost never lowers them (above 0.1 in 2% of frames).",
+    "controls": "browInnerUp, browOuterUp, browDown",
+    "status": "derived",
+    "working": "tiny-output-range.txt, against 4 to 5% uneven brows in people (Schmidt 2009) and frowns with 13% of questions (Nota 2021).",
+    "sources": [
+     "X:schmidt09_3",
+     "X:nota_4"
+    ]
+   },
+   {
+    "rule": "one_blink_clock",
+    "do": "Take blinks from the rules only, or from the model only. The model's blinks peak at 0.71 to 0.82, so they never fully close.",
+    "controls": "eyeBlink",
+    "status": "derived",
+    "working": "tiny-output-range.txt. Two clocks would raise the rate above blink.rate_talking.",
+    "sources": [
+     "B:blink_bent_1",
+     "B:blink_tru_3"
+    ]
+   },
+   {
+    "rule": "head_from_model_scaled",
+    "do": "If the model's neck motion is kept, let rules fill it to head.pose_range and keep its link to the voice near 0.78, not higher.",
+    "controls": "neck",
+    "status": "derived",
+    "working": "The model stays within about -11 to +8 degrees (tiny-output-range.txt).",
+    "sources": [
+     "P:mariooryad2012_3",
+     "H:archer_1"
+    ]
+   },
+   {
+    "rule": "start_before_end_after",
+    "do": "Mood shapes come in 0.2 to 0.9 s before the first sound and leave up to 2.4 s after the last, on shapes the lip model does not own.",
+    "controls": "brow, cheekSquint, eyeSquint, mouthSmile",
+    "status": "measured",
+    "sources": [
+     "X:nota_2",
+     "X:living_1"
+    ]
+   }
+  ]
+ },
+ "not_found": [
+  "Face, lip, head or blink movement in Swahili speakers or any Tanzanian sample. The nearest: a blink rate from Malawi, gaze in one Namibian group, hand gestures in Cameroon and Nigeria.",
+  "One expression passing straight into another, timed.",
+  "A resting face measured frame by frame.",
+  "Peak head speed in ordinary talk.",
+  "Length of a shrug, or shoulder rise in millimetres.",
+  "Average brow size in millimetres during speech.",
+  "How far away people look, in degrees.",
+  "Whether more facial points make a face look smoother.",
+  "How wide a point's pull should spread, in millimetres.",
+  "Log-normal settings for blink gaps while talking.",
+  "Share of double blinks in people."
+ ],
+ "sources": {
+  "B:blink_als_1": {
+   "paper": "Alsaeedi N, Wloka D (2019). Real-Time Eyeblink Detector and Eye State Classifier for Virtual Reality (VR) Headsets (Head-Mounted Displays, HMDs). Sensors (Basel) 19(5):1121",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6427357",
+   "read": "as cited by this paper",
+   "who": "healthy subjects of Bologna et al.; n not given here (Kwon 2013 Table 1 lists n = 10, 65 +/- 9 y for Bologna 2009 voluntary blinks)",
+   "how": "infrared cameras 120 Hz per Kwon's table",
+   "as_printed": "closing 71.5 +/- 4.7 ms; pause 13.7 +/- 3.3 ms; reopening 171.5 +/- 13.8 ms; total about 256.7 ms (voluntary: 70.8, 44.2, 168.5 ms)"
+  },
+  "B:blink_bent_1": {
+   "paper": "Bentivoglio AR et al. (authors not shown on page read) (1997). Analysis of blink rate patterns in normal subjects. Movement Disorders 12(6), 1028-1034",
+   "url": "https://scilit.net/publications/4970d8a142cd82bf5d8297f233fde1ca",
+   "read": "abstract only",
+   "who": "150 healthy volunteers (70 M, 80 F), 35.9 +/- 17.9 y, range 5-87",
+   "how": "rest, reading, conversation",
+   "as_printed": "rest 17/min; conversation 26/min; reading 4.5/min"
+  },
+  "B:blink_bor_1": {
+   "paper": "Borges FP, Garcia DM, Velasco e Cruz AA (2010). Distribution of spontaneous inter-blink interval in repeated measurements with and without topical ocular anesthesia. Arquivos Brasileiros de Oftalmologia 73(4):329-332",
+   "url": "https://www.scielo.br/j/abo/a/9ZfmGDHcWGrXv9fJ9p9YsKB/?lang=en",
+   "read": "full text",
+   "who": "15 subjects (11 M), 19-32 y, Brazil",
+   "how": "watching a film 5 min, magnetic search coil 200 Hz, 2042 blinks",
+   "as_printed": "log-normal; 13.7 +/- 7.8 and 13.1 +/- 8.5 blinks/min"
+  },
+  "B:blink_bry_1": {
+   "paper": "Brych M, Murali S, Handel B (2021). How the motor aspect of speaking influences the blink rate. PLoS ONE 16(10), e0258322",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8500445",
+   "read": "full text",
+   "who": "30 students tested, 4 excluded, 20.17 y, Germany",
+   "how": "eye tracking glasses 120 Hz",
+   "as_printed": "silent talking 19.15 (SEM 2.03)/min; normal talking 23.05 (SEM 2.07)/min"
+  },
+  "B:blink_card_1": {
+   "paper": "Cardona G, Quevedo N (2013). Blinking and Driving: the Influence of Saccades and Cognitive Workload. Current Eye Research, Early Online, 1-6",
+   "url": "https://core.ac.uk/download/41774567.pdf",
+   "read": "full text",
+   "who": "20 drivers (8 F), 37.65 +/- 12.31 y",
+   "how": "60 min real road, video, large = more than 10 deg",
+   "as_printed": "87.5% with blink; 59.4% with head movement; 20.3 +/- 1.6 blinks/min"
+  },
+  "B:blink_chidi_1": {
+   "paper": "Chidi-Egboka NC, Jalbert I, Chen J, Briggs NE, Golebiowski B (2023). Blink Rate Measured In Situ Decreases While Reading From Printed Text or Digital Devices, Regardless of Task Duration, Difficulty, or Viewing Distance. Invest Ophthalmol Vis Sci 64(2):14",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9927758/",
+   "read": "full text",
+   "who": "24 students, 28.6 +/- 6.3 y (8 M, 16 F)",
+   "how": "15 min per task, last 12 min used",
+   "as_printed": "conversation 32.4 +/- 12.4/min, interval 1.5 +/- 0.6 s; walking 31.3 +/- 15.5/min, 1.9 +/- 1.3 s; reading 10.7 +/- 9.7/min, 9.6 +/- 8.7 s"
+  },
+  "B:blink_doug_1": {
+   "paper": "Doughty MJ (author not shown on page read) (2001). Consideration of Three Types of Spontaneous Eyeblink Activity in Normal Humans: during Reading and Video Display Terminal Use, in Primary Gaze, and while in Conversation. Optometry and Vision Science 78(10):712-725",
+   "url": "https://scilit.net/publications/297a9d8bcac35c3019707d09a6d71789",
+   "read": "abstract only",
+   "who": "pooled published studies, normal adults",
+   "how": "95% confidence interval values",
+   "as_printed": "reading 1.4-14.4/min; primary gaze 8.0-21.0/min; conversation 10.5-32.5/min"
+  },
+  "B:blink_dz_1": {
+   "paper": "Dziemianko M, Hofer G, Shimodaira H (2009). HMM-based Automatic Eye-blink Synthesis from Speech. Interspeech 2009, Brighton, pp. 1799-1802",
+   "url": "https://www.isca-archive.org/interspeech_2009/dziemianko09_interspeech.pdf",
+   "read": "full text",
+   "who": "6 speakers",
+   "how": "meeting and YouTube video, about 30 fps",
+   "as_printed": "median about 198 ms (6 frames); about 800 blinks in 45 min"
+  },
+  "B:blink_evi94_1": {
+   "paper": "Evinger C, Manning KA, Pellegrini JJ, Basso MA, Powers AS, Sibony PA (1994). Not looking while leaping: the linkage of blinking and saccadic gaze shifts. Experimental Brain Research 100(2):337-344",
+   "url": "https://researchconnect.stonybrook.edu/en/publications/not-looking-while-leaping-the-linkage-of-blinking-and-saccadic-ga/",
+   "read": "abstract only",
+   "who": "n not on page",
+   "how": "EMG, head free",
+   "as_printed": "97% of gaze shifts larger than 33 deg; all head turns greater than 17 deg with eyes closed"
+  },
+  "B:blink_evi94_2": {
+   "paper": "Evinger C, Manning KA, Pellegrini JJ, Basso MA, Powers AS, Sibony PA (1994). Not looking while leaping: the linkage of blinking and saccadic gaze shifts. Experimental Brain Research 100(2):337-344",
+   "url": "https://researchconnect.stonybrook.edu/en/publications/not-looking-while-leaping-the-linkage-of-blinking-and-saccadic-ga/",
+   "read": "abstract only",
+   "who": "n not on page",
+   "how": "EMG, head turns",
+   "as_printed": "EMG 39.3 ms before head movement (eyes closed)"
+  },
+  "B:blink_ford_1": {
+   "paper": "Ford CC, Bugmann G, Culverhouse P (authors not shown on page read) (2013). Modelling the human blink: a computational model for use within human-robot interaction. International Journal of Humanoid Robotics 10(1):1-31 (pages as printed on the portal)",
+   "url": "https://researchportal.plymouth.ac.uk/en/publications/modelling-the-human-blink-a-computational-model-for-use-within-hu/",
+   "read": "abstract only",
+   "who": "n not on page",
+   "how": "human conversation video",
+   "as_printed": "71% of 2007 blinks within +/-375 ms; chance 23%; 48-71% directly related"
+  },
+  "B:blink_hom17_1": {
+   "paper": "Homke P, Holler J, Levinson SC (2017). Eye Blinking as Addressee Feedback in Face-To-Face Conversation. Research on Language and Social Interaction 50(1), 54-70",
+   "url": "https://pure.mpg.de/pubman/item/item_2375489_8/component/file_2404568/H%C3%B6mke_Holler_Levinson_2017.pdf",
+   "read": "full text",
+   "who": "10 Dutch dyads, 18-68 y, 1 h each",
+   "how": "free face-to-face conversation, video 24 fps",
+   "as_printed": "mode 52 ms, median 20 ms, mean -20 ms from unit end; 411 blinks"
+  },
+  "B:blink_hom17_2": {
+   "paper": "Homke P, Holler J, Levinson SC (2017). Eye Blinking as Addressee Feedback in Face-To-Face Conversation. Research on Language and Social Interaction 50(1), 54-70",
+   "url": "https://pure.mpg.de/pubman/item/item_2375489_8/component/file_2404568/H%C3%B6mke_Holler_Levinson_2017.pdf",
+   "read": "full text",
+   "who": "10 Dutch dyads",
+   "how": "free conversation, 24 fps",
+   "as_printed": "61 of 411 blinks lasted 410 ms or more, 14.8%. The paper also calls 410 ms the cut for the longest 25%, which does not fit its counts."
+  },
+  "B:blink_hom17_3": {
+   "paper": "Homke P, Holler J, Levinson SC (2017). Eye Blinking as Addressee Feedback in Face-To-Face Conversation. Research on Language and Social Interaction 50(1), 54-70",
+   "url": "https://pure.mpg.de/pubman/item/item_2375489_8/component/file_2404568/H%C3%B6mke_Holler_Levinson_2017.pdf",
+   "read": "full text",
+   "who": "Dutch dyads",
+   "how": "free conversation, 24 fps",
+   "as_printed": "30.53/min, SD 20.43"
+  },
+  "B:blink_hom18_1": {
+   "paper": "Homke P, Holler J, Levinson SC (2018). Eye blinks are perceived as communicative signals in human face-to-face interaction. PLoS One 13(12):e0208030",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6291193/",
+   "read": "full text",
+   "who": "35 Dutch speakers, 18-38 y",
+   "how": "talking to a virtual listener; nod 499 ms",
+   "as_printed": "short 208 ms, long 607 ms; long vs short -2.86 s answer length (SE 1.42), p = .044"
+  },
+  "B:blink_john_1": {
+   "paper": "Johnston PR, Rodriguez J, Lane KJ, Ousler G, Abelson MB (2013). The interblink interval in normal and dry eye subjects. Clinical Ophthalmology 7, 253-259",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3565584",
+   "read": "full text",
+   "who": "10 normal (mean 26.1 y) and 10 dry eye subjects, 55 blinks each",
+   "how": "watching television for 10 min",
+   "as_printed": "mean 5.97 s normal (2.56 s dry eye); example histogram of 1 s bins 0%, 42%, 33%, 16%, 8%"
+  },
+  "B:blink_kas_1": {
+   "paper": "Kassem IS, Evinger C (2006). Asymmetry of Blinking. Invest Ophthalmol Vis Sci 47(1):195-201",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3327295",
+   "read": "full text",
+   "who": "18 subjects (10 M, 8 F), 22-59 y",
+   "how": "voluntary and reflex blinks, search coils at 2 kHz",
+   "as_printed": "5.7 ms (left-first people), 5.3 ms (right-first), 0.63 ms (others)"
+  },
+  "B:blink_kwon_1": {
+   "paper": "Kwon KA, Shipley RJ, Edirisinghe M, Ezra DG, Rose G, Best SM, Cameron RE (2013). High-speed camera characterization of voluntary eye blinking kinematics. Journal of the Royal Society Interface 10(85):20130227",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043155",
+   "read": "full text",
+   "who": "25 healthy adults (11 M, 14 F), 25-63 y, UK; volunteers 'of oriental origin' excluded",
+   "how": "VOLUNTARY blinks, 600 fps",
+   "as_printed": "total 572 +/- 25 ms; 299 +/- 8 ms to 97% reopened; closed 58 +/- 4 ms; late opening 273 +/- 23 ms; peak 243 +/- 9 mm/s closing, 157 +/- 5 mm/s opening"
+  },
+  "B:blink_mal_1": {
+   "paper": "Mbamba M, Mzumara T, Chisale P, Afonne J (2023). The distribution of blinkrate among Malawian young adults: a cross-sectional study. Not shown on the copy read (DOI prefix is Scientific Reports)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9899223",
+   "read": "full text",
+   "who": "98 students at Mzuzu University, Malawi, 17-45 y, 50% female",
+   "how": "clinic room, target 3 m away, manual count with stopwatch, two repeats averaged",
+   "as_printed": "mean 16.04 (SD 6.417)/min; range 4 to 33; men 16.27 +/- 6.928, women 15.96 +/- 6.076"
+  },
+  "B:blink_mas_1": {
+   "paper": "Mastropietro DA, Alves LA, Velasco e Cruz AA (2009). Upper and lower eyelid position in different degrees of downgaze and upgaze. Arq Bras Oftalmol 72(6):771-5",
+   "url": "https://biblat.unam.mx/hevila/Arquivosbrasileirosdeoftalmologia/2009/vol72/no6/5.pdf",
+   "read": "full text",
+   "who": "10 normal subjects (5 M, 5 F), 17-42 y, Brazil",
+   "how": "held gaze from -30 to +30 deg in 10 deg steps, video stills",
+   "as_printed": "opening 10.8 mm ahead, 8.7 mm at 20 deg down, 7.8 mm at 30 deg down; lower lid to pupil centre 6.6 mm ahead, 9.0 mm at 30 deg up, 4.8 mm at 30 deg down; upper lid to pupil centre 4.1 mm ahead, 2.55 mm at 30 up, 3.1 mm at 30 down"
+  },
+  "B:blink_nak_1": {
+   "paper": "Nakano T, Kitazawa S (2010). Eyeblink entrainment at breakpoints of speech. Exp Brain Res 205, 577-581",
+   "url": "https://link.springer.com/doi/10.1007/s00221-010-2387-z",
+   "read": "abstract only",
+   "who": "n not on page",
+   "how": "watching video of a speaker, Japan",
+   "as_printed": "0.25-0.5 s delay"
+  },
+  "B:blink_nom_1": {
+   "paper": "Nomura R, Liang YZ, Morita K, Fujiwara K, Ikeguchi T (2018). Threshold-varying integrate-and-fire model reproduces distributions of spontaneous blink intervals. PLoS One 13(10):e0206528",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6207319/",
+   "read": "as cited by this paper",
+   "who": "50 people, Ponder and Kennedy 1927",
+   "how": "observation; citing paper is Nomura 2018",
+   "as_printed": "positively skewed 62.0% (31/50); no peak 22.0% (11/50); bimodal 12.0% (6/50); normal 4.0% (2/50)"
+  },
+  "B:blink_nys_1": {
+   "paper": "Nystrom M, Andersson R, Niehorster DC, Hessels RS, Hooge ITC (2024). What is a blink? Classifying and characterizing blinks in eye openness signals. Behavior Research Methods 56(4):3280-3299",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11133197/",
+   "read": "as cited by this paper",
+   "who": "Caffier et al. 2003; 60 healthy adults per that paper's abstract",
+   "how": "contact-free infrared sensor; cited in Nystrom 2024",
+   "as_printed": "closing 63 ms; opening 138 ms; blink duration about 200 ms"
+  },
+  "B:blink_piti_1": {
+   "paper": "Pitigoi IC, Coe BC, Calancie OG, et al., Munoz DP (2024). Attentional Modulation of Eye Blinking Is Altered by Sex, Age, and Task Structure. eNeuro 11(3):ENEURO.0296-23.2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10915461/",
+   "read": "full text",
+   "who": "604 participants (393 F), 5-93 y",
+   "how": "saccade task and free viewing of video, silent, eye tracker",
+   "as_printed": "median 10.0 (+/-7.2)/min task; 8.2 (+/-6.0)/min free viewing; individuals 0.2 to 59/min"
+  },
+  "B:blink_piti_2": {
+   "paper": "Pitigoi IC, Coe BC, Calancie OG, et al., Munoz DP (2024). Attentional Modulation of Eye Blinking Is Altered by Sex, Age, and Task Structure. eNeuro 11(3):ENEURO.0296-23.2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10915461/",
+   "read": "full text",
+   "who": "604 participants",
+   "how": "video eye tracker, so duration is time the pupil is lost, shorter than full lid travel",
+   "as_printed": "192 (+/-34) ms task; 170 (+/-30) ms free viewing; individual medians 78 to 392 ms"
+  },
+  "B:blink_schu_1": {
+   "paper": "Schuhmann L, Buchner T, Heinrich M, Volk GF, Denzler J, Guntinas-Lichius O (2024). Automated analysis of spontaneous eye blinking in patients with acute facial palsy or facial synkinesis. Scientific Reports 14:17726",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11292012/",
+   "read": "full text",
+   "who": "30 healthy adults (20 F), 22-82 y, median 57, Germany",
+   "how": "20 min nature film, 240 fps phone video",
+   "as_printed": "199.7 +/- 42.8 ms (left), 199.9 +/- 48.9 ms (right); 12.7 +/- 10.6 blinks/min"
+  },
+  "B:blink_schu_2": {
+   "paper": "Schuhmann L, Buchner T, Heinrich M, Volk GF, Denzler J, Guntinas-Lichius O (2024). Automated analysis of spontaneous eye blinking in patients with acute facial palsy or facial synkinesis. Scientific Reports 14:17726",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11292012/",
+   "read": "full text",
+   "who": "30 healthy adults",
+   "how": "20 min nature film, 240 fps",
+   "as_printed": "7.4 +/- 8 complete of 12.7 +/- 10.6 per min"
+  },
+  "B:blink_sfo_1": {
+   "paper": "Sforza C et al. (authors not shown on page read) (2008). Spontaneous blinking in healthy persons: an optoelectronic study of eyelid motion. Ophthalmic and Physiological Optics 28(4):345-353",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18565090/",
+   "read": "abstract only",
+   "who": "25 aged 20-30 (13 M, 12 F), 19 over 50 (10 M, 9 F)",
+   "how": "optoelectronic motion capture, spontaneous blinks",
+   "as_printed": "young men full or nearly full 44%; women most often 51-75% of maximum excursion"
+  },
+  "B:blink_smi_1": {
+   "paper": "Trutoiu LC, Hodgins JK, Cohn JF (2013). The Temporal Connection Between Smiles and Blinks. FG 2013 (from the address; not printed on the page)",
+   "url": "https://projet.liris.cnrs.fr/imagine/pub/proceedings/FG-2013/content/Papers/P132.pdf",
+   "read": "full text",
+   "who": "22 smile videos of women, Cohn-Kanade set",
+   "how": "30 fps, mean smile 81 frames (2.7 s)",
+   "as_printed": "21 frames (0.7 s) before smile offset, chance 38 frames; p = 0.016, d = 0.768"
+  },
+  "B:blink_smi_2": {
+   "paper": "Trutoiu LC, Hodgins JK, Cohn JF (2013). The Temporal Connection Between Smiles and Blinks. FG 2013 (from the address; not printed on the page)",
+   "url": "https://projet.liris.cnrs.fr/imagine/pub/proceedings/FG-2013/content/Papers/P132.pdf",
+   "read": "full text",
+   "who": "22 smile videos of women",
+   "how": "30 fps",
+   "as_printed": "51 frames (1.7 s) before onset, chance 38; p = 0.098 (marginal)"
+  },
+  "B:blink_tal_1": {
+   "paper": "Talens-Estarelles C, Esteve-Taboada JJ, Sanchis-Jurado V, Pons AM, Garcia-Lazaro S (2021). Blinking kinematics characterization during digital displays use. Graefe's Archive for Clinical and Experimental Ophthalmology (volume and pages not on page)",
+   "url": "https://d-nb.info/1250326990/34",
+   "read": "full text",
+   "who": "32 young healthy adults (12 M, 20 F), 20-26 y, Spain",
+   "how": "control: looking at a cross 3 m away for 15 min, last 150 s analysed; 250 fps eye tracker",
+   "as_printed": "41.6 ms, 95% CI 37.0-46.2"
+  },
+  "B:blink_tal_2": {
+   "paper": "Talens-Estarelles C, Esteve-Taboada JJ, Sanchis-Jurado V, Pons AM, Garcia-Lazaro S (2021). Blinking kinematics characterization during digital displays use. Graefe's Archive for Clinical and Experimental Ophthalmology (volume and pages not on page)",
+   "url": "https://d-nb.info/1250326990/34",
+   "read": "full text",
+   "who": "32 young healthy adults (12 M, 20 F), 20-26 y, Spain",
+   "how": "control: looking at a cross 3 m away for 15 min, last 150 s analysed; 250 fps eye tracker",
+   "as_printed": "73.0 ms, 95% CI 59.3-86.6 (computer 44.7 ms)"
+  },
+  "B:blink_tal_3": {
+   "paper": "Talens-Estarelles C, Esteve-Taboada JJ, Sanchis-Jurado V, Pons AM, Garcia-Lazaro S (2021). Blinking kinematics characterization during digital displays use. Graefe's Archive for Clinical and Experimental Ophthalmology (volume and pages not on page)",
+   "url": "https://d-nb.info/1250326990/34",
+   "read": "full text",
+   "who": "32 young healthy adults (12 M, 20 F), 20-26 y, Spain",
+   "how": "control: looking at a cross 3 m away for 15 min, last 150 s analysed; 250 fps eye tracker",
+   "as_printed": "185.0 ms, 95% CI 156.7-213.3"
+  },
+  "B:blink_tal_4": {
+   "paper": "Talens-Estarelles C, Esteve-Taboada JJ, Sanchis-Jurado V, Pons AM, Garcia-Lazaro S (2021). Blinking kinematics characterization during digital displays use. Graefe's Archive for Clinical and Experimental Ophthalmology (volume and pages not on page)",
+   "url": "https://d-nb.info/1250326990/34",
+   "read": "full text",
+   "who": "32 young healthy adults (12 M, 20 F), 20-26 y, Spain",
+   "how": "control: looking at a cross 3 m away for 15 min, last 150 s analysed; 250 fps eye tracker",
+   "as_printed": "299.7 ms, 95% CI 261.2-338.1 (tasks on screens 242.1 to 278.8 ms)"
+  },
+  "B:blink_tal_5": {
+   "paper": "Talens-Estarelles C, Esteve-Taboada JJ, Sanchis-Jurado V, Pons AM, Garcia-Lazaro S (2021). Blinking kinematics characterization during digital displays use. Graefe's Archive for Clinical and Experimental Ophthalmology (volume and pages not on page)",
+   "url": "https://d-nb.info/1250326990/34",
+   "read": "full text",
+   "who": "32 young healthy adults (12 M, 20 F), 20-26 y, Spain",
+   "how": "control: looking at a cross 3 m away for 15 min, last 150 s analysed; 250 fps eye tracker",
+   "as_printed": "amplitude 5.4 mm; closing 139.2 mm/s; opening 39.8 mm/s; smartphone 3.1 mm, 76.4 and 21.5 mm/s"
+  },
+  "B:blink_tal_6": {
+   "paper": "Talens-Estarelles C, Esteve-Taboada JJ, Sanchis-Jurado V, Pons AM, Garcia-Lazaro S (2021). Blinking kinematics characterization during digital displays use. Graefe's Archive for Clinical and Experimental Ophthalmology (volume and pages not on page)",
+   "url": "https://d-nb.info/1250326990/34",
+   "read": "full text",
+   "who": "32 young healthy adults (12 M, 20 F), 20-26 y, Spain",
+   "how": "control: looking at a cross 3 m away for 15 min, last 150 s analysed; 250 fps eye tracker",
+   "as_printed": "37.9%, 95% CI 27.7-48.1 (computer 56.0%, smartphone 10.1%)"
+  },
+  "B:blink_tru_1": {
+   "paper": "Trutoiu LC, Carter EJ, Matthews I, Hodgins JK (2011). Modeling and Animating Eye Blinks. ACM Transactions on Applied Perception, May 2011 (the preprint prints Vol. 2, No. 3, Article 1)",
+   "url": "https://la.disneyresearch.com/wp-content/uploads/Modeling-and-Animating-Eye-Blinks-Paper.pdf",
+   "read": "full text",
+   "who": "43 adults",
+   "how": "computer characters, 30 fps",
+   "as_printed": "model 4.57; asymmetric ease 4.28; symmetric ease 4.04; asymmetric linear 3.92; symmetric linear 3.73 (7-point scale)"
+  },
+  "B:blink_tru_2": {
+   "paper": "Trutoiu LC, Carter EJ, Matthews I, Hodgins JK (2011). Modeling and Animating Eye Blinks. ACM Transactions on Applied Perception, May 2011 (the preprint prints Vol. 2, No. 3, Article 1)",
+   "url": "https://la.disneyresearch.com/wp-content/uploads/Modeling-and-Animating-Eye-Blinks-Paper.pdf",
+   "read": "full text",
+   "who": "43 adults",
+   "how": "30 fps, so about 233, 300, 367, 433 ms",
+   "as_printed": "7 frames 4.46; 9 frames 4.47; 11 frames 3.94; 13 frames 3.57"
+  },
+  "B:blink_tru_3": {
+   "paper": "Trutoiu LC, Carter EJ, Matthews I, Hodgins JK (2011). Modeling and Animating Eye Blinks. ACM Transactions on Applied Perception, May 2011 (the preprint prints Vol. 2, No. 3, Article 1)",
+   "url": "https://la.disneyresearch.com/wp-content/uploads/Modeling-and-Animating-Eye-Blinks-Paper.pdf",
+   "read": "full text",
+   "who": "32 adults (rating); 49 blinks of one male actor",
+   "how": "300 fps capture, 30 fps clips",
+   "as_printed": "as many as 50% not fully closed"
+  },
+  "B:blink_tru_4": {
+   "paper": "Trutoiu LC, Carter EJ, Matthews I, Hodgins JK (2011). Modeling and Animating Eye Blinks. ACM Transactions on Applied Perception, May 2011 (the preprint prints Vol. 2, No. 3, Article 1)",
+   "url": "https://la.disneyresearch.com/wp-content/uploads/Modeling-and-Animating-Eye-Blinks-Paper.pdf",
+   "read": "full text",
+   "who": "20 adults",
+   "how": "computer character",
+   "as_printed": "both 4.45; vertical 4.41; horizontal 4.51; none 4.46; p = 0.31"
+  },
+  "B:blink_wil_2": {
+   "paper": "Willett SM, Maenner SK, Mayo JP (2023). The perceptual consequences and neurophysiology of eye blinks. Frontiers in Systems Neuroscience 17:1242654",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10466800",
+   "read": "as cited by this paper",
+   "who": "various",
+   "how": "review",
+   "as_printed": "down 75-100 ms (Evinger 1991) or 50-130 ms (Stern 1984); full closure 10-50 ms; whole blink 250-450 ms"
+  },
+  "B:blink_wou_2": {
+   "paper": "Wouters RJ (1995). Conjugacy of eyelid movements in vertical eye saccades. Invest Ophthalmol Vis Sci 36, 2686-2694 (read as chapter 2 of a thesis)",
+   "url": "https://core.ac.uk/download/18513071.pdf",
+   "read": "full text",
+   "who": "10 subjects (4 M, 6 F), 20-46 y, Netherlands",
+   "how": "vertical saccades to targets, search coils on lids and eyes",
+   "as_printed": "10 deg target: lid 7.3 deg, eye 9.2 deg; 40 deg target: lid 32.0 deg (SD 4.8), eye 36.2 deg (SD 2.1)"
+  },
+  "B:blink_wou_3": {
+   "paper": "Wouters RJ (1995). Conjugacy of eyelid movements in vertical eye saccades. Invest Ophthalmol Vis Sci 36, 2686-2694 (read as chapter 2 of a thesis)",
+   "url": "https://core.ac.uk/download/18513071.pdf",
+   "read": "full text",
+   "who": "10 subjects, 20-46 y",
+   "how": "vertical saccades, search coils",
+   "as_printed": "6 ms later on average (SD 4.1, range 0-20 ms)"
+  },
+  "B:blink_xie_1": {
+   "paper": "Xie Z, Yue Q, Wang H, Shu F, Huang Y, Qiu P, Liu Y, Qiu L, Marois R (2026). Conscious monitoring brings spontaneous blinking into voluntary motor control. PLoS Biol 24(12):e3004168",
+   "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3004168",
+   "read": "full text",
+   "who": "23 healthy volunteers (7 M, 16 F), 18-28 y",
+   "how": "lab, eye tracker about 60 fps",
+   "as_printed": "14.5/min, SD 7.7"
+  },
+  "E:ald_1": {
+   "paper": "Aldeneh Z, Fedzechkina M, Seto S, Metcalf K, Sarabia M, Apostoloff N, Theobald BJ (2022). On the role of Lip Articulation in Visual Speech Perception. arXiv:2203.10117 (year from the arXiv number)",
+   "url": "https://ar5iv.labs.arxiv.org/html/2203.10117",
+   "read": "full text",
+   "who": "crowd workers, number not given; 996 and 990 clips",
+   "how": "3 s clips, 25 fps, landmark dots and photo-real video",
+   "as_printed": "scales 0.1 to 1.9 of original; articulation effect t = -53.53, p < 0.0001"
+  },
+  "E:apple_1": {
+   "paper": "Apple (2026). ARFaceAnchor.BlendShapeLocation. Apple Developer Documentation, ARKit (year from the page copyright line)",
+   "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation.md",
+   "read": "full text",
+   "who": "",
+   "how": "product documentation",
+   "as_printed": "52 (counted from the listed constants: 7 left eye, 7 right eye, 27 mouth and jaw, 10 brow, cheek and nose, 1 tongue)"
+  },
+  "E:bic_2": {
+   "paper": "Bickel B, Botsch M, Angst R, Matusik W, Otaduy M, Pfister H, Gross M (2007). Multi-Scale Capture of Facial Geometry and Motion. ACM Transactions on Graphics 26(3), Article 33, 10 pages",
+   "url": "https://cdfg.mit.edu/pdf/journal/2007-bickel-multi-scale-capture-of-facial-geometry-and-motion.pdf",
+   "read": "full text",
+   "who": "",
+   "how": "",
+   "as_printed": "qualitative"
+  },
+  "E:birk_1": {
+   "paper": "Birkholz P, Kroger BJ, Neuschaefer-Rube C (2011). Model-Based Reproduction of Articulatory Trajectories for Consonant-Vowel Sequences. IEEE Transactions on Audio, Speech, and Language Processing (accepted manuscript, copyright line 2010)",
+   "url": "https://www.vocaltractlab.de/publications/birkholz-2011-ieee.pdf",
+   "read": "full text",
+   "who": "1 female German speaker",
+   "how": "EMA 200 Hz, consonant vowel sequences",
+   "as_printed": "H(s) = 1/(1 + s tau)^N, N = 10; start values of tau 0.01 to 0.02 s; reaction time roughly 50 to 100 ms; mean error 0.024 cm and 0.034 cm"
+  },
+  "E:chan_1": {
+   "paper": "Chandrasekaran C, Trubanova A, Stillittano S, Caplier A, Ghazanfar AA (2009). The Natural Statistics of Audiovisual Speech. PLoS Computational Biology 5(7):e1000436",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2700967",
+   "read": "full text",
+   "who": "20 speakers GRID (British English), Wisconsin X-ray microbeam speakers (American), 2 French speakers",
+   "how": "25 fps video; lip markers 146 Hz",
+   "as_printed": "2 to 7 Hz; mean correlation of mouth area and envelope 0.45 (SD = 0.1)"
+  },
+  "E:chan_2": {
+   "paper": "Chandrasekaran C, Trubanova A, Stillittano S, Caplier A, Ghazanfar AA (2009). The Natural Statistics of Audiovisual Speech. PLoS Computational Biology 5(7):e1000436",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2700967",
+   "read": "full text",
+   "who": "27 to 33 speakers per sound",
+   "how": "X-ray microbeam, words after a pause",
+   "as_printed": "half open to sound: /p/ 195 +/- 60 ms, /m/ 137 +/- 64 ms, /b/ 205 +/- 69 ms, /f/ 240 +/- 38 ms"
+  },
+  "E:chan_3": {
+   "paper": "Chandrasekaran C, Trubanova A, Stillittano S, Caplier A, Ghazanfar AA (2009). The Natural Statistics of Audiovisual Speech. PLoS Computational Biology 5(7):e1000436",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2700967",
+   "read": "full text",
+   "who": "18 to 22 speakers",
+   "how": "vowel consonant vowel",
+   "as_printed": "/p/ 127 +/- 21 ms, /m/ 129 +/- 19 ms, /b/ 128 +/- 20 ms, /f/ 188 +/- 29 ms"
+  },
+  "E:cong_1": {
+   "paper": "Cong M, Lan L, Fedkiw R (2019). Local Geometric Indexing of High Resolution Data for Facial Reconstruction from Sparse Markers. arXiv:1903.00119",
+   "url": "https://ar5iv.arxiv.org/html/1903.00119",
+   "read": "full text",
+   "who": "",
+   "how": "Industrial Light and Magic, sparse markers",
+   "as_printed": "qualitative"
+  },
+  "E:em_1": {
+   "paper": "Alexander O, Rogers M, Lambeth W, Chiang M, Debevec P (2009). Creating a Photoreal Digital Actor: The Digital Emily Project. CVMP 2009 (venue and year from the file name)",
+   "url": "https://vgl.ict.usc.edu/Research/DigitalEmily/DigitalEmily_CVMP2009.pdf",
+   "read": "full text",
+   "who": "1 actor",
+   "how": "high resolution scans",
+   "as_printed": "37 scans of 33 expressions; roughly 75 blendshapes; 4,000 polygons; 30 displacement maps; scans 0.1 mm"
+  },
+  "E:epic_1": {
+   "paper": "Epic Games (2026). Platform Support and LOD Specifications for MetaHumans. MetaHuman Documentation, Epic Developer Community",
+   "url": "https://dev.epicgames.com/documentation/metahuman/platform-support-and-lod-specifications-for-metahumans?lang=en-US",
+   "read": "full text",
+   "who": "",
+   "how": "product documentation",
+   "as_printed": "LOD0 24000 vertices, 713 joints, 669 blendshapes; LOD1 12000, 529 joints, none; LOD2 6000, 397 joints; LOD3 2500, 283 joints"
+  },
+  "E:fh_1": {
+   "paper": "Flash T, Hogan N (1985). The coordination of arm movements: an experimentally confirmed mathematical model. J Neurosci 5(7):1688-1703",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6565116",
+   "read": "abstract only",
+   "who": "human arm movements, n not in open text",
+   "how": "planar reaching",
+   "as_printed": "no numbers in the open text"
+  },
+  "E:hub_1": {
+   "paper": "Huber JE, Chandrasekaran B (2006). Effects of Increasing Sound Pressure Level on Lip and Jaw Movement Parameters and Consistency in Young Adults. J Speech Lang Hear Res 49(6):1368-1379",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3454449",
+   "read": "full text",
+   "who": "n = 30 healthy young adults (15 F, 15 M)",
+   "how": "two sentences, Optotrak 250 Hz, 40 Hz low pass, four loudness conditions pooled",
+   "as_printed": "lower lip opening 7.84 (2.81) mm, -101.45 (37.35) mm/s, closing 6.91 (2.65) mm, 118.89 (43.08) mm/s; jaw opening 7.32 (3.97) mm, -100.95 (55.66) mm/s, closing 7.95 (3.76) mm, 110.54 (58.21) mm/s; upper lip opening 2.49 (1.23) mm, -39.74 (21.13) mm/s, closing 2.22 (1.23) mm, 34.72 (15.37) mm/s"
+  },
+  "E:hub_2": {
+   "paper": "Huber JE, Chandrasekaran B (2006). Effects of Increasing Sound Pressure Level on Lip and Jaw Movement Parameters and Consistency in Young Adults. J Speech Lang Hear Res 49(6):1368-1379",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3454449",
+   "read": "full text",
+   "who": "n = 30 young adults",
+   "how": "comfortable loudness, mean of lower lip, jaw and upper lip",
+   "as_printed": "COMF: opening 4.86 (3.20) mm, closing 4.73 (3.14) mm, opening -67.92 (43.16) mm/s, closing 74.09 (48.71) mm/s, Bob duration 0.22 (0.04) s"
+  },
+  "E:itu_1": {
+   "paper": "ITU-R (1998). Relative timing of sound and vision for broadcasting. Recommendation ITU-R BT.1359-1",
+   "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf",
+   "read": "full text",
+   "who": "subjective tests in Japan, Switzerland and Australia",
+   "how": "double stimulus impairment scale",
+   "as_printed": "detect +45 ms to -125 ms; accept +90 ms to -185 ms"
+  },
+  "E:jali_1": {
+   "paper": "Edwards P, Landreth C, Fiume E, Singh K (2016). JALI: An Animator-Centric Viseme Model for Expressive Lip Synchronization. SIGGRAPH '16 Technical Paper, Anaheim, CA (volume and article not seen)",
+   "url": "https://dgp.toronto.edu/~elf/JALISIG16.pdf",
+   "read": "full text",
+   "who": "rig rule set; onset ranges taken from Chandrasekaran 2009, decay from Ito et al. 2004",
+   "how": "animation system",
+   "as_printed": "onset 120 ms before apex; hold to 75 percent of phoneme; decay 120 ms; lip protrusion 150 ms each way; after a pause 137 to 240 ms, after a vowel 127 to 188 ms"
+  },
+  "E:jali_2": {
+   "paper": "Edwards P, Landreth C, Fiume E, Singh K (2016). JALI: An Animator-Centric Viseme Model for Expressive Lip Synchronization. SIGGRAPH '16 Technical Paper, Anaheim, CA (volume and article not seen)",
+   "url": "https://dgp.toronto.edu/~elf/JALISIG16.pdf",
+   "read": "full text",
+   "who": "",
+   "how": "animation system",
+   "as_printed": "rules"
+  },
+  "E:le_1": {
+   "paper": "Le BH, Zhu M, Deng Z (2013). Marker Optimization for Facial Motion Acquisition and Deformation. IEEE Transactions on Visualization and Computer Graphics 19(11), 1859-1871",
+   "url": "https://graphics.cs.uh.edu/wp-content/uploads/papers/2013/2013-TVCG-FacialMarkerOptimization.pdf",
+   "read": "full text",
+   "who": "5 high resolution face sequences",
+   "how": "dense performance capture, thin shell deformation",
+   "as_printed": "40, 60, 80, 100 markers; five face data sets; errors in mm only in figures"
+  },
+  "E:lew_1": {
+   "paper": "Lewis JP, Anjyo K, Rhee T, Zhang M, Pighin F, Deng Z (2014). Practice and Theory of Blendshape Facial Models. Adapted from Eurographics 2014 STAR course notes, with corrections",
+   "url": "https://scribblethink.org/Work/Pdfs/blendshapes_MAIN.pdf",
+   "read": "full text",
+   "who": "",
+   "how": "survey",
+   "as_printed": "order of 100; Gollum 675 targets; combination shapes several hundred or more"
+  },
+  "E:lof_1": {
+   "paper": "Lofqvist A (2005). Lip kinematics in long and short stop and fricative consonants. J Acoust Soc Am 117(2):858-878",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1479427",
+   "read": "full text",
+   "who": "4 Japanese women (Tables II, IV); 2 Swedish speakers also in study",
+   "how": "words in carrier sentence, 50 repeats, magnetometer 500 Hz",
+   "as_printed": "lower lip raising p: 4.5 (0.78), 9.7 (1.53), 9.6 (0.99), 13.9 (0.5) mm; m: 4.2, 7.6, 6.8, 9.4 mm; peak lip aperture closing p: -139.2, -189.8, -183.4, -255.6; m: -131.6, -157.8, -157.0, -191.0"
+  },
+  "E:lof_3": {
+   "paper": "Lofqvist A (2005). Lip kinematics in long and short stop and fricative consonants. J Acoust Soc Am 117(2):858-878",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1479427",
+   "read": "as cited by this paper",
+   "who": "speakers of Lofqvist and Gracco 1997",
+   "how": "bilabial stops",
+   "as_printed": "no numbers in the citing text"
+  },
+  "E:mpeg_1": {
+   "paper": "Tekalp AM, Ostermann J (2000). Face and 2-D mesh animation in MPEG-4. Signal Processing: Image Communication 15(4-5):387-421",
+   "url": "https://scispace.com/pdf/face-and-2-d-mesh-animation-in-mpeg-4-4xlx74gqxc.pdf",
+   "read": "full text",
+   "who": "",
+   "how": "standard overview",
+   "as_printed": "84; 68; 14; 6"
+  },
+  "E:mpf_1": {
+   "paper": "Google (2026). Face Landmarker. Google AI Edge, Google for Developers (last updated 2026-12-18)",
+   "url": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker",
+   "read": "full text",
+   "who": "",
+   "how": "product documentation",
+   "as_printed": "478 points; 52 blendshape scores"
+  },
+  "E:mun85_1": {
+   "paper": "Munhall KG, Ostry DJ, Parush A (1985). Characteristics of Velocity Profiles of Speech Movements. Journal of Experimental Psychology: Human Perception and Performance 11(4):457-474",
+   "url": "https://scispace.com/pdf/characteristics-of-velocity-profiles-of-speech-movements-43msgh9ucf.pdf",
+   "read": "full text",
+   "who": "n = 2 per experiment (KM, DO; KM, AP)",
+   "how": "ultrasound, tongue dorsum and larynx, /teCet/ and /koiok/, 20 to 30 repeats per condition",
+   "as_printed": "mean C 1.74 (KM) and 1.72 (DO); tongue lowering 1.69 to 1.81; larynx 1.67 to 1.93; triangular profile = 2, half sinusoid = pi/2"
+  },
+  "E:noi_1": {
+   "paper": "Noiray A, Cathiard MA, Menard L, Abry C (2011). Test of the movement expansion model: Anticipatory vowel lip protrusion and constriction in French and English speakers. Journal of the Acoustical Society of America 129(1):340-349",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3055290",
+   "read": "full text",
+   "who": "4 American English and 4 Canadian French adults, 10 repeats",
+   "how": "Optotrak 175 Hz and video 60 Hz",
+   "as_printed": "lip narrowing slopes 0.85 to 1.05 French, 0.75 to 1.12 English, 1 to 5 consonants"
+  },
+  "E:ost_1": {
+   "paper": "Ostry DJ, Flanagan JR (1989). Human jaw movement in mastication and speech. Archives of Oral Biology 34(9):685-693",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/aob1989p685.pdf",
+   "read": "full text",
+   "who": "published data of Kelso et al. 1985, digitised by Ostry and Flanagan",
+   "how": "reiterant speech",
+   "as_printed": "speeding-up share 0.42 opening, 0.36 closing (Kelso 1985 figures as given here); about even in fast speech"
+  },
+  "E:ped_1": {
+   "paper": "Pedersen NF, Dau T, Hansen LK, Hjortkjaer J (2022). Modulation transfer functions for audiovisual speech. PLOS Computational Biology (from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9295967/",
+   "read": "full text",
+   "who": "about 4,000 speakers (LRS3) and 34 (GRID)",
+   "how": "25 fps, 3D landmarks low passed at 8 Hz",
+   "as_printed": "3 to 4 Hz mouth; 1 to 2 Hz face and head; nothing useful above 8 Hz at 25 fps"
+  },
+  "E:ped_2": {
+   "paper": "Pedersen NF, Dau T, Hansen LK, Hjortkjaer J (2022). Modulation transfer functions for audiovisual speech. PLOS Computational Biology (from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9295967/",
+   "read": "full text",
+   "who": "as above",
+   "how": "processing choice",
+   "as_printed": "8 Hz at 25 fps"
+  },
+  "E:rev_1": {
+   "paper": "Reverdy C, Gibet S, Larboulette C (2015). Optimal Marker Set for Motion Capture of Dynamical Facial Expressions. MIG 2015, 8th ACM SIGGRAPH Conference on Motion in Games, Paris, pp. 31-36",
+   "url": "https://core.ac.uk/download/49415268.pdf",
+   "read": "full text",
+   "who": "4 actors",
+   "how": "30 fps depth capture, 2 to 6 s expressions",
+   "as_printed": "minimum at about 30 (clustered); no significant gain beyond 35 or 40 (hand placed sets 62, 46, 30, 15)"
+  },
+  "E:ring_1": {
+   "paper": "Sanyal S, Bolkart T, Feng H, Black MJ (2019). Learning to Regress 3D Face Shape and Expression from an Image without 3D Supervision. arXiv:1905.06817",
+   "url": "https://arxiv.org/pdf/1905.06817",
+   "read": "as cited by this paper",
+   "who": "",
+   "how": "model description",
+   "as_printed": "N = 5023; K = 4; 50 expression parameters"
+  },
+  "E:schw_1": {
+   "paper": "Schwartz JL, Savariaux C (2014). No, There Is No 150 ms Lead of Visual Speech on Auditory Speech, but a Range of Audiovisual Asynchronies Varying from Small Audio Lead to Large Audio Lag. PLoS Computational Biology 10(7), e1003743",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4117430",
+   "read": "full text",
+   "who": "1 French speaker, 6 repeats of 8 syllables",
+   "how": "50 Hz PAL video, about 800 ms per syllable",
+   "as_printed": "20 ms audio lead to 70 ms audio lag; mean video lead 35 ms closing, 0 ms opening; wider range with anticipation 40 ms audio lead to 200 ms audio lag; isolated syllables 200 to 400 ms visual lead"
+  },
+  "E:ser_1": {
+   "paper": "Serrano D, Musialski P (2026). The Shape of Speech: A Geometric Measure of Coarticulation for Speech-Driven 3D Facial Animation. arXiv 2610.03436 (year from the arXiv number)",
+   "url": "https://arxiv.org/pdf/2610.03436",
+   "read": "full text",
+   "who": "97 viewers, 3,523 judgements",
+   "how": "VOCASET 60 fps, Gaussian smoothing sigma = 3 frames at 60 fps (50 ms) splits slow and fast parts",
+   "as_printed": "fast part fully removed 74.1 percent prefer real; half removed 45.3 percent; exaggerated 1.5x 32.5 percent, 2x 35.9 percent (ties in denominator)"
+  },
+  "E:ser_2": {
+   "paper": "Serrano D, Musialski P (2026). The Shape of Speech: A Geometric Measure of Coarticulation for Speech-Driven 3D Facial Animation. arXiv 2610.03436 (year from the arXiv number)",
+   "url": "https://arxiv.org/pdf/2610.03436",
+   "read": "full text",
+   "who": "4 published methods, 183 tokens in 38 utterances",
+   "how": "VOCASET, FLAME mesh",
+   "as_printed": "15 to 60 percent; median lip motion per token 0.9 to 1.8 mm for methods, 1.21 mm real"
+  },
+  "E:shar_1": {
+   "paper": "Sharkawy AN (2021). Minimum Jerk Trajectory Generation for Straight and Curved Movements: Mathematical Analysis. Advances in Robotics: Reviews, Book Series, Vol. 2, Chapter 5 (arXiv 2102.07459)",
+   "url": "https://arxiv.org/pdf/2102.07459",
+   "read": "full text",
+   "who": "none",
+   "how": "mathematics",
+   "as_printed": "x(t) = x0 + (xf - x0)(6 tau^5 - 15 tau^4 + 10 tau^3), tau = t/tf"
+  },
+  "E:stern_1": {
+   "paper": "Stern MC, Shaw JA (2024). Nonlinear second-order dynamics describe labial constriction trajectories across languages and contexts. arXiv 2410.08351; published version in Journal of Phonetics (2025), DOI given",
+   "url": "https://arxiv.org/pdf/2410.08351",
+   "read": "full text",
+   "who": "24 speakers (12 American English, 12 Mandarin), 2,398 tokens",
+   "how": "EMA 100 Hz, lip aperture, /b/ and /m/",
+   "as_printed": "mean duration 94.39 ms; mean time to peak velocity 52.25 ms; average curve peak at 0.55 of duration"
+  },
+  "E:stern_2": {
+   "paper": "Stern MC, Shaw JA (2024). Nonlinear second-order dynamics describe labial constriction trajectories across languages and contexts. arXiv 2410.08351; published version in Journal of Phonetics (2025), DOI given",
+   "url": "https://arxiv.org/pdf/2410.08351",
+   "read": "full text",
+   "who": "24 speakers",
+   "how": "model against EMA",
+   "as_printed": "qualitative"
+  },
+  "E:tis_1": {
+   "paper": "Tiseo C, Charitos SR, Mistry M (2021). Theoretical Evidence Supporting Harmonic Reaching Trajectories. arXiv:2012.00453 (venue not on page)",
+   "url": "https://arxiv.org/pdf/2012.00453",
+   "read": "as cited by this paper",
+   "who": "arm movements of Flash and Hogan 1985",
+   "how": "planar reaching",
+   "as_printed": "r_hd = 1.805 +/- 0.153 (human); r_mj = 1.875 (minimum jerk)"
+  },
+  "E:wood_1": {
+   "paper": "Wood E, Baltrusaitis T, Hewitt C, Johnson M, Shen J, et al. (2022). 3D Face Reconstruction with Dense Landmarks. arXiv:2204.02776 (year from the arXiv number)",
+   "url": "https://ar5iv.labs.arxiv.org/html/2204.02776",
+   "read": "full text",
+   "who": "NoW validation set",
+   "how": "fitting a face model to landmarks in images",
+   "as_printed": "median/mean/std mm: 68 = 1.10/1.38/1.16; 320 = 1.00/1.24/1.02; 703 = 0.95/1.17/0.97"
+  },
+  "G:aca_1": {
+   "paper": "Acarturk C, Indurkya B, Nawrocki P, Sniezynski B, Jarosz M, Usal KA (2021). Gaze aversion in conversational settings: An investigation based on mock job interview. Journal of Eye Movement Research 14(1) (journal inferred from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8188832/",
+   "read": "full text",
+   "who": "Exp 1: 2 interviewers, 14 interviewees; Turkey/Poland",
+   "how": "Mock job interview, seated 1 to 1.5 m apart, eyes tracked",
+   "as_printed": "contact 3890 ms (SD 4935); aversion 286 ms (SD 300); 96% contact fixations"
+  },
+  "G:aca_2": {
+   "paper": "Acarturk C, Indurkya B, Nawrocki P, Sniezynski B, Jarosz M, Usal KA (2021). Gaze aversion in conversational settings: An investigation based on mock job interview. Journal of Eye Movement Research 14(1) (journal inferred from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8188832/",
+   "read": "full text",
+   "who": "Exp 2: 16 interviewees, 4 removed",
+   "how": "as above",
+   "as_printed": "contact 1820 ms (SD 1878); aversion 830 ms (SD 1230); 73% contact, 27% aversion fixations; 39% right, 18 to 20% down/diagonal/left, 3% up"
+  },
+  "G:ada_1": {
+   "paper": "Adams RB Jr, Garrido CO, Albohn DN, Hess U, Kleck RE (2016). What Facial Appearance Reveals Over Time: When Perceived Expressions in Neutral Faces Reveal Stable Emotion Dispositions. Frontiers in Psychology 7:986",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4927908",
+   "read": "as cited by this paper",
+   "who": "14 elderly models (Malatesta, Fiore and Messina 1987)",
+   "how": "Labelling of posed neutral faces, no neutral option offered",
+   "as_printed": "over 60% negative: 15% sadness, 14% contempt, 11% anger, 8% fear, 7% disgust, 5% guilt, 4% shame/shyness"
+  },
+  "G:and_1": {
+   "paper": "Andrist S, Mutlu B, Gleicher M (2013). Conversational Gaze Aversion for Virtual Agents. IVA 2013 (from the file name; the PDF shows no citation line)",
+   "url": "https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf",
+   "read": "full text",
+   "who": "24 dyads (24 F, 24 M); country not stated in text read",
+   "how": "About 5 min structured talk (movie taste, recommender and recommendee), video hand coded",
+   "as_printed": "length 1.96 s (SD 0.32); between 4.75 s (SD 1.39)"
+  },
+  "G:and_2": {
+   "paper": "Andrist S, Mutlu B, Gleicher M (2013). Conversational Gaze Aversion for Virtual Agents. IVA 2013 (from the file name; the PDF shows no citation line)",
+   "url": "https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf",
+   "read": "full text",
+   "who": "24 dyads (24 F, 24 M); country not stated in text read",
+   "how": "About 5 min structured talk (movie taste, recommender and recommendee), video hand coded",
+   "as_printed": "length 1.14 s (SD 0.27); between 7.21 s (SD 1.88)"
+  },
+  "G:and_3": {
+   "paper": "Andrist S, Mutlu B, Gleicher M (2013). Conversational Gaze Aversion for Virtual Agents. IVA 2013 (from the file name; the PDF shows no citation line)",
+   "url": "https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf",
+   "read": "full text",
+   "who": "24 dyads (24 F, 24 M); country not stated in text read",
+   "how": "About 5 min structured talk (movie taste, recommender and recommendee), video hand coded",
+   "as_printed": "length 3.54 s (SD 1.26); start 1.32 s before (0.47); end 2.23 s after (0.63)"
+  },
+  "G:and_4": {
+   "paper": "Andrist S, Mutlu B, Gleicher M (2013). Conversational Gaze Aversion for Virtual Agents. IVA 2013 (from the file name; the PDF shows no citation line)",
+   "url": "https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf",
+   "read": "full text",
+   "who": "24 dyads (24 F, 24 M); country not stated in text read",
+   "how": "About 5 min structured talk (movie taste, recommender and recommendee), video hand coded",
+   "as_printed": "73.1% of utterance starts; length 2.30 s (1.10); start 1.03 s before (0.39); end 1.27 s after (0.51)"
+  },
+  "G:and_5": {
+   "paper": "Andrist S, Mutlu B, Gleicher M (2013). Conversational Gaze Aversion for Virtual Agents. IVA 2013 (from the file name; the PDF shows no citation line)",
+   "url": "https://pages.cs.wisc.edu/~bilge/pubs/2013/IVA13-Andrist.pdf",
+   "read": "full text",
+   "who": "24 dyads (24 F, 24 M); country not stated in text read",
+   "how": "About 5 min structured talk (movie taste, recommender and recommendee), video hand coded",
+   "as_printed": "up/down/side: thinking 39.3/29.4/31.3%; ordinary 13.7/28.8/57.5%; turn-taking 21.3/29.5/49.2%"
+  },
+  "G:bha_1": {
+   "paper": "Bhandari A, Thakur SN, Sapkota SM, Rajbanshi MK (2025). A Comparative Study of Freeway Space Measured in Dentulous Patient With and Without Head Stabilizing Device. Journal of Nepalese Prosthodontic Society 8(2):95-104",
+   "url": "https://www.nepjol.info/index.php/jnprossoc/article/view/90874",
+   "read": "abstract only",
+   "who": "81 adults with teeth, 18 to 35 y (Nepalese journal)",
+   "how": "With and without head stabiliser",
+   "as_printed": "2.52 ± 1.32 mm; 2.7 ± 1.25 mm with head held"
+  },
+  "G:bin_1": {
+   "paper": "Binetti N, Harrison C, Coutrot A, Johnston A, Mareschal I (2016). Pupil dilation as an index of preferred mutual gaze duration. Royal Society Open Science 3(7):160086",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968459",
+   "read": "full text",
+   "who": "428 analysed of 498 museum visitors, 56 nationalities, 11 to 79 y, London",
+   "how": "Judged video clips of actors looking for 0.1 to 10.3 s",
+   "as_printed": "3295 ± 706 ms"
+  },
+  "G:cho_1": {
+   "paper": "Choi SH, Kim JS, Kim CS, Hwang CJ (2016). The influence of age on lip-line cant in adults: a cross-sectional study. Korean J Orthod 46(2):81-86",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4807152",
+   "read": "full text",
+   "who": "585 Korean orthodontic patients, 18 to 48 y (84% F)",
+   "how": "Frontal photos; line between corners vs line between pupils",
+   "as_printed": "1.6 deg (SD 1.0); 18 to 19 y 2.1, 40 to 49 y 1.4"
+  },
+  "G:ck_4": {
+   "paper": "Collewijn H, Kowler E (2008). The significance of microsaccades for vision and oculomotor control. Journal of Vision 8(14), 20.1-21",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3522523",
+   "read": "as cited by this paper",
+   "who": "Review of earlier lab data",
+   "how": "Natural head support",
+   "as_printed": "SD of head angle on one axis: 11 arcmin sitting, 22 arcmin standing; eye position SD about 4 arcmin with the head held"
+  },
+  "G:col_2": {
+   "paper": "Collewijn H, Erkelens CJ, Steinman RM (1988). Binocular co-ordination of human horizontal saccadic eye movements. The Journal of Physiology 404:157-182",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1190820",
+   "read": "abstract only",
+   "who": "3 subjects",
+   "how": "As above",
+   "as_printed": "acceleration share of duration about 0.45 up to 10 deg, falling to about 0.20 at 50 deg and larger"
+  },
+  "G:cs_1": {
+   "paper": "Collewijn H, Smeets JBJ (2000). Early components of the human vestibulo-ocular response to head rotation: latency and gain. Journal of Neurophysiology 84:376-389",
+   "url": "https://personal.fbw.vu.nl/~jsmeets/2000/earlyVOR-JNP00.pdf",
+   "read": "full text",
+   "who": "10 subjects",
+   "how": "Head turns imposed by the experimenters; targets at about 40 and 220 cm or dark",
+   "as_printed": "8.6 ms latency; early gain about 1.1"
+  },
+  "G:dar_1": {
+   "paper": "Darby LJ, Millett DT, Kelly N, McIntyre GT, Cronin MS (2015). The effect of smiling on facial asymmetry in adults: a 3D evaluation. Australian Orthodontic Journal 31(2):132-137",
+   "url": "https://core.ac.uk/download/478200692.pdf",
+   "read": "full text",
+   "who": "40 Caucasian adults, 18 to 30 y (20 M, 20 F)",
+   "how": "3D photos, 27 landmarks",
+   "as_printed": "rest 0.80 ± 0.17 mm; natural smile 0.88 ± 0.18; full smile 0.91 ± 0.16"
+  },
+  "G:fan_1": {
+   "paper": "Fang Y, Nakashima R, Matsumiya K, Kuriki I, Shioiri S (2015). Eye-Head Coordination for Visual Cognitive Processing. PLoS One 10(3):e0121035",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4370616",
+   "read": "full text",
+   "who": "8 adults (7 used), 22 to 31 y",
+   "how": "Free search in 360 deg display",
+   "as_printed": "90% within ±30 deg horizontal, ±12 deg vertical"
+  },
+  "G:fan_2": {
+   "paper": "Fang Y, Nakashima R, Matsumiya K, Kuriki I, Shioiri S (2015). Eye-Head Coordination for Visual Cognitive Processing. PLoS One 10(3):e0121035",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4370616",
+   "read": "full text",
+   "who": "as above",
+   "how": "as above",
+   "as_printed": "slope 0.23 horizontal, 0.11 vertical (one saccade); 0.44 and 0.30 (three saccades)"
+  },
+  "G:fan_3": {
+   "paper": "Fang Y, Nakashima R, Matsumiya K, Kuriki I, Shioiri S (2015). Eye-Head Coordination for Visual Cognitive Processing. PLoS One 10(3):e0121035",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4370616",
+   "read": "full text",
+   "who": "as above",
+   "how": "Head onset at 20 deg/s and 50 deg/s2",
+   "as_printed": "200 to 800 ms in this study; around 400 ms in earlier studies it cites"
+  },
+  "G:gon_1": {
+   "paper": "Gonzalez-Sanchez VE, Zelechowska A, Jensenius AR (2018). Correspondences Between Music and Involuntary Human Micromotion During Standstill. Frontiers in Psychology 9, 1382",
+   "url": "https://frontiersin.org/articles/10.3389/fpsyg.2018.01382/pdf",
+   "read": "full text",
+   "who": "71 adults",
+   "how": "Standing as still as possible 6 min, head marker, 200 Hz",
+   "as_printed": "8.57 mm/s in silence (SD 1.66); overall 8.76 (SD 2.20), 5.98 to 13.96"
+  },
+  "G:goo_1": {
+   "paper": "Goossens HHLM, Van Opstal AJ (1997). Human eye-head coordination in two dimensions under different sensorimotor conditions. Experimental Brain Research 114:542-560",
+   "url": "https://www.mbfys.ru.nl/~goossens/Papers/expbrainres_1997.pdf",
+   "read": "full text",
+   "who": "7 adults, 21 to 38 y",
+   "how": "Targets 2 to 35 deg, head free, no instruction on head movement",
+   "as_printed": "visual: eye 212 ± 40 ms, head 275 ± 37, lag 63 ± 36; auditory lag 28 ± 39"
+  },
+  "G:goo_2": {
+   "paper": "Goossens HHLM, Van Opstal AJ (1997). Human eye-head coordination in two dimensions under different sensorimotor conditions. Experimental Brain Research 114:542-560",
+   "url": "https://www.mbfys.ru.nl/~goossens/Papers/expbrainres_1997.pdf",
+   "read": "full text",
+   "who": "as above",
+   "how": "as above",
+   "as_printed": "head gain 0.43 ± 0.20 (visual), 0.59 ± 0.18 (auditory)"
+  },
+  "G:goo_3": {
+   "paper": "Goossens HHLM, Van Opstal AJ (1997). Human eye-head coordination in two dimensions under different sensorimotor conditions. Experimental Brain Research 114:542-560",
+   "url": "https://www.mbfys.ru.nl/~goossens/Papers/expbrainres_1997.pdf",
+   "read": "full text",
+   "who": "1 subject (N.C.)",
+   "how": "Visual targets, all directions",
+   "as_printed": "D = 13.0 R + 228 (ms); V = 3.9 R + 16 (deg/s), R in deg"
+  },
+  "G:har_1": {
+   "paper": "Harwood MR, Mezey LE, Harris CM (1999). The Spectral Main Sequence of Human Saccades. Journal of Neuroscience 19(20):9098-9106",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6782780",
+   "read": "full text",
+   "who": "10 healthy adults, 25 to 35 y (6 M, 4 F)",
+   "how": "100 trials each, infrared limbus tracker, 1 kHz",
+   "as_printed": "mean 24.7 ms + 2.80 ms/deg (range across people 20.3 to 30.4 ms, 2.22 to 3.37 ms/deg), fit 4 to 20 deg"
+  },
+  "G:har_2": {
+   "paper": "Harwood MR, Mezey LE, Harris CM (1999). The Spectral Main Sequence of Human Saccades. Journal of Neuroscience 19(20):9098-9106",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6782780",
+   "read": "full text",
+   "who": "10 healthy adults",
+   "how": "As above",
+   "as_printed": "peak/mean velocity Q 1.54 to 1.80 (mean 1.65)"
+  },
+  "G:ho_1": {
+   "paper": "Ho S, Foulsham T, Kingstone A (2015). Speaking and Listening with the Eyes: Gaze Signaling during Dyadic Interactions. PLoS One 10(8):e0136905",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4550266",
+   "read": "full text",
+   "who": "38 students analysed (20 dyads), Univ. British Columbia, Canada",
+   "how": "Two guessing games, wearable eye trackers, video 25 fps",
+   "as_printed": "780 ms (SD 923) and 736 ms (SD 724)"
+  },
+  "G:ho_2": {
+   "paper": "Ho S, Foulsham T, Kingstone A (2015). Speaking and Listening with the Eyes: Gaze Signaling during Dyadic Interactions. PLoS One 10(8):e0136905",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4550266",
+   "read": "full text",
+   "who": "as above",
+   "how": "as above",
+   "as_printed": "423 ms (SD 388) and 432 ms (SD 557)"
+  },
+  "G:hu_1": {
+   "paper": "Hu Z, Zhang C, Li S, Wang G, Manocha D (2019). SGaze: A Data-Driven Eye-Head Coordination Model for Realtime Gaze Prediction. IEEE TVCG (from DOI; volume and pages not on page)",
+   "url": "https://www.graphics.pku.edu.cn/docs/20220703145209073821.pdf",
+   "read": "full text",
+   "who": "60 people, 18 to 36 y",
+   "how": "VR headset, free exploration, eye 100 Hz, head 200 Hz",
+   "as_printed": "140 ms horizontal (r 0.62), 70 ms vertical (r 0.51)"
+  },
+  "G:jen_1": {
+   "paper": "Jensenius AR, Bjerkestrand KAV, Johnson V (2014). How still is still? Exploring human standstill for artistic applications. Int. J. Arts and Technology (accepted manuscript, year, volume and pages are placeholders)",
+   "url": "https://core.ac.uk/download/30829967.pdf",
+   "read": "full text",
+   "who": "3 adults (the authors), 25 standstill recordings",
+   "how": "10 min standing, head marker, 20 Hz",
+   "as_printed": "4 to 9 mm/s; session means 5.2, 7.3, 6.4"
+  },
+  "G:jen_3": {
+   "paper": "Jensenius AR, Bjerkestrand KAV, Johnson V (2014). How still is still? Exploring human standstill for artistic applications. Int. J. Arts and Technology (accepted manuscript, year, volume and pages are placeholders)",
+   "url": "https://core.ac.uk/download/30829967.pdf",
+   "read": "full text",
+   "who": "3 adults",
+   "how": "as above",
+   "as_printed": "median period 8 s, 21 s, 22 s"
+  },
+  "G:lee_1": {
+   "paper": "Lee SP, Badler JB, Badler NI (2002). Eyes Alive. not on the page (year from the key, not seen)",
+   "url": "https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf",
+   "read": "full text",
+   "who": "1 speaker filmed (woman) in one 9 minute informal two-person talk; US lab",
+   "how": "ISCAN eye tracking visor, eye video 30 fps, head free, coded by hand",
+   "as_printed": "P = 15.7 e^(-A/6.9) (percent, A in deg); 90% < 15 deg"
+  },
+  "G:lee_2": {
+   "paper": "Lee SP, Badler JB, Badler NI (2002). Eyes Alive. not on the page (year from the key, not seen)",
+   "url": "https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf",
+   "read": "full text",
+   "who": "1 speaker filmed (woman) in one 9 minute informal two-person talk; US lab",
+   "how": "ISCAN eye tracking visor, eye video 30 fps, head free, coded by hand",
+   "as_printed": "talking 15.64 ± 11.86 deg; listening 13.83 ± 8.88 deg; caps used in synthesis 27.5 and 22.7 deg"
+  },
+  "G:lee_3": {
+   "paper": "Lee SP, Badler JB, Badler NI (2002). Eyes Alive. not on the page (year from the key, not seen)",
+   "url": "https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf",
+   "read": "full text",
+   "who": "1 speaker filmed (woman) in one 9 minute informal two-person talk; US lab",
+   "how": "ISCAN eye tracking visor, eye video 30 fps, head free, coded by hand",
+   "as_printed": "0deg 15.54%, 45 6.46, 90 17.69, 135 7.44, 180 16.80, 225 7.89, 270 20.38, 315 7.79"
+  },
+  "G:lee_4": {
+   "paper": "Lee SP, Badler JB, Badler NI (2002). Eyes Alive. not on the page (year from the key, not seen)",
+   "url": "https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf",
+   "read": "full text",
+   "who": "1 speaker filmed (woman) in one 9 minute informal two-person talk; US lab",
+   "how": "ISCAN eye tracking visor, eye video 30 fps, head free, coded by hand",
+   "as_printed": "mutual gaze 93.9 ± 94.9 frames; gaze away 27.8 ± 24.0 frames at 30 fps (3.13 ± 3.16 s; 0.93 ± 0.80 s)"
+  },
+  "G:lee_5": {
+   "paper": "Lee SP, Badler JB, Badler NI (2002). Eyes Alive. not on the page (year from the key, not seen)",
+   "url": "https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf",
+   "read": "full text",
+   "who": "1 speaker filmed (woman) in one 9 minute informal two-person talk; US lab",
+   "how": "ISCAN eye tracking visor, eye video 30 fps, head free, coded by hand",
+   "as_printed": "237.5 ± 47.1 frames on; 13.0 ± 7.1 frames away at 30 fps (7.92 ± 1.57 s; 0.43 ± 0.24 s)"
+  },
+  "G:lee_6": {
+   "paper": "Lee SP, Badler JB, Badler NI (2002). Eyes Alive. not on the page (year from the key, not seen)",
+   "url": "https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf",
+   "read": "full text",
+   "who": "not applicable",
+   "how": "Synthesis values chosen inside literature range d 2 to 2.7 ms/deg, D0 20 to 30 ms",
+   "as_printed": "D = 25 ms + 2.4 ms/deg x A; velocity curve normalised to 6 frames"
+  },
+  "G:mat_1": {
+   "paper": "Mathis A, Laskin DM, Tufekci E, Caricco C, Lindauer SJ (2018). Upper Lip Asymmetry During Smiling: An Analysis Using Three-Dimensional Images. Turkish Journal of Orthodontics 31(2), 32-36",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6046633",
+   "read": "full text",
+   "who": "54 adults, 20 to 35 y, balanced faces",
+   "how": "3D photo at rest",
+   "as_printed": "from chin 1.02 mm (0.03 to 4.11); from nasion 0.98 (0.05 to 2.67); from nose base 1.30 (0.04 to 6.21)"
+  },
+  "G:mos_1": {
+   "paper": "Mossman B, Mossman S, Purdie G, Schneider E (2015). Age dependent normal horizontal VOR gain of head impulse test as measured with video-oculography. Journal of Otolaryngology - Head & Neck Surgery 44(1):29",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4506627/",
+   "read": "full text",
+   "who": "60 normal adults, 20 to 80 y",
+   "how": "Head impulse 150 to 300 deg/s, video eye tracking",
+   "as_printed": "gain 0.97 (SD 0.09, 0.76 to 1.18) at 80 ms; 0.94 (SD 0.10, 0.65 to 1.17) at 60 ms"
+  },
+  "G:nota_1": {
+   "paper": "Nota N, Trujillo JP, Holler J (2021). Facial Signals and Social Actions in Multimodal Face-to-Face Interaction. Brain Sciences 11(8):1017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358",
+   "read": "full text",
+   "who": "34 Dutch dyads, acquaintances, mean 23 y",
+   "how": "1 h casual talk; signals hand coded",
+   "as_printed": "35% of questions, 49% of responses; median 920 ms, IQR 1240, 40 to 16120"
+  },
+  "G:rog_1": {
+   "paper": "Rogers SL, Speelman CP, Guidetti O, Longmuir M (2018). Using dual eye tracking to uncover personal gaze patterns during social interaction. Scientific Reports 8:4271",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5844880/",
+   "read": "full text",
+   "who": "49 people with usable data (107 recordings), mean 32 y, Australia",
+   "how": "4 min getting acquainted talk, 1 m apart, wearable tracker 50 Hz",
+   "as_printed": "away 29% speaking, 10% listening; eyes 48% / mouth 29% speaking; eyes 43% / mouth 34% listening"
+  },
+  "G:rog_2": {
+   "paper": "Rogers SL, Speelman CP, Guidetti O, Longmuir M (2018). Using dual eye tracking to uncover personal gaze patterns during social interaction. Scientific Reports 8:4271",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5844880/",
+   "read": "full text",
+   "who": "51 conversations",
+   "how": "as above",
+   "as_printed": "63% of time (SD 16, 27 to 88); runs 2.2 s (SD 1, 0.7 to 4.7)"
+  },
+  "G:rog_3": {
+   "paper": "Rogers SL, Speelman CP, Guidetti O, Longmuir M (2018). Using dual eye tracking to uncover personal gaze patterns during social interaction. Scientific Reports 8:4271",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5844880/",
+   "read": "full text",
+   "who": "51 conversations",
+   "how": "as above",
+   "as_printed": "12% of time (SD 12, 0 to 46); runs 0.36 s (SD 0.2, 0.1 to 0.9)"
+  },
+  "G:rog_4": {
+   "paper": "Rogers SL, Speelman CP, Guidetti O, Longmuir M (2018). Using dual eye tracking to uncover personal gaze patterns during social interaction. Scientific Reports 8:4271",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5844880/",
+   "read": "full text",
+   "who": "as above",
+   "how": "as above",
+   "as_printed": "just under 1 s for most regions; 0.5 s or less for nose, forehead, other face"
+  },
+  "G:sch_1": {
+   "paper": "Schutte H, Bielevelt F, Emohamadian H, Muradin MSM, Bleys RLAW, Rosenberg AJWP (2024). The Ability to Sustain Facial Expressions. Not shown on the copy read (DOI prefix SCS)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11045549/",
+   "read": "full text",
+   "who": "10 volunteers, 18 to 45 y",
+   "how": "3D photo each minute for 6 min",
+   "as_printed": "smile 0.36 ± 0.24 mm between minute photos; 0.76 ± 0.39 mm from start; pout 0.26 ± 0.14 mm"
+  },
+  "G:sta_1": {
+   "paper": "Stahl JS (1999). Amplitude of human head movements associated with horizontal saccades. Experimental Brain Research 126:41-54",
+   "url": "https://link.springer.com/doi/10.1007/s002210050715",
+   "read": "abstract only",
+   "who": "Normal subjects (n not in abstract)",
+   "how": "Horizontal saccades to LEDs",
+   "as_printed": "eye-only range 35.8 ± 31.9 deg (whole width, so about ±18 deg)"
+  },
+  "G:sta_2": {
+   "paper": "Stahl JS (1999). Amplitude of human head movements associated with horizontal saccades. Experimental Brain Research 126:41-54",
+   "url": "https://link.springer.com/doi/10.1007/s002210050715",
+   "read": "abstract only",
+   "who": "as above",
+   "how": "as above",
+   "as_printed": "slope 0.77 ± 0.16"
+  },
+  "G:vin_1": {
+   "paper": "Vinnakota DN, Kanneganti KC, Pulagam M, Karnati PKR (2016). Freeway space determination using lateral profile photographs: A pilot study. J Indian Prosthodont Soc 16(3):242-247",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000567",
+   "read": "full text",
+   "who": "53 people, 20 to 27 y",
+   "how": "Three clinical methods",
+   "as_printed": "2.09 ± 0.64 mm; 1.24 to 3.67"
+  },
+  "H:archer_1": {
+   "paper": "Archer-Boyd, Martin (2023). Head movements in two- and four-person interactive conversational tasks in noisy and moderately reverberant conditions. INTERSPEECH 2023, Dublin, from p. 4239",
+   "url": "https://www.isca-archive.org/interspeech_2023/archerboyd23_interspeech.pdf",
+   "read": "full text",
+   "who": "8 normal-hearing adults (4 female), mean age 29, 22 to 36",
+   "how": "seated, free to move, task conversation, quiet or 75 dBA babble, two or four people",
+   "as_printed": "yaw median -1.05 deg, IQR 5.87 deg; pitch median -2.38 deg (IQR -5.54 to 0.31); roll 1.45 deg (IQR -2.85 to 6.68)"
+  },
+  "H:boholm_1": {
+   "paper": "Boholm, Lindblad (2011). Head movements and prosody in multimodal feedback. Proceedings of the 3rd Nordic Symposium on Multimodal Communication, NEALT Proceedings Series 15:25-32",
+   "url": "https://core.ac.uk/download/14490248.pdf",
+   "read": "full text",
+   "who": "10 Swedish speakers, 534 feedback nods",
+   "how": "first acquaintance conversations, 40 ms frames",
+   "as_printed": "ms mean (SD, n) with words: single down 330 (105, 33), single up 511 (290, 99), repeated down 1201 (724, 153), repeated up 1229 (790, 108); without words: 273 (96, 6), 422 (196, 11), 940 (469, 84), 1028 (420, 40)"
+  },
+  "H:busso_1": {
+   "paper": "Busso, Deng, Grimm, Neumann, Narayanan (2007). Rigid Head Motion in Expressive Speech Animation: Analysis and Synthesis. IEEE Transactions on Audio, Speech and Language Processing (preprint; year from the file name)",
+   "url": "https://msp.utdallas.edu/publications/Busso_2007.pdf",
+   "read": "full text",
+   "who": "1 actress, 640 sentences in total",
+   "how": "scripted sentences acted in four emotions, marker motion capture, 120 fps",
+   "as_printed": "SD of sentence-mean-removed angle, degrees (Neutral, Sad, Happy, Angry): alpha 3.32, 4.76, 6.41, 5.56; beta 0.88, 3.23, 2.60, 3.67; gamma 0.81, 2.20, 2.32, 2.69"
+  },
+  "H:busso_2": {
+   "paper": "Busso, Deng, Grimm, Neumann, Narayanan (2007). Rigid Head Motion in Expressive Speech Animation: Analysis and Synthesis. IEEE Transactions on Audio, Speech and Language Processing (preprint; year from the file name)",
+   "url": "https://msp.utdallas.edu/publications/Busso_2007.pdf",
+   "read": "full text",
+   "who": "1 actress, 640 sentences in total",
+   "how": "scripted sentences acted in four emotions, marker motion capture, 120 fps",
+   "as_printed": "range, degrees (Neutral, Sad, Happy, Angry): alpha 9.54, 13.71, 17.74, 16.05; beta 2.31, 8.29, 6.14, 9.06; gamma 2.27, 6.52, 6.67, 8.21"
+  },
+  "H:busso_3": {
+   "paper": "Busso, Deng, Grimm, Neumann, Narayanan (2007). Rigid Head Motion in Expressive Speech Animation: Analysis and Synthesis. IEEE Transactions on Audio, Speech and Language Processing (preprint; year from the file name)",
+   "url": "https://msp.utdallas.edu/publications/Busso_2007.pdf",
+   "read": "full text",
+   "who": "1 actress, 640 sentences in total",
+   "how": "scripted sentences acted in four emotions, marker motion capture, 120 fps",
+   "as_printed": "velocity magnitude, degrees/sample, mean (Neutral, Sad, Happy, Angry): .08, 0.11, 0.15, 0.18; std .07, 0.10, 0.13, 0.15"
+  },
+  "H:busso_5": {
+   "paper": "Busso, Deng, Grimm, Neumann, Narayanan (2007). Rigid Head Motion in Expressive Speech Animation: Analysis and Synthesis. IEEE Transactions on Audio, Speech and Language Processing (preprint; year from the file name)",
+   "url": "https://msp.utdallas.edu/publications/Busso_2007.pdf",
+   "read": "full text",
+   "who": "17 raters",
+   "how": "16 facial animations",
+   "as_printed": "naturalness 1 robot-like to 5 human-like, mean (SD): neutral original 3.76 (0.90), synthesized 4.00 (0.79), fixed head 3.00 (1.06); sad 3.76, 3.12, 2.76; happy 3.71, 3.82, 3.35; angry 3.00, 3.71, 3.29"
+  },
+  "H:carignan_1": {
+   "paper": "Carignan, Esteve-Gibert, Loevenbruck, Dohen, D'Imperio (2024). Co-speech head nods are used to enhance prosodic prominence at different levels of narrow focus in French. J. Acoust. Soc. Am. 156, 1720-1733",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10197905/1/1720_1_10.0028585.pdf",
+   "read": "full text",
+   "who": "12 native French speakers, 116 single nods",
+   "how": "read sentences with narrow focus, electromagnetic articulometry, 200 Hz",
+   "as_printed": "percent of word interval: onset 0.7 (median 2.1), stroke 32.6 (median 30.5), apex 62.6 (median 59.0), F0 peak 28.1 (median 37.2)"
+  },
+  "H:carignan_2": {
+   "paper": "Carignan, Esteve-Gibert, Loevenbruck, Dohen, D'Imperio (2024). Co-speech head nods are used to enhance prosodic prominence at different levels of narrow focus in French. J. Acoust. Soc. Am. 156, 1720-1733",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10197905/1/1720_1_10.0028585.pdf",
+   "read": "full text",
+   "who": "12 French speakers, 116 nods",
+   "how": "read sentences with narrow focus, electromagnetic articulometry, 200 Hz",
+   "as_printed": "lag to F0 peak in % of word: onset -28.8 (SD 66.1), peak downward speed +4.5 (SD 60.3), apex +34.5 (SD 66.1)"
+  },
+  "H:cassell_1": {
+   "paper": "Cassell, Nakano, Bickmore, Sidner, Rich (2001). Non-Verbal Cues for Discourse Structure. Proceedings of the ACL, July 2001, Toulouse (MERL TR-2001-24)",
+   "url": "https://web.media.mit.edu/~cynthiab/Readings/Cassell-TR2001-24.pdf",
+   "read": "full text",
+   "who": "7 monologues and 5 dialogues",
+   "how": "direction giving and house description, 70.5 min of talk, subjects stood",
+   "as_printed": "0.06 posture shifts/s in monologue (SD .07); .07/s in dialogue (SD .08)"
+  },
+  "H:cassell_2": {
+   "paper": "Cassell, Nakano, Bickmore, Sidner, Rich (2001). Non-Verbal Cues for Discourse Structure. Proceedings of the ACL, July 2001, Toulouse (MERL TR-2001-24)",
+   "url": "https://web.media.mit.edu/~cynthiab/Readings/Cassell-TR2001-24.pdf",
+   "read": "full text",
+   "who": "7 monologues, 5 dialogues, 67 topic segments",
+   "how": "direction giving and house description, 70.5 min of talk, subjects stood",
+   "as_printed": "between topics 0.340/s, within 0.039/s (monologue); 0.332 vs 0.053/s (dialogue); at 53% of topic boundaries"
+  },
+  "H:cassell_4": {
+   "paper": "Cassell, Nakano, Bickmore, Sidner, Rich (2001). Non-Verbal Cues for Discourse Structure. Proceedings of the ACL, July 2001, Toulouse (MERL TR-2001-24)",
+   "url": "https://web.media.mit.edu/~cynthiab/Readings/Cassell-TR2001-24.pdf",
+   "read": "full text",
+   "who": "5 dialogues, 7 monologues",
+   "how": "direction giving and house description, 70.5 min of talk, subjects stood",
+   "as_printed": "about 2.5 s; 7.0 s when finishing a topic vs 2.7 s when the other continues it"
+  },
+  "H:danner_1": {
+   "paper": "Danner, Krivokapic, Byrd (2021). Co-Speech Movement in Conversational Turn-Taking. Front. Commun. 6:779814",
+   "url": "https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2021.779814/pdf",
+   "read": "full text",
+   "who": "4 dyads, native American English, 19 to 40",
+   "how": "seated 2 m apart, collaborative talk, articulometry 400 Hz, low-pass 5 Hz",
+   "as_printed": "mean velocity peaks per second near a non-overlapping exchange: speaker 1.18, listener 2.48; far from an exchange: speaker 1.40, listener 2.60"
+  },
+  "H:graf_1": {
+   "paper": "Graf, Cosatto, Strom, Huang (2002). Visual Prosody: Facial Movements Accompanying Speech. Proceedings of the Fifth IEEE International Conference on Automatic Face and Gesture Recognition (FGR 2002)",
+   "url": "https://www.cstr.ed.ac.uk/downloads/publications/2002/paper.vtts.pdf",
+   "read": "full text",
+   "who": "6 speakers, 1,075 sentences",
+   "how": "teleprompter reading, neutral, 60 fps",
+   "as_printed": "0 to 2 Hz slow head movements; 2 to 15 Hz faster movements associated with speech"
+  },
+  "H:graf_2": {
+   "paper": "Graf, Cosatto, Strom, Huang (2002). Visual Prosody: Facial Movements Accompanying Speech. Proceedings of the Fifth IEEE International Conference on Automatic Face and Gesture Recognition (FGR 2002)",
+   "url": "https://www.cstr.ed.ac.uk/downloads/publications/2002/paper.vtts.pdf",
+   "read": "full text",
+   "who": "text corpus of 100 short sentences and greetings",
+   "how": "read speech",
+   "as_printed": "nod (swing and back) 42% of pitch accents; nod with overshoot 18%; swing with no return 20%"
+  },
+  "H:hadar_1": {
+   "paper": "Tiede, Mooshammer, Goldstein (2019). Noggin Nodding: Head Movement Correlates With Increased Effort in Accelerating Speech Production Tasks. Frontiers in Psychology 10:2459",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02459/pdf",
+   "read": "as cited by this paper",
+   "who": "Hadar et al. 1983b (4 subjects in the 1983 kinematics abstract)",
+   "how": "polarised-light goniometer, conversation",
+   "as_printed": "89.9% of recorded frames non-zero velocity when speaking; 12.8% in pauses and listening turns"
+  },
+  "H:hale_2": {
+   "paper": "Hale, Ward, Buccheri, Oliver, Hamilton (2020). Are You on My Wavelength? Interpersonal Coordination in Dyadic Conversations. J Nonverbal Behav 44(1):63-83 (online 15 Oct 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054373",
+   "read": "full text",
+   "who": "26 dyads, UK",
+   "how": "picture description, 60 Hz",
+   "as_printed": "about 600 ms; 0.2 to 1.1 Hz band"
+  },
+  "H:harley_1": {
+   "paper": "Harley, Boyd, Cockburn, Collin, Haggard, Wann, Wade (2006). Disruption of sitting balance after stroke: influence of spoken output. Journal of Neurology, Neurosurgery and Psychiatry 77:674-676",
+   "url": "https://discovery-pp.ucl.ac.uk/2797/1/2797.pdf",
+   "read": "full text",
+   "who": "21 healthy older adults, mean age 71.0",
+   "how": "sitting without support, seat pressure platform, 1 min trials",
+   "as_printed": "sway path cm per 1 min: still 86.3 (19.3), generating words 104.0 (25.5), repeating 'ba' 86.2 (23.2); RMS shift cm: 0.37 (0.12), 0.79 (0.39), 0.40 (0.17)"
+  },
+  "H:ishi_1": {
+   "paper": "Ishi, Ishiguro, Hagita (2007). Analysis of head motions and speech in spoken dialogue. Interspeech 2007, Antwerp, pp. 670-673",
+   "url": "https://www.isca-archive.org/interspeech_2007/ishi07_interspeech.pdf",
+   "read": "full text",
+   "who": "1 female Japanese speaker, 535 phrases",
+   "how": "30 min free dialogue between friends",
+   "as_printed": "nod share: backchannels 58 of 71; phrase end with pause, keeping the turn 35 of 61; giving the turn 29 of 79; questions 9 of 25; mid-utterance break without pause 2 of 137 (106 of 137 no movement); only 4 shakes in 535 phrases"
+  },
+  "H:kato_1": {
+   "paper": "Kato, Inoue, Mori, Lala, Kawahara (2026). Real-time Generation of Listener Nodding via Prediction of Kinematic Parameters for Avatar Dialogue Systems. ICMI '26, Napoli; arXiv 2607.12329",
+   "url": "https://arxiv.org/pdf/2607.12329",
+   "read": "full text",
+   "who": "90 Japanese dialogues, about 12 h, 8,581 nods",
+   "how": "attentive listening, motion data at 120 Hz",
+   "as_printed": "mean range 0.0706 rad, mean speed 0.1081 rad/s; one cycle 51.0%, two 32.8%, three or more 16.2%; swing-up first 23.9%"
+  },
+  "H:meisingset_1": {
+   "paper": "Meisingset, Woodhouse, Stensdotter, Stavdahl, Loras, Gismervik, Andresen, Austreim, Vasseljen (2015). Evidence for a general stiffening motor control pattern in neck pain: a cross sectional study. BMC Musculoskelet Disord 16:56",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4377005",
+   "read": "full text",
+   "who": "91 healthy controls (and 75 neck pain patients)",
+   "how": "full range at self-preferred speed",
+   "as_printed": "peak velocity deg/s (95% CI): nod 115.6 (108.4 to 122.8), turn 158.9 (149.6 to 168.3), tilt 85.7 (80.6 to 90.7); range deg: 126.2, 140.7, 72.6"
+  },
+  "H:meisingset_2": {
+   "paper": "Meisingset, Woodhouse, Stensdotter, Stavdahl, Loras, Gismervik, Andresen, Austreim, Vasseljen (2015). Evidence for a general stiffening motor control pattern in neck pain: a cross sectional study. BMC Musculoskelet Disord 16:56",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4377005",
+   "read": "full text",
+   "who": "91 healthy controls",
+   "how": "full range at self-preferred speed",
+   "as_printed": "conjunct motion deg: during nod 16.5 (15.6 to 17.4), turn 25.1 (23.5 to 26.7), tilt 62.5 (57.5 to 67.5)"
+  },
+  "H:mori_1": {
+   "paper": "Mori, Den, Jokinen (2025). Structure of nods in conversation. PLoS One 20(5):e0323448",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097566/",
+   "read": "full text",
+   "who": "36 Japanese speakers, 9,230 nods",
+   "how": "three-person conversations, video with OpenFace head pose",
+   "as_printed": "single nods 42%; 1 to 5 cycles >95%; maximum 19"
+  },
+  "H:mori_2": {
+   "paper": "Mori, Den, Jokinen (2025). Structure of nods in conversation. PLoS One 20(5):e0323448",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097566/",
+   "read": "full text",
+   "who": "36 Japanese speakers, 8,803 nods, 16,843 cycles",
+   "how": "three-person conversations",
+   "as_printed": "log-link model terms: position trend b = -0.098, last-cycle effect c = -0.509, length effect 0.093"
+  },
+  "H:mori_3": {
+   "paper": "Mori, Den, Jokinen (2025). Structure of nods in conversation. PLoS One 20(5):e0323448",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097566/",
+   "read": "full text",
+   "who": "2 example nods",
+   "how": "three-person conversations",
+   "as_printed": "1 cycle 0.94 s; 5 cycles 1.53 s (two examples)"
+  },
+  "H:munhall_1": {
+   "paper": "Munhall, Jones, Callan, Kuratate, Vatikiotis-Bateson (2004). Visual Prosody and Speech Intelligibility: Head Movement Improves Auditory Speech Perception. Psychological Science 15(2):133-137",
+   "url": "https://www.queensu.ca/psychology/sites/psycwww/files/uploaded_files/Faculty/Kevin%20Munhall/Munhall_Psyc_Sci.pdf",
+   "read": "full text",
+   "who": "1 Japanese talker, 20 sentences",
+   "how": "60 Hz head tracking",
+   "as_printed": ">63% of F0 variance; amplitude mean R2 = .324"
+  },
+  "H:munhall_2": {
+   "paper": "Munhall, Jones, Callan, Kuratate, Vatikiotis-Bateson (2004). Visual Prosody and Speech Intelligibility: Head Movement Improves Auditory Speech Perception. Psychological Science 15(2):133-137",
+   "url": "https://www.queensu.ca/psychology/sites/psycwww/files/uploaded_files/Faculty/Kevin%20Munhall/Munhall_Psyc_Sci.pdf",
+   "read": "full text",
+   "who": "12 native Japanese adults",
+   "how": "animated talking head, speech in noise",
+   "as_printed": "natural vs double p < .001; natural vs zero p < .05; zero vs double p > .2; condition F(3,33) = 15.65"
+  },
+  "H:paggio15_1": {
+   "paper": "Paggio (2015). Coordination of head movements and speech in first encounter dialogues. Proceedings from the 3rd European Symposium on Multimodal Communication, Dublin, September 17-18, 2015, pp. 69-74 (from the running headers)",
+   "url": "https://ep.liu.se/ecp/105/012/ecp16105012.pdf",
+   "read": "full text",
+   "who": "12 Danish dialogues, 2,795 head movements analysed",
+   "how": "first encounters, video annotation, about one hour",
+   "as_printed": "mean = 0.93 s, sd = 0.58 s, up to 7 s"
+  },
+  "H:paggio15_2": {
+   "paper": "Paggio (2015). Coordination of head movements and speech in first encounter dialogues. Proceedings from the 3rd European Symposium on Multimodal Communication, Dublin, September 17-18, 2015, pp. 69-74 (from the running headers)",
+   "url": "https://ep.liu.se/ecp/105/012/ecp16105012.pdf",
+   "read": "full text",
+   "who": "12 Danish dialogues, 2,795 movements",
+   "how": "first encounters, video annotation",
+   "as_printed": "start 0.05 s before speech onset (sd 0.40 s); end 0.28 s after speech offset (sd 0.64 s)"
+  },
+  "H:paggio_1": {
+   "paper": "Paggio, Navarretta (no year on the page). Feedback and gestural behaviour in a conversational corpus of Danish. not on the page",
+   "url": "https://dspace.ut.ee/bitstream/10062/22544/1/05_PaggioNavarretta_rev.pdf",
+   "read": "full text",
+   "who": "12 Danish adults (6 m, 6 f), 21 to 36",
+   "how": "dyads of about 5 minutes, 9 of 12 videos annotated",
+   "as_printed": "one nod every 5.6 s; counts nod 520, tilt 388, side turn 328, forward 264, shake 257, backward 200, up-nod (jerk) 122, waggle 66, total 2293; 1714 single, 579 repeated"
+  },
+  "H:rochet_1": {
+   "paper": "Rochet-Capellan, Fuchs (2014). Take a breath and take the turn: how breathing meets turns in spontaneous dialogue. Philos Trans R Soc Lond B Biol Sci 369(1658):20130399",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4240966",
+   "read": "full text",
+   "who": "11 German women and 2 partners",
+   "how": "seated face to face dialogue",
+   "as_printed": "speech starts in the first 25% of the breathing out phase in more than 50% of cases; about 80% of turns take fewer than four breaths"
+  },
+  "H:rochet_2": {
+   "paper": "Rochet-Capellan, Fuchs (2013). Changes in breathing while listening to read speech: the effect of reader and speech mode. Front Psychol 4:906",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3856677",
+   "read": "full text",
+   "who": "48 German women",
+   "how": "listening to read texts",
+   "as_printed": "3.3 s and 3.44 s (experiment 1, by reader), 3.15 s (experiment 2), 2.94 s (experiment 3)"
+  },
+  "H:roijezon_1": {
+   "paper": "Roijezon, Djupsjobacka, Bjorklund, Hager-Ross, Grip, Liebermann (2010). Kinematics of fast cervical rotations in persons with chronic neck pain: a cross-sectional and reliability study. BMC Musculoskeletal Disorders 11:222",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224737",
+   "read": "full text",
+   "who": "49 healthy women",
+   "how": "fast axial head rotation",
+   "as_printed": "348 ± 92 deg/s (n = 49); retest group 365 ± 96 and 345 ± 82 (n = 16)"
+  },
+  "H:shrug_1": {
+   "paper": "Beaupoil-Hourdel, Debras (2017). Developing communicative postures: The emergence of shrugging in child communication. Language, Interaction and Acquisition 8(1):89-116",
+   "url": "https://scispace.com/pdf/developing-communicative-postures-3e6p0knhkj.pdf",
+   "read": "full text",
+   "who": "16 adult speakers (Debras's adult corpus)",
+   "how": "pairs discussing environmental issues for about 20 min",
+   "as_printed": "102 shrugs, 16 speakers, 2 hours 40 minutes"
+  },
+  "H:shrug_2": {
+   "paper": "Betz, Gubina (2025). On stance-taking with one-sided vs. two-sided shoulder lifts in German talk-in-interaction. Front. Psychol. 16:1509988",
+   "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1509988/pdf",
+   "read": "full text",
+   "who": "German FOLK corpus, more than 80 h of video",
+   "how": "natural face to face talk",
+   "as_printed": "259 cases: 108 two-sided, 118 one-sided, 33 unclear"
+  },
+  "H:sidenmark_1": {
+   "paper": "Sidenmark, Gellersen (2019). Eye, Head and Torso Coordination During Gaze Shifts in Virtual Reality. ACM Transactions on Computer-Human Interaction",
+   "url": "https://core.ac.uk/download/231902082.pdf",
+   "read": "full text",
+   "who": "20 adults, seated and standing",
+   "how": "VR gaze shifts to targets",
+   "as_printed": "not used under 45 deg; onset on average 550 ms after the head movement; standing with targets of 45 deg or more: used in 85% of horizontal and diagonal shifts, 300 ms lag"
+  },
+  "H:sidenmark_2": {
+   "paper": "Sidenmark, Gellersen (2019). Eye, Head and Torso Coordination During Gaze Shifts in Virtual Reality. ACM Transactions on Computer-Human Interaction",
+   "url": "https://core.ac.uk/download/231902082.pdf",
+   "read": "full text",
+   "who": "20 adults",
+   "how": "VR gaze shifts",
+   "as_printed": "head starts 150 ms after the eyes (30 ms for out-of-view targets); head share < 10% at small amplitudes, up to 60% at 100 deg"
+  },
+  "H:smith_1": {
+   "paper": "Smith, Strader (2014). Infant-Directed Visual Prosody: Mothers' Head Movements and Speech Acoustics. Interact Stud 15(1):38-54",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4166504",
+   "read": "full text",
+   "who": "10 English-speaking mothers",
+   "how": "30 s excerpts, 60 Hz tracker, RMS around mean position",
+   "as_printed": "adult-directed: rotation M = 4.72 deg, translation M = 0.93 cm; infant-directed: 5.42 deg, 1.32 cm; both styles pooled by axis: X 5.78, Y 5.39, Z 4.04 deg"
+  },
+  "H:smith_2": {
+   "paper": "Smith, Strader (2014). Infant-Directed Visual Prosody: Mothers' Head Movements and Speech Acoustics. Interact Stud 15(1):38-54",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4166504",
+   "read": "full text",
+   "who": "10 mothers",
+   "how": "regression from six head components to F0",
+   "as_printed": "42.4% of pitch variance (adult-directed), 55.9% (infant-directed); stronger for windows < 5 s"
+  },
+  "H:takashima_1": {
+   "paper": "Takashima, Nozoe, Mase, Kouyama, Matsushita, Ando (2017). Effects of posture on chest-wall configuration and motion during tidal breathing in normal men. Journal of Physical Therapy Science 29(1):29-34",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5300799",
+   "read": "full text",
+   "who": "15 healthy men, 27.5 ± 4.6 y, Japan",
+   "how": "optical markers, 2 min rest, columns supine, side-lying, sitting",
+   "as_printed": "mm, sitting: upper chest up 1.94 ± 1.07, forward 1.91 ± 1.37; lower front ribs up 2.58 ± 1.26, forward 2.81 ± 1.14; belly forward 4.79 ± 2.60"
+  },
+  "H:tamiya_1": {
+   "paper": "Tamiya, Mitani, Isago, Ishimori, Saito, Jo, Tanaka, Yanagimoto, Nagase (2021). Measurement of chest wall motion using a motion capture system with the one-pitch phase analysis method. Scientific Reports 11:21497",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563798",
+   "read": "full text",
+   "who": "48 healthy young men, Japan",
+   "how": "sitting upright, motion capture, 1 min",
+   "as_printed": "median (IQR): rate 16.0 (11.9 to 18.6)/min; in 1.60 s (1.35 to 2.15); out 2.20 s (1.85 to 2.68); whole 3.75 s (3.23 to 5.03)"
+  },
+  "H:wang_1": {
+   "paper": "Wang, Green, Nip, Kent, Kent (2010). Breath Group Analysis for Reading and Spontaneous Speech in Healthy Adults. Folia Phoniatrica et Logopaedica 62(6), 297-302",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2945274",
+   "read": "full text",
+   "who": "16 healthy adults, 20 to 64, North American English",
+   "how": "reading and talking on topics, airflow mask",
+   "as_printed": "breath group 4.35 ± 0.72 s spontaneous, 3.50 ± 0.62 s reading (by person); 4.88 (SD 1.93) and 4.05 (SD 1.5) s over all groups; inhale 0.58 ± 0.08 s and 0.55 ± 0.12 s; over all, 0.57 and 0.54 (SD 0.18)"
+  },
+  "H:wlod_1": {
+   "paper": "Wlodarczak, Buschmeier, Malisz, Kopp, Wagner (no year on the page). Listener head gestures and verbal feedback expressions in a distraction task. not stated on the page",
+   "url": "https://www.cs.utep.edu/nigel/feedback/pdf/P25wlodarczak.pdf",
+   "read": "full text",
+   "who": "20 German sessions, 1,083 nods",
+   "how": "listener feedback with distraction task",
+   "as_printed": "320 ms added per cycle; repeated nods 74.5% to 86% by feedback type; 17.5% of time spent gesturing"
+  },
+  "H:yehia_1": {
+   "paper": "Tiede, Mooshammer, Goldstein (2019). Noggin Nodding: Head Movement Correlates With Increased Effort in Accelerating Speech Production Tasks. Frontiers in Psychology 10:2459",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02459/pdf",
+   "read": "as cited by this paper",
+   "who": "Yehia, Kuratate, Vatikiotis-Bateson 2002, two speakers",
+   "how": "read sentences",
+   "as_printed": "head to F0: 88% and 73% of variance (two speakers); F0 to head: 50% and 25%"
+  },
+  "H:zhou_1": {
+   "paper": "Zhou, Wang, Wang, Tsai, Yu, Ostergaard, Li, Cha (2019). Intervertebral Range of Motion Characteristics of Normal Cervical Spinal Segments (C0-T1) during In Vivo Neck Motions. J Biomech 98:109418",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6938025",
+   "read": "full text",
+   "who": "10 healthy adults",
+   "how": "maximal upright neck motion, dual fluoroscopy",
+   "as_printed": "C1-2 73.2±17.3% of rotation; each lower joint under 10%"
+  },
+  "H:zhou_2": {
+   "paper": "Zhou, Wang, Wang, Tsai, Yu, Ostergaard, Li, Cha (2019). Intervertebral Range of Motion Characteristics of Normal Cervical Spinal Segments (C0-T1) during In Vivo Neck Motions. J Biomech 98:109418",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6938025",
+   "read": "full text",
+   "who": "10 healthy adults",
+   "how": "maximal upright neck motion, dual fluoroscopy",
+   "as_printed": "degrees: C0-1 6.3±1.6, C1-2 13.7±4.2, C2-3 9.5±2.4, C3-4 14.9±4.0, C4-5 19.4±2.9, C5-6 17.1±4.2, C6-7 12.3±4.2, C7-T1 4.1±2.7; total 94.5±13.8; shares C0-1 6.6±1.4%, C1-2 14.5±4.4%, C7-T1 4.5±2.9%"
+  },
+  "H:zhou_3": {
+   "paper": "Zhou, Wang, Wang, Tsai, Yu, Ostergaard, Li, Cha (2019). Intervertebral Range of Motion Characteristics of Normal Cervical Spinal Segments (C0-T1) during In Vivo Neck Motions. J Biomech 98:109418",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6938025",
+   "read": "full text",
+   "who": "10 healthy adults",
+   "how": "maximal upright neck motion, dual fluoroscopy",
+   "as_printed": "degrees: C0-1 1.9±1.5, C1-2 7.6±2.7, C2-3 11.3±4.5, C3-4 12.4±3.1, C4-5 9.8±2.4, C5-6 10.0±2.3, C6-7 10.6±3.3, C7-T1 5.0±2.8; total 60.5±14.4; shares C0-1 2.9%, C1-2 13.2%, C7-T1 8.1%"
+  },
+  "P:amadou2025_1": {
+   "paper": "Amadou, Haque, Yumak (2025). Effect of Appearance and Animation Realism on the Perception of Emotionally Expressive Virtual Humans. arXiv:2509.17803v1 [cs.GR]",
+   "url": "https://arxiv.org/pdf/2509.17803",
+   "read": "full text",
+   "who": "62 participants kept of 94, mean age 35.58 (SD 8.76)",
+   "how": "tracked face and body capture; medium = brows removed, low = whole upper face motion removed",
+   "as_printed": "Overall realism F(1.889, 113.34) = 4.417, p = 0.014, low vs full p = 0.004; behaviour realism F(1.977, 118.62) = 3.23, p = 0.04; low vs medium p = 0.04, low vs full p = 0.015; eeriness 3.919 (low) vs 3.823 (full), not significant"
+  },
+  "P:cosker2015_1": {
+   "paper": "Cosker, Krumhuber, Hilton (2015). Perceived Emotionality of Linear and Non-Linear AUs Synthesised using a 3D Dynamic Morphable Facial Model. FAA 2015 (from the file name; the PDF shows no citation line)",
+   "url": "https://discovery-pp.ucl.ac.uk/1475185/1/FAA_2015%20paper.pdf",
+   "read": "full text",
+   "who": "40 participants",
+   "how": "onset phase pairs from a 4D scan model; forced choice",
+   "as_printed": "Share choosing nonlinear: AU1 .63, AU4 .61, AU5 .58, AU10 .61, AU12 .55, AU14 .71, AU24 .55; share choosing linear: AU18 .63, AU20 .55, AU25 .61 (SE .07 to .08); F(10, 28) = 2.31, p < .05"
+  },
+  "P:ding2026_2": {
+   "paper": "Ding, Tan, Lin, Jiang, Zeng, Pan (2026). SubtleTalk: Generating Controllable Weakly-correlated Facial Dynamics for 3D Talking Heads via Residual Flow Matching. Proceedings of the 34th ACM International Conference on Multimedia (MM '26)",
+   "url": "https://arxiv.org/pdf/2608.06408",
+   "read": "full text",
+   "who": "27 participants, 10 clips of 5 to 30 s",
+   "how": "paired choice",
+   "as_printed": "preferred over ARTalk: face 86.30%, head 78.89%, lip sync 51.48%; over DiffPoseTalk: 94.81%, 74.44%, 69.63%"
+  },
+  "P:dobs2014_1": {
+   "paper": "Dobs, Bulthoff, Breidt, Vuong, Curio, Schultz (2014). Quantifying human sensitivity to spatio-temporal information in dynamic faces. Vision Research 100:78-87",
+   "url": "https://www.staff.ncl.ac.uk/q.c.vuong/pdfs/Dobs2014.pdf",
+   "read": "full text",
+   "who": "14 participants (6 female), mean age 28.6",
+   "how": "about 1 s avatar expressions from motion capture; which is closer to the original",
+   "as_printed": "Original chosen over any approximation: anger 89%, surprise 72%, happiness 71%, fear 69%; Hermite spline over one-segment linear 76%, over two-segment linear 66%; two-segment over one-segment linear 70%"
+  },
+  "P:garau2001_1": {
+   "paper": "Garau, Slater, Bee, Sasse (2001). The Impact of Eye Gaze on Communication using Humanoid Avatars. CHI (named only in the thanks; year from the key, not seen)",
+   "url": "https://discovery-pp.ucl.ac.uk/20325/2/maia1.pdf",
+   "read": "full text",
+   "who": "100 participants in 50 pairs (37 male, 13 female pairs), UK",
+   "how": "live two-person conversation; counts of high answers",
+   "as_printed": "mean counts of high answers, turn-linked / random / voice only: 4.5, 4.0, 3.4 of 6; 1.1, 0.7, 1.2 of 2; 3.2, 2.7, 2.8 of 5"
+  },
+  "P:garau2001_2": {
+   "paper": "Garau, Slater, Bee, Sasse (2001). The Impact of Eye Gaze on Communication using Humanoid Avatars. CHI (named only in the thanks; year from the key, not seen)",
+   "url": "https://discovery-pp.ucl.ac.uk/20325/2/maia1.pdf",
+   "read": "as cited by this paper",
+   "who": "taken by Garau et al. from earlier face-to-face studies",
+   "how": "timing input to the avatar",
+   "as_printed": "Speaking: 1.8 s at partner, 2.1 s away, 14 glances/min; listening: 2.5 s at partner, 1.6 s away, 17 glances/min; away angle 0 to 15 degrees uniform"
+  },
+  "P:hauser2024_1": {
+   "paper": "Hauser, Mousas, Adamo, Choi, Mayer, Zhao (2024). The Effect of Dynamic Facial Asymmetries on the Perceived Believability, Appeal, and Naturalness of Animated Agents. ACM Symposium on Applied Perception 2024 (SAP '24), Dublin, 8 pages",
+   "url": "https://par.nsf.gov/servlets/purl/10584344",
+   "read": "full text",
+   "who": "39 participants (19 female)",
+   "how": "speaking animated agents",
+   "as_printed": "Naturalness, male: symmetric 2.45 vs brow+mouth 3.05 (p = .013), all three 3.11 (p = .009), eye+mouth 2.91 (p = .040); female: 2.35 vs brow+mouth 2.94 (p = .041), mouth 2.82 (p = .047)"
+  },
+  "P:hauser2024_2": {
+   "paper": "Hauser, Mousas, Adamo, Choi, Mayer, Zhao (2024). The Effect of Dynamic Facial Asymmetries on the Perceived Believability, Appeal, and Naturalness of Animated Agents. ACM Symposium on Applied Perception 2024 (SAP '24), Dublin, 8 pages",
+   "url": "https://par.nsf.gov/servlets/purl/10584344",
+   "read": "full text",
+   "who": "34 participants",
+   "how": "percent of maximum perceived asymmetry from a 7 person pilot",
+   "as_printed": "Preferred of 33/66/100% of maximum: mouth 33% (both), eyelid 33% male, 66% female, brow 66% male, 33% female"
+  },
+  "P:jorg2018_1": {
+   "paper": "Jorg, Duchowski, Krejtz, Niedzielska (2018). Perceptual Adjustment of Eyeball Rotation and Pupil Size Jitter for Virtual Characters. ACM Transactions on Applied Perception 15(4):1-13",
+   "url": "https://www.uni-bamberg.de/fileadmin/cg/publications/joerg18/Joerg18_jitterAdjustment.pdf",
+   "read": "full text",
+   "who": "18 and 20 participants, Warsaw",
+   "how": "staircase, 3 characters, scale 0.0 to 1.0",
+   "as_printed": "Best scale 0.28 to 0.48 of recorded; about 0.07 to 0.14 degrees of eyeball rotation; pupil jitter scale 0.25 to 0.48"
+  },
+  "P:lee2002_1": {
+   "paper": "Lee, Badler, Badler (2002). Eyes Alive. not on the page (year from the key, not seen)",
+   "url": "https://www.cis.upenn.edu/~badler/papers/EyesAlive.pdf",
+   "read": "full text",
+   "who": "12 subjects",
+   "how": "talking character, 3 eye types, 1 to 5 scales",
+   "as_printed": "Overall: static vs model p = 0.0000, random vs model p = 0.0000; static vs random p = 0.7178. Static vs model on 'lively' p = 0.0000; random vs model on 'engaged' p = 0.0006"
+  },
+  "P:ma2011_2": {
+   "paper": "Ma, Le, Deng (2011). Perceptual Analysis of Talking Avatar Head Movements: A Quantitative Perspective. CHI 2011, Vancouver, BC, Canada (pages not on page)",
+   "url": "https://graphics.cs.uh.edu/wp-content/uploads/papers/2011/2011_CHI_headMotionPerceptualAnalysis.pdf",
+   "read": "full text",
+   "who": "18 student volunteers",
+   "how": "frequency analysis; motion resampled to 24 fps",
+   "as_printed": "Rated 3.5 to 4.2: 91.93% of head motion under 10 Hz; rated 2.1 to 2.8: 19.39% above 12 Hz"
+  },
+  "P:mariooryad2012_1": {
+   "paper": "Mariooryad, Busso (2012). Generating Human-Like Behaviors Using Joint, Speech-Driven Models for Conversational Agents. IEEE Transactions on Audio, Speech, and Language Processing 20(8):2329-2340",
+   "url": "https://msp.utdallas.edu/publications/Mariooryad_2012_2.pdf",
+   "read": "full text",
+   "who": "20 evaluators; five female speakers",
+   "how": "animated face, 1 to 5 scale",
+   "as_printed": "3.4 with recorded motion to 2.32 with no head motion"
+  },
+  "P:mariooryad2012_2": {
+   "paper": "Mariooryad, Busso (2012). Generating Human-Like Behaviors Using Joint, Speech-Driven Models for Conversational Agents. IEEE Transactions on Audio, Speech, and Language Processing 20(8):2329-2340",
+   "url": "https://msp.utdallas.edu/publications/Mariooryad_2012_2.pdf",
+   "read": "full text",
+   "who": "20 evaluators",
+   "how": "paired preference",
+   "as_printed": "joint chosen 57.6% (95% CI 54% to 61.2%); joint vs separate naturalness p < 0.0185; joint vs original not different (p > 0.2)"
+  },
+  "P:mariooryad2012_3": {
+   "paper": "Mariooryad, Busso (2012). Generating Human-Like Behaviors Using Joint, Speech-Driven Models for Conversational Agents. IEEE Transactions on Audio, Speech, and Language Processing 20(8):2329-2340",
+   "url": "https://msp.utdallas.edu/publications/Mariooryad_2012_2.pdf",
+   "read": "full text",
+   "who": "five female speakers",
+   "how": "canonical correlation, speaker dependent",
+   "as_printed": "Correlation with speech, head: separate models 0.93 (0.059), joint 0.93 (0.093), real 0.78 (0.130); brow: 0.91, 0.89, real 0.71 (0.164)"
+  },
+  "P:tinwell2011_1": {
+   "paper": "Tinwell, Grimshaw, Abdel Nabi, Williams (2011). Facial expression of emotion and perception of the Uncanny Valley in virtual characters. Computers in Human Behavior 27(2):741-749 (cover sheet dates it 2010)",
+   "url": "https://vbn.aau.dk/ws/files/63140615/Facial_expression_of_emotion_and_perception.pdf",
+   "read": "full text",
+   "who": "129 male university students, mean age 21.8 (SD 2.44), game and media courses",
+   "how": "4 s clips of one actor and one Half-Life 2 character, 9 point scales; human, full face, upper face movement disabled",
+   "as_printed": "Familiarity, full vs lack: fear 4.30 (1.95) vs 3.60 (1.86); sadness 5.05 (1.90) vs 4.57 (1.83); surprise 4.66 (1.93) vs 4.29 (1.86); disgust 4.62 (1.87) vs 4.30 (1.76); anger 4.36 vs 4.18 and happiness 4.03 vs 3.93 not significant"
+  },
+  "P:trutoiu2014_1": {
+   "paper": "Trutoiu, Carter, Pollard, Cohn, Hodgins (2014). Spatial and temporal linearities in posed and spontaneous smiles. ACM Trans. Appl. Percept. 11(3), Article 12, 15 pages",
+   "url": "https://sites.pitt.edu/~jeffcohn/biblio/TAP2014_trutoiu.pdf",
+   "read": "full text",
+   "who": "57 raters with head motion, 61 without; US online",
+   "how": "2 CG characters, 12 smiles, capture at 120 fps",
+   "as_printed": "0 to 100 genuineness: constant speed 42.86 vs natural 47.65 without head motion, F(1,859.9) = 19.85, p < 0.0001; 44.60 vs 47.95 with head motion, F(1,840) = 14.43, p = 0.0002"
+  },
+  "P:wang2017_1": {
+   "paper": "Wang, Ahn, Boulic (2017). Evaluating the Sensitivity to Virtual Characters Facial Asymmetry in Emotion Synthesis. not stated in the postprint",
+   "url": "https://infoscience.epfl.ch/record/227463/files/postprint_evaluating-sensitivity-virtual-characters-facial-asymmetry.pdf",
+   "read": "full text",
+   "who": "58 participants (25 female), mean age 24",
+   "how": "8 emotions, 2 characters, 0 to 10 correctness",
+   "as_printed": "p<0.05 for sadness and peaceful (symmetric better) and for smirk, vicious, suspicious (asymmetric better); fear no difference"
+  },
+  "P:wilczkowiak2024_1": {
+   "paper": "Wilczkowiak et al. (Microsoft) (2024). Ecological Validity and the Evaluation of Avatar Facial Animation Noise. ANIVAE Workshop 2024 (from the address; not printed on the page)",
+   "url": "https://www.microsoft.com/en-us/research/uploads/prod/2024/01/2024-ANIVAE-Workshop-AvatarFacialNoiseEvaluationEcologicalValidity.pdf",
+   "read": "full text",
+   "who": "56 participants, Washington, USA",
+   "how": "avatar seen in AR; jitter = RMS vertex travel 1 to 30 Hz",
+   "as_printed": "Level accepted by 90%, isolated / combined / social: brow jitter 0.1 / 0.03 / 0.6 mm; mouth jitter 0.05 / 0.01 / 0.25 mm; left-right asymmetry 0.8 / 0.1 / 3.2 mm; eye closing error 2.7 / 0.01 / 12.5 mm; mouth closing error 1.7 / 0.01 / 3.4 mm"
+  },
+  "P:zhuang2025_2": {
+   "paper": "Zhuang, Ma, Cheng, Cheng, Liao, Lin (2025). TalkingEyes: Pluralistic Speech-Driven 3D Eye Gaze Animation. arXiv 2501.09921",
+   "url": "https://arxiv.org/html/2501.09921v1",
+   "read": "full text",
+   "who": "669 subjects, about 14 hours, VoxCeleb2 and HDTF",
+   "how": "automatic detection from internet video",
+   "as_printed": "blinks/min mean 40.10, deviation 15.42"
+  },
+  "X:ambadar_1": {
+   "paper": "Ambadar Z, Cohn JF, Reed LI (2009). All Smiles are Not Created Equal: Morphology and Timing of Smiles Perceived as Amused, Polite, and Embarrassed/Nervous. Journal of Nonverbal Behavior 33(1):17-34",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2701206",
+   "read": "full text",
+   "who": "53 classified smiles (19 amused, 23 polite, 11 embarrassed/nervous) from 66 people, 91% female, USA; 101 judges",
+   "how": "unrequested smiles in a facial action task, 29.97 fps",
+   "as_printed": "duration s amused 4.07(2.43), embarrassed 2.89(1.7), polite 2.02(.80); max amplitude .61(.22), .56(.37), .30(.12); max onset velocity .07(.04), .06(.06), .04(.02); offset .06, .03, .03"
+  },
+  "X:ambr2_1": {
+   "paper": "Ambrazaitis G, Svensson Lundmark M, House D (2015). Head beats and eyebrow movements as a function of phonological prominence levels and word accents in Stockholm Swedish news broadcasts. Abstract, 3rd European Symposium on Multimodal Communication (MMSYM 2015), Dublin",
+   "url": "https://core.ac.uk/download/83695173.pdf",
+   "read": "full text",
+   "who": "4 Swedish newsreaders, 986 words",
+   "how": "television news",
+   "as_printed": "73% same word; 89.6% same or adjacent word"
+  },
+  "X:ambr_1": {
+   "paper": "Ambrazaitis G, Svensson Lundmark M, House D (2015). Multimodal levels of prominence: a preliminary analysis of head and eyebrow movements in Swedish news broadcasts. Proceedings from Fonetik 2015, Lund. Working Papers 55:11-16",
+   "url": "https://lup.lub.lu.se/search/files/4039262/8570221.pdf",
+   "read": "full text",
+   "who": "4 Swedish newsreaders, 986 words",
+   "how": "television news, hand annotation",
+   "as_printed": "brow: 14.6% and 13.7% of focal words, 3.6% of non-focal; head: 51.0% and 52.1% of focal words; overall 6.8% of words brow, 23.2% head"
+  },
+  "X:busso2_1": {
+   "paper": "Busso C, Narayanan SS (2006). Interplay between linguistic and affective goals in facial expression during emotional utterances. Proceedings of the 7th International Seminar on Speech Production (ISSP), pp. 549-556 from footers",
+   "url": "https://msp.utdallas.edu/publications/Busso_2006.pdf",
+   "read": "full text",
+   "who": "1 actress, 612 sentences, US English",
+   "how": "motion capture",
+   "as_printed": "lower face 4 times more active than upper in neutral; happy and angry +30% whole, +120% upper; sad lower face -20%"
+  },
+  "X:busso_1": {
+   "paper": "Busso C, Narayanan SS (2007). Interrelation between speech and facial gestures in emotional utterances: a single subject study. IEEE Transactions on Audio, Speech, and Language Processing 15(8):2331-2347",
+   "url": "https://msp.utdallas.edu/publications/Busso_2007_3.pdf",
+   "read": "full text",
+   "who": "1 actress, 612 sentences, US English",
+   "how": "motion capture markers, acted",
+   "as_printed": "neutral/sad/happy/angry: lips 4.69 3.68 6.24 6.94; eyebrow 0.05 0.07 0.12 0.12; upper 0.72 0.85 1.51 1.37; middle 0.92 0.90 1.43 1.52; lower 3.24 2.49 4.20 4.47; head deg 2.30 4.52 5.05 5.00"
+  },
+  "X:busso_2": {
+   "paper": "Busso C, Narayanan SS (2007). Interrelation between speech and facial gestures in emotional utterances: a single subject study. IEEE Transactions on Audio, Speech, and Language Processing 15(8):2331-2347",
+   "url": "https://msp.utdallas.edu/publications/Busso_2007_3.pdf",
+   "read": "full text",
+   "who": "1 actress, 612 sentences, US English",
+   "how": "linear mapping from prosody and MFCC",
+   "as_printed": "sentence level MFCC r .76 to .90; one global mapping: head .12 to .16, brow .06 to .34, lips .46 to .55"
+  },
+  "X:cave_1": {
+   "paper": "Cave C, Guaitella I, Bertrand R, Santi S, Harlay F, Espesser R (1996). About the relationship between eyebrow movements and F0 variations. 4th International Conference on Spoken Language Processing (ICSLP 96)",
+   "url": "https://www.isca-archive.org/icslp_1996/cave96_icslp.pdf",
+   "read": "full text",
+   "who": "10 French speakers",
+   "how": "reading, questions, dialogue; 100 Hz; movement counted only if 3 mm or more",
+   "as_printed": "376 ms mean; SD not given"
+  },
+  "X:cave_3": {
+   "paper": "Cave C, Guaitella I, Bertrand R, Santi S, Harlay F, Espesser R (1996). About the relationship between eyebrow movements and F0 variations. 4th International Conference on Spoken Language Processing (ICSLP 96)",
+   "url": "https://www.isca-archive.org/icslp_1996/cave96_icslp.pdf",
+   "read": "full text",
+   "who": "10 French speakers",
+   "how": "rising-falling movements",
+   "as_printed": "coefficient of variation 72.2 left, 36.9 right"
+  },
+  "X:cohn04_1": {
+   "paper": "Cohn JF, Schmidt KL (2004). The timing of facial motion in posed and spontaneous smiles. Not printed in the manuscript (revised 19 March 2004)",
+   "url": "https://publications.ri.cmu.edu/storage/publications/pub_files/pub4/cohn_jeffrey_2004_1/cohn_jeffrey_2004_1.pdf",
+   "read": "full text",
+   "who": "81 young adults, Euro- and African-American; 48 spontaneous, 33 deliberate",
+   "how": "30 fps automatic feature tracking",
+   "as_printed": "R2 .69 spontaneous, .09 deliberate; onset .521(.315) s vs .538(.153) s; amplitude .051(.067) vs .142(.041)"
+  },
+  "X:disfa_1": {
+   "paper": "Mavadati SM et al. (2016). Extended DISFA Dataset: Investigating Posed and Spontaneous Facial Expressions. CVPR 2016 Workshops (from the address; the PDF shows no citation line)",
+   "url": "https://openaccess.thecvf.com/content_cvpr_2016_workshops/w28/papers/Mavadati_Extended_DISFA_Dataset_CVPR_2016_paper.pdf",
+   "read": "full text",
+   "who": "spontaneous: 27 young adults watching clips (DISFA); posed: 9 of the same people (DISFA+), USA",
+   "how": "20 fps; Table 3, durations in frames",
+   "as_printed": "frames spontaneous/posed: AU1 rise 9.33/7.04 fall 19.92/10.39; AU2 12.74/6.09, 20.05/11.20; AU4 12.50/7.71, 46.19/11.60; AU6 17.43/7.24, 24.34/7.17; AU12 16.64/7.54, 28.97/7.69; AU25 22.43/8.06, 39.03/13.70"
+  },
+  "X:disfa_2": {
+   "paper": "Mavadati SM et al. (2016). Extended DISFA Dataset: Investigating Posed and Spontaneous Facial Expressions. CVPR 2016 Workshops (from the address; the PDF shows no citation line)",
+   "url": "https://openaccess.thecvf.com/content_cvpr_2016_workshops/w28/papers/Mavadati_Extended_DISFA_Dataset_CVPR_2016_paper.pdf",
+   "read": "full text",
+   "who": "spontaneous: 27 young adults watching clips (DISFA); posed: 9 of the same people (DISFA+), USA",
+   "how": "20 fps; Table 3, durations in frames",
+   "as_printed": "event frames spontaneous: AU2 64.19, AU4 104.9, AU6 103.98, AU12 124.70, AU25 157.1; posed about 48 to 51"
+  },
+  "X:disfa_3": {
+   "paper": "Mavadati SM et al. (2016). Extended DISFA Dataset: Investigating Posed and Spontaneous Facial Expressions. CVPR 2016 Workshops (from the address; the PDF shows no citation line)",
+   "url": "https://openaccess.thecvf.com/content_cvpr_2016_workshops/w28/papers/Mavadati_Extended_DISFA_Dataset_CVPR_2016_paper.pdf",
+   "read": "full text",
+   "who": "spontaneous: 27 young adults watching clips (DISFA); posed: 9 of the same people (DISFA+), USA",
+   "how": "20 fps; Table 3, durations in frames",
+   "as_printed": "AU12 1.29 vs 1.06; AU25 1.37 vs 1.04; AU6 1.10 vs 1.07"
+  },
+  "X:fagel_1": {
+   "paper": "Fagel S, Trouvain J, Lasarcyk E (2009). Observing Lip and Vertical Larynx Movements During Smiled Speech (and Laughter). laughter-09 workshop, Saarland University (year and venue from the address only, not in the PDF)",
+   "url": "https://amlap.coli.uni-saarland.de/conf/laughter-09/files/Fagel_et_al.pdf",
+   "read": "full text",
+   "who": "appears to be 1 man, German",
+   "how": "sustained vowels in three smile levels",
+   "as_printed": "by eye, no numbers"
+  },
+  "X:fior_1": {
+   "paper": "Fiorentini C, Schmidt S, Viviani P (2012). The identification of unfolding facial expressions. Perception 41:532-555",
+   "url": "https://iris.unito.it/retrieve/e27ce427-eb09-2581-e053-d805fe0acbaa/Fiorentini%2c%20Schmidt%2c%20Viviani%2c%202012.pdf",
+   "read": "full text",
+   "who": "5 professional actors",
+   "how": "500 frames/s, coded every 20 ms",
+   "as_printed": "mean synchronisation .71; happiness from first to last change 780, 1380, 360, 960, 680 ms, mean 832"
+  },
+  "X:gast_1": {
+   "paper": "Gast V (2023). The Temporal Alignment of Speech-Accompanying Eyebrow Movement and Voice Pitch: A Study Based on Late Night Show Interviews. Behav Sci (Basel) 13(1):52",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9854528",
+   "read": "full text",
+   "who": "5 US talk show speakers, 887 segments, 1850 s",
+   "how": "Letterman interviews, 30 fps landmarks",
+   "as_printed": "270 ms rise; 10 to 20 frames around the peak (300 to 600 ms)"
+  },
+  "X:gast_2": {
+   "paper": "Gast V (2023). The Temporal Alignment of Speech-Accompanying Eyebrow Movement and Voice Pitch: A Study Based on Late Night Show Interviews. Behav Sci (Basel) 13(1):52",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9854528",
+   "read": "as cited by this paper",
+   "who": "Flecha-Garcia 2010: 4 speakers, Map Task, English",
+   "how": "dialogue",
+   "as_printed": "mean 63 ms, SD 458 ms"
+  },
+  "X:guait_1": {
+   "paper": "Guaitella I, Santi S, Cave C (2009). Are eyebrow movements linked to voice variations and turn-taking? An experimental investigation. Language and Speech 52(2/3), 207-222",
+   "url": "https://core.ac.uk/download/47846065.pdf",
+   "read": "full text",
+   "who": "7 interview dialogues (of 10), French",
+   "how": "100 Hz; movements of at least 3 mm",
+   "as_printed": "490 ms before start of vocalising; other intervals 1200 to 2100 ms"
+  },
+  "X:guihard_1": {
+   "paper": "Guihard M, Gracies JM, Baude M (2022). Three-Dimensional Quantification of Facial Morphology and Movements Using a Wearable Helmet. BioMed Research International 2022:2774713",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8890869",
+   "read": "full text",
+   "who": "53 healthy adults (26 men, age 43 +/- 14)",
+   "how": "maximal voluntary contractions, 50 Hz 3D helmet",
+   "as_printed": "2.6 +/- 0.9% rest; 5.9 +/- 0.8% maximal; smile 5.12%"
+  },
+  "X:guo18_1": {
+   "paper": "Guo H, Zhang XH, Liang J, Yan WJ (2018). The Dynamic Features of Lip Corners in Genuine and Posed Smiles. Frontiers in Psychology (journal inferred from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/",
+   "read": "full text",
+   "who": "297 people with both types (1,240 videos, 400 subjects in the UvA-NEMO set), age 8 to 76",
+   "how": "genuine elicited by video; 50 fps; 3D landmark method",
+   "as_printed": "genuine/posed s M(SD): onset 0.93(0.55)/0.57(0.24); apex 2.97(1.55)/1.84(0.74); offset 1.10(0.89)/0.68(0.34); total 5.00(1.98)/3.09(0.82)"
+  },
+  "X:guo18_2": {
+   "paper": "Guo H, Zhang XH, Liang J, Yan WJ (2018). The Dynamic Features of Lip Corners in Genuine and Posed Smiles. Frontiers in Psychology (journal inferred from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/",
+   "read": "full text",
+   "who": "297 people with both types (1,240 videos, 400 subjects in the UvA-NEMO set), age 8 to 76",
+   "how": "50 fps, 3D",
+   "as_printed": "onset speed 13.63(7.43) vs 23.73(10.34); offset speed 9.94(6.35) vs 16.83(9.94); max displacement 12.19(3.43) vs 12.97(3.05)"
+  },
+  "X:guo18_3": {
+   "paper": "Guo H, Zhang XH, Liang J, Yan WJ (2018). The Dynamic Features of Lip Corners in Genuine and Posed Smiles. Frontiers in Psychology (journal inferred from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/",
+   "read": "full text",
+   "who": "297 people with both types (1,240 videos, 400 subjects in the UvA-NEMO set), age 8 to 76",
+   "how": "50 fps, 3D",
+   "as_printed": "peaks per second genuine 0.78(0.43), posed 0.86(0.36); SD at apex genuine 0.89(0.48), posed 0.66(0.38)"
+  },
+  "X:guo18_4": {
+   "paper": "Guo H, Zhang XH, Liang J, Yan WJ (2018). The Dynamic Features of Lip Corners in Genuine and Posed Smiles. Frontiers in Psychology (journal inferred from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5826373/",
+   "read": "full text",
+   "who": "297 people with both types (1,240 videos, 400 subjects in the UvA-NEMO set), age 8 to 76",
+   "how": "50 fps, 3D",
+   "as_printed": "left-right correlation genuine 0.92(0.11), posed 0.96(0.06)"
+  },
+  "X:keough_1": {
+   "paper": "Keough M, Ozburn A, McClay EK, Schwan MD, Schellenberg M, Akinbo S, Gick B (no year on the page). Acoustic and articulatory qualities of smiled speech. Canadian Acoustics (journal inferred from the site address)",
+   "url": "https://jcaa.caa-aca.ca/index.php/jcaa/article/download/2797/2520/3451",
+   "read": "full text",
+   "who": "10 native English speakers (5 male, 5 female)",
+   "how": "neutral vs smiled sentences on request; vowels in key, caw, coo",
+   "as_printed": "spread t = 12.64 (a), 4.75 (u), 18.08 (i); corner height t = -9.79, -7.22, -8.13; protrusion t = -2.88 (a), -5.21 (i), not significant for u"
+  },
+  "X:lee_1": {
+   "paper": "Lee S, Yildirim S, Kazemzadeh A, Narayanan S (2005). An Articulatory Study of Emotional Speech Production. Interspeech 2005 (from DOI; pages not on page)",
+   "url": "https://www.isca-archive.org/interspeech_2005/lee05c_interspeech.pdf",
+   "read": "full text",
+   "who": "1 male American English speaker, 280 utterances",
+   "how": "acted, EMA 200 Hz",
+   "as_printed": "ranges only in figures"
+  },
+  "X:li_1": {
+   "paper": "Li J, Lu S, Wang Y, Dong Z, Wang SJ, Fu X (2024). Could Micro-Expressions be Quantified? Electromyography Gives Affirmative Evidence. arXiv:2409.00017v1",
+   "url": "https://arxiv.org/html/2409.00017v1",
+   "read": "full text",
+   "who": "35 participants, China; 233 micro and 147 ordinary expressions",
+   "how": "face EMG plus 30 fps video while watching clips and holding back expression",
+   "as_printed": "95% interval %MVC: micro 7.01 to 9.21, ordinary 19.63 to 26.56; duration s: micro 0.307 to 0.327, ordinary 1.027 to 1.295"
+  },
+  "X:living_1": {
+   "paper": "Livingstone SR, Thompson WF, Wanderley MM, Palmer C (2014). Common cues to emotion in the dynamic facial expressions of speech and song. Quarterly Journal of Experimental Psychology 68(5):952-970",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4440649",
+   "read": "full text",
+   "who": "12 adults, Montreal, Canada",
+   "how": "spoken and sung sentences, happy/neutral/sad, 250 Hz motion capture",
+   "as_printed": "up to 500 ms before; up to 2400 ms after; brow raise in happy 240 ms before vocal onset"
+  },
+  "X:living_2": {
+   "paper": "Livingstone SR, Thompson WF, Wanderley MM, Palmer C (2014). Common cues to emotion in the dynamic facial expressions of speech and song. Quarterly Journal of Experimental Psychology 68(5):952-970",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4440649",
+   "read": "full text",
+   "who": "12 adults, Montreal, Canada",
+   "how": "250 Hz",
+   "as_printed": "statement effect during 70.2% of vocal sound"
+  },
+  "X:nord_1": {
+   "paper": "Nordstrand M, Svanfeldt G, Granstrom B, House D (2003). Measurements of Articulatory Variation and Communicative Signals in Expressive Speech. AVSP 2003 (from the archive address; not printed in the text)",
+   "url": "https://www.isca-archive.org/avsp_2003/nordstrand03_avsp.pdf",
+   "read": "full text",
+   "who": "1 male Swedish speaker",
+   "how": "acted, 60 Hz markers, nine sentences per emotion",
+   "as_printed": "vowel [i:]: lateral F(10,44)=23.6, vertical F(10,44)=36.1; no mm in text"
+  },
+  "X:nota_1": {
+   "paper": "Nota N, Trujillo JP, Holler J (2021). Facial Signals and Social Actions in Multimodal Face-to-Face Interaction. Brain Sciences 11(8):1017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358",
+   "read": "full text",
+   "who": "34 Dutch dyads, acquainted native speakers",
+   "how": "free conversation, 25 fps, hand coded; signals during questions and responses",
+   "as_printed": "median ms (IQR): brow raises 640 (990); frowns 960 (1320); frown raises 1080 (1520); eye widenings 680 (760); squints 920 (1120); smiles 1800 (2040); pressed lips 620 (560); mouth corners down 620 (600); nose wrinkles 520 (580)"
+  },
+  "X:nota_2": {
+   "paper": "Nota N, Trujillo JP, Holler J (2021). Facial Signals and Social Actions in Multimodal Face-to-Face Interaction. Brain Sciences 11(8):1017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358",
+   "read": "full text",
+   "who": "34 Dutch dyads, acquainted native speakers",
+   "how": "free conversation, 25 fps, hand coded; signals during questions and responses",
+   "as_printed": "median onset when starting before the utterance (question/response): smiles -897/-881 ms; frowns -267/-329; brow raises -200/-200; when starting after: smiles 588/672, brow raises 439/680, frowns 230/601"
+  },
+  "X:nota_3": {
+   "paper": "Nota N, Trujillo JP, Holler J (2021). Facial Signals and Social Actions in Multimodal Face-to-Face Interaction. Brain Sciences 11(8):1017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358",
+   "read": "full text",
+   "who": "34 Dutch dyads, acquainted native speakers",
+   "how": "free conversation, 25 fps, hand coded; signals during questions and responses",
+   "as_printed": "three clusters"
+  },
+  "X:nota_4": {
+   "paper": "Nota N, Trujillo JP, Holler J (2021). Facial Signals and Social Actions in Multimodal Face-to-Face Interaction. Brain Sciences 11(8):1017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8392358",
+   "read": "full text",
+   "who": "34 Dutch dyads, acquainted native speakers",
+   "how": "free conversation, 25 fps, hand coded; signals during questions and responses",
+   "as_printed": "13% (n = 856); 8% (n = 358)"
+  },
+  "X:park_1": {
+   "paper": "Park S, Lee K, Lim JA, et al. (2020). Differences in Facial Expressions between Spontaneous and Posed Smiles: Automated Method by Action Units and Three-Dimensional Facial Landmarks. Sensors 20(4):1199",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7070510",
+   "read": "full text",
+   "who": "57 Korean adults (18 to 40)",
+   "how": "film clip vs request; 60 fps; 3D landmarks",
+   "as_printed": "brow intensity spontaneous left 123.23 +/- 100.15, right 94.45 +/- 69.06; posed 76.93 +/- 76.23, 57.78 +/- 50.43 (no unit)"
+  },
+  "X:scherer_1": {
+   "paper": "Scherer KR, Ellgring H, Dieckmann A, Unfried M, Mortillaro M (2019). Dynamic Facial Expression of Emotion and Observer Inference. Front Psychol 10:508",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434775",
+   "read": "full text",
+   "who": "20 actors, mean age 42",
+   "how": "affect bursts with /aah/",
+   "as_printed": "rarely exceeding 2 s; brow raises rarely over 2 s; amusement 6 to 8 s"
+  },
+  "X:schmidt01_1": {
+   "paper": "Schmidt KL, Cohn JF (2001). Dynamics of facial expression: normative characteristics and individual differences. 2001 IEEE International Conference on Multimedia and Expo (ICME), 728-731",
+   "url": "https://sites.pitt.edu/~jeffcohn/biblio/SchmidtCohn2001.pdf",
+   "read": "full text",
+   "who": "195 spontaneous smiles, 94 or 95 people (paper gives both), USA",
+   "how": "watching comedy; automated tracking; 30 frames = 1 second",
+   "as_printed": "15.7 frames (SD 8.4) ; n=50 smiles tracked"
+  },
+  "X:schmidt01_2": {
+   "paper": "Schmidt KL, Cohn JF (2001). Dynamics of facial expression: normative characteristics and individual differences. 2001 IEEE International Conference on Multimedia and Expo (ICME), 728-731",
+   "url": "https://sites.pitt.edu/~jeffcohn/biblio/SchmidtCohn2001.pdf",
+   "read": "full text",
+   "who": "195 spontaneous smiles, 94 or 95 people (paper gives both), USA",
+   "how": "manual FACS, 30 frames = 1 second",
+   "as_printed": "62 of 133 smiles with several face movements"
+  },
+  "X:schmidt03_2": {
+   "paper": "Schmidt KL, Cohn JF, Tian Y (2003). Signal characteristics of spontaneous facial expressions: automatic movement in solitary and social smiles. Biological Psychology 65, 49-66",
+   "url": "https://sites.pitt.edu/~kschmidt/schmidtetal03.pdf",
+   "read": "full text",
+   "who": "49 solitary + 15 social smiles; solitary group 73% Euro-American, 16% African-American, 8% bi/multi-racial, 2% Asian-American; USA",
+   "how": "30 fps, 640x480",
+   "as_printed": "onset 0.52 s (SD 0.31) solitary; 0.67 s (SD 0.24) social; amplitude 0.050 (0.07) vs 0.150 (0.09)"
+  },
+  "X:schmidt03_3": {
+   "paper": "Schmidt KL, Cohn JF, Tian Y (2003). Signal characteristics of spontaneous facial expressions: automatic movement in solitary and social smiles. Biological Psychology 65, 49-66",
+   "url": "https://sites.pitt.edu/~kschmidt/schmidtetal03.pdf",
+   "read": "full text",
+   "who": "49 solitary + 15 social smiles; solitary group 73% Euro-American, 16% African-American, 8% bi/multi-racial, 2% Asian-American; USA",
+   "how": "30 fps",
+   "as_printed": "offset 0.67 s (SD 0.38) with orbicularis oculi; 0.39 s (SD 0.19) without"
+  },
+  "X:schmidt06_1": {
+   "paper": "Schmidt KL, Ambadar Z, Cohn JF, Reed LI (2006). Movement differences between deliberate and spontaneous facial expressions: Zygomaticus major action in smiling. Journal of Nonverbal Behavior 30(1), 37-52 (pages from running heads)",
+   "url": "https://sites.pitt.edu/~kschmidt/schmidt06DS.pdf",
+   "read": "full text",
+   "who": "64 adult women with both smile types, Cohn-Kanade database, USA",
+   "how": "deliberate smile on request vs spontaneous smile in same session; automatic lip corner tracking",
+   "as_printed": "onset s M(SD): deliberate .555(.169), spontaneous .591(.259); offset s: deliberate .643(.173), spontaneous .555(.251); amplitude onset: .187(.050) vs .094(.054)"
+  },
+  "X:schmidt06_3": {
+   "paper": "Schmidt KL, Ambadar Z, Cohn JF, Reed LI (2006). Movement differences between deliberate and spontaneous facial expressions: Zygomaticus major action in smiling. Journal of Nonverbal Behavior 30(1), 37-52 (pages from running heads)",
+   "url": "https://sites.pitt.edu/~kschmidt/schmidt06DS.pdf",
+   "read": "full text",
+   "who": "64 adult women with both smile types, Cohn-Kanade database, USA",
+   "how": "deliberate smile on request vs spontaneous smile in same session; automatic lip corner tracking",
+   "as_printed": "asymmetry of duration onset s: deliberate .022(.125), spontaneous -.017(.225)"
+  },
+  "X:schmidt09_1": {
+   "paper": "Schmidt KL, Bhattacharya S, Denlinger R (2009). Comparison of Deliberate and Spontaneous Facial Movement in Smiles and Eyebrow Raises. J Nonverbal Behav 33(1):35-45",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2843933",
+   "read": "full text",
+   "who": "57 adults (16 men, 41 women), University of Pittsburgh, USA; brow raise analysis n=42",
+   "how": "interview; onset phase only; automatic tracking",
+   "as_printed": "onset s: deliberate .489(.178), spontaneous .738(.543); amplitude .437(.145) vs .314(.129); max speed .094(.035) vs .077(.044)"
+  },
+  "X:schmidt09_2": {
+   "paper": "Schmidt KL, Bhattacharya S, Denlinger R (2009). Comparison of Deliberate and Spontaneous Facial Movement in Smiles and Eyebrow Raises. J Nonverbal Behav 33(1):35-45",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2843933",
+   "read": "full text",
+   "who": "57 adults (16 men, 41 women), University of Pittsburgh, USA; brow raise analysis n=42",
+   "how": "interview; onset phase only; automatic tracking",
+   "as_printed": "deliberate .544(.174) s; spontaneous .600(.245) s; amplitude .143(.065) vs .116(.064); max speed .023(.013) vs .016(.009)"
+  },
+  "X:schmidt09_3": {
+   "paper": "Schmidt KL, Bhattacharya S, Denlinger R (2009). Comparison of Deliberate and Spontaneous Facial Movement in Smiles and Eyebrow Raises. J Nonverbal Behav 33(1):35-45",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2843933",
+   "read": "full text",
+   "who": "57 adults (16 men, 41 women), University of Pittsburgh, USA; brow raise analysis n=42",
+   "how": "interview; onset phase only; automatic tracking",
+   "as_printed": "smile asym duration s .121(.132) deliberate, .169(.163) spontaneous; brow .134(.173), .074(.142); smile asym amplitude .161(.142), .211(.164); brow .048(.049), .049(.042)"
+  },
+  "X:schmidt09_4": {
+   "paper": "Schmidt KL, Bhattacharya S, Denlinger R (2009). Comparison of Deliberate and Spontaneous Facial Movement in Smiles and Eyebrow Raises. J Nonverbal Behav 33(1):35-45",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2843933",
+   "read": "full text",
+   "who": "57 adults (16 men, 41 women), University of Pittsburgh, USA; brow raise analysis n=42",
+   "how": "interview; onset phase only; automatic tracking",
+   "as_printed": "AU6 in smiles .56 deliberate, .97 spontaneous; dampening .26, .19; AU12 in brow raises .09, .29; speech with brow raises 0, .58"
+  },
+  "X:schmidtas_1": {
+   "paper": "Schmidt KL, Liu Y, Cohn JF (2006). The role of structural facial asymmetry in asymmetry of peak facial expressions. Laterality 11(6), 540-561",
+   "url": "https://sites.pitt.edu/~kschmidt/schmidtetal06AE.pdf",
+   "read": "full text",
+   "who": "55 young adults (18 to 30), USA",
+   "how": "posed joy, anger, disgust; pixel change at peak; 30 fps",
+   "as_printed": "left/right ratio 1.04 joy, 1.01 anger, 1.02 disgust"
+  },
+  "X:straul23_1": {
+   "paper": "Straulino E, Scarpazza C, Spoto A, Betti S, Chozas Barrientos B, Sartori L (2023). The Spatiotemporal Dynamics of Facial Movements Reveals the Left Side of a Posed Smile. Biology 12(9):1160",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10525663/",
+   "read": "full text",
+   "who": "17 (Exp 1) and 20 (Exp 2) adults, Padua, Italy",
+   "how": "140 Hz infrared",
+   "as_printed": "F(1,35) = 6.551, p = .015; no difference between posed and real, p = .657; no times printed"
+  },
+  "X:straul25_1": {
+   "paper": "Straulino E, Scarpazza C, Miolla A, Spoto A, Betti S, Sartori L (2025). The portrait of Dorian Gray: spontaneous expression of happiness is an invariant kinematic marker. Front Psychol 16:1546418",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12330870/",
+   "read": "full text",
+   "who": "Padua, Italy; Exp 1 n=17 analysed (21 to 32 y), Exp 2 n=25 (20 to 29 y)",
+   "how": "markers, infrared cameras 70 Hz; distance between the two lip corners (Delta Distance)",
+   "as_printed": "Exp 1: posed 8.159 mm, spontaneous 5.532 mm; Exp 2: 9.719 vs 4.988 mm"
+  },
+  "X:straul25_2": {
+   "paper": "Straulino E, Scarpazza C, Miolla A, Spoto A, Betti S, Sartori L (2025). The portrait of Dorian Gray: spontaneous expression of happiness is an invariant kinematic marker. Front Psychol 16:1546418",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12330870/",
+   "read": "full text",
+   "who": "Padua, Italy; Exp 1 n=17 analysed (21 to 32 y), Exp 2 n=25 (20 to 29 y)",
+   "how": "70 Hz, lip corner to lip corner distance",
+   "as_printed": "19.311 and 19.278 mm/s spontaneous; 33.975 and 48.121 posed; max acceleration 265.036 vs 643.438 mm/s2; max deceleration 219 vs 429 mm/s2"
+  },
+  "X:straul25_3": {
+   "paper": "Straulino E, Scarpazza C, Miolla A, Spoto A, Betti S, Sartori L (2025). The portrait of Dorian Gray: spontaneous expression of happiness is an invariant kinematic marker. Front Psychol 16:1546418",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12330870/",
+   "read": "full text",
+   "who": "Padua, Italy; Exp 1 n=17 analysed (21 to 32 y), Exp 2 n=25 (20 to 29 y)",
+   "how": "percent of movement time, from first crossing 0.2 mm/s to maximum distance (definition as in the 2023 paper)",
+   "as_printed": "max acceleration at 28.8% posed, 36.7% spontaneous; max deceleration at 51.3%, 55.4%"
+  },
+  "X:trut14_2": {
+   "paper": "Trutoiu LC, Carter EJ, Pollard N, Cohn JF, Hodgins JK (2014). Spatial and temporal linearities in posed and spontaneous smiles. ACM Trans. Appl. Percept. 11(3), Article 12, 15 pages",
+   "url": "https://sites.pitt.edu/~jeffcohn/biblio/TAP2014_trutoiu.pdf",
+   "read": "full text",
+   "who": "57 US viewers (Exp 1), 61 (Exp 2)",
+   "how": "rating CG characters from motion capture",
+   "as_printed": "44.60 against 47.95 of 100, F(1,840) = 14.43, p = 0.0002; straight paths with real timing 51.35 against 53.71, p = 0.146, real smiles only"
+  }
+ }
+}
