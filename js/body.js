@@ -105,7 +105,9 @@ void main(){ if(lamping>.5) return;
     float ax=abs(rest.x), hole=(ax-.158)*.86+(rest.y-1.455)*-.30+.012*sin((rest.y-1.40)*22.); if(k==0&&rest.y>1.33){ float q2=smoothstep(max(.0010,px),.0002,abs(hole))*(.55+.45*smoothstep(1.50,1.42,rest.y)), fall=smoothstep(.0,.010,hole)*smoothstep(.022,.008,hole); a*=1.-.26*q2-.09*fall+.05*smoothstep(-.006,-.0015,hole)*step(hole,-.0008); }   // the seam where the sleeve is set in
     if(k==5){ float line=abs(edge-.0052), w=max(.0006,px*.6); a*=1.-.22*smoothstep(w*1.8,w*.5,line)*min(1.,.0011/w)*step(edge,.02); a*=1.+.10*smoothstep(.0022,.0,edge); } }
   if(k==1){ float x=abs(rest.x), bone=1.499+.30*x-1.6*x*x, dy=(rest.y-bone)/.007; float line=exp(-dy*dy)*smoothstep(.006,.018,x), below=exp(-(dy+1.9)*(dy+1.9)*.7)*smoothstep(.010,.034,x), dip=exp(-(x*x)/.00007-(rest.y-1.494)*(rest.y-1.494)/.00013);
-    a=mix(vec3(.865,.712,.622),vec3(.775,.625,.535),smoothstep(.016,.056,x)); a*=1.+.045*line-.055*below-.045*dip+cloudy*.035+(noise(rest.xy*1500.)-.5)*.03*smoothstep(.0012,.0003,px); a.gb*=1.-.02*noise(rest.xy*70.); }
+    a=mix(vec3(.865,.712,.622),vec3(.775,.625,.535),smoothstep(.016,.056,x)); a*=1.+.045*line-.055*below-.045*dip+cloudy*.035+(noise(rest.xy*1500.)-.5)*.03*smoothstep(.0012,.0003,px); a.gb*=1.-.02*noise(rest.xy*70.);
+    float up=clamp((rest.y-1.490)/.075,0.,1.), cord=.010+.036*up, tx=(x-cord)/.0045; a*=1.+(.026*exp(-tx*tx)-.045*exp(-(tx-1.7)*(tx-1.7))-.030*exp(-(tx+1.8)*(tx+1.8)))*smoothstep(0.,.12,up)*smoothstep(1.,.70,up)*(rest.x>0.?1.:.8);   // the two cords from behind her ears to the notch between her collarbones
+    a*=1.+(noise(rest.xy*420.)-.5)*.05*smoothstep(.0020,.0006,px); }
   if(k==4) a=mix(vec3(.90,.750,.662),texture(color,T).rgb,.66*far)*vec3(1.05,1.05,1.06)*(1.+vec3(.03,-.02,-.02)*(noise(rest.xy*60.+rest.z*40.)-.5)*2.)*(1.+(noise(T*900.)-.5)*.05*smoothstep(.0012,.0003,px));
   if(k==2){ a=vec3(.885,.885,.88)*(1.-.10*crease); float w=max(.0004,px*.5); a*=1.-.055*smoothstep(w*1.8,w*.5,abs(edge-.0045))*min(1.,.001/w)*step(edge,.02); a*=1.+cloudy*.03; vec2 g=vec2(noise(q*vec2(48.,16.))-noise(q*vec2(48.,16.)+vec2(.35,0.)),noise(q*vec2(30.,20.))-noise(q*vec2(30.,20.)+vec2(0.,.35))); n=normalize(n+vec3(g*.28,0.)); float pull=0.; for(int i=0;i<3;i++){ vec2 b=rest.xy-vec2(0.,1.417-.08*float(i)); float r=length(b*vec2(1.,1.5)); pull+=sin(atan(b.y,abs(b.x)+.002)*7.+float(i)*1.3+noise(b*40.)*1.5)*smoothstep(.055,.012,r)*smoothstep(.004,.010,r); } n=normalize(n+vec3(.02*pull,.11*pull,0.)*step(0.,rest.z)); }
   if(k==6) a=vec3(.86,.85,.82)*(edge<.0016?.80:1.);
@@ -118,6 +120,7 @@ void main(){ if(lamping>.5) return;
   else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
   else if(k==8) c=a*(.55+.75*soft+.2*sky)+pow(max(dot(n,h),0.),26.)*.22*(1.-dim);
   else c=a*(vec3(.34,.35,.37)+vec3(1.18,1.16,1.12)*pow(soft,1.45)+.20*s2+.16*sky)+vec3(.115,.12,.135)*pow(1.-nv,3.2)*(.35+.65*soft);   // wool scatters a little light at its edges
+  if(k==2&&edge>.0498&&rest.y>1.495){ float L=dot(c,vec3(.333)); c=vec3(1.09,1.,.915)*L*1.06; }   // behind her neck the band takes the warmth of her skin
   if(inner) c*=k==2?vec3(1.,.975,.945):vec3(.45); o=vec4(min(c,1.),1.); }`;
 export class BodyView {   // draws into its own picture with smooth edges, and keeps how far each pixel is, so the neck can sit inside the collar
   constructor(gl, program, body, pictures) {

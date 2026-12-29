@@ -1,6 +1,7 @@
 // Her sides. The head was made from one front picture, so the depth of each soft spot was a guess. Here every spot that shows
 // slides along the line of sight onto the true surface and tilts to lie on it. Along that line the front cannot change.
 // Spots the picture never saw (behind the ears, the back of the hair, under the jaw) are added and appear only as she turns.
+import { atEdge } from './details.js';
 import { EYE } from './head-gl.js';
 const TYPES = { int16: Int16Array, uint16: Uint16Array, uint8: Uint8Array };
 // a few dark spots belong to the hairline or the nostrils and only sit well from the front. As she turns they would drift onto clear skin
@@ -16,7 +17,9 @@ function evenSkin(h, n0) {
     for (const q of near) if (light(q.i) > .46) { h.opacity[q.i] = 65000; for (let k = 0; k < 9; k++) h.axes[q.i * 9 + k] *= 1.3; } }   // and they close up, so no dark hair shows through from behind
 }
 // under her jaw the rim is no lighter than the skin beside it, or it shows as pale threads
-const calm = (h, i, c) => { const x = h.surface[i * 3] + h.offset[i * 3], y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], l = (c[0] + c[1] + c[2]) / 196605, most = y > 1.632 || Math.abs(x) < .034 ? 1 : (x < 0 ? .495 : .575) - (x < 0 ? .045 : 0) * Math.max(0, Math.min(1, (1.590 - y) / .02)) + .30 * Math.max(0, Math.min(1, (y - (x < 0 ? 1.612 : 1.598)) / .018)) + .15 * Math.max(0, Math.min(1, (.052 - Math.abs(x)) / .015)) * (y > 1.60 ? 1 : 0); if (y > 1.652 && c[2] > c[1] * .93 && z(h, i) < -.03 && Math.abs(x) > .05) return [1.26, .965, .775].map(v => v * Math.min(l, .40) * 65535);   // no pink in her hair
+const calm = (h, i, c) => { const x = h.surface[i * 3] + h.offset[i * 3], y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], l = (c[0] + c[1] + c[2]) / 196605, most = y > 1.632 || Math.abs(x) < .034 ? 1 : (x < 0 ? .468 : .575) - (x < 0 ? .045 : 0) * Math.max(0, Math.min(1, (1.590 - y) / .02)) + .30 * Math.max(0, Math.min(1, (y - (x < 0 ? 1.612 : 1.598)) / .018)) + .15 * Math.max(0, Math.min(1, (.052 - Math.abs(x)) / .015)) * (y > 1.60 ? 1 : 0); if (y > 1.652 && c[2] > c[1] * .93 && z(h, i) < -.03 && Math.abs(x) > .05) return [1.26, .965, .775].map(v => v * Math.min(l, .40) * 65535);   // no pink in her hair
+  if (y > 1.682 && z(h, i) < -.010 && l > .40 && atEdge(h, i, .009)) return [1.26, .955, .765].map(v => v * .33 * 65535);
+  if (y > 1.615 && y < 1.684 && Math.abs(x) > .066 && c[0] > c[2] * 1.45) { const g = [1.20, .955, .845].map(v => v * l * 62000); return c.map((v, q) => v * .4 + g[q] * .6); }   // the rim of her ears glowed orange
   return l > most ? c.map(v => v * most / l) : c; };
 const z = (h, i) => h.surface[i * 3 + 2] + h.offset[i * 3 + 2];
 export function addSides(h, meta, buffer) {
