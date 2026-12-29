@@ -16,7 +16,9 @@ function evenSkin(h, n0) {
     for (const q of near) if (light(q.i) > .46) { h.opacity[q.i] = 65000; for (let k = 0; k < 9; k++) h.axes[q.i * 9 + k] *= 1.3; } }   // and they close up, so no dark hair shows through from behind
 }
 // under her jaw the rim is no lighter than the skin beside it, or it shows as pale threads
-const calm = (h, i, c) => { const x = h.surface[i * 3] + h.offset[i * 3], y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], l = (c[0] + c[1] + c[2]) / 196605, most = y > 1.632 || Math.abs(x) < .034 ? 1 : (x < 0 ? .495 : .550) - .045 * Math.max(0, Math.min(1, (1.590 - y) / .02)) + .30 * Math.max(0, Math.min(1, (y - (x < 0 ? 1.612 : 1.598)) / .018)) + .15 * Math.max(0, Math.min(1, (.052 - Math.abs(x)) / .015)) * (y > 1.60 ? 1 : 0); return l > most ? c.map(v => v * most / l) : c; };
+const calm = (h, i, c) => { const x = h.surface[i * 3] + h.offset[i * 3], y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], l = (c[0] + c[1] + c[2]) / 196605, most = y > 1.632 || Math.abs(x) < .034 ? 1 : (x < 0 ? .495 : .575) - (x < 0 ? .045 : 0) * Math.max(0, Math.min(1, (1.590 - y) / .02)) + .30 * Math.max(0, Math.min(1, (y - (x < 0 ? 1.612 : 1.598)) / .018)) + .15 * Math.max(0, Math.min(1, (.052 - Math.abs(x)) / .015)) * (y > 1.60 ? 1 : 0); if (y > 1.652 && c[2] > c[1] * .93 && z(h, i) < -.03 && Math.abs(x) > .05) return [1.26, .965, .775].map(v => v * Math.min(l, .40) * 65535);   // no pink in her hair
+  return l > most ? c.map(v => v * most / l) : c; };
+const z = (h, i) => h.surface[i * 3 + 2] + h.offset[i * 3 + 2];
 export function addSides(h, meta, buffer) {
   if (!meta || meta.count !== (h.base ?? h.count)) return h; const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }, by = n => meta.blocks[n].scale, n0 = h.count, base = meta.count, more = meta.added, n = n0 + more;
   const grow = (a, w, fill) => { const b = new a.constructor(n * w); b.set(a); fill?.(b); return b; }, host = get('host'), at = get('at'), axes = get('axes'), color = get('color'), op = get('opacity'), slide = get('slide'), tilt = get('tilt'), keep = get('keep');
