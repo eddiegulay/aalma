@@ -28,8 +28,16 @@ const bend = (f, g) => { const F = JT.finger, m = Math.min(F.most[1], g * F.midd
 export class Body {
   constructor(meta, buffer) {
     const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }; Object.assign(this, { pos: get('pos'), normal: get('normal'), uv: get('uv'), bone: get('bone'), weight: get('weight'), kind: get('kind'), tri: get('tri'), netAt: get('netAt'), net: get('net'), unit: meta.blocks.pos.scale, verts: meta.verts, names: meta.bones, parents: meta.parents, fit: meta.fit });
-    this.J = meta.joints; this.n = this.names.length; this.mats = new Float32Array(this.n * 12); this.at = this.J.map(p => [...p]); this.R = this.J.map(() => M.id); const id = this.id = Object.fromEntries(this.names.map((n, i) => [n, i]));
+    this.J = meta.joints.map(p => [...p]); this.names = [...this.names]; this.parents = [...this.parents]; this.bone = this.bone.slice(); this.weight = this.weight.slice(); this.rollers(); this.n = this.names.length; this.mats = new Float32Array(this.n * 12); this.at = this.J.map(p => [...p]); this.R = this.J.map(() => M.id); const id = this.id = Object.fromEntries(this.names.map((n, i) => [n, i]));
     this.side = { L: this.arm('L', 1), R: this.arm('R', -1) }; this.id = id; this.pose({}); this.cloth = new Cloth(this);
+  }
+  // The file has one bone in the forearm. A turning hand would wring it like a cloth, so its skin is shared out over places along the arm
+  rollers() {
+    const R = JT.forearm.at, { bone, weight, pos, unit, J, names } = this; for (const s of ['L', 'R']) {
+      const f = names.indexOf(s + ' Forearm'), E = J[f], H = J[names.indexOf(s + ' Hand')], ax = V.sub(H, E), l = V.dot(ax, ax), ids = [f]; for (let k = 1; k < R.length; k++) { ids.push(names.length); names.push(`${s} Forearm${k}`); this.parents.push(f); J.push([...E]); }
+      for (let i = 0; i < this.verts; i++) { const q = i * 4, at = [0, 1, 2, 3].find(c => weight[q + c] && bone[q + c] === f); if (at === undefined) continue; const w = weight[q + at], t = Math.max(0, Math.min(1, V.dot(V.sub([pos[i * 3] * unit, pos[i * 3 + 1] * unit, pos[i * 3 + 2] * unit], E), ax) / l)); let k = 1; while (R[k] < t) k++; const g = Math.round(w * (t - R[k - 1]) / (R[k] - R[k - 1])), free = [0, 1, 2, 3].find(c => c !== at && !weight[q + c]); if (free === undefined) { bone[q + at] = ids[g * 2 > w ? k : k - 1]; continue; } bone[q + at] = ids[k - 1]; weight[q + at] = w - g; bone[q + free] = ids[k]; weight[q + free] = g; }
+      (this.roller ??= {})[s] = ids;
+    }
   }
   arm(s, m) {   // what the arm looks like in the file, to turn from there
     const J = this.J, i = n => this.id[`${s} ${n}`], S = J[i('UpperArm')], E = J[i('Forearm')], H = J[i('Hand')], mid = J[i('Finger2')], ix = J[i('Finger1')], lit = J[i('Finger4')], to = V.unit(V.sub(V.mix(ix, lit, .4), H)), palm = V.unit(V.cross(V.sub(ix, lit), to).map(v => v * -m));
@@ -44,13 +52,20 @@ export class Body {
     const id = this.id, share = JT.spine; for (const n in share) { const s = share[n], k = s[0], T = M.vec(chest.map((v, c) => v * s[c] + (c === 2 ? hipTilt * (1 - k) : 0))), i = id[n]; this.put(i, T, V.add(V.add(V.add(M.on(T, V.sub(this.J[i], pivot)), pivot), hips, 1 - k), travel, k)); }
     this.child(id.Neck, M.vec(neck.map(v => v * JT.neck))); const top = this.R[id.Spine2], over = p => V.add(V.add(M.on(top, V.sub(p, pivot)), pivot), travel);
     for (const s of ['L', 'R']) {
-      const a = this.side[s], h = s === 'L' ? L : R, m = a.m, mir = v => [v[0] * m, v[1], v[2]], raise = up[s === 'L' ? 0 : 1] + JT.collarbone.length * JT.shoulder.lift * Math.max(0, (a.high ?? 0) - .15); this.child(a.i.C, M.about([0, 0, 1], m * raise / JT.collarbone.length)); this.child(a.i.S);
-      const S = this.at[a.i.S], goal = over(mir(this.place(h.at))), d = V.sub(goal, S), far = Math.min(V.len(d), (a.l1 + a.l2) * JT.arm.straight), dir = V.unit(d), pole = M.on(top, mir(h.elbow)), q = V.unit(V.sub(pole, dir.map(v => v * V.dot(pole, dir)))), c = (a.l1 * a.l1 + far * far - a.l2 * a.l2) / (2 * a.l1 * far), cos = Math.max(-1, Math.min(1, c)), sin = Math.sqrt(1 - cos * cos), E = V.add(V.add(S, dir, a.l1 * cos), q, a.l1 * sin), W = V.add(S, dir, far);
-      a.high = Math.acos(Math.max(-1, Math.min(1, -(E[1] - S[1]) / a.l1)));   // how far the arm is raised. The shoulder follows it
-      const plane = V.cross(V.sub(E, S), V.sub(W, E)), up1 = M.mul(M.frame(V.sub(E, S), plane), a.upper), low = M.mul(M.frame(V.sub(W, E), plane), a.lower), to = M.on(top, mir(h.to)), palm = M.on(top, mir(h.palm)), hand = M.mul(M.frame(to, palm), a.hand);
-      // the forearm takes part of the hand's roll, as the two bones in it do
-      const ax = V.unit(V.sub(W, E)), rel = M.mul(hand, M.flip(low)), sinT = (rel[7] - rel[5]) * ax[0] + (rel[2] - rel[6]) * ax[1] + (rel[3] - rel[1]) * ax[2], roll = Math.atan2(sinT / 2, (rel[0] + rel[4] + rel[8] - 1) / 2);
-      this.put(a.i.S, up1, S); this.put(a.i.E, M.mul(M.about(ax, Math.max(-JT.forearm.most, Math.min(JT.forearm.most, roll * JT.forearm.roll))), low), E); this.put(a.i.H, hand, W);
+      const a = this.side[s], h = s === 'L' ? L : R, m = a.m, mir = v => [v[0] * m, v[1], v[2]], G = JT.girdle, from = mir(G.from), root = over(from), goal = over(mir(this.place(h.at))), pole = M.on(top, mir(h.elbow)), J = this.J, shrug = up[s === 'L' ? 0 : 1] / JT.collarbone.length;
+      // one raise of the arm lifts the collarbone, swings it back and turns the shoulder blade. They depend on each other, so it settles in a few rounds
+      let high = .4, out = .5, S, E, W, turn, blade; for (let round = 0; round < 4; round++) {
+        const lift = Math.max(0, high - G.hangs); blade = G.blade[0] * Math.min(lift, G.turnsAt) + G.blade[1] * Math.max(0, lift - G.turnsAt); turn = M.mul(top, M.mul(M.about([0, 0, 1], m * (shrug + G.lift * lift)), M.about([0, 1, 0], m * G.back * lift * out)));
+        S = V.add(V.add(root, M.on(turn, V.sub(J[a.i.S], from))), M.on(top, [m * G.below * Math.sin(blade), G.below * (1 - Math.cos(blade)), 0]));
+        const d = V.sub(goal, S), near = Math.sqrt(a.l1 * a.l1 + a.l2 * a.l2 + 2 * a.l1 * a.l2 * Math.cos(JT.arm.bent)), far = Math.max(near, Math.min(V.len(d), (a.l1 + a.l2) * JT.arm.straight)), dir = V.unit(d), q = V.unit(V.sub(pole, dir.map(v => v * V.dot(pole, dir)))), cos = Math.max(-1, Math.min(1, (a.l1 * a.l1 + far * far - a.l2 * a.l2) / (2 * a.l1 * far)));
+        E = V.add(V.add(S, dir, a.l1 * cos), q, a.l1 * Math.sqrt(1 - cos * cos)); W = V.add(S, dir, far); const e = M.on(M.flip(top), V.unit(V.sub(E, S))); high = Math.acos(Math.max(-1, Math.min(1, -e[1]))); out = Math.max(0, e[0] * m) / (Math.hypot(e[0], e[2]) || 1);
+      } a.high = high; a.blade = blade; a.turn = turn; a.root = root; this.put(a.i.C, turn, V.add(root, M.on(turn, V.sub(J[a.i.C], from))));
+      const plane = V.unit(V.cross(V.sub(E, S), V.sub(W, E))), ax = V.unit(V.sub(W, E)), up1 = M.mul(M.frame(V.sub(E, S), plane), a.upper), low = M.mul(M.frame(ax, plane), a.lower); let to = V.unit(M.on(top, mir(h.to))), palm = M.on(top, mir(h.palm));
+      // a wrist bends only so far, and a palm turns only so far from thumb-up
+      { const b = Math.acos(Math.max(-1, Math.min(1, V.dot(to, ax)))), most = V.dot(palm, ax) < 0 ? JT.wrist.forward : JT.wrist.back; a.wrist = b; if (b > most) { const t = M.about(V.cross(to, ax), b - most); to = M.on(t, to); palm = M.on(t, palm); } }
+      { const n0 = plane.map(v => v * m), p = V.sub(palm, ax.map(v => v * V.dot(palm, ax))), t = -m * Math.atan2(V.dot(V.cross(n0, p), ax), V.dot(n0, p)), ok = Math.max(-JT.forearm.down, Math.min(JT.forearm.up, t)); a.palmTurn = t; if (ok !== t) { const r = M.about(ax, -m * (ok - t)); to = M.on(r, to); palm = M.on(r, palm); } }
+      const hand = M.mul(M.frame(to, palm), a.hand), rel = M.mul(hand, M.flip(low)), sinT = (rel[7] - rel[5]) * ax[0] + (rel[2] - rel[6]) * ax[1] + (rel[3] - rel[1]) * ax[2], roll = Math.atan2(sinT / 2, (rel[0] + rel[4] + rel[8] - 1) / 2); a.roll = roll;
+      this.put(a.i.S, up1, S); this.roller[s].forEach((i, k) => this.put(i, k ? M.mul(M.about(ax, roll * JT.forearm.share[k]), low) : low, E)); this.put(a.i.H, hand, W);
       a.fingers.forEach((f, k) => { const g = h.curl[k], fan = m * ((k - 2.2) * -h.spread * (k ? JT.finger : JT.thumb).fan + (k ? JT.finger.close[k - 1] : 0)); f.j.forEach((i, n) => { const p = this.parents[i], turn = M.about(M.on(this.R[p], f.axis), k ? bend(k - 1, g)[n] : g * JT.thumb.bend[n]), fanned = n ? turn : M.mul(turn, M.about(M.on(this.R[p], f.side), fan)); this.child(i, fanned); }); });
     }
     this.over = over; return this;
