@@ -49,7 +49,7 @@ export function bodyMove(w) {
 }
 // the jaw is not a hinge: it slides forward as it opens
 function slideJaw(h) { const q = h.shapes.jawOpen; if (!q || h.jawSlides) return; h.jawSlides = true; q.move = Float32Array.from(q.move); for (let j = 0; j < q.at.length; j++) q.move[j * 3 + 2] += PHYSICS.jaw.forward * Math.max(0, -q.move[j * 3 + 1]); }
-function joinOf(h) { const j = new Float32Array(h.count).fill(1); for (let i = 0; i < h.count; i++) { const y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605; if (y < 1.585 && light < .36) j[i] = 0; else { const wide = Math.abs(h.surface[i * 3] + h.offset[i * 3]); j[i] = (y < 1.54 ? soft(1.478, 1.536, y) : 1) * (h.part[i] === 4 && y < 1.575 ? soft(.066, .058, wide) : 1); } } return j; }
+function joinOf(h) { const j = new Float32Array(h.count).fill(1); for (let i = 0; i < h.count; i++) { const y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605; if (y < 1.585 && light < .36) j[i] = 0; else { const wide = Math.abs(h.surface[i * 3] + h.offset[i * 3]); j[i] = (y < 1.54 ? soft(1.478, 1.536, y) : 1) * (h.part[i] === 4 && y < 1.590 ? soft(.0045, -.0025, wide - (y < 1.545 ? .0535 : .0535 + .0065 * soft(1.545, 1.590, y))) : 1); } } return j; }
 export class Poser {
   worn = 0; air = 0;
   constructor(head) { slideJaw(head); if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; this.layers = { ...LAYERS }; this.flesh = new Flesh(head); this.lips = new Lips(head); }
