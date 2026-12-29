@@ -120,7 +120,7 @@ void main(){ if(lamping>.5) return;
   else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
   else if(k==8) c=a*(.55+.75*soft+.2*sky)+pow(max(dot(n,h),0.),26.)*.22*(1.-dim);
   else c=a*(vec3(.34,.35,.37)+vec3(1.18,1.16,1.12)*pow(soft,1.45)+.20*s2+.16*sky)+vec3(.115,.12,.135)*pow(1.-nv,3.2)*(.35+.65*soft);   // wool scatters a little light at its edges
-  if(k==2&&rest.y>1.500){ float L=dot(c,vec3(.333)); c=mix(c,vec3(1.045,1.,.945)*(L*.80+.13),smoothstep(.038,.043,edge)); }   // behind her neck the band takes the warmth of her skin
+  if(k==2&&rest.y>1.500){ float L=dot(c,vec3(.333)); c=mix(c,vec3(1.03,1.,.96)*mix(.60,.86,smoothstep(1.505,1.565,rest.y)),smoothstep(.030,.044,edge)*.92); }   // behind her neck the band takes the warmth of her skin
   if(inner) c*=k==2?vec3(1.,.975,.945):vec3(.45); o=vec4(min(c,1.),1.); }`;
 export class BodyView {   // draws into its own picture with smooth edges, and keeps how far each pixel is, so the neck can sit inside the collar
   constructor(gl, program, body, pictures) {
