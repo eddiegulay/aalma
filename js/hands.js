@@ -1,8 +1,7 @@
 // What her arms and hands do: they rest in front of her, and on the words that matter one or both open, turn or lift a little.
-import { HANDS, blendHands } from './body.js';
+import { blendHands } from './body.js';
 import { jerk } from './acting.js';
-import { JOINTS as JT } from './joints.js';
-import { TIMING as T } from './timing.js';
+import { HANDS, JOINTS as JT, TIMING as T } from './settings.js';
 // * going out, a hand is fastest a quarter of the way and glides in; coming back it is fastest just past the middle
 const mixPose = (a, b, g) => { const o = { spread: a.spread + (b.spread - a.spread) * g.spread }; for (const p of ['at', 'to', 'palm', 'elbow', 'curl']) o[p] = a[p].map((v, i) => v + (b[p][i] - v) * g[p]); return o; };
 // no two hands are the same: each gesture carries its own small differences for the left and the right

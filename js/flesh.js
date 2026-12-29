@@ -1,7 +1,7 @@
 // Soft tissue. A few hundred points on the skin carry springs to the bone and to each other. They lag and settle when the
 // face or head moves, swell where skin is squeezed, slide where it is pulled, and change the light where the surface tips.
 // With a still face at rest every one of these is exactly zero, so the face looks as it did.
-import { PHYSICS as P } from './physics.js';
+import { PHYSICS as P } from './settings.js';
 import { lipSides } from './lips.js';
 const near01 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function regionOf(x, y, z) {   // on the face at rest

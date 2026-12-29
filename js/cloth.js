@@ -1,7 +1,7 @@
 // Her clothes as cloth. About a thousand points on the blazer and shirt hang from the body on springs: firm at the shoulders,
 // loose at the elbows and the hem. They fall under their own weight when an arm lifts, arrive a little late, swing and settle,
 // and never sink into her. Where the cloth is squeezed, folds come up; where it is pulled straight, they go.
-import { CLOTH as C } from './physics.js';
+import { CLOTH as C } from './settings.js';
 const soft = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export class Cloth {
   constructor(body) {

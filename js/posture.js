@@ -1,7 +1,7 @@
 // How she stands when nothing asks her to move. Her weight goes from one leg to the other now and then, unevenly in time,
 // and in between she is never quite still. The hips move most, the head least, so the spine bends a little between them:
 // the hip over the standing leg rises and the shoulder above it drops.
-import { TIMING as T } from './timing.js';
+import { TIMING as T } from './settings.js';
 const ease = x => { const t = Math.max(0, Math.min(1, x)); return t * t * t * (t * (t * 6 - 15) + 10); };
 export class Posture {
   constructor(random) { this.random = random; this.from = this.to = { x: 0, turn: 0, nod: 0 }; this.at0 = -9; this.over = 1; this.next = null; }

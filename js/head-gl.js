@@ -1,4 +1,5 @@
 import { BodyView } from './body.js';
+import { VIEW } from './settings.js';
 // Draws the posed points with WebGL 2, back to front, each as a soft oval.
 const VS = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec3 p; layout(location=2) in vec3 a0; layout(location=3) in vec3 a1; layout(location=4) in vec3 a2; layout(location=5) in vec4 c;
@@ -37,7 +38,7 @@ void main(){   // crisper edges and a trace of camera grain, so skin does not lo
   vec2 d=1.4/vec2(textureSize(s,0)); vec4 c=texture(s,t), b=(texture(s,t+vec2(d.x,0))+texture(s,t-vec2(d.x,0))+texture(s,t+vec2(0,d.y))+texture(s,t-vec2(0,d.y)))*.25;
   vec3 k=c.rgb+(c.rgb-b.rgb)*.9; k+=grain(gl_FragCoord.xy)*.022*c.a; o=vec4(clamp(k,0.,c.a),c.a); }`;
 
-export const EYE = [0, 1.664, 1.0], FOV = 18.5, WAIST = { eye: [0, 1.402, 2.62], fov: 19.9 };
+export const { eye: EYE, fov: FOV } = VIEW.close, WAIST = VIEW.waist;
 // the camera, from close up (0) to the waist (1). It moves back along a curve so she shrinks evenly
 export function camera(k) { const e = EYE, w = WAIST.eye, a = Math.tan(FOV * Math.PI / 360) * e[2], b = Math.tan(WAIST.fov * Math.PI / 360) * w[2], half = a * (b / a) ** k, share = (half - a) / (b - a), z = e[2] + (w[2] - e[2]) * share; return { eye: [0, e[1] + (w[1] - e[1]) * share, z], fov: Math.atan(half / z) * 360 / Math.PI }; }
 export class HeadView {

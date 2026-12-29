@@ -1,9 +1,9 @@
 // Moves the soft coloured points of the head: face shapes, eyes, tongue, then the turn of the head and neck.
 import { pullPoints } from './skin.js';
-import { TIMING as T } from './timing.js';
+import { TIMING as T } from './settings.js';
 import { Flesh } from './flesh.js';
 import { Lips } from './lips.js';
-import { LAYERS, PHYSICS } from './physics.js';
+import { LAYERS, PHYSICS } from './settings.js';
 const S = [T.neck.nod, T.neck.turn, T.neck.tilt];   // the top of the neck's share of a nod, a turn and a tilt
 const TYPES = { float32: Float32Array, int16: Int16Array, uint16: Uint16Array };
 export function parseHead(meta, buffer) {

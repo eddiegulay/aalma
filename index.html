@@ -11,13 +11,13 @@
 <link rel="modulepreload" href="./js/text.js">
 <link rel="modulepreload" href="./js/tongue.js">
 <link rel="modulepreload" href="./js/acting.js">
-<link rel="modulepreload" href="./js/timing.js">
+<link rel="modulepreload" href="./js/settings.js">
+<link rel="modulepreload" href="./js/posture.js">
+<link rel="modulepreload" href="./js/cloth.js">
 <link rel="modulepreload" href="./js/parts.js">
 <link rel="modulepreload" href="./js/body.js">
-<link rel="modulepreload" href="./js/joints.js">
 <link rel="modulepreload" href="./js/hands.js">
 <link rel="modulepreload" href="./js/sides.js">
-<link rel="modulepreload" href="./js/physics.js">
 <link rel="modulepreload" href="./js/flesh.js">
 <link rel="modulepreload" href="./js/lips.js">
 <link rel="modulepreload" href="./js/motion.js">
@@ -87,8 +87,7 @@ label{display:flex;align-items:center;gap:8px;font-size:15px}select{font:inherit
 <script type="module">
 import { TalkingFace } from './js/talking-face.js';
 import { CONTROLS } from './js/blueprint.js';
-import { PHYSICS } from './js/physics.js';
-import { HANDS } from './js/body.js';
+import { HANDS, PHYSICS } from './js/settings.js';
 const MOST = PHYSICS.head.most;
 const $ = id => document.getElementById(id), state = t => { $('state').textContent = t; };
 const face = window.face = new TalkingFace($('face'), $('plan'));

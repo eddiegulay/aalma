@@ -1,15 +1,8 @@
 // The living face: takes the speech motion and the acting plan, and adds eyes that hold on the listener, blinks,
 // breath, a smile that comes and goes, and small reactions while the person types.
-import { TIMING as T } from './timing.js';
-import { LAYERS, PHYSICS as P } from './physics.js';
+import { LAYERS, MOODS, PHYSICS as P, TIMING as T } from './settings.js';
 import { Posture } from './posture.js';
 import { jerk, strokesAt, feeling } from './acting.js';
-export const MOODS = {   // smile: how much, at rest. The rest are shapes under everything else
-  calm:    { smile: T.smile.rest.calm, shapes: {} },
-  warm:    { smile: T.smile.rest.warm, shapes: { browInnerUp: .06 } },
-  happy:   { smile: T.smile.rest.happy, shapes: { browOuterUpLeft: .12, browOuterUpRight: .10 } },
-  concern: { smile: T.smile.rest.concern, shapes: { browInnerUp: .42, browDownLeft: .14, browDownRight: .12, mouthFrownLeft: .14, mouthFrownRight: .14, eyeSquintLeft: .08, eyeSquintRight: .08 } },
-};
 const EASE = {}; for (const part in T.ease) for (const end of ['', 'Left', 'Right', ...(part === 'shoulder' ? ['UpLeft', 'UpRight', 'DownLeft', 'DownRight'] : [])]) EASE[part + end] = T.ease[part];
 const DEG = Math.PI / 180, ease = t => t * t * (3 - 2 * t), wave = (t, s) => Math.sin(t * .43 + s) * .5 + Math.sin(t * .71 + s * 2.3) * .3 + Math.sin(t * .19 + s * 4.1) * .4;   // slow only: nothing here may tremble
 // The head has weight: it starts late, gathers speed, drifts a hair past where it is going and settles back.

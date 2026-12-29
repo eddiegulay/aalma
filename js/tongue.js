@@ -9,7 +9,7 @@ const V = (f, h) => ({ body: [f, h], tip: [0, .45] }), P = {
   k: { body: [.22, 1.12], tip: [0, .3] }, 'ɡ': { body: [.22, 1.12], tip: [0, .3] }, 'ŋ': { body: [.2, 1.12], tip: [0, .3] }, x: { body: [.18, 1.02], tip: [0, .3] }, 'ɣ': { body: [.18, 1.02], tip: [0, .3] },
   j: { body: [.92, 1.05], tip: [.1, .45] }, 'ɲ': { body: [.82, 1.12], tip: [.3, .5] }, 'ɹ': { tip: [.62, .3], body: [.42, .52] }, w: { body: [.1, .98], tip: [0, .3] },
 };
-import { PHYSICS } from './physics.js';
+import { PHYSICS } from './settings.js';
 const L = PHYSICS.lips.bySound;
 export const REST = { body: [.5, .55], tip: [.35, .5] };
 export const SPELL = { 'ʧ': 'ch', 'ʤ': 'j', 'ʃ': 'sh', 'ʒ': 'zh', 'θ': 'th', 'ð': 'dh', 'ŋ': 'ng', 'ɲ': 'ny', 'ɡ': 'g', 'ɣ': 'gh', x: 'kh', 'ɹ': 'r', 'ɾ': 'r', j: 'y', A: 'ay', O: 'oh', I: 'eye', Y: 'oy', W: 'ow', i: 'ee', 'ɪ': 'ih', 'ɛ': 'eh', 'æ': 'ae', a: 'ah', 'ɑ': 'ah', 'ʌ': 'uh', 'ɐ': 'uh', 'ə': 'uh', 'ɜ': 'er', 'ɔ': 'aw', 'ʊ': 'oo', u: 'oo', 'ᵻ': 'ih' };

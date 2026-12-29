@@ -2,7 +2,7 @@
 // the stress and tune of the voice, and the mood. Times are seconds into that sentence's sound.
 // Sizes and timing follow published measurements: a brow raise starts about 0.27 s before its stressed word
 // and lasts 0.3 to 0.6 s; the eyes jump, rest, and hold on the listener while the head moves.
-import { TIMING as T } from './timing.js';
+import { TIMING as T } from './settings.js';
 export const jerk = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (10 - 15 * x + 6 * x * x);   // how a hand or head starts and stops
 export const random = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const DEG = Math.PI / 180, list = s => new Set(s.split(' '));

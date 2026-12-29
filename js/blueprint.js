@@ -3,9 +3,7 @@
 import { camera } from './head-gl.js';
 import { SPELL } from './tongue.js';
 import { EXTRA_NAMES } from './skin.js';
-import { PHYSICS } from './physics.js';
-import { HANDS } from './body.js';
-import { JOINTS } from './joints.js';
+import { HANDS, JOINTS, PHYSICS } from './settings.js';
 const NECK = PHYSICS.head.most;
 const LR = ['Left', 'Right'], both = n => LR.map(s => n + s);
 // what each point does when pulled up, down, away from the middle of the face, or towards it

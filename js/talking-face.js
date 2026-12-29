@@ -4,7 +4,7 @@ import { parseHead, Poser } from './head-pose.js';
 import { HeadView, camera } from './head-gl.js';
 import { Body } from './body.js';
 import { Hands } from './hands.js';
-import { JOINTS } from './joints.js';
+import { JOINTS } from './settings.js';
 import { addSides } from './sides.js';
 import { Face, between } from './expression.js';
 import { fetcher } from './parts.js';

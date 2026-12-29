@@ -1,6 +1,6 @@
 // Lips that touch. Nine places along the mouth watch the gap between the two lips. Where a pose would push one through the
 // other they meet half way and swell forward. When they part, wet skin holds on for a moment, longest at the corners.
-import { PHYSICS as P } from './physics.js';
+import { PHYSICS as P } from './settings.js';
 const COLS = 9, HALF = .0165, SEAM = 1.6262;
 // 1 for the upper lip and the skin above it, -1 for the lower lip and the chin, 0 where the two run together. The jaw tells them apart
 export function lipSides(h) {

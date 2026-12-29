@@ -7,18 +7,8 @@ const M = { id: [1, 0, 0, 0, 1, 0, 0, 0, 1], mul: (a, b) => { const o = Array(9)
   // the turn whose first axis is a and whose second lies towards b
   frame: (a, b) => { const x = V.unit(a), z = V.unit(V.cross(x, b)), y = V.cross(z, x); return [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]]; }, vec: r => { const t = V.len(r); return t < 1e-7 ? M.id : M.about(r, t); } };
 const TYPES = { int16: Int16Array, int8: Int8Array, uint16: Uint16Array, uint8: Uint8Array };
-// Where a hand can be, for the left side; the right is its mirror. at: the wrist, in metres. to: where the fingers point. palm: which way the palm faces.
-// elbow: which way the elbow points. curl: thumb to little finger, 0 straight to 1 closed
-import { JOINTS as JT } from './joints.js';
+import { JOINTS as JT, HANDS } from './settings.js';
 import { Cloth } from './cloth.js';
-export const HANDS = {
-  rest: { at: [.082, 1.068, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
-  open: { at: [.215, 1.165, .285], to: [.34, .10, .94], palm: [-.80, .58, .10], elbow: [.38, -.80, -.46], curl: [.22, .15, .21, .29, .37], spread: .045 },
-  offer: { at: [.165, 1.130, .300], to: [.29, -.01, .955], palm: [-.62, .78, .19], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
-  beat: { at: [.150, 1.190, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
-  self: { at: [.115, 1.265, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
-  small: { at: [.120, 1.120, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
-};
 const PARTS = ['at', 'to', 'palm', 'elbow', 'curl'];
 export function blendHands(list) {   // [[pose, share]], shares adding to 1
   const o = { spread: 0 }; for (const p of PARTS) o[p] = HANDS.rest[p].map(() => 0); for (const [h, k] of list) { for (const p of PARTS) h[p].forEach((v, i) => { o[p][i] += v * k; }); o.spread += h.spread * k; } return o;
