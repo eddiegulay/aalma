@@ -48,6 +48,7 @@ From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck =
 | Muscles, soft skin, lips that touch, the weight of the head | `js/flesh.js`, `js/lips.js`, `js/expression.js` | 650 points on springs between skin and bone. Every number is in `js/physics.js`, and each layer has its own switch there |
 | Her sides | `js/sides.js`, `tools/build_sides.py` | Used only as she turns |
 | Her body, arms and hands | `js/body.js`, `js/hands.js`, `js/joints.js`, `tools/body/` | 43 joints. The sharing and limits of each joint are one table in `js/joints.js`. The body is fetched after the face, so the face never waits |
+| Her clothes as cloth | `js/cloth.js`, `CLOTH` in `js/physics.js` | About 2,100 points on springs over the body. They hang, swing, settle and fold. 1.4 ms a frame |
 | The extra points | `js/skin.js`, `tools/spread.py` | 40 points with a soft edge, and expressions spread wider over the skin |
 | The blueprint | `js/blueprint.js` | Net, bones, points and sliders for face, shoulders, elbows, hands and every finger, side drawing |
 | Motion to a head, neck and shoulders | `js/head-pose.js`, `js/head-gl.js` | 20,000 soft points from a LAM head, drawn with WebGL 2 |
@@ -75,6 +76,7 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 - Skin has weight. Cheeks lag, settle and swell where they are squeezed, and the light on them follows. On m, b and p the lips really meet, p hardest and m softest, and they part from the middle outwards. Skin at the jaw swings about 16 times a second and is still again in an eighth of a second, so what you see is firmness, not wobble. The jaw slides forward as it opens, and soft skin hangs by a fraction of a millimetre when the head tips.
 - She turns up to about 40 degrees each way. The front picture gave poor depth, so `tools/build_sides.py` slides each spot along the line of sight onto the true surface, and adds what the picture never saw. Facing you, nothing of it shows.
 - Her hands rest in front of her. On a few stressed words one or both open, arrive just before the word, wait, and go home slowly. The wrist leads, the hand follows, the fingers come last. Times are in `js/timing.js`.
+- Her blazer and shirt are cloth over the body: firm at the shoulders, loose at the elbows and hem. A sleeve falls away from a raised arm, and folds rise only where the cloth is squeezed.
 - The voice model names each sound about 80 ms after it is heard, so its times are moved earlier. Without that, lips closed late on m, b and p.
 - This head was made with weak expressions, so smiles and brows are strengthened in `js/head-pose.js`.
 

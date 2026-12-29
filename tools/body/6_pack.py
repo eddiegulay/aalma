@@ -1,5 +1,5 @@
 import numpy as np,json,os
-B=np.load('body.npz.tmp.npz'); b=json.load(open('bones.json')); s,off=1.05,np.array([0,-.006,.045]); P=B['P']; N=B['N']; J=np.array(b['J'])*s+off
+B=np.load('body.npz.tmp.npz'); b=json.load(open('bones.json')); s,off=1.05,np.array([0,-.006,.045]); P=B['P']; N=B['N']; J=B['J']
 import sys; out=sys.argv[1]; os.makedirs(out,exist_ok=True); blocks={};parts=[];o=0
 def add(n,x,dt,sc=None):
     global o
@@ -18,4 +18,4 @@ def parent(n):
     if k=='Clavicle': return 3
     if k in('UpperArm','Forearm','Hand'): return g({'UpperArm':'Clavicle','Forearm':'UpperArm','Hand':'Forearm'}[k])
     f=k[6]; j=k[7:]; return g('Hand') if j=='' else g('Finger'+f+('' if j=='1' else '1'))
-json.dump(dict(verts=len(P),bones=[x.replace('Bip01 ','') for x in bones],parents=[parent(x) for x in bones],joints=J.round(5).tolist(),blocks=blocks),open(out+'body.json','w')); os.system(f'cp color.jpg {out}color.jpg; cp normal.jpg {out}normal.jpg; ls -la {out}'); print(P.min(0),P.max(0),max(abs(P).max()/5e-5,0))
+json.dump(dict(verts=len(P),fit=dict(size=.945,at=[0,1.506-1.462*.945,-.002]),bones=[x.replace('Bip01 ','') for x in bones],parents=[parent(x) for x in bones],joints=J.round(5).tolist(),blocks=blocks),open(out+'body.json','w')); os.system(f'cp color.jpg {out}color.jpg; cp normal.jpg {out}normal.jpg; ls -la {out}'); print(P.min(0),P.max(0),max(abs(P).max()/5e-5,0))

@@ -10,6 +10,7 @@ const TYPES = { int16: Int16Array, int8: Int8Array, uint16: Uint16Array, uint8: 
 // Where a hand can be, for the left side; the right is its mirror. at: the wrist, in metres. to: where the fingers point. palm: which way the palm faces.
 // elbow: which way the elbow points. curl: thumb to little finger, 0 straight to 1 closed
 import { JOINTS as JT } from './joints.js';
+import { Cloth } from './cloth.js';
 export const HANDS = {
   rest: { at: [.082, 1.068, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .28, .34, .40, .46], spread: .05 },
   open: { at: [.215, 1.165, .285], to: [.22, .42, .88], palm: [-.42, .84, -.34], elbow: [.38, -.80, -.46], curl: [.12, .14, .20, .26, .32], spread: .16 },
@@ -24,9 +25,9 @@ export function blendHands(list) {   // [[pose, share]], shares adding to 1
 }
 export class Body {
   constructor(meta, buffer) {
-    const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }; Object.assign(this, { pos: get('pos'), normal: get('normal'), uv: get('uv'), bone: get('bone'), weight: get('weight'), kind: get('kind'), tri: get('tri'), netAt: get('netAt'), net: get('net'), unit: meta.blocks.pos.scale, verts: meta.verts, names: meta.bones, parents: meta.parents });
+    const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }; Object.assign(this, { pos: get('pos'), normal: get('normal'), uv: get('uv'), bone: get('bone'), weight: get('weight'), kind: get('kind'), tri: get('tri'), netAt: get('netAt'), net: get('net'), unit: meta.blocks.pos.scale, verts: meta.verts, names: meta.bones, parents: meta.parents, fit: meta.fit });
     this.J = meta.joints; this.n = this.names.length; this.mats = new Float32Array(this.n * 12); this.at = this.J.map(p => [...p]); this.R = this.J.map(() => M.id); const id = this.id = Object.fromEntries(this.names.map((n, i) => [n, i]));
-    this.side = { L: this.arm('L', 1), R: this.arm('R', -1) }; this.id = id; this.pose({});
+    this.side = { L: this.arm('L', 1), R: this.arm('R', -1) }; this.id = id; this.pose({}); this.cloth = new Cloth(this);
   }
   arm(s, m) {   // what the arm looks like in the file, to turn from there
     const J = this.J, i = n => this.id[`${s} ${n}`], S = J[i('UpperArm')], E = J[i('Forearm')], H = J[i('Hand')], mid = J[i('Finger2')], ix = J[i('Finger1')], lit = J[i('Finger4')], to = V.unit(V.sub(V.mix(ix, lit, .4), H)), palm = V.unit(V.cross(V.sub(ix, lit), to).map(v => v * -m));
@@ -35,13 +36,14 @@ export class Body {
   }
   put(i, R, at) { this.R[i] = R; this.at[i] = at; const p = this.J[i], q = M.on(R, p), o = i * 12, m = this.mats; for (let r = 0; r < 3; r++) { m[o + r * 4] = R[r * 3]; m[o + r * 4 + 1] = R[r * 3 + 1]; m[o + r * 4 + 2] = R[r * 3 + 2]; m[o + r * 4 + 3] = at[r] - q[r]; } }
   child(i, turn = null) { const p = this.parents[i], at = V.add(this.at[p], M.on(this.R[p], V.sub(this.J[i], this.J[p]))); this.put(i, turn ? M.mul(turn, this.R[p]) : this.R[p], at); }
+  place(p) { const { size, at } = this.fit; return p.map((v, i) => v * size + at[i]); }   // the hand places above are for an unscaled body
   // chest and travel as the head uses them. L and R: a blend of the hand places above. up: how far each shoulder is raised, in metres
   pose({ chest = [0, 0, 0], travel = [0, 0, 0], pivot = [0, 1.3608, -.0248], neck = [0, 0, 0], up = [0, 0], L = HANDS.rest, R = HANDS.rest } = {}) {
     const id = this.id, share = JT.spine; for (const n in share) { const k = share[n], T = M.vec(chest.map(v => v * k)), i = id[n]; this.put(i, T, V.add(V.add(M.on(T, V.sub(this.J[i], pivot)), pivot), travel, k)); }
     this.child(id.Neck, M.vec(neck.map(v => v * JT.neck))); const top = this.R[id.Spine2], over = p => V.add(V.add(M.on(top, V.sub(p, pivot)), pivot), travel);
     for (const s of ['L', 'R']) {
       const a = this.side[s], h = s === 'L' ? L : R, m = a.m, mir = v => [v[0] * m, v[1], v[2]], raise = up[s === 'L' ? 0 : 1]; this.child(a.i.C, M.about([0, 0, 1], m * raise / JT.collarbone.length)); this.child(a.i.S);
-      const S = this.at[a.i.S], goal = over(mir(h.at)), d = V.sub(goal, S), far = Math.min(V.len(d), (a.l1 + a.l2) * JT.arm.straight), dir = V.unit(d), pole = M.on(top, mir(h.elbow)), q = V.unit(V.sub(pole, dir.map(v => v * V.dot(pole, dir)))), c = (a.l1 * a.l1 + far * far - a.l2 * a.l2) / (2 * a.l1 * far), cos = Math.max(-1, Math.min(1, c)), sin = Math.sqrt(1 - cos * cos), E = V.add(V.add(S, dir, a.l1 * cos), q, a.l1 * sin), W = V.add(S, dir, far);
+      const S = this.at[a.i.S], goal = over(mir(this.place(h.at))), d = V.sub(goal, S), far = Math.min(V.len(d), (a.l1 + a.l2) * JT.arm.straight), dir = V.unit(d), pole = M.on(top, mir(h.elbow)), q = V.unit(V.sub(pole, dir.map(v => v * V.dot(pole, dir)))), c = (a.l1 * a.l1 + far * far - a.l2 * a.l2) / (2 * a.l1 * far), cos = Math.max(-1, Math.min(1, c)), sin = Math.sqrt(1 - cos * cos), E = V.add(V.add(S, dir, a.l1 * cos), q, a.l1 * sin), W = V.add(S, dir, far);
       const bend = V.cross(V.sub(E, S), V.sub(W, E)), up1 = M.mul(M.frame(V.sub(E, S), bend), a.upper), low = M.mul(M.frame(V.sub(W, E), bend), a.lower), to = M.on(top, mir(h.to)), palm = M.on(top, mir(h.palm)), hand = M.mul(M.frame(to, palm), a.hand);
       // the forearm takes part of the hand's roll, as the two bones in it do
       const ax = V.unit(V.sub(W, E)), rel = M.mul(hand, M.flip(low)), sinT = (rel[7] - rel[5]) * ax[0] + (rel[2] - rel[6]) * ax[1] + (rel[3] - rel[1]) * ax[2], roll = Math.atan2(sinT / 2, (rel[0] + rel[4] + rel[8] - 1) / 2);
@@ -52,43 +54,56 @@ export class Body {
   }
   // for the blueprint: where the points you can hold are, and her net
   mark(name, s) {
-    const a = this.side[s]; if (name === 'chest') return this.over([0, 1.41, .10]); if (name === 'shoulder') return this.at[a.i.S]; if (name === 'elbow') return this.at[a.i.E]; if (name === 'wrist') return this.at[a.i.H];
+    const a = this.side[s]; if (name === 'chest') return this.over([0, 1.455, .095]); if (name === 'shoulder') return this.at[a.i.S]; if (name === 'elbow') return this.at[a.i.E]; if (name === 'wrist') return this.at[a.i.H];
     const [, m, t] = a.fingers[+name.at(-1)].j; return V.add(this.at[t], V.sub(this.at[t], this.at[m]), .85);   // a fingertip
   }
   points() {
     const { netAt, pos, unit, bone, weight, mats } = this, o = this.netOut ??= new Float32Array(netAt.length * 3);
-    for (let j = 0; j < netAt.length; j++) { const v = netAt[j], x = pos[v * 3] * unit, y = pos[v * 3 + 1] * unit, z = pos[v * 3 + 2] * unit; let X = 0, Y = 0, Z = 0; for (let q = v * 4; q < v * 4 + 4; q++) { const w = weight[q] / 255, m = bone[q] * 12; if (!w) continue; X += w * (mats[m] * x + mats[m + 1] * y + mats[m + 2] * z + mats[m + 3]); Y += w * (mats[m + 4] * x + mats[m + 5] * y + mats[m + 6] * z + mats[m + 7]); Z += w * (mats[m + 8] * x + mats[m + 9] * y + mats[m + 10] * z + mats[m + 11]); } o[j * 3] = X; o[j * 3 + 1] = Y; o[j * 3 + 2] = Z; } return o;
+    for (let j = 0; j < netAt.length; j++) { const v = netAt[j], x = pos[v * 3] * unit, y = pos[v * 3 + 1] * unit, z = pos[v * 3 + 2] * unit; let X = 0, Y = 0, Z = 0; for (let q = v * 4; q < v * 4 + 4; q++) { const w = weight[q] / 255, m = bone[q] * 12; if (!w) continue; X += w * (mats[m] * x + mats[m + 1] * y + mats[m + 2] * z + mats[m + 3]); Y += w * (mats[m + 4] * x + mats[m + 5] * y + mats[m + 6] * z + mats[m + 7]); Z += w * (mats[m + 8] * x + mats[m + 9] * y + mats[m + 10] * z + mats[m + 11]); } o[j * 3] = X; o[j * 3 + 1] = Y; o[j * 3 + 2] = Z; this.cloth.addTo(o, v, j * 3); } return o;
   }
 }
 const VS = `#version 300 es
-layout(location=0) in vec3 p; layout(location=1) in vec4 n; layout(location=2) in vec2 t; layout(location=3) in vec4 b; layout(location=4) in vec4 w; layout(location=5) in float k;
-uniform sampler2D bones; uniform vec3 eye; uniform vec2 size; uniform float f, unit, air; out vec3 P, N, rest; out vec2 T; out float kind;
+layout(location=0) in vec3 p; layout(location=1) in vec4 n; layout(location=2) in vec2 t; layout(location=3) in vec4 b; layout(location=4) in vec4 w; layout(location=5) in float k; layout(location=6) in vec4 near; layout(location=7) in vec4 share; layout(location=8) in vec4 lie;
+uniform highp sampler2D drape; uniform sampler2D bones; uniform vec3 eye; uniform vec2 size; uniform float f, unit, air; out vec3 P, N, rest; out vec2 T; out float kind, squeeze; out vec3 stack, along;
 void main(){ vec4 r0=vec4(0),r1=vec4(0),r2=vec4(0); vec3 q=p*unit; ivec4 B=ivec4(b+.5); for(int i=0;i<4;i++){ if(w[i]<.002) continue; r0+=w[i]*texelFetch(bones,ivec2(0,B[i]),0); r1+=w[i]*texelFetch(bones,ivec2(1,B[i]),0); r2+=w[i]*texelFetch(bones,ivec2(2,B[i]),0); }
-  rest=q; float c=smoothstep(1.17,1.33,q.y)*smoothstep(1.53,1.44,q.y)*smoothstep(.2,.1,abs(q.x))*smoothstep(-.02,.06,q.z); vec4 h=vec4(q+vec3(0.,.0022,.0036)*air*c,1.); P=vec3(dot(r0,h),dot(r1,h),dot(r2,h)); N=vec3(dot(r0.xyz,n.xyz),dot(r1.xyz,n.xyz),dot(r2.xyz,n.xyz)); T=t; kind=k;
+  rest=q; float c=smoothstep(1.23,1.38,q.y)*smoothstep(1.57,1.485,q.y)*smoothstep(.2,.1,abs(q.x))*smoothstep(-.02,.06,q.z); vec4 h=vec4(q+vec3(0.,.0022,.0036)*air*c,1.); P=vec3(dot(r0,h),dot(r1,h),dot(r2,h)); N=vec3(dot(r0.xyz,n.xyz),dot(r1.xyz,n.xyz),dot(r2.xyz,n.xyz)); T=t; kind=k; stack=lie.xyz; along=vec3(dot(r0.xyz,lie.xyz),dot(r1.xyz,lie.xyz),dot(r2.xyz,lie.xyz)); squeeze=0.; ivec4 M=ivec4(near+.5); for(int i=0;i<4;i++){ if(share[i]<.002) continue; vec4 q=texelFetch(drape,ivec2(M[i],0),0); P+=q.xyz*share[i]; squeeze+=q.w*share[i]; }
   vec3 d=P-eye; float z=-d.z; gl_Position=vec4(d.x*f/(size.x*.5), d.y*f/(size.y*.5), (z-.3)/(6.-.3)*2.*z-z, z); }`;
 const FS = `#version 300 es
-precision highp float; in vec3 P, N, rest; in vec2 T; in float kind; uniform sampler2D color, bump; uniform vec3 eye; out vec4 o;
+precision highp float; in vec3 P, N, rest; in vec2 T; in float kind, squeeze; in vec3 stack, along; uniform sampler2D color, bump; uniform vec3 eye; out vec4 o;
+float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
 void main(){
-  vec3 n=normalize(N), a=texture(color,T).rgb, v=normalize(eye-P); int k=int(kind+.5); bool skin=k==1||k==4; float rough=.0;
-  vec3 dx=dFdx(P), dy=dFdy(P); vec2 tx=dFdx(T), ty=dFdy(T); float det=tx.x*ty.y-tx.y*ty.x; if(abs(det)>1e-12){ vec3 tan=normalize((dx*ty.y-dy*tx.y)/det), bit=normalize((dy*tx.x-dx*ty.x)/det); vec3 m=texture(bump,T).xyz*2.-1.; float s=k==1?.0:k==2?.5:k==4?.7:1.; n=normalize(tan*m.x*s-bit*m.y*s+n*max(m.z,.3)); }
-  if(!gl_FrontFacing) n=-n;
-  float hem=1.352+4.*rest.x*rest.x; if(k==1){ float x=abs(rest.x), up=smoothstep(1.40,1.53,rest.y), bone=1.462+.30*x-1.6*x*x, dy=(rest.y-bone)/.007; float line=exp(-dy*dy)*smoothstep(.006,.018,x), below=exp(-(dy+1.9)*(dy+1.9))*smoothstep(.006,.018,x), dip=exp(-(x*x)/.00006-(rest.y-1.458)*(rest.y-1.458)/.00011);
-    a=mix(vec3(.875,.715,.635),vec3(.865,.715,.615),up)*(1.-.16*smoothstep(hem+.012,hem,rest.y)); a*=1.+.035*line-.055*below-.075*dip-.10*smoothstep(.030,.062,x)*up; a+=(fract(sin(dot(floor(rest.xy*2600.),vec2(12.99,78.23)))*43758.5)-.5)*.016; }
-  if(k==2){ if(rest.y>hem) discard; float l=dot(a,vec3(.333)); a=vec3(.86,.835,.79)*(.62+.40*l)*(1.-.10*smoothstep(hem-.006,hem-.004,rest.y)); }
-  float lap=min(.0115+.205*(rest.y-1.24),.034+.15*(rest.y-1.35)); lap+=max(0.,rest.y-1.40)*.45; if((k==1&&rest.y>1.551)||(k!=1&&k!=4&&rest.y>1.5395)) discard; if((k==2||k==1)&&abs(rest.x)>lap){ a=vec3(.05,.049,.053); skin=false; }   // under the edge of the lapel there is only shade
-  if(k==4) a*=vec3(1.05,1.08,1.12);
-  if(k==3) a=vec3(.075,.073,.078);
-  vec3 key=normalize(vec3(.35,.62,.72)), fill=normalize(vec3(-.75,.25,.6)); float d=max(0.,(dot(n,key)+.35)/1.35), e=max(0.,(dot(n,fill)+.5)/1.5), sky=.5+.5*n.y, inside=gl_FrontFacing?1.:.35;
-  vec3 l=skin?vec3(.42,.39,.38)+vec3(.47,.48,.48)*d+vec3(.12)*e+.05*sky:vec3(.42)+.62*d+.22*e+.14*sky; vec3 h=normalize(key+v); float spec=pow(max(dot(n,h),0.),skin?18.:9.)*(skin?.05:.018); vec3 c=a*l*inside+spec; if(!skin) c+=pow(1.-max(dot(n,v),0.),4.)*.02;
-  o=vec4(min(c,1.),1.); }`;
+  // 0 blazer, 1 skin, 2 shirt, 4 hands, 5 lapels and collar of the blazer, 6 shirt buttons, 7 trousers
+  int k=int(kind+.5); bool skin=k==1||k==4, wool=k==0||k==5||k==7; vec3 n=normalize(N), a, v=normalize(eye-P); float px=length(fwidth(rest)), edge=T.x*.05;
+  if(k==0||k==4||k==7){ vec3 dx=dFdx(P), dy=dFdy(P); vec2 tx=dFdx(T), ty=dFdy(T); float det=tx.x*ty.y-tx.y*ty.x; if(abs(det)>1e-12){ vec3 tan=normalize((dx*ty.y-dy*tx.y)/det), bit=normalize((dy*tx.x-dx*ty.x)/det), m=texture(bump,T).xyz*2.-1.; float s=k==4?.8:1.35; n=normalize(tan*m.x*s-bit*m.y*s+n*max(m.z,.3)); } }
+  if(!gl_FrontFacing) n=-n; float crease=0.;
+  if((wool||k==2)&&squeeze>.01){   // folds stack along the sleeve or down the body. They keep their place on the cloth and only rise and sink
+    float s=dot(rest,normalize(stack+1e-5)); vec2 c=vec2(rest.x*1.3+rest.z,rest.y-rest.z*.4); float warp=noise(c*13.)*2.6+noise(c*31.)*.8, a1=s*6.2832/.031+warp*2.2, a2=s*6.2832/.0165-warp*3.1+1.7, where=smoothstep(.22,.72,noise(c*9.+3.7)), f=squeeze*(.25+.75*where);
+    n=normalize(n-normalize(along+1e-5)*(cos(a1)*1.05*f+cos(a2)*.45*f*f)); crease=f*(.5-.5*sin(a1)); }
+  vec2 q=vec2(rest.x+rest.z*.6,rest.y+rest.z*.25); float cloudy=noise(q*22.)*.6+noise(q*55.)*.4-.5;
+  if(wool){ float worn=k==0?texture(color,T).r:.5; a=vec3(.135,.146,.178)*(k==7?.80:1.)*(.72+.56*worn)*(1.-.42*crease);
+    float thread=(noise(q*vec2(900.,900.))-.5)*smoothstep(.0011,.0003,px)*.30+(noise(q*vec2(330.,520.))-.5)*smoothstep(.0035,.001,px)*.20; a*=1.+thread+cloudy*.10;
+    if(k==5){ float line=abs(edge-.0052), w=max(.0006,px*.6); a*=1.-.34*smoothstep(w*1.8,w*.5,line)*min(1.,.0011/w)*step(edge,.02); a*=1.+.30*smoothstep(.0026,.0,edge); } }
+  if(k==1){ float x=abs(rest.x), bone=1.507+.30*x-1.6*x*x, dy=(rest.y-bone)/.007; float line=exp(-dy*dy)*smoothstep(.006,.018,x), below=exp(-(dy+1.9)*(dy+1.9))*smoothstep(.006,.018,x), dip=exp(-(x*x)/.00007-(rest.y-1.502)*(rest.y-1.502)/.00013);
+    a=mix(vec3(.865,.712,.622),vec3(.775,.625,.535),smoothstep(.016,.056,x)); a*=1.+.03*line-.06*below-.09*dip+cloudy*.035+(noise(rest.xy*1500.)-.5)*.03*smoothstep(.0012,.0003,px); a.gb*=1.-.02*noise(rest.xy*70.); }
+  if(k==4) a=mix(texture(color,T).rgb,vec3(.86,.70,.61),.25)*vec3(1.05,1.05,1.06)*(1.+(noise(T*900.)-.5)*.05*smoothstep(.0012,.0003,px));
+  if(k==2){ a=vec3(.885,.885,.88)*(1.-.10*crease); float w=max(.0005,px*.6); a*=1.-.10*smoothstep(w*1.8,w*.5,abs(edge-.0045))*min(1.,.001/w)*step(edge,.02); a*=1.+cloudy*.03; vec2 g=vec2(noise(q*vec2(48.,16.))-noise(q*vec2(48.,16.)+vec2(.35,0.)),noise(q*vec2(30.,20.))-noise(q*vec2(30.,20.)+vec2(0.,.35))); n=normalize(n+vec3(g*.28,0.)); }
+  if(k==6) a=vec3(.86,.85,.82)*(edge<.0016?.80:1.);
+  // one soft window, high and in front, as on her face
+  vec3 key=normalize(vec3(.10,.62,.78)), side=normalize(vec3(-.8,.2,.55)); float d=dot(n,key), soft=max(0.,(d+.30)/1.30), s2=max(0.,(dot(n,side)+.4)/1.4), sky=.5+.5*n.y, nv=max(dot(n,v),0.); vec3 h=normalize(key+v), c;
+  if(k==1) c=a*(.60+.36*soft+.07*s2);
+  else if(k==4){ vec3 l=vec3(.40,.35,.335)+vec3(.50,.52,.53)*soft+vec3(.10)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.05; }
+  else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
+  else c=a*(vec3(.34,.35,.37)+vec3(1.18,1.16,1.12)*pow(soft,1.45)+.20*s2+.16*sky)+vec3(.115,.12,.135)*pow(1.-nv,3.2)*(.35+.65*soft);   // wool scatters a little light at its edges
+  if(!gl_FrontFacing) c*=k==2?.82:.45; o=vec4(min(c,1.),1.); }`;
 export class BodyView {   // draws into its own picture with smooth edges, and keeps how far each pixel is, so the neck can sit inside the collar
   constructor(gl, program, body, pictures) {
-    this.gl = gl; this.body = body; this.prog = program(VS, FS); this.u = Object.fromEntries(['bones', 'eye', 'size', 'f', 'unit', 'air', 'color', 'bump'].map(n => [n, gl.getUniformLocation(this.prog, n)])); this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
+    this.gl = gl; this.body = body; this.prog = program(VS, FS); this.u = Object.fromEntries(['bones', 'eye', 'size', 'f', 'unit', 'air', 'color', 'bump', 'drape'].map(n => [n, gl.getUniformLocation(this.prog, n)])); this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
     const put = (at, data, size, type, norm) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, size, type, norm, 0, 0); };
-    put(0, body.pos, 3, gl.SHORT, false); put(1, body.normal, 4, gl.BYTE, true); put(2, body.uv, 2, gl.UNSIGNED_SHORT, true); put(3, body.bone, 4, gl.UNSIGNED_BYTE, false); put(4, body.weight, 4, gl.UNSIGNED_BYTE, true); put(5, body.kind, 1, gl.UNSIGNED_BYTE, false);
+    put(0, body.pos, 3, gl.SHORT, false); put(1, body.normal, 4, gl.BYTE, true); put(2, body.uv, 2, gl.UNSIGNED_SHORT, true); put(3, body.bone, 4, gl.UNSIGNED_BYTE, false); put(4, body.weight, 4, gl.UNSIGNED_BYTE, true); put(5, body.kind, 1, gl.UNSIGNED_BYTE, false); put(6, body.cloth.ids, 4, gl.UNSIGNED_SHORT, false); put(7, body.cloth.part, 4, gl.UNSIGNED_BYTE, true); put(8, body.cloth.fold, 4, gl.BYTE, true);
     const e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, body.tri, gl.STATIC_DRAW); gl.bindVertexArray(null);
     const tex = (pic, near) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); if (pic) { pic.data ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, pic.width, pic.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, pic.data) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); } gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, near ? gl.NEAREST : gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, near ? gl.NEAREST : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
-    this.color = tex(pictures.color); this.bump = tex(pictures.normal); this.bones = tex(null, true); this.out = tex(null, true); this.far = tex(null, true); this.fbSmooth = gl.createFramebuffer(); this.fbOut = gl.createFramebuffer(); this.fbFar = gl.createFramebuffer(); this.rbColor = gl.createRenderbuffer(); this.rbFar = gl.createRenderbuffer(); this.samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES) || 1);
+    this.color = tex(pictures.color); this.bump = tex(pictures.normal); this.bones = tex(null, true); this.drape = tex(null, true); this.out = tex(null, true); this.far = tex(null, true); this.fbSmooth = gl.createFramebuffer(); this.fbOut = gl.createFramebuffer(); this.fbFar = gl.createFramebuffer(); this.rbColor = gl.createRenderbuffer(); this.rbFar = gl.createRenderbuffer(); this.samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES) || 1);
   }
   resize(w, h) {
     if (this.w === w && this.h === h) return; this.w = w; this.h = h; const { gl } = this;
@@ -99,8 +114,8 @@ export class BodyView {   // draws into its own picture with smooth edges, and k
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbOut); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.out, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbFar); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, this.far, 0);
   }
   draw(w, h, eye, f, air) {
-    this.resize(w, h); const { gl, u, body } = this; gl.bindTexture(gl.TEXTURE_2D, this.bones); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 3, body.n, 0, gl.RGBA, gl.FLOAT, body.mats);
-    gl.useProgram(this.prog); gl.uniform1i(u.bones, 2); gl.uniform1i(u.color, 0); gl.uniform1i(u.bump, 1); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.bones); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.bump); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.color);
+    this.resize(w, h); const { gl, u, body } = this; gl.bindTexture(gl.TEXTURE_2D, this.bones); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 3, body.n, 0, gl.RGBA, gl.FLOAT, body.mats); gl.bindTexture(gl.TEXTURE_2D, this.drape); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, body.cloth.n, 1, 0, gl.RGBA, gl.FLOAT, body.cloth.out);
+    gl.useProgram(this.prog); gl.uniform1i(u.bones, 2); gl.uniform1i(u.color, 0); gl.uniform1i(u.bump, 1); gl.uniform1i(u.drape, 3); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, this.drape); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.bones); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.bump); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.color);
     gl.uniform3fv(u.eye, eye); gl.uniform2f(u.size, w, h); gl.uniform1f(u.f, f); gl.uniform1f(u.unit, body.unit); gl.uniform1f(u.air, air); gl.bindVertexArray(this.vao); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clearColor(0, 0, 0, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbSmooth); gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, body.tri.length, gl.UNSIGNED_SHORT, 0);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fbSmooth); for (const [to, what] of [[this.fbOut, gl.COLOR_BUFFER_BIT], [this.fbFar, gl.DEPTH_BUFFER_BIT]]) { gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, what, gl.NEAREST); } gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(null);

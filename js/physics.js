@@ -19,3 +19,12 @@ export const PHYSICS = {
   jaw: { forward: .24 },             // * the jaw slides forward as it opens. The head's own shape has part of that; this is the rest, as a share of how far each point drops
   head: { force: 95, most: [.30, .70, .26] },   // most: how far she nods, turns and tilts, in radians. force: degrees a second each second: the most the neck can push, so a larger move takes longer
 };
+// Her clothes. loose: 0 sits firmly on her, 1 hangs free
+export const CLOTH = {
+  step: 1 / 90, gap: .026,                                    // seconds between steps, and metres between the points that carry the cloth
+  sleeve: 1, chest: .22, lapel: .12, hem: .85, shirt: .30,     // how loose each part is at its loosest
+  firm: 15, free: 2.3, dampFirm: .9, dampFree: .34,           // cycles a second and damping, from firm to free. Wool swings about twice, then rests
+  link: .55, air: .18,                                        // how much neighbours move together, and how much the air holds loose cloth back
+  hang: .022, most: .028, inside: .0025,                      // metres: how far a loose underside falls, the furthest cloth may stand off her, and how far it may press in
+  fold: 3.4, always: .24,                                     // how quickly squeezing raises folds, and the folds loose cloth always has
+};

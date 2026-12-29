@@ -15,7 +15,7 @@ import { Blueprint } from './blueprint.js';
 const JT = JOINTS.collarbone, RATE = 24000, FPS = 25, root = new URL('../', import.meta.url).href;
 // the head, in bytes. Written by tools/sizes.py whenever a file changes
 const HEAD = {"models/head/head.json": 12273, "models/head/head.bin": 2296716, "models/head/sides.json": 729, "models/head/sides.bin": 941316};
-const BODY = {"models/body/body.json": 2621, "models/body/body.bin": 447992, "models/body/color.jpg": 244632, "models/body/normal.jpg": 76455};
+const BODY = {"models/body/body.json": 2678, "models/body/body.bin": 1193268, "models/body/color.jpg": 244632, "models/body/normal.jpg": 76455};
 export const VOICE_FILE = 'talking-face-voice.bin', VOICE_SIZE = 92883406, VOICE_HASH = 'b55079baeaca8b5dc9645bbf757ddf973c00f0f509cfa430cd1f5bd13b2a9376';
 
 // The voice is one file on the person's own computer: "TFVOICE1", the length of the model, the length of the voice style, then both.
@@ -130,7 +130,7 @@ export class TalkingFace extends EventTarget {
     // one pose, drawn by either view or both, so they always show the same moment
     const act = this.act && { plan: this.act.plan, t: this.ctx.currentTime - (this.ctx.outputLatency || this.ctx.baseLatency || 0) + 0.03 - this.act.start }; if (act && act.t > act.plan.end + 4) this.act = null;   // the end of a gesture can outlast the voice
     this.state = this.face.at(now, m, tongue, act); const dt = Math.min(.1, now - (this.seen ?? now)); this.seen = now;
-    if (this.body) { const w = this.state.weights; this.poser.worn = Math.min(1, this.poser.worn + dt / .5); this.zoom += (this.far - this.zoom) * (1 - Math.exp(-dt / .55)); if (Math.abs(this.far - this.zoom) < .001) this.zoom = this.far; this.poser.air = w.breathIn || 0; this.body.pose({ chest: this.state.chest, travel: this.state.travel, neck: this.state.neck, up: ['Left', 'Right'].map(e => JT.raise * ((w['shoulderUp' + e] || 0) - JT.drop * (w['shoulderDown' + e] || 0)) + JT.breath * (w.breathIn || 0)), ...this.hands.at(now, dt, act, this.state) }); }
+    if (this.body) { const w = this.state.weights; this.poser.worn = Math.min(1, this.poser.worn + dt / .5); this.zoom += (this.far - this.zoom) * (1 - Math.exp(-dt / .55)); if (Math.abs(this.far - this.zoom) < .001) this.zoom = this.far; this.poser.air = w.breathIn || 0; this.body.pose({ chest: this.state.chest, travel: this.state.travel, neck: this.state.neck, up: ['Left', 'Right'].map(e => JT.raise * ((w['shoulderUp' + e] || 0) - JT.drop * (w['shoulderDown' + e] || 0)) + JT.breath * (w.breathIn || 0)), ...this.hands.at(now, dt, act, this.state) }); this.body.cloth.step(now); }
     this.lens = camera(this.zoom); this.poser.pose(this.state); const T = tongue || { ...REST, sound: '' }, by = this.face.hand; this.tongue = { ...T, tip: [Math.max(T.tip[0], by.tongueUp || 0), Math.max(T.tip[1], by.tongueOut ? .55 + by.tongueOut / 2 : 0)] };
     this.view.draw(this.poser, this.lens); if (this.show !== 'face') this.blueprint?.draw(this.state, this.tongue, !!m, dt);
   }
