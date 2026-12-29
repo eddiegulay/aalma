@@ -16,4 +16,4 @@ H. Brookes, V. A. S. Nyst (2014). Gesture in Sub Saharan Africa. In C. Müller, 
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

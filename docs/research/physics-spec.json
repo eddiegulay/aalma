@@ -1,0 +1,3389 @@
+{
+ "about": {
+  "name": "Aalma physics spec",
+  "date": "2026-12-29",
+  "units": "SI unless a value says otherwise: kg, m, s, N, kg m2, N m/rad, N m s/rad, Hz. Small movements are in millimetres, angles in degrees, pressures in kPa.",
+  "status": {
+   "measured": "the number was measured on people, tissue or viewers in the source",
+   "paper_suggestion": "a model setting, rule or advice from the source",
+   "derived": "worked out here from printed numbers; the working is shown"
+  },
+  "how_to_read": "\"use\" is the value, \"variation\" its spread, \"studies_disagree\" the other findings, \"limits\" who was measured and what the number does not cover. Sources are at the end by key.",
+  "from_measurement_to_spring": "For a value that follows a goal with frequency f in Hz and damping ratio z: w = 2 pi f; acceleration = w^2 (goal - value) - 2 z w speed. For a turning part: stiffness K = I w^2, damping B = 2 z I w.",
+  "beside": "motion-spec.json holds timings and sizes of chosen movement. This file holds how the parts answer to force. Names in both stay the same from now on.",
+  "checked": "Each source was opened twice, in separate passes. 155 of 179 findings held, 24 were reworded or corrected."
+ },
+ "head": {
+  "mass": {
+   "use": 3.89,
+   "unit": "kg",
+   "status": "measured",
+   "controls": "neck",
+   "studies_disagree": [
+    "4.37 kg, 31 living men (McConville 1980, as tabulated by Bowman 1994)",
+    "0.18 x head circumference in cm minus 6.08 (Connor 2023, 56 adults)"
+   ],
+   "limits": "46 living women, 1983. Mass worked out from volume, not weighed.",
+   "sources": [
+    "J:inertia_2",
+    "J:inertia_1",
+    "J:inertia_5"
+   ]
+  },
+  "inertia_about_own_centre": {
+   "use": {
+    "nod": 0.019,
+    "turn": 0.014,
+    "tilt": 0.016
+   },
+   "unit": "kg m2",
+   "status": "measured",
+   "controls": "neck",
+   "studies_disagree": [
+    "Men: nod 0.0233, turn 0.0151, tilt 0.0204 (McConville 1980, as tabulated by Bowman)",
+    "Cadaver heads: nod 0.0167 to 0.0298, turn 0.0110 to 0.0198, tilt 0.0136 to 0.0274 (Beier 1980, 21 heads)"
+   ],
+   "limits": "Living women. The axes are the head's own balance axes, tipped about 42 degrees from the face's forward line, so they are not exactly nod, turn and tilt.",
+   "sources": [
+    "J:inertia_2",
+    "J:inertia_1",
+    "J:inertia_3"
+   ]
+  },
+  "centre_of_mass": {
+   "use": {
+    "forward": 0.0194,
+    "up": 0.057
+   },
+   "unit": "metres from the joint at the base of the skull",
+   "status": "measured",
+   "controls": "neck pivot",
+   "limits": "Mid-sized living men. No value for women was open.",
+   "sources": [
+    "J:inertia_4"
+   ]
+  },
+  "inertia_about_skull_joint": {
+   "use": {
+    "nod": 0.033,
+    "turn": 0.0155,
+    "tilt": 0.029
+   },
+   "unit": "kg m2",
+   "status": "derived",
+   "controls": "neck",
+   "working": "Own-centre inertia + mass x distance squared. Nod: 0.0190 + 3.89 x (0.0194^2 + 0.057^2) = 0.0331. Turn: 0.0140 + 3.89 x 0.0194^2 = 0.0155. Tilt: 0.0160 + 3.89 x 0.057^2 = 0.0287.",
+   "limits": "Women's mass with men's distances. Treats the balance axes as nod, turn and tilt.",
+   "sources": [
+    "J:inertia_2",
+    "J:inertia_4"
+   ]
+  },
+  "neck_mass_share": {
+   "use": 0.35,
+   "unit": "share of head mass",
+   "status": "paper_suggestion",
+   "limits": "A model setting: neck 1.63 kg, head 4.69 kg.",
+   "sources": [
+    "J:inertia_6"
+   ]
+  },
+  "heartbeat": {
+   "use": 0.14,
+   "unit": "millimetres, peak to peak, along the body",
+   "status": "measured",
+   "studies_disagree": [
+    "Sitting on video: 0.11 (SD 0.05) pixels at 1280 x 720; other movement from 0.75 to 5 Hz is more than twice that (Balakrishnan 2013)"
+   ],
+   "limits": "One person's average of 639 beats, lying down. Rises and falls within 0.15 s.",
+   "sources": [
+    "J:jitter_1",
+    "J:jitter_2"
+   ]
+  },
+  "tremor_means_illness": {
+   "use": {
+    "from_hz": 2.3,
+    "to_hz": 6.4,
+    "size_deg": 0.256
+   },
+   "unit": "Hz and degrees",
+   "status": "measured",
+   "controls": "neck",
+   "limits": "26 patients with head tremor; 0.803 deg in dystonia. A healthy head's tremor was too small for the same sensors.",
+   "sources": [
+    "J:jitter_3"
+   ]
+  }
+ },
+ "neck": {
+  "turn_natural_frequency": {
+   "use": 1.89,
+   "unit": "Hz",
+   "status": "derived",
+   "controls": "neck turn",
+   "working": "sqrt(K / I) / (2 pi) with K = 2.077 N m/rad and I = 0.0148 kg m2 (Goldberg and Cullen 2011).",
+   "studies_disagree": [
+    "2.1 Hz with no reflexes, 2.9 Hz with them (Peng 1996, model)",
+    "3.1 Hz from the stiffness and inertia of Tangorra 2003, as cited (worked out here)",
+    "1.7 Hz from the fit of Anastasopoulos 2022 (worked out here)"
+   ],
+   "limits": "A relaxed neck being moved, not a chosen turn.",
+   "sources": [
+    "J:yaw_dyn_2",
+    "J:yaw_dyn_1",
+    "J:yaw_dyn_5"
+   ]
+  },
+  "turn_stiffness": {
+   "use": 2.08,
+   "unit": "N m/rad",
+   "status": "paper_suggestion",
+   "controls": "neck turn",
+   "studies_disagree": [
+    "6.9 N m/rad (0.12 N m/deg), Tangorra 2003 as cited",
+    "5.6 N m/rad with reflexes (0.098 N m/deg), Anastasopoulos 2022",
+    "2.2 to 2.5 N m/rad in the middle of the range, 4.5 near the ends (39 to 43 and 78 to 80 N mm/deg), measured lying down, Liu 2024"
+   ],
+   "limits": "The usual constant of head turn models. The middle-range measurement lands close to it.",
+   "sources": [
+    "J:yaw_dyn_2",
+    "J:yaw_dyn_5",
+    "J:yaw_dyn_4",
+    "J:passive_1"
+   ]
+  },
+  "turn_damping_ratio": {
+   "use": {
+    "relaxed_no_reflex": 0.29,
+    "chosen_turn": 0.86
+   },
+   "unit": "share of critical (1 = no overshoot)",
+   "status": "derived",
+   "controls": "neck turn",
+   "working": "B / (2 sqrt(I K)) with I = 0.0148, K = 2.077: B = 0.1 gives 0.29; B = 0.3 gives 0.86.",
+   "studies_disagree": [
+    "0.51, relaxed people with reflexes, model fit (Anastasopoulos 2022)",
+    "0.49 from the values of Tangorra 2003, as cited (worked out here)",
+    "The ratio stays about the same as the neck pushes harder (Tangorra 2003, abstract)"
+   ],
+   "limits": "Saglam 2011 chose B = 0.3 because it fits real turns better than 0.1.",
+   "sources": [
+    "J:yaw_dyn_2",
+    "J:yaw_dyn_3",
+    "J:yaw_dyn_4",
+    "J:yaw_dyn_5",
+    "J:yaw_dyn_6"
+   ]
+  },
+  "turn_settle_time": {
+   "use": 0.36,
+   "unit": "seconds to within 2%",
+   "status": "derived",
+   "controls": "neck turn",
+   "working": "Spring at 1.89 Hz with ratio 0.86, let go from rest, stepped at 0.0001 s. With ratio 0.29 it takes 1.16 s; with 0.5 at 1.7 Hz, 0.75 s.",
+   "limits": "This is the neck's own settling after a push. A whole chosen turn takes longer, see turn.careful.",
+   "sources": [
+    "J:yaw_dyn_3",
+    "J:yaw_dyn_2"
+   ]
+  },
+  "reflex_effect": {
+   "use": {
+    "peak_without_db": 5.2,
+    "peak_with_db": 1.1
+   },
+   "unit": "dB at resonance",
+   "status": "paper_suggestion",
+   "limits": "Computer model fitted to human data. Balance and neck reflexes take away most of the bounce.",
+   "sources": [
+    "J:yaw_dyn_1"
+   ]
+  },
+  "nod_natural_frequency": {
+   "use": 1.2,
+   "unit": "Hz",
+   "status": "measured",
+   "variation": {
+    "range": [
+     1.0,
+     1.4
+    ]
+   },
+   "controls": "neck nod",
+   "studies_disagree": [
+    "0.8 to 1.6 Hz (Fard 2003, 6 people)",
+    "2 to 3 Hz is often called the head and neck resonance (Happee 2017)"
+   ],
+   "limits": "Middle of the printed range. Seated, chest shaken forward and back. Abstracts only.",
+   "sources": [
+    "J:pitch_dyn_1",
+    "J:pitch_dyn_2"
+   ]
+  },
+  "reflex_delay": {
+   "use": {
+    "front_muscle": 0.033,
+    "back_muscle": 0.049
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     0.018,
+     0.02
+    ]
+   },
+   "limits": "After the head is dropped without warning, lying on the back. Not talking.",
+   "sources": [
+    "J:reflex_1"
+   ]
+  },
+  "effort_stiffens": {
+   "use": {
+    "peak_speed_drop": 0.19
+   },
+   "unit": "share",
+   "status": "measured",
+   "limits": "A knock moves a head with loaded neck muscles 18 to 20% more slowly. With muscles at 30 to 50% of full effort nod stiffness was 111 +/- 41 N m/rad, far above any talking state.",
+   "sources": [
+    "J:pitch_dyn_3",
+    "J:pitch_dyn_4"
+   ]
+  },
+  "speech_leaves_front_muscle_quiet": {
+   "use": true,
+   "unit": "yes or no",
+   "status": "measured",
+   "limits": "Held vowels, 29 adults: 8 to 12% of full effort, no change with pitch or loudness.",
+   "sources": [
+    "J:scm_1"
+   ]
+  }
+ },
+ "turn": {
+  "rebound": {
+   "use": 0.06,
+   "unit": "share of peak speed, backward",
+   "status": "measured",
+   "variation": {
+    "spread": 0.03
+   },
+   "controls": "neck turn",
+   "studies_disagree": [
+    "2.01 +/- 0.35 for the same kind of measure, unit not printed, probably percent (Saglam 2014, 75 to 80 degree looks)"
+   ],
+   "limits": "6 adults, fastest whole-body turns.",
+   "sources": [
+    "J:overshoot_1",
+    "J:overshoot_2"
+   ]
+  },
+  "equivalent_damping_ratio": {
+   "use": {
+    "fast": 0.67,
+    "careful_turn": 0.79,
+    "careful_nod": 0.82
+   },
+   "unit": "share of critical",
+   "status": "derived",
+   "controls": "neck",
+   "working": "For a spring let go toward a goal, overshoot share r gives ratio = ln(1/r) / sqrt(pi^2 + ln(1/r)^2). r = 0.06 gives 0.67 (0.03 to 0.09 gives 0.75 to 0.61). r = 0.531 / 30 = 0.018 gives 0.79. r = 0.358 / 30 = 0.012 gives 0.82.",
+   "limits": "People steer their turns; this is only the spring that would overshoot as much.",
+   "sources": [
+    "J:overshoot_1",
+    "J:overshoot_3"
+   ]
+  },
+  "careful": {
+   "use": {
+    "size_deg": 30,
+    "turn_time": 1.364,
+    "nod_time": 1.261,
+    "turn_peak": 72.3,
+    "nod_peak": 65.9,
+    "turn_overshoot": 0.53,
+    "nod_overshoot": 0.36
+   },
+   "unit": "seconds, degrees a second, degrees",
+   "status": "measured",
+   "variation": {
+    "turn_time_quartiles": [
+     1.253,
+     1.542
+    ],
+    "turn_peak_quartiles": [
+     58.1,
+     88.4
+    ]
+   },
+   "controls": "neck",
+   "limits": "62 young adults aiming a pointer from the head in a headset, told to be accurate. Preprint.",
+   "sources": [
+    "J:overshoot_3"
+   ]
+  },
+  "daily_life": {
+   "use": {
+    "small_deg": 28.3,
+    "small_speed": 68,
+    "large_deg": 93.6,
+    "large_speed": 147
+   },
+   "unit": "degrees and degrees a second",
+   "status": "measured",
+   "controls": "neck turn",
+   "studies_disagree": [
+    "Laboratory looks: 27.7 degrees in 0.46 s at 203 degrees a second (Saglam 2011)"
+   ],
+   "limits": "24 adults wearing sensors for a week, mostly standing and walking. Turns under 10 degrees were left out.",
+   "sources": [
+    "J:main_seq_2",
+    "J:main_seq_1"
+   ]
+  },
+  "trunk_stays_still": {
+   "use": 0.72,
+   "unit": "share of head turns",
+   "status": "measured",
+   "controls": "chest",
+   "limits": "Daily life. The paper's own counts would give 79%.",
+   "sources": [
+    "J:trunk_1"
+   ]
+  },
+  "shoulder_resonance": {
+   "use": {
+    "shoulder": [
+     7,
+     9
+    ],
+    "back_and_neck": [
+     6,
+     7
+    ]
+   },
+   "unit": "Hz",
+   "status": "measured",
+   "controls": "shoulder",
+   "limits": "Shaken through gripped handles, muscles working. No free shoulder drop was found.",
+   "sources": [
+    "J:shoulder_1"
+   ]
+  }
+ },
+ "head_with_jaw": {
+  "share": {
+   "use": {
+    "first_opening": 0.17,
+    "repeated": 0.08
+   },
+   "unit": "head movement as a share of jaw movement",
+   "status": "derived",
+   "controls": "neck nod with jawOpen",
+   "working": "Medians 8.1 / 46.6 mm = 0.17 and 3.7 / 45.4 mm = 0.08 (Wiesinger 2019).",
+   "studies_disagree": [
+    "0.50 on opening, 0.30 to 0.40 on closing (Eriksson 1998, abstract, 10 people)"
+   ],
+   "limits": "Wide silent openings. The head tips back as the jaw drops.",
+   "sources": [
+    "J:head_jaw_2",
+    "J:head_jaw_1"
+   ]
+  },
+  "tip_back": {
+   "use": {
+    "comfortable": 3.2,
+    "full": 7.9
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "neck nod with jawOpen",
+   "limits": "14 adults, silent. Comfortable means at least half of full opening, far more than speech uses.",
+   "sources": [
+    "J:head_jaw_3"
+   ]
+  },
+  "in_speech": {
+   "use": {
+    "from": 0.2,
+    "to": 0.5
+   },
+   "unit": "millimetres at the face",
+   "status": "derived",
+   "controls": "neck nod with jawOpen",
+   "working": "Jaw opening in ordinary syllables, 2.2 to 3.0 mm, times 0.08 to 0.17.",
+   "studies_disagree": [
+    "With Eriksson's 0.50 it would be 1.1 to 1.5 mm"
+   ],
+   "limits": "Carries a share from wide openings over to speech.",
+   "sources": [
+    "J:jaw_speech_2",
+    "J:head_jaw_2"
+   ]
+  }
+ },
+ "skin": {
+  "wobble_frequency": {
+   "use": {
+    "jaw_side_relaxed": 15.7,
+    "jaw_side_clenched": 18.2,
+    "skin_over_bone": 23.8
+   },
+   "unit": "Hz",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     4.1,
+     3.2,
+     2.3
+    ]
+   },
+   "controls": "cheek and jaw points",
+   "studies_disagree": [
+    "Mouth and throat walls 25 Hz in men, 20 Hz in women, by sound (Hanna 2016)",
+    "Relaxed cheek 32 Hz, tense cheek 60 Hz, by a shaker (Ishizaka 1975, as cited; columns inferred)",
+    "Calf, not face: 10.4 to 10.5 Hz (Behling 2021)"
+   ],
+   "limits": "A light tap on the jaw muscle, 34 people. Skin over bone is one man, behind the ear, with a sensor on it. No free cheek or under-chin wobble was found.",
+   "sources": [
+    "K:galczynska2025_1",
+    "K:wu2015_1",
+    "K:hanna2016_1",
+    "K:ishizaka1975_cited",
+    "K:behling2021_1"
+   ]
+  },
+  "wobble_damping_ratio": {
+   "use": {
+    "jaw_side_relaxed": 0.3,
+    "jaw_side_clenched": 0.23,
+    "skin_over_bone": 0.27
+   },
+   "unit": "share of critical",
+   "status": "derived",
+   "controls": "cheek and jaw points",
+   "working": "From the printed log decrement d: ratio = d / sqrt(4 pi^2 + d^2). d = 1.95 gives 0.30, 1.51 gives 0.23. Skin over bone is printed as 0.27 (SD 0.09).",
+   "studies_disagree": [
+    "Mouth and throat walls about 0.5 to 0.6 (Q 0.8 to 1.0, ratio = 1 / 2Q)",
+    "Calf about 0.44"
+   ],
+   "sources": [
+    "K:galczynska2025_1",
+    "K:wu2015_1",
+    "K:hanna2016_1",
+    "K:behling2021_1"
+   ]
+  },
+  "wobble_settle_time": {
+   "use": {
+    "jaw_side_relaxed": 0.13,
+    "skin_over_bone": 0.09
+   },
+   "unit": "seconds to within 2%",
+   "status": "derived",
+   "controls": "cheek and jaw points",
+   "working": "Springs with the frequency and ratio above, stepped at 0.0001 s. Two or three small swings, then still.",
+   "sources": [
+    "K:galczynska2025_1",
+    "K:wu2015_1"
+   ]
+  },
+  "lag_behind_head": {
+   "use": {
+    "per_acceleration": 0.1,
+    "in_a_careful_turn": 0.03,
+    "in_a_quick_look": 0.09
+   },
+   "unit": "millimetres (per m/s2; then peak)",
+   "status": "derived",
+   "controls": "cheek and jaw points",
+   "working": "A spring lags by a / (2 pi f)^2: 1 / (2 pi x 15.7)^2 = 0.10 mm for each m/s2. Face about 0.07 m from the turning line. Smooth-step peak acceleration = 5.77 x size / time^2: 30 degrees in 1.36 s gives 1.6 rad/s2 = 0.11 m/s2, about 0.01 mm; taking the printed peak speed of 72 deg/s reached in a quarter of the time gives 0.26 m/s2, 0.03 mm. 27.7 degrees in 0.46 s gives 13 rad/s2 = 0.92 m/s2, 0.09 mm.",
+   "studies_disagree": [
+    "From the sag when lying down, 5.6 mm for a change of 13.9 m/s2, the jaw corner gives 0.40 mm for each m/s2: about 0.1 mm in a careful turn and 0.4 mm in a quick look. That is slow sag, so it is an upper end"
+   ],
+   "limits": "So in ordinary talk the skin trails the head by a few hundredths to a few tenths of a millimetre.",
+   "sources": [
+    "K:galczynska2025_1",
+    "J:overshoot_3",
+    "J:main_seq_1",
+    "K:sitsupine_1"
+   ]
+  },
+  "sag_with_tilt": {
+   "use": {
+    "jaw_corner": 0.07,
+    "cheekbone": 0.042,
+    "mouth_corner": 0.028,
+    "midline": 0.008
+   },
+   "unit": "millimetres for each degree the head tips, near upright",
+   "status": "derived",
+   "controls": "cheek and jaw points",
+   "working": "Length of the sitting-to-lying shift: jaw corner sqrt(4.16^2 + 3.45^2 + 1.42^2) = 5.6 mm, cheekbone 3.4, mouth corner 2.3, nose tip 0.6. Lying down changes the pull of weight by 1.41 g; one degree of tilt changes it by 0.0175 g, or 1.23% of that. 5.6 x 0.0123 = 0.069 mm.",
+   "studies_disagree": [
+    "Region averages: about 1 mm up and 0.8 to 1.4 mm outward when lying (Hernandez 2022, abstract)",
+    "Cheek 3 to 7 mm, behind it 8 to 10 mm by colour map (Bulut 2017)"
+   ],
+   "limits": "Assumes the shift grows evenly with load. The time it takes was not found. A 4 degree nod gives about 0.3 mm at the jaw corner.",
+   "sources": [
+    "K:sitsupine_1",
+    "K:hernandez2022_1",
+    "K:bulut2017_1"
+   ]
+  },
+  "sit_to_lying_shift": {
+   "use": {
+    "jaw_corner": [
+     4.16,
+     3.45,
+     1.42
+    ],
+    "cheekbone": [
+     2.39,
+     2.2,
+     1.04
+    ],
+    "mouth_corner": [
+     1.68,
+     1.09,
+     1.07
+    ],
+    "nose_tip": [
+     0.11,
+     0.48,
+     0.35
+    ]
+   },
+   "unit": "millimetres on each of three axes",
+   "status": "measured",
+   "limits": "70 Caucasian adults, 3D scans. Sitting to standing changes at most about 0.5 mm.",
+   "sources": [
+    "K:sitsupine_1"
+   ]
+  },
+  "stiffness_by_region": {
+   "use": {
+    "cheek": 16.2,
+    "cheek_near_lip": 16.3,
+    "below_cheekbone": 27.1,
+    "chin": 53.0,
+    "cheekbone": 64.8
+   },
+   "unit": "kPa, whole depth, pressed slowly",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     5.1,
+     8.4,
+     11.4,
+     21.0,
+     17.1
+    ]
+   },
+   "controls": "all face points",
+   "studies_disagree": [
+    "Suction, thin layer: cheek 22.4, chin 23.7, forehead 26.2, nose 27.3 kPa per mm (Beatty 2023)",
+    "One man: cheeks 4.0 and 9.9, upper lip 45 kPa (Takemoto 2024)",
+    "Model fitted to scans: 14.5 to 89.3 kPa, softest in the cheeks (Kadlecek 2019)"
+   ],
+   "limits": "28 adults, most 19 to 32. Methods differ; use the ratios between regions, not a mix of numbers.",
+   "sources": [
+    "K:martelly2024_1",
+    "K:pensalfini2018_1",
+    "K:beatty2023_1",
+    "M:lipmus_tak_1",
+    "K:kadlecek2019_1"
+   ]
+  },
+  "stiffness_forehead_and_under_eye": {
+   "use": {
+    "forehead": 1.07,
+    "under_eye": 1.08,
+    "cheek": 1.0,
+    "chin": 1.16
+   },
+   "unit": "skin stiffness against the cheek",
+   "status": "derived",
+   "working": "Ages 40 to 49: 17.7, 17.9 and 19.3 divided by 16.6 kPa.",
+   "limits": "Sound-wave test, women from 40. The skin itself differs little by region; what lies under it differs more.",
+   "sources": [
+    "K:ambroziak2018_1"
+   ]
+  },
+  "layers": {
+   "use": {
+    "skin": 2.32,
+    "layer_below": 0.05
+   },
+   "unit": "kPa, first shear stiffness",
+   "status": "paper_suggestion",
+   "limits": "Model fitted to one man of 29. A stiffer sheet over a very soft one is what lets skin slide. Thickness used: 1.7, 3.0 and 5 mm for skin, layer below and muscle.",
+   "sources": [
+    "K:weickenmeier2015_1"
+   ]
+  },
+  "depth_to_bone": {
+   "use": {
+    "brow_centre": 5.5,
+    "nose_bridge": 3.0,
+    "below_eye": 6.5,
+    "cheekbone_arch": 7.5,
+    "mid_philtrum": 11.5,
+    "upper_lip": 12.0,
+    "lower_lip": 13.5,
+    "chin": 11.0,
+    "under_chin": 7.0,
+    "jaw_corner": 12.5,
+    "cheek": 26.0
+   },
+   "unit": "millimetres",
+   "status": "measured",
+   "studies_disagree": [
+    "Black South African women: brow centre 4.3 (SD 1.1), nose root 4.4 (SD 1.3), scanned lying down (Meiring 2019)",
+    "Cheekbone 7.8, chin 12.0, cheek near lip 17.6, cheek 26.7 by ultrasound (Martelly 2024)"
+   ],
+   "limits": "Pooled means of 139 studies. Thicker soft tissue can move more.",
+   "sources": [
+    "K:hona2023_1",
+    "K:meiring2019_1",
+    "K:martelly2024_2"
+   ]
+  },
+  "thickness": {
+   "use": {
+    "upper_eyelid": 0.57,
+    "lower_eyelid": 0.81,
+    "temple": 1.13,
+    "jaw_corner": 1.2,
+    "cheek": 1.37,
+    "forehead": 1.46,
+    "chin": 1.61,
+    "nose_fold": 1.64,
+    "nose_tip": 1.91
+   },
+   "unit": "millimetres",
+   "status": "measured",
+   "limits": "45 women in Poland, medians.",
+   "sources": [
+    "K:korzekwa2025_1",
+    "K:chopra2015_1"
+   ]
+  },
+  "slides_over_bone_in_smile": {
+   "use": {
+    "upper_fat": 3.7,
+    "deep_fat": 0.1
+   },
+   "unit": "millimetres upward",
+   "status": "measured",
+   "controls": "cheekSquint, mouthSmile",
+   "limits": "Upper cheek, 24 adults, ultrasound, abstract only. In full smiles the inner midface rose 6.7 mm and the outer 5.2 mm (Freytag 2021).",
+   "sources": [
+    "K:schelke2021_1",
+    "K:freytag2021_1"
+   ]
+  },
+  "smile_spread": {
+   "use": {
+    "mouth_corner": 1.0,
+    "philtrum": 0.46,
+    "lower_lip_centre": 0.4,
+    "nostril_base": 0.33
+   },
+   "unit": "share of the mouth corner's travel",
+   "status": "derived",
+   "controls": "mouthSmile and neighbours",
+   "working": "Men, right side: 16.9, 7.7, 6.8 (middle of 6.4 to 7.2) and 5.6 mm.",
+   "studies_disagree": [
+    "Closed smile: corner 9.3, lip peak 3.9, nostril wing 2.9 mm, so 1, 0.42 and 0.31 (Schutte 2023)"
+   ],
+   "limits": "Largest possible smiles. Distances between the points were not printed, so there is no share per millimetre.",
+   "sources": [
+    "K:lowney2018_1",
+    "M:lipmus_low_1",
+    "K:schutte2023_1"
+   ]
+  },
+  "smile_speed": {
+   "use": {
+    "natural": 23.8,
+    "largest": 38.0
+   },
+   "unit": "millimetres a second, averaged over the face",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     8.0,
+     11.2
+    ]
+   },
+   "controls": "mouthSmile",
+   "limits": "Near-peak speed. The mouth corner itself reaches 42.5 mm/s in a largest smile (Lowney 2018).",
+   "sources": [
+    "K:trotman2018_1",
+    "K:lowney2018_1"
+   ]
+  },
+  "chin_follows_jaw": {
+   "use": {
+    "delay": 0.008,
+    "slip": 0.81
+   },
+   "unit": "seconds at most, and millimetres",
+   "status": "measured",
+   "controls": "jawOpen",
+   "limits": "10 adults talking, X-ray tracking at 40 Hz. The slip is largest just below the lower lip.",
+   "sources": [
+    "K:green2007_1"
+   ]
+  },
+  "jaw_pulls_upper_lip": {
+   "use": {
+    "loose_lip": [
+     0.12,
+     0.28
+    ],
+    "tensed_lip": [
+     0.39,
+     0.65
+    ]
+   },
+   "unit": "share of jaw drop, 40 ms after a pull",
+   "status": "derived",
+   "controls": "jawOpen, mouthUpperUp",
+   "working": "Two men: 0.34 / 2.74 = 0.12 and 0.40 / 1.42 = 0.28 in \"a\"; 0.87 / 2.21 = 0.39 and 1.41 / 2.17 = 0.65 with both lips set for \"fu\".",
+   "sources": [
+    "K:gomi2002_1"
+   ]
+  },
+  "springs_back": {
+   "use": 0.068,
+   "unit": "seconds, the fast part",
+   "status": "measured",
+   "variation": {
+    "spread": 0.012
+   },
+   "controls": "all face points",
+   "limits": "430 adults, small suction cup on the cheek, so skin only. About 15% of the return is slow; no time was printed for it.",
+   "sources": [
+    "K:ou2006_1"
+   ]
+  },
+  "contraction_stiffens": {
+   "use": {
+    "stiffness": 1.25,
+    "frequency": 1.16
+   },
+   "unit": "times relaxed",
+   "status": "derived",
+   "controls": "cheek points",
+   "working": "Jaw muscle clenched against relaxed: 413.0 / 330.2 N/m and 18.2 / 15.7 Hz.",
+   "studies_disagree": [
+    "A face simulation lets flesh stiffen up to 6.7 times when an expression is on, 3000 to 20000 Pa (Kozlov 2017)"
+   ],
+   "limits": "So a smiling cheek wobbles less than a resting one.",
+   "sources": [
+    "K:galczynska2025_1",
+    "A:kozlov_2"
+   ]
+  },
+  "resting_tension": {
+   "use": {
+    "from": 15.9,
+    "to": 89.4
+   },
+   "unit": "kPa",
+   "status": "paper_suggestion",
+   "limits": "Model fitted to 5 people, abstract only. Skin is under tension even at rest.",
+   "sources": [
+    "K:flynn2013_1"
+   ]
+  },
+  "no_difference_by_ancestry": {
+   "use": true,
+   "unit": "yes or no",
+   "status": "measured",
+   "limits": "143 adults in the USA: Asian, African American, Hispanic and White. Age changed laxity and creep.",
+   "sources": [
+    "K:beatty2023_2"
+   ]
+  },
+  "softens_with_age": {
+   "use": {
+    "from_40s_to_over_60": [
+     0.31,
+     0.38
+    ],
+    "chin": 0.54
+   },
+   "unit": "share of stiffness lost",
+   "status": "measured",
+   "limits": "71 women aged 40 to 67. Nothing under 40.",
+   "sources": [
+    "K:ambroziak2018_1",
+    "K:lynch2022_1"
+   ]
+  },
+  "stretch_when_pursing": {
+   "use": {
+    "around_mouth": 0.338,
+    "nose_fold": 0.329
+   },
+   "unit": "share, adults under 40",
+   "status": "measured",
+   "controls": "mouthPucker, cheekPuff",
+   "studies_disagree": [
+    "Over 40: 0.584 and 0.616"
+   ],
+   "limits": "7 and 6 people. In one person's puffed cheek, over 0.25 near the mouth, falling toward the ear (Rupani 2025).",
+   "sources": [
+    "K:hsu2014_1",
+    "K:rupani2025_1"
+   ]
+  },
+  "shown_at_25_fps": {
+   "use": false,
+   "unit": "yes or no",
+   "status": "derived",
+   "working": "A 15.7 Hz swing lasts 0.064 s. Pictures 0.040 s apart can show movement only up to 12.5 Hz. At 60 pictures a second there are 3.8 per swing.",
+   "limits": "The speech model gives 25 frames a second, so any wobble has to be worked out at the screen's own rate.",
+   "sources": [
+    "K:galczynska2025_1"
+   ]
+  }
+ },
+ "lips": {
+  "muscle_filter": {
+   "use": {
+    "upper": {
+     "frequency": 6.1,
+     "damping_ratio": 0.71,
+     "delay": 0.0145
+    },
+    "lower": {
+     "frequency": 6.05,
+     "damping_ratio": 0.68,
+     "delay": 0.0156
+    }
+   },
+   "unit": "Hz, share of critical, seconds",
+   "status": "measured",
+   "controls": "mouthClose, mouthPress, mouthPucker, jawOpen",
+   "studies_disagree": [
+    "5.70 Hz, 0.755, 14.2 ms (same group, 3 people)",
+    "Fitted on chosen pushes instead of pulses it is far slower: cut-off 2.9 Hz upper, 1.6 Hz lower, very uneven between people"
+   ],
+   "limits": "How lip muscle force builds after an electrical pulse, 8 adults. Not lip position.",
+   "sources": [
+    "M:lipmus_jap_1",
+    "M:lipmus_jap_2",
+    "M:lipmus_bio_1",
+    "M:lipmus_jap_4"
+   ]
+  },
+  "muscle_settle_time": {
+   "use": 0.16,
+   "unit": "seconds to within 2%",
+   "status": "derived",
+   "controls": "mouthClose, mouthPress, mouthPucker, jawOpen",
+   "working": "Spring at 6.1 Hz with ratio 0.71 (0.155 s) and 6.05 Hz with 0.68 (0.158 s), before the delay. Overshoot 4 to 5%.",
+   "sources": [
+    "M:lipmus_jap_1",
+    "M:lipmus_jap_2"
+   ]
+  },
+  "twitch": {
+   "use": {
+    "starts": 0.01,
+    "peak": 0.05
+   },
+   "unit": "seconds after the pulse",
+   "status": "measured",
+   "limits": "One electrical twitch. The time to relax was not printed.",
+   "sources": [
+    "M:lipmus_jap_3"
+   ]
+  },
+  "fastest_shape_change": {
+   "use": {
+    "from": 0.05,
+    "to": 0.1
+   },
+   "unit": "seconds, unrounded to rounded",
+   "status": "measured",
+   "controls": "mouthPucker, mouthFunnel",
+   "limits": "Stevens 1998, as cited.",
+   "sources": [
+    "M:lipmus_bio_3"
+   ]
+  },
+  "close_muscle_starts": {
+   "use": {
+    "from": 0.15,
+    "to": 0.2
+   },
+   "unit": "seconds before the lips shut",
+   "status": "measured",
+   "trigger": "p, b, m",
+   "limits": "One speaker. Activity peaks at closure and is gone 0.08 to 0.09 s later.",
+   "sources": [
+    "M:lipmus_uld_1"
+   ]
+  },
+  "contact": {
+   "use": {
+    "meet_near_top_speed": true,
+    "lower_lip_keeps_rising": true,
+    "upper_lip_is_pushed_up": "often"
+   },
+   "unit": "yes or no",
+   "status": "measured",
+   "trigger": "p, b, m",
+   "controls": "mouthClose, mouthPress, mouthPucker, jawOpen",
+   "limits": "5 speakers, abstract. No squash in millimetres was printed.",
+   "sources": [
+    "M:lipmus_asa_1",
+    "M:lipmus_ling_1"
+   ]
+  },
+  "contact_pressure": {
+   "use": {
+    "p": 2.39,
+    "b": 2.09,
+    "m": 1.56
+   },
+   "unit": "kPa",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     0.66,
+     0.73,
+     0.62
+    ]
+   },
+   "trigger": "p, b, m",
+   "controls": "mouthPress",
+   "studies_disagree": [
+    "1.0 to 3.0 kPa for p, 2 healthy adults (Hinton 1992)",
+    "1.5 to 2.4 kPa, healthy adults, as cited by Searl 2025"
+   ],
+   "limits": "12 adults of 47 to 80 with Parkinson disease. p against b was not a sure difference; m was lower than both.",
+   "sources": [
+    "M:lipmus_searl_1",
+    "M:lipmus_hin_1",
+    "M:lipmus_searl_3"
+   ]
+  },
+  "press_by_sound": {
+   "use": {
+    "p": 1.0,
+    "b": 0.87,
+    "m": 0.65
+   },
+   "unit": "share of p",
+   "status": "derived",
+   "trigger": "p, b, m",
+   "controls": "mouthPress",
+   "working": "2.086 / 2.387 = 0.87 and 1.558 / 2.387 = 0.65.",
+   "sources": [
+    "M:lipmus_searl_1"
+   ]
+  },
+  "press_when_loud": {
+   "use": 1.35,
+   "unit": "times the usual voice",
+   "status": "derived",
+   "controls": "mouthPress",
+   "working": "2.307 / 1.714 kPa.",
+   "limits": "Same 12 people. p +48%, b +36%, m +27%.",
+   "sources": [
+    "M:lipmus_searl_2"
+   ]
+  },
+  "contact_lasts": {
+   "use": "the whole closure",
+   "unit": "note",
+   "status": "measured",
+   "limits": "2 adults, abstract: pressure starts with first touch and ends as the lips fully part.",
+   "sources": [
+    "M:lipmus_hin_1"
+   ]
+  },
+  "parting": {
+   "use": "centre first, then toward the corners",
+   "unit": "order",
+   "status": "measured",
+   "controls": "mouthClose, lip corner points",
+   "limits": "Moist lips filmed at 60 pictures a second, few speakers. No sticking force and no unzip time were printed.",
+   "sources": [
+    "M:lipmus_st2_1",
+    "A:sticky_1",
+    "M:lipmus_st1_1"
+   ]
+  },
+  "sticky_model": {
+   "use": {
+    "closer_to_real_area": 2.7,
+    "closer_to_real_width": 2.6
+   },
+   "unit": "times closer than without stickiness",
+   "status": "derived",
+   "working": "30.4 / 11.1 = 2.7; 1.3 / 0.5 = 2.6.",
+   "limits": "Distance to filmed lips, no viewers asked.",
+   "sources": [
+    "M:lipmus_st2_1",
+    "A:sticky_1"
+   ]
+  },
+  "corner_stretch": {
+   "use": {
+    "women": [
+     0.04583,
+     -0.00396,
+     0.00054
+    ],
+    "men": [
+     0.04682,
+     -0.00442,
+     0.00059
+    ],
+    "mean": 0.073
+   },
+   "unit": "N/mm = a + b x + c x^2, x in mm beyond rest",
+   "status": "measured",
+   "controls": "mouthStretch, mouthSmile",
+   "limits": "20 relaxed adults, slow pull at the mouth corners, about 0 to 25 mm. The paper does not define x; its data points fit \"beyond rest\".",
+   "sources": [
+    "K:chu2010_1",
+    "M:lipmus_oro_1"
+   ]
+  },
+  "model_constants": {
+   "use": {
+    "mass": 0.05,
+    "stiffness_loose": 120,
+    "stiffness_lip_to_jaw_most": 108,
+    "viscosity_seconds": 0.02
+   },
+   "unit": "kg, N/m, N/m, share of stiffness",
+   "status": "paper_suggestion",
+   "limits": "A one-mass upper lip fitted to 4 men. Mass and viscosity were assumed.",
+   "sources": [
+    "M:lipmus_bio_2",
+    "K:ito2004_1"
+   ]
+  },
+  "stiffens_when_active": {
+   "use": {
+    "times": [
+     1,
+     10
+    ]
+   },
+   "unit": "times relaxed",
+   "status": "paper_suggestion",
+   "limits": "Computer model settings. At high activation a stiff ring opens less.",
+   "sources": [
+    "M:lipmus_naz_1",
+    "M:lipmus_naz2_1"
+   ]
+  }
+ },
+ "jaw": {
+  "slides_as_it_opens": {
+   "use": 0.55,
+   "unit": "millimetres forward for each degree of opening",
+   "status": "measured",
+   "variation": {
+    "range": [
+     0.33,
+     0.68
+    ]
+   },
+   "controls": "jawOpen, jawForward",
+   "studies_disagree": [
+    "Loud speech, one speaker: 10 mm with 15 degrees, 0.67. Two Japanese speakers: under 3 mm with 6 degrees"
+   ],
+   "limits": "8 adults, silent opening. 10 mm between the teeth is 7 degrees. The jaw is not a pure hinge.",
+   "sources": [
+    "J:jaw_joint_1",
+    "J:jaw_joint_2",
+    "J:jaw_joint_3"
+   ]
+  },
+  "syllable": {
+   "use": {
+    "opening": [
+     2.2,
+     3.0
+    ],
+    "time": [
+     0.2,
+     0.3
+    ],
+    "peak_speed": [
+     28,
+     32
+    ]
+   },
+   "unit": "millimetres, seconds, mm/s",
+   "status": "measured",
+   "controls": "jawOpen",
+   "studies_disagree": [
+    "18 mm in 0.37 s in the phrase \"see sassy\", chosen for large movement (Laboissiere 2009)"
+   ],
+   "limits": "3 adults repeating syllables at a normal rate. Fast: 1.3 to 3.9 mm in 0.08 to 0.15 s.",
+   "sources": [
+    "J:jaw_speech_2",
+    "J:jaw_speech_1"
+   ]
+  },
+  "settles_after_release": {
+   "use": {
+    "from": 0.1,
+    "to": 0.2
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "jawOpen",
+   "limits": "4 adults; a load on the opening muscles let go. It swung 3 to 4 degrees.",
+   "sources": [
+    "J:jaw_release_1",
+    "J:jaw_release_2"
+   ]
+  },
+  "stiffness": {
+   "use": {
+    "front_back": 1.45,
+    "up_down": 0.91,
+    "sideways": 0.76
+   },
+   "unit": "N/mm at the teeth, held still",
+   "status": "measured",
+   "variation": {
+    "range_front_back": [
+     1.23,
+     1.74
+    ],
+    "range_up_down": [
+     0.71,
+     1.07
+    ],
+    "range_sideways": [
+     0.61,
+     0.99
+    ]
+   },
+   "studies_disagree": [
+    "About twice this while moving (Laboissiere 2009)",
+    "10 to 15 N/mm while biting gently (Cooker 1980, abstract)"
+   ],
+   "limits": "7 adults. No difference between speech and matching silent movement.",
+   "sources": [
+    "J:jaw_stiff_1",
+    "J:jaw_stiff_2",
+    "J:jaw_stiff_3"
+   ]
+  },
+  "mass": {
+   "use": 0.2,
+   "unit": "kg",
+   "status": "paper_suggestion",
+   "studies_disagree": [
+    "0.44 kg (Koolstra 2006)",
+    "0.05 kg as a point at the teeth (Laboissiere 2009)"
+   ],
+   "limits": "Model settings; no measured mass was found.",
+   "sources": [
+    "J:jaw_mass_2",
+    "J:jaw_mass_1",
+    "J:jaw_sim_1"
+   ]
+  },
+  "natural_frequency": {
+   "use": {
+    "up_down": 10.7,
+    "moving": 15.2
+   },
+   "unit": "Hz",
+   "status": "derived",
+   "working": "sqrt(910 / 0.20) / (2 pi) = 10.7 Hz; doubled stiffness gives 15.2 Hz.",
+   "studies_disagree": [
+    "18 and 35 Hz with the 0.05 kg point mass of Laboissiere 2009 (608 and 2440 N/m)",
+    "7.2 Hz with 0.44 kg"
+   ],
+   "limits": "Depends mostly on which model mass is used.",
+   "sources": [
+    "J:jaw_stiff_1",
+    "J:jaw_stiff_2",
+    "J:jaw_mass_2"
+   ]
+  },
+  "damping_model": {
+   "use": 0.1,
+   "unit": "N s/mm",
+   "status": "paper_suggestion",
+   "limits": "Chosen for a model. No measured jaw damping ratio was found; one simulation tried 0.5, 1 and 2 times critical.",
+   "sources": [
+    "J:jaw_damp_1",
+    "J:jaw_sim_1"
+   ]
+  },
+  "drop_per_step_running": {
+   "use": {
+    "at_most": 1.0,
+    "typical": 0.4
+   },
+   "unit": "millimetres",
+   "status": "measured",
+   "controls": "jawOpen",
+   "limits": "12 adults; the typical value is one person. A reflex catches the jaw in 0.007 s. So a nod moves a resting jaw by far less than this.",
+   "sources": [
+    "J:jaw_bounce_1"
+   ]
+  },
+  "speeding_up_share": {
+   "use": {
+    "opening": 0.42,
+    "closing": 0.36
+   },
+   "unit": "share of the movement",
+   "status": "measured",
+   "controls": "jawOpen",
+   "studies_disagree": [
+    "Fast opening 0.52, closing 0.30 (Nelson, as cited)"
+   ],
+   "limits": "Kelso 1985, as re-measured by Ostry and Flanagan.",
+   "sources": [
+    "J:jaw_speech_3"
+   ]
+  }
+ },
+ "lids": {
+  "blink_as_physics": {
+   "use": "a quick push down, then a spring return with ratio 1 or a little below, never above",
+   "unit": "shape",
+   "status": "measured",
+   "controls": "eyeBlink",
+   "limits": "23 adults. The fitted frequency and damping were not printed. Cats: time constants 0.0046 and 0.0236 s.",
+   "sources": [
+    "M:lipmus_mal_1",
+    "M:lipmus_tri_1"
+   ]
+  },
+  "blink_times": {
+   "use": {
+    "down": 0.106,
+    "up": 0.227,
+    "open_speed_share": [
+     0.36,
+     0.42
+    ]
+   },
+   "unit": "seconds; opening peak speed as a share of closing",
+   "status": "measured",
+   "controls": "eyeBlink",
+   "studies_disagree": [
+    "0.042 closing and 0.185 opening (motion-spec blink, Talens-Estarelles 2021)",
+    "0.515 opening on 30 Hz video in the same paper"
+   ],
+   "limits": "Coil on the lid, 53 blinks. Studies place the ends of a blink differently.",
+   "sources": [
+    "M:lipmus_mal_2"
+   ]
+  },
+  "press_on_eye": {
+   "use": {
+    "open_still": 1.07,
+    "strip": 0.6
+   },
+   "unit": "kPa and millimetres wide",
+   "status": "measured",
+   "variation": {
+    "sd_kpa": 0.45,
+    "sd_mm": 0.16
+   },
+   "studies_disagree": [
+    "0.5 kPa if the strip is 1.14 mm, 7.3 kPa if 0.09 mm (same paper)",
+    "0.23 kPa in normal closure (as cited)"
+   ],
+   "limits": "11 adults, 8.0 mmHg printed. A hard squeeze presses 18 times more than a light blink (as cited).",
+   "sources": [
+    "M:lipmus_shaw_1",
+    "M:lipmus_shaw_2"
+   ]
+  },
+  "overshoot_after_look_down": {
+   "use": true,
+   "unit": "yes or no",
+   "status": "measured",
+   "controls": "eyeBlink with gaze",
+   "limits": "More often on big looks. No size was printed.",
+   "sources": [
+    "M:lipmus_wou_1"
+   ]
+  },
+  "brow_helps_lift": {
+   "use": 0.26,
+   "unit": "share of the lid's lifting force when looking up",
+   "status": "derived",
+   "controls": "browInnerUp, browOuterUp with gaze up",
+   "working": "53.3 and 53.9 g fall to 38.4 and 41.1 g with the brow held: 0.28 and 0.24.",
+   "limits": "42 patients of 40 to 90, abstract.",
+   "sources": [
+    "M:lipmus_ofir_1",
+    "M:lipmus_man_1"
+   ]
+  },
+  "weight_lowers": {
+   "use": 0.63,
+   "unit": "millimetres for each extra gram",
+   "status": "measured",
+   "variation": {
+    "ci_95": [
+     0.42,
+     0.83
+    ]
+   },
+   "limits": "24 adults with small weights on one lid; the brow on that side rose to make up for it. Unit read from the setup.",
+   "sources": [
+    "M:lipmus_man_1"
+   ]
+  }
+ },
+ "muscles": {
+  "pull_to_skin_delay": {
+   "use": 0.0055,
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "spread": 0.0021
+   },
+   "studies_disagree": [
+    "0.23 to 0.37 s from muscle signal to what video software can see in a smile (Perusquia-Hernandez 2020)"
+   ],
+   "limits": "Peak of the muscle signal to peak of skin movement in an electrical twitch, eye ring, 25 adults.",
+   "sources": [
+    "M:lipmus_ito26_1",
+    "M:lipmus_per_1"
+   ]
+  },
+  "smile_and_eye_ring_together": {
+   "use": {
+    "share_of_people": 1.0,
+    "within": 0.005
+   },
+   "unit": "share; seconds",
+   "status": "measured",
+   "controls": "mouthSmile, cheekSquint, eyeSquint",
+   "studies_disagree": [
+    "By eye the cheek raiser came first in over 80% of spontaneous and 60% of posed smiles; by software the lip corners came first (Perusquia-Hernandez 2020)"
+   ],
+   "limits": "8 of 8 people, held smiles.",
+   "sources": [
+    "M:lipmus_root_1",
+    "M:lipmus_per_2"
+   ]
+  },
+  "brow_raise_is_separate": {
+   "use": {
+    "with_smile": 0,
+    "with_eye_ring": 0,
+    "with_mouth_corner_down": 0.375
+   },
+   "unit": "share of people with a shared drive",
+   "status": "measured",
+   "controls": "browInnerUp, browOuterUp",
+   "limits": "8 people.",
+   "sources": [
+    "M:lipmus_root_2"
+   ]
+  },
+  "frown_with_mouth_down": {
+   "use": 0.625,
+   "unit": "share of people with a shared drive",
+   "status": "measured",
+   "controls": "browDown, mouthFrown",
+   "limits": "5 of 8 people, a weak link.",
+   "sources": [
+    "M:lipmus_root_2"
+   ]
+  },
+  "smile_quiets_frown": {
+   "use": {
+    "lag": 0.022,
+    "lasts": 2.0
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "range": [
+     -0.666,
+     0.616
+    ]
+   },
+   "controls": "mouthSmile against browDown",
+   "limits": "36 adults making a smile shape. No fixed leader; the quiet lasts at least 2 s.",
+   "sources": [
+    "M:lipmus_oka_1"
+   ]
+  },
+  "smile_shortening": {
+   "use": 0.144,
+   "unit": "share of 44.8 mm",
+   "status": "derived",
+   "controls": "mouthSmile",
+   "working": "1 - 0.856 = 0.144, about 6.3 mm.",
+   "limits": "34 adults, held pose in MRI. In surprise it lengthens 4%.",
+   "sources": [
+    "M:lipmus_ram_1"
+   ]
+  },
+  "smile_direction": {
+   "use": 59,
+   "unit": "degrees above horizontal",
+   "status": "measured",
+   "variation": {
+    "sd": 6,
+    "range": [
+     41,
+     72
+    ]
+   },
+   "controls": "mouthSmile",
+   "limits": "Face-lift patients, abstract. The mouth corner itself moves 8.6 mm sideways, 9.4 up and 10.7 back in a largest smile.",
+   "sources": [
+    "M:lipmus_jac_1",
+    "M:lipmus_low_1"
+   ]
+  },
+  "brow_raise": {
+   "use": {
+    "mean": 5.6,
+    "uneven_share": 0.867
+   },
+   "unit": "millimetres; share of people",
+   "status": "measured",
+   "variation": {
+    "range": [
+     1.0,
+     11.2
+    ]
+   },
+   "controls": "browInnerUp, browOuterUp",
+   "limits": "30 adults, largest raise. Straight up in 63%, slanting outward in 33%. Temple skin moved in all.",
+   "sources": [
+    "M:lipmus_kwon_1"
+   ]
+  },
+  "brow_knit": {
+   "use": 4.0,
+   "unit": "millimetres",
+   "status": "measured",
+   "variation": {
+    "sd": 1.2
+   },
+   "controls": "browDown",
+   "limits": "10 people with sleep apnoea.",
+   "sources": [
+    "M:lipmus_ver_1"
+   ]
+  },
+  "closed_smile_and_pout": {
+   "use": {
+    "smile": 9.3,
+    "pout": 17.2
+   },
+   "unit": "millimetres at the mouth corner",
+   "status": "measured",
+   "controls": "mouthSmile, mouthPucker",
+   "limits": "Largest possible, 141 adults: 9.27 and 9.42, 16.63 and 17.78 for women and men.",
+   "sources": [
+    "K:schutte2023_1"
+   ]
+  },
+  "fast_fibres": {
+   "use": {
+    "mouth_ring": 0.91,
+    "smile_muscle": 0.6
+   },
+   "unit": "share of fast fibres",
+   "status": "measured",
+   "limits": "3 bodies; shares do not add up as printed. In 8 others, 66% were fast and lasting, 20% slow.",
+   "sources": [
+    "M:lipmus_bur_1",
+    "M:lipmus_kle_1"
+   ]
+  },
+  "reach_model": {
+   "use": {
+    "half_angle_deg": 35,
+    "fall_start": 7,
+    "fall_end": 14
+   },
+   "unit": "degrees and model units",
+   "status": "paper_suggestion",
+   "limits": "Waters 1987: pull fades as a cosine from the start to the end of its reach. Example settings.",
+   "sources": [
+    "M:lipmus_wat_1"
+   ]
+  }
+ },
+ "hair": {
+  "swing_frequency": {
+   "use": {
+    "at_18_cm": 1.46
+   },
+   "unit": "Hz",
+   "status": "measured",
+   "limits": "A hanging tress of European hair, slides from a lab.",
+   "sources": [
+    "A:hair_swing_1",
+    "A:hair_swing_4"
+   ]
+  },
+  "swing_frequency_by_length": {
+   "use": {
+    "10 cm": 1.9,
+    "18 cm": 1.41,
+    "25 cm": 1.2,
+    "35 cm": 1.01,
+    "45 cm": 0.89
+   },
+   "unit": "Hz",
+   "status": "derived",
+   "working": "Hanging rope: f = 0.1914 sqrt(g / L). At 18 cm it gives 1.41 against 1.46 measured.",
+   "limits": "Free hanging ends. Hair resting on the shoulders or tied back swings less.",
+   "sources": [
+    "A:hair_swing_1"
+   ]
+  },
+  "stands_or_hangs": {
+   "use": 0.05,
+   "unit": "metres",
+   "status": "derived",
+   "working": "(8e-9 / weight per metre)^(1/3) as printed in Goldstein 2012: about 5 cm.",
+   "limits": "Much shorter hair is held by its own stiffness, much longer hair by its weight.",
+   "sources": [
+    "A:ponytail_shape_2"
+   ]
+  },
+  "strand": {
+   "use": {
+    "grams_per_metre": 0.0065,
+    "density": 1300,
+    "width_um": 79,
+    "strands_on_head": 100000
+   },
+   "unit": "g/m, kg/m3, micrometres, count",
+   "status": "measured",
+   "variation": {
+    "width_sd": 16
+   },
+   "limits": "Bought hair.",
+   "sources": [
+    "A:ponytail_shape_1"
+   ]
+  },
+  "stiffness": {
+   "use": {
+    "bend": 3.8,
+    "stretch": 3.9
+   },
+   "unit": "GPa",
+   "status": "measured",
+   "studies_disagree": [
+    "Stretch 2.51 +/- 0.31 (Bechthold 2018)",
+    "Bend 4.7 to 6.5, 156 Japanese women (Ezawa 2019)",
+    "Stretch 2.67 to 3.15, 241 samples of African descent (Porter 2009)"
+   ],
+   "limits": "Methods differ; do not average.",
+   "sources": [
+    "A:hair_stiff_2",
+    "A:hair_stiff_1",
+    "A:hair_stiff_3",
+    "A:hair_stiff_4"
+   ]
+  },
+  "per_cm2": {
+   "use": {
+    "african": 161,
+    "asian": 175,
+    "caucasian": 226
+   },
+   "unit": "hairs a square centimetre",
+   "status": "measured",
+   "variation": {
+    "spread": [
+     50,
+     54,
+     73
+    ]
+   },
+   "limits": "Review table of earlier studies.",
+   "sources": [
+    "A:hair_density_1",
+    "A:ethnic_hair_1"
+   ]
+  },
+  "curl_inputs": {
+   "use": {
+    "smooth": {
+     "radius_um": 50,
+     "coil_radius_cm": 0,
+     "coil_step_cm": 0,
+     "stiffness_gpa": 1
+    },
+    "wavy": {
+     "radius_um": 35,
+     "coil_radius_cm": 1,
+     "coil_step_cm": 0.5,
+     "stiffness_gpa": 2
+    },
+    "curly": {
+     "radius_um": 50,
+     "coil_radius_cm": 0.6,
+     "coil_step_cm": 0.5,
+     "stiffness_gpa": 1.5
+    },
+    "tight_african": {
+     "radius_um": 50,
+     "coil_radius_cm": 0.1,
+     "coil_step_cm": 1,
+     "stiffness_gpa": 0.5
+    }
+   },
+   "unit": "as named",
+   "status": "paper_suggestion",
+   "limits": "Simulation inputs matched to filmed wisps (Bertails 2006). 0.5 GPa is far below the measured 2.7 to 3.1.",
+   "sources": [
+    "A:superhelix_1",
+    "A:superhelix_2"
+   ]
+  },
+  "damping_settings": {
+   "use": {
+    "physhead": 0.25,
+    "dynamic_hair_baseline": 0.8
+   },
+   "unit": "Maya setting, no unit",
+   "status": "paper_suggestion",
+   "limits": "Two papers, two choices, same drag 0.65 and mass 2. Measured hair damping was found only as charts: bleached and grey hair swing less and stop sooner.",
+   "sources": [
+    "A:physhead_2",
+    "A:dynhair_2",
+    "A:hair_swing_2",
+    "A:hair_swing_3"
+   ]
+  },
+  "friction": {
+   "use": {
+    "dry": [
+     0.12,
+     0.22
+    ],
+    "wet": [
+     0.18,
+     0.45
+    ]
+   },
+   "unit": "friction share on other surfaces",
+   "status": "measured",
+   "limits": "Single hairs, 1963. No value for oily hair was found.",
+   "sources": [
+    "A:hair_friction_1"
+   ]
+  },
+  "viewers_noticed_movement": {
+   "use": {
+    "simulated": 0.985,
+    "moves_with_head_only": 0.015
+   },
+   "unit": "share of votes for physical believability",
+   "status": "measured",
+   "studies_disagree": [
+    "Hair learned from recordings 57.6%, tuned physics 32.6%, near still 9.7%, 16 viewers (dynamic hair paper)"
+   ],
+   "limits": "26 viewers, the authors' own method on Gaussian heads.",
+   "sources": [
+    "A:physhead_1",
+    "A:dynhair_1"
+   ]
+  }
+ },
+ "methods": {
+  "follow_a_goal": {
+   "use": {
+    "stiffness": "(2 pi f)^2",
+    "damping": "2 z (2 pi f)",
+    "critical_damping_from_half_life": "4 x 0.6931 / half_life"
+   },
+   "unit": "formula, unit mass",
+   "status": "paper_suggestion",
+   "limits": "Holden 2021. The exact form stays stable at any time step. The half-life is approximate: from rest, half the way takes about 1.2 half-lives.",
+   "sources": [
+    "A:spring_1",
+    "A:spring_2"
+   ]
+  },
+  "small_steps": {
+   "use": {
+    "substeps_error_m": 3.2,
+    "iterations_error_m": 322.1,
+    "count": 100
+   },
+   "unit": "metres",
+   "status": "measured",
+   "limits": "Hanging chain test. A Gaussian clothing avatar uses 10 small steps a frame.",
+   "sources": [
+    "A:smallsteps_1",
+    "A:pbdyg_1",
+    "A:xpbd_1"
+   ]
+  },
+  "physics_only_from_head_and_touch": {
+   "use": true,
+   "unit": "yes or no",
+   "status": "paper_suggestion",
+   "limits": "Kozlov 2017: plain simulation \"overshoots the animated lip motion and lags behind the speech\", so they add movement only from the head or outside forces. Judged by eye.",
+   "sources": [
+    "A:kozlov_1",
+    "A:kozlov_2"
+   ]
+  },
+  "flesh_settings": {
+   "use": {
+    "density": 1100,
+    "mu_rest": 3000,
+    "mu_active": 20000,
+    "lambda": 2500,
+    "step": 0.0033
+   },
+   "unit": "kg/m3, Pa, Pa, Pa, s",
+   "status": "paper_suggestion",
+   "limits": "Offline simulation. No damping was printed.",
+   "sources": [
+    "A:kozlov_2",
+    "A:phace_1",
+    "A:lee95_1"
+   ]
+  },
+  "wobble_on_a_rig_live": {
+   "use": {
+    "frames_a_second": 60,
+    "vertices": 330563,
+    "leak": [
+     0,
+     1
+    ]
+   },
+   "unit": "as named",
+   "status": "paper_suggestion",
+   "limits": "Benchekroun 2023 keeps added wobble from fighting the animation. Velocity skinning bends by speed alone, so it cannot ring or settle.",
+   "sources": [
+    "A:fcd_1",
+    "A:velskin_1",
+    "A:softdeca_1"
+   ]
+  },
+  "neck_joint": {
+   "use": {
+    "stiffness_nod_tilt": 50,
+    "stiffness_turn": 25,
+    "damping_seconds": 0.1,
+    "skull": 3.5,
+    "command_every": 0.04
+   },
+   "unit": "N m/rad, N m/rad, share of stiffness, kg, s",
+   "status": "paper_suggestion",
+   "limits": "Lee and Terzopoulos 2006, chosen values, far stiffer than the measured relaxed neck.",
+   "sources": [
+    "A:neck_1",
+    "A:neck_2"
+   ]
+  },
+  "hair_live": {
+   "use": {
+    "strands": 20000,
+    "milliseconds": 1,
+    "iterations": [
+     3,
+     4
+    ],
+    "shape_pull": 0.5
+   },
+   "unit": "as named",
+   "status": "paper_suggestion",
+   "limits": "TressFX, on a 2012 desktop graphics card. A 2025 study reaches live speed on a Gaussian head only by cutting to 10,000 strands.",
+   "sources": [
+    "A:tressfx_1",
+    "A:ftl_1",
+    "A:ftl_2",
+    "A:ams_1",
+    "A:dgh_1"
+   ]
+  },
+  "viewers_on_too_much": {
+   "use": {
+    "believable_p": 0.037,
+    "viewers": 82
+   },
+   "unit": "p value; count",
+   "status": "measured",
+   "studies_disagree": [
+    "In a cartoon-like game 63% of 24 liked stretched motion better"
+   ],
+   "limits": "A realistic talking cat with exaggerated movement was less believable. No study asked viewers about skin wobble on a talking human face.",
+   "sources": [
+    "A:exag_1",
+    "A:cartoon_1",
+    "A:nephim_1"
+   ]
+  }
+ },
+ "with_the_lip_model": {
+  "about": "How the physics and the speech-to-lips model share the face.",
+  "rules": [
+   {
+    "rule": "physics_never_drives_the_mouth",
+    "do": "Movement added by weight or springs comes only from the head and from outside forces. With a still head the mouth shows exactly what the lip model gave.",
+    "status": "paper_suggestion",
+    "sources": [
+     "A:kozlov_1"
+    ],
+    "controls": "mouth and jaw controls"
+   },
+   {
+    "rule": "no_delay_from_jaw_to_chin",
+    "do": "Move chin skin in the same frame as the jaw.",
+    "status": "derived",
+    "working": "Measured lag under 0.008 s; one model frame is 0.040 s.",
+    "sources": [
+     "K:green2007_1"
+    ],
+    "controls": "jawOpen"
+   },
+   {
+    "rule": "closures_stay_shut",
+    "do": "On p, b and m the lips stay together for the whole closure. Extra press shows as mouthPress, scaled by lips.press_by_sound.",
+    "status": "derived",
+    "working": "Contact pressure lasts as long as the lips touch, and the lower lip goes on rising after contact.",
+    "sources": [
+     "M:lipmus_hin_1",
+     "M:lipmus_asa_1",
+     "M:lipmus_searl_1"
+    ],
+    "controls": "mouthClose, mouthPress"
+   },
+   {
+    "rule": "active_skin_wobbles_less",
+    "do": "Scale any cheek wobble down as smile or cheek controls rise.",
+    "status": "derived",
+    "working": "See skin.contraction_stiffens: a lag falls with frequency squared, 1 / 1.16^2 = 0.74 for a clenched muscle.",
+    "sources": [
+     "K:galczynska2025_1",
+     "A:kozlov_2"
+    ],
+    "controls": "cheek points with mouthSmile, cheekSquint"
+   },
+   {
+    "rule": "lip_model_is_slower_than_lip_muscle",
+    "do": "Add no further smoothing for lip mass.",
+    "status": "derived",
+    "working": "Lip muscle force passes up to about 6 Hz. The motion spec already found the model's lips flatter than recorded ones (lips.model_is_flat_already).",
+    "sources": [
+     "M:lipmus_jap_1"
+    ],
+    "controls": "all mouth controls"
+   }
+  ]
+ },
+ "not_found": [
+  "Free wobble of a cheek or under-chin on a living face",
+  "Damping of a nod, and stiffness or damping of a head tilt",
+  "Shoulder and trunk movement in degrees against a head turn, and a free shoulder drop",
+  "Time for skin to sag, and relaxation time by region",
+  "How far a pull spreads in millimetres on a living face",
+  "Lip squash in millimetres, lip pressure at rest, and the force of sticking lips",
+  "Measured mass and damping ratio of the jaw",
+  "Mass and spring constants of a human lid, and how far the lid rides over the bulge of the eye",
+  "Muscle order and delay in a frown, a brow raise and a squint",
+  "How long face muscles take to relax",
+  "Damping of swinging hair as a number, and friction of oily hair",
+  "A viewer study on skin wobble, or on too much of it, on a talking human face",
+  "Any of these measured on Tanzanian or other East African adults"
+ ],
+ "sources": {
+  "A:ams_1": {
+   "paper": "J. Alejandro Amador H., Yi Zhou, Xin Sun, Zhixin Shu, Chengan He, Sören Pirk, Dominik L. Michels (2025). Augmented Mass-Spring Model for Real-Time Dense Hair Simulation. arXiv:2412.17144v3 [cs.GR]",
+   "url": "https://arxiv.org/html/2412.17144v3",
+   "read": "full text",
+   "who": "none",
+   "how": "GPU",
+   "as_printed": "edge 1e6 N/m, integrity 1e2 N/m, angular 1e2 N/rad (two test scenes use others); 7,528 strands at 156 FPS, 14,718 at 67 FPS on an RTX 3080 Ti"
+  },
+  "A:cartoon_1": {
+   "paper": "Garcia M, Dingliana J, O'Sullivan C (2008). Perceptual Evaluation of Cartoon Physics: Accuracy, Attention, Appeal. APGV 2008, Los Angeles, pp. 107-114 (from the running page numbers)",
+   "url": "https://gv2.scss.tcd.ie/cosulliv/Pubs/APGV08Garcia.pdf",
+   "read": "full text",
+   "who": "24 (12 female, 12 male)",
+   "how": "Bouncing balls, not people",
+   "as_printed": "63% chose stretched motion; n = 24; stretch up to 60%"
+  },
+  "A:dgh_1": {
+   "paper": "Wang J, Xu Y, Tretschk E, Wang Z, Ianina A, Bozic A, Neumann U, Tung T (2025). DGH: Dynamic Gaussian Hair. arXiv:2512.17094 (preprint)",
+   "url": "https://arxiv.org/html/2512.17094v1",
+   "read": "full text",
+   "who": "none",
+   "how": "GPU",
+   "as_printed": "about 150K strands: 2.0 FPS learned model; XPBD simulation about 0.33 FPS; real time with 10K strands",
+   "keep_in_mind": "Real time at 10K strands is stated without an FPS figure and marked 'unoptimized upper bound'. Runtime on an RTX 4090, far above a phone or laptop."
+  },
+  "A:dynhair_1": {
+   "paper": "Sklyarova V, Chen H, Kabadayi B, Kirschstein T, Fan Z, Wang X, Pons-Moll G, Nießner M, Pollefeys M, Black MJ, Thies J (2026). Head Avatars with Dynamic Explicit Hair. arXiv:2607.23861",
+   "url": "https://arxiv.org/html/2607.23861v1",
+   "read": "full text",
+   "who": "16 participants, 9 test sequences",
+   "how": "Three way choice; captures at 72 fps",
+   "as_printed": "hair motion natural: learned 57.64%, Maya physics 32.64%, near static GHA 9.72%; overall 65.28 / 23.61 / 11.11%",
+   "keep_in_mind": "16 participants, 9 sequences; the authors' own method. Middle column is hair motion, last is overall."
+  },
+  "A:dynhair_2": {
+   "paper": "Sklyarova V, Chen H, Kabadayi B, Kirschstein T, Fan Z, Wang X, Pons-Moll G, Nießner M, Pollefeys M, Black MJ, Thies J (2026). Head Avatars with Dynamic Explicit Hair. arXiv:2607.23861",
+   "url": "https://arxiv.org/html/2607.23861v1",
+   "read": "full text",
+   "who": "none",
+   "how": "Maya nHair",
+   "as_printed": "200 strands x 16 points; bendResistance 60, damp 0.8, drag 0.65, mass 2, startCurveAttract 0.6, extraBendLinks 3",
+   "keep_in_mind": "The settings are here, but this paper does not compare them with PhysHead. Maya slider units, not SI."
+  },
+  "A:ethnic_hair_1": {
+   "paper": "Franbourg A, Hallegot P, Baltenneck F, Toutain C, Leroy F (2003). Current research on ethnic hair. Journal of the American Academy of Dermatology 48(6 Suppl):S115-S119",
+   "url": "https://www.em-consulte.com/article/530401/article/current-research-on-ethnic-hair",
+   "read": "abstract only",
+   "who": "Caucasian, Asian and African subjects, n not stated",
+   "how": "Laboratory fibre tests",
+   "as_printed": "no numbers in the open abstract",
+   "keep_in_mind": "'geometry, mechanical properties, and water swelling differed according to ethnic origin'. No numbers in the abstract."
+  },
+  "A:exag_1": {
+   "paper": "Hammer M, Adamo N (2020). Audience Perception of Exaggerated Motions on Realistic Animated Animal Characters. Interactivity, Game Creation, Design, Learning, and Innovation (ArtsIT, DLI 2019), LNICST vol 328, Springer",
+   "url": "https://link.springer.com/chapter/10.1007%2F978-3-030-53294-9_7",
+   "read": "full text",
+   "who": "82 participants",
+   "how": "Three 18 s clips, 7 point scales",
+   "as_printed": "believability p = 0.037 (two-way), 0.098 (one-way); appeal p = 0.319 not significant; low exaggeration +50 to 200%, high +200 to 400% amplitude",
+   "keep_in_mind": "82 responses. Mixed evidence: significant only when viewing order is included (two-way); one-way p = 0.098. The low exaggeration clip scored lowest, high scored above low, so it is not a steady drop with more exaggeration."
+  },
+  "A:fcd_1": {
+   "paper": "Benchekroun O, Zhang JE, Chaudhuri S, Grinspun E, Zhou Y, Jacobson A (2023). Fast Complementary Dynamics via Skinning Eigenmodes. arXiv:2303.11886v2; ACM Transactions on Graphics (2023) per the paper's own reference line",
+   "url": "https://www.arxiv.org/pdf/2303.11886v2",
+   "read": "full text",
+   "who": "none",
+   "how": "Meshes incl. face demo (Fig. 23)",
+   "as_printed": "reduced method 31.4 FPS against 0.29 (108x); another scene with 330,563 vertices over 60 fps; 3 to 14 skinning modes in the examples; momentum leak 0 to 1 per vertex"
+  },
+  "A:ftl_1": {
+   "paper": "Matthias Mueller, Tae-Yong Kim, Nuttapong Chentanez (2012). Fast Simulation of Inextensible Hair and Fur. Workshop on Virtual Reality Interaction and Physical Simulation (VRIPHYS 2012), pages 39-44",
+   "url": "https://matthias-research.github.io/pages/publications/FTLHairFur.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Rope and hair demos, GTX 480 GPU",
+   "as_printed": "s_damping in [0,1], examples 1 and 0.9; time step 0.01 s; particle mass 0.01 kg; segment 0.02 m; gravity 10 m/s2; 30 particle rope"
+  },
+  "A:ftl_2": {
+   "paper": "Matthias Mueller, Tae-Yong Kim, Nuttapong Chentanez (2012). Fast Simulation of Inextensible Hair and Fur. Workshop on Virtual Reality Interaction and Physical Simulation (VRIPHYS 2012), pages 39-44",
+   "url": "https://matthias-research.github.io/pages/publications/FTLHairFur.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "as above",
+   "as_printed": "25 PBD iterations needed; explicit springs stable only to k = 100 N/m, or 3000 N/m with 20 substeps; 47k hairs, 776k particles at 25 fps",
+   "keep_in_mind": "Test of a 30 particle rope at 0.01 s steps. Springs used symplectic Euler. 25 PBD iterations were what it took to match the FTL rope, not a general rule."
+  },
+  "A:hair_density_1": {
+   "paper": "Kanchana Leerunyakul, Poonkiat Suchonwanit (2020). Asian Hair: A Review of Structures, Properties, and Distinctive Disorders. Clinical, Cosmetic and Investigational Dermatology 13: 309-318",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7187942/table/T0001",
+   "read": "as cited by this paper",
+   "who": "pooled from earlier studies",
+   "how": "Review table",
+   "as_printed": "density: Asian 175 ± 54, Caucasian 226 ± 73, African 161 ± 50 hairs/cm2; area: 4804 ± 159, 3857 ± 132, 4274 ± 215 µm2; growth 411 ± 53, 367 ± 56, 280 ± 50 µm/day",
+   "keep_in_mind": "Column order on the page is Asian, African, Caucasian; values are assigned correctly. Review table, numbers summarised from its references 2 to 8 (Loussouarn 2005, Franbourg 2003 and others). SD or SE not stated."
+  },
+  "A:hair_friction_1": {
+   "paper": "not shown on the page (1963). Frictional Effects in Human Hair. Journal of the Society of Cosmetic Chemists 14(9), page 459 of the article read",
+   "url": "https://library.scconline.org/v014n09/33",
+   "read": "full text",
+   "who": "single human hairs; hairs in one lot vary by up to 30 or 40%",
+   "how": "Hair on aluminium, plastics, glass, nylon, rubber and hair",
+   "as_printed": "kinetic friction dry 0.12 to 0.22; wet 0.18 to 0.45 for ordinary surfaces; clean wet glass 1.4",
+   "keep_in_mind": "Dynamic friction. The scan lost one dry value, so dry numbers cannot be safely paired with surfaces; the ends of the range (0.12 to 0.22 dry among those readable, 0.18 to 0.45 wet) are visible. Clean wet glass 1.4 is in the text. Hair-on-hair wet 0.34. Washed, untreated hair."
+  },
+  "A:hair_stiff_1": {
+   "paper": "Franz J. Wortmann (page metadata) (2018). Morphological Changes of Human Hair Related to \"Graying\". Journal of Cosmetic Science 69(5), 340-341",
+   "url": "https://library.scconline.org/v069n05/39",
+   "read": "full text",
+   "who": "100 fibres of each type",
+   "how": "Tensile test, 10 mm/min, 24 ± 3 degC, 40% ± 10% relative humidity",
+   "as_printed": "2.51 ± 0.31 GPa pigmented; 2.44 ± 0.28 GPa nonpigmented (p = 0.088)",
+   "keep_in_mind": "Tensile modulus in the linear region, commercial hair strands (Kerling). Humidity, hair type and number of donors are not stated. A two page extended abstract, not a full paper."
+  },
+  "A:hair_stiff_2": {
+   "paper": "Scott GV, Robbins CR (1978). Stiffness of human hair fibers. Journal of the Society of Cosmetic Chemists 29(8):469-485",
+   "url": "https://library.scconline.org/v029n08/29",
+   "read": "full text",
+   "who": "about 14 fibres, linear density about 31 to 99.5",
+   "how": "Balanced fibre method, 60% RH, 75 degF; moduli assume round fibres",
+   "as_printed": "bending 3.79 (SD 13.9%), stretching 3.89 (SD 6.7%), ratio 0.97 (page prints no unit in text; order is 10^10 dyn/cm2 = GPa)",
+   "keep_in_mind": "Bending first, stretching second. The footnote does give a unit, dynes/cm2; only the power of ten is unreadable, 10^10 (= GPa) is inferred from size. Measured at 60% RH and 75 degF, so room-dry. SDs 13.9% and 6.7%."
+  },
+  "A:hair_stiff_3": {
+   "paper": "Yusuke Ezawa, Shinobu Nagase, Akira Mamada, Shigeto Inoue, Kenzo Koike, Takashi Itou (2019). Stiffness of Human Hair Correlates with the Fractions of Cortical Cell Types. Cosmetics 6(2):24",
+   "url": "https://www.mdpi.com/2079-9284/6/2/24",
+   "read": "full text",
+   "who": "156 Japanese women, 10 to 70 years, about 80 hairs each",
+   "how": "Pure bending test, curvature 1 to 2 cm^-1, 20 degC, 65% RH overnight",
+   "as_printed": "examples 4.7, 5.7 and 6.5 GPa; max more than double min; ellipticity 1.23 ± 0.08",
+   "keep_in_mind": "156 Japanese women and girls aged 10 to 70 only; bending machine KES-FB-2, cut hair fibres. 5.7 GPa is close to the average."
+  },
+  "A:hair_stiff_4": {
+   "paper": "Crystal E. Porter, Felicia Dixon, Cho-Cho Khine, Bradford Pistorio, Harold Bryant, Roland de la Mettrie (2009). The behavior of hair from different countries. Journal of Cosmetic Science 60:97-109 (March/April 2009)",
+   "url": "https://library.scconline.org/v060n02/17",
+   "read": "full text",
+   "who": "241 samples of African descent incl. African American 75, Jamaica 50, Ghana 35, Liberia 34, Kenya 47; 12,050 fibres",
+   "how": "Virgin hair, single fibre tension, curl types IV to VIII",
+   "as_printed": "cross-section 3296 to 5176 µm2; ellipticity 1.58 to 1.73; Young's modulus 2670 to 3147 MPa; break stress 173 to 206 MPa",
+   "keep_in_mind": "Averages per curl type, so single fibres vary more. Pulled at 45 ± 5% humidity, 22 degC. This is stretch stiffness, not bending. Cut hair fibres."
+  },
+  "A:hair_swing_1": {
+   "paper": "Schulze zur Wiesche E, Focht N, Wortmann FJ (2015). Natural swing frequency of human hair - a novel method to quantify natural hair collective movements. IFSCC Conference 2015, Zurich",
+   "url": "https://www.researchgate.net/publication/346008159_Natural_swing_frequency_of_human_hair_-_a_novel_method_to_quantify_natural_hair_collective_movements",
+   "read": "full text",
+   "who": "standardised cut human hair strands (n not stated in readable text)",
+   "how": "Strand hung and driven by a rotating axis at 0.35 to 2.7 Hz, high-speed camera",
+   "as_printed": "resonance frequency 1.46 Hz at 18 cm length",
+   "keep_in_mind": "A 'strand' here is a tress of many fibres, not one hair. European hair (Kerling European Hair 7.0). Mass not given."
+  },
+  "A:hair_swing_2": {
+   "paper": "Schulze zur Wiesche E, Focht N, Wortmann FJ (2015). Natural swing frequency of human hair - a novel method to quantify natural hair collective movements. IFSCC Conference 2015, Zurich",
+   "url": "https://www.researchgate.net/publication/346008159_Natural_swing_frequency_of_human_hair_-_a_novel_method_to_quantify_natural_hair_collective_movements",
+   "read": "full text",
+   "who": "18 cm type hair strands, virgin and four times bleached",
+   "how": "Free swing after drive stops, log decrement",
+   "as_printed": "natural frequency up p<0.001; decay coefficient up p<0.05; damping up p<0.01; no readable damping value"
+  },
+  "A:hair_swing_3": {
+   "paper": "Lorena Bechthold, Erik Schulze zur Wiesche, Franz J. Wortmann (2018). Morphological Changes of Human Hair Related to \"Graying\". J. Cosmet. Sci. 69:335-346",
+   "url": "https://library.scconline.org/v069n05/42",
+   "read": "full text",
+   "who": "41 Caucasian women aged 9 to 67, ponytails 9 to 54 cm, on the living head",
+   "how": "Ponytail dropped from 90 degrees, high-speed video 1,000 frames/s",
+   "as_printed": "relative amplitude lower p<0.001 (n=39); logarithmic decrement higher p<0.001 (n=41); release angle 90 degrees; no numeric decrement printed in text",
+   "keep_in_mind": "n = 41 only on the next page. Sign before 0.001 is lost in the text. Natural frequency was reported for loose hair strands (n = 3), not for ponytails."
+  },
+  "A:hair_swing_4": {
+   "paper": "Lorena Bechthold, Erik Schulze zur Wiesche, Franz J. Wortmann (2018). Morphological Changes of Human Hair Related to \"Graying\". Journal of Cosmetic Science 69:335-346 (September/October 2018)",
+   "url": "https://library.scconline.org/v069n05/37",
+   "read": "full text",
+   "who": "hair strands, n=3 per type",
+   "how": "24 ± 3 degC, 40% ± 10% relative humidity, 1,000 frames/s",
+   "as_printed": "driven at 1.40 Hz, 60 deg, ten cycles; strand 18.0 ± 0.1 cm, 4.00 ± 0.02 g",
+   "keep_in_mind": "Strand size is on page 337 (https://library.scconline.org/v069n05/36): 'defined length (18.0 ± 0.1 cm) and weight (4.00 ± 0.02 g)'. The pages do not say if 60 deg is the full arc or one side."
+  },
+  "A:kozlov_1": {
+   "paper": "Kozlov Y, Bradley D, Bächer M, Thomaszewski B, Beeler T, Gross M (2017). Enriching Facial Blendshape Rigs with Physical Simulation. Computer Graphics Forum (Eurographics 2017) 36(2):75-84",
+   "url": "https://la.disneyresearch.com/wp-content/uploads/Enriching-Facial-Blendshape-Rigs-with-Physical-Simulation-Paper2.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Speech sequence on scanned face rigs",
+   "as_printed": "no lag value printed",
+   "keep_in_mind": "No lag value printed."
+  },
+  "A:kozlov_2": {
+   "paper": "Kozlov Y, Bradley D, Bächer M, Thomaszewski B, Beeler T, Gross M (2017). Enriching Facial Blendshape Rigs with Physical Simulation. Computer Graphics Forum (Eurographics 2017) 36(2):75-84",
+   "url": "https://la.disneyresearch.com/wp-content/uploads/Enriching-Facial-Blendshape-Rigs-with-Physical-Simulation-Paper2.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Implicit Euler, tetrahedra",
+   "as_printed": "time step 1/300 s; density 1100 kg/m3; Lamé µ 3000 Pa at rest up to 20000 Pa; λ 2500 Pa; about 5k to 9k nodes; about 10 iterations, up to 4 s each",
+   "keep_in_mind": "Also: lambda 2500 Pa, 'vary µ between 3000 Pa and 20000 Pa', density 1100 kg/m3, 'up to 9k nodes', 'approximately 10 iterations until convergence'. Up to 4 s is per iteration, so a time step can take tens of seconds. Model settings, not tissue measurements. 5k is surface vertices after decimation; 9k is simulation nodes."
+  },
+  "A:lee95_1": {
+   "paper": "Lee Y, Terzopoulos D, Waters K (1995). Realistic Modeling for Facial Animation. Proceedings of SIGGRAPH 95, pp. 55-62",
+   "url": "https://web.cs.ucla.edu/~dt/papers/siggraph95b/siggraph95b.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Interactive on SGI multiprocessor",
+   "as_printed": "mass 0.5; time step 0.01; damping 30; stiffness epidermis 60, dermal-fatty 30 then 70 (two phase), fascia 80, muscle 10; 28 muscles; explicit Euler",
+   "keep_in_mind": "Mass 0.5, time step 0.01, damping 30 in the same section; no units printed. 'We model 28 of the primary facial muscles'."
+  },
+  "A:neck_1": {
+   "paper": "Sung-Hee Lee, Demetri Terzopoulos (2006). Heads Up! Biomechanical Modeling and Neuromuscular Control of the Neck. ACM Transactions on Graphics 25(3):1188-1198",
+   "url": "https://web.cs.ucla.edu/~dt/papers/siggraph06/siggraph06.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Table 1",
+   "as_printed": "skull 3.5 kg; joint stiffness 50 N m/rad (x, z), 25 (y); C1 to C7 0.21 kg each, 50 to 70 and 25 to 35 N m/rad; damping 10% of stiffness; 72 muscles",
+   "keep_in_mind": "N m/rad as printed in the caption. Values chosen for a computer model, not measured on people."
+  },
+  "A:neck_2": {
+   "paper": "Sung-Hee Lee, Demetri Terzopoulos (2006). Heads Up! Biomechanical Modeling and Neuromuscular Control of the Neck. ACM Transactions on Graphics 25(3):1188-1198",
+   "url": "https://web.cs.ucla.edu/~dt/papers/siggraph06/siggraph06.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "3.2 GHz Pentium 4",
+   "as_printed": "voluntary 40 ms; reflex about 1 ms; reflex gains kp 8, kd 0.05; muscle tone up to 0.4; 10 times slower than real time",
+   "keep_in_mind": "The 0.4 tone is the maximum in one experiment, not a general limit. Gains have no units. 'About 10 times slower than real time' was on 2006 hardware."
+  },
+  "A:nephim_1": {
+   "paper": "Nicolas Wagner, Ulrich Schwanecke, Mario Botsch (2025). NePHIM: A Neural Physics-Based Head-Hand Interaction Model. Computer Graphics Forum 44(2); preprint arXiv:2410.13503 (2024)",
+   "url": "https://www.arxiv.org/pdf/2410.13503",
+   "read": "full text",
+   "who": "53 participants, two universities",
+   "how": "5 random videos each, three variants, same colour rendering",
+   "as_printed": "most votes for all videos; percentages only in a chart; projective dynamics step 50 ms, 10 iterations, damping factor 0.01; 876 ms per frame simulated, 5.1 ms neural on GPU",
+   "keep_in_mind": "53 people voted. 876 ms is on a CPU (Threadripper PRO 3995WX); 5.1 ms on an RTX 3090, read from the GPU column."
+  },
+  "A:pbdyg_1": {
+   "paper": "Shota Sasaki, Jane Wu, Ko Nishino (2024). PBDyG: Position Based Dynamic Gaussians for Motion-Aware Clothed Human Avatars. arXiv:2412.04433v2",
+   "url": "https://arxiv.org/html/2412.04433v2",
+   "read": "full text",
+   "who": "3 subjects (clothing)",
+   "how": "DNA-Rendering dataset",
+   "as_printed": "10 substeps per frame"
+  },
+  "A:phace_1": {
+   "paper": "Ichim AE, Kadleček P, Kavan L, Pauly M (2017). Phace: Physics-based Face Modeling and Animation. ACM Transactions on Graphics 36(4), Article 153",
+   "url": "https://infoscience.epfl.ch/record/231436/files/paper.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Laptop 3.1 GHz i7",
+   "as_printed": "µ = 1, λ = 3 (relative); density 1 g/cm3; 33 muscles; 48 blendshapes; 8098 vertices, 35626 tetrahedra; 8 iterations, about 22 s per frame",
+   "keep_in_mind": "No units are given for µ and λ. Model, not tissue data."
+  },
+  "A:physhead_1": {
+   "paper": "Kabadayi B, Sklyarova V, Zielonka W, Thies J, Pons-Moll G (2026). PhysHead: Simulation-Ready Gaussian Head Avatars. CVPR 2026; arXiv:2604.06467",
+   "url": "https://arxiv.org/pdf/2604.06467",
+   "read": "full text",
+   "who": "26 participants",
+   "how": "Preliminary preference study, three methods",
+   "as_printed": "physical plausibility: 98.5% vs 1.5% (GHA) and 0% (GA); structural coherence 88.5% vs 3.1% and 8.5%",
+   "keep_in_mind": "No column swap."
+  },
+  "A:physhead_2": {
+   "paper": "Kabadayi B, Sklyarova V, Zielonka W, Thies J, Pons-Moll G (2026). PhysHead: Simulation-Ready Gaussian Head Avatars. CVPR 2026; arXiv:2604.06467",
+   "url": "https://arxiv.org/pdf/2604.06467",
+   "read": "full text",
+   "who": "none",
+   "how": "Offline Maya",
+   "as_printed": "700 guide strands x 16 points; 60,000 strands, each follows 10 guides; stretch resistance 600, bend resistance 10, twist 1.718, mass 2, drag 0.65, tangential drag 0.096, damp 0.25, friction 0.51087, stickiness 0.51087, start curve attract 2.0; about 1 s per frame",
+   "keep_in_mind": "The paper names Maya but the word nHair was not found in the text, so nHair is an inference from the setting names. The 60,000 strands blend the 10 nearest guides by inverse distance. Start curve attract varies by hairstyle."
+  },
+  "A:ponytail_shape_1": {
+   "paper": "Goldstein RE, Warren PB, Ball RC (2012). The Shape of a Ponytail and the Statistical Physics of Hair Fiber Bundles. Physical Review Letters 108, 078101 (arXiv:1204.0371)",
+   "url": "https://arxiv.org/pdf/1204.0371",
+   "read": "full text",
+   "who": "Commercial human hair switches; N = 115 fibres reconstructed",
+   "how": "Stereo photography of fibres; rotating ponytail pictures",
+   "as_printed": "linear mass density about 65 µg/cm; density about 1.3 g/cm3; diameter 79 ± 16 µm; about 10^5 head hairs",
+   "keep_in_mind": "The 79 +/- 16 µm was measured on a random sample from the hair switches; the paper introduces d as the major-axis diameter of an elliptical hair."
+  },
+  "A:ponytail_shape_2": {
+   "paper": "Goldstein RE, Warren PB, Ball RC (2012). The Shape of a Ponytail and the Statistical Physics of Hair Fiber Bundles. Physical Review Letters 108, 078101 (arXiv:1204.0371)",
+   "url": "https://arxiv.org/pdf/1204.0371",
+   "read": "full text",
+   "who": "as above",
+   "how": "Computed from modulus and diameter",
+   "as_printed": "A about 8 × 10^-9 N m^2; l = (A/λg)^(1/3) about 5 cm; switch of N about 9500 fibres, 25 cm long; Rapunzel number about 5",
+   "keep_in_mind": "A = E pi d^4/64, about 8 x 10^-9 N m2: exponent and unit checked. Calculated from E and d, not measured directly."
+  },
+  "A:smallsteps_1": {
+   "paper": "Miles Macklin, Kier Storey, Michelle Lu, Pierre Terdiman, Nuttapong Chentanez, Stefan Jeschke, Matthias Müller (2019). Small Steps in Physics Simulation. SCA '19: ACM SIGGRAPH / Eurographics Symposium on Computer Animation, Article 39, 7 pages",
+   "url": "https://diglib.eg.org/bitstreams/5ccd0aa4-edd9-48a1-8ed5-1c50d227a37a/download",
+   "read": "full text",
+   "who": "none",
+   "how": "Hanging chain",
+   "as_printed": "hanging chain error 322.1 m with 100 iterations, 3.2 m with 100 substeps; on another scene 4 ms and 6 ms per frame",
+   "keep_in_mind": "Errors: hanging 20 particle chain with a 1:100000 mass ratio, bottom particle position. Timings: a different scene (cantilever beam), 4 ms for 100 iterations and 6 ms for 100 substeps, so substeps cost 50% more there."
+  },
+  "A:softdeca_1": {
+   "paper": "Nicolas Wagner, Ulrich Schwanecke, Mario Botsch (2024). SparseSoftDECA: Efficient High-Resolution Physics-Based Facial Animation from Sparse Landmarks. Computers & Graphics 119 (pages not shown)",
+   "url": "https://ls7-gv.cs.tu-dortmund.de/publications/2024-softdeca.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Consumer hardware",
+   "as_printed": "7.45 ms static, 9.87 ms dynamic frames; dynamic effect weights sampled 0 to 2",
+   "keep_in_mind": "Average of ten runs on an Intel i5 12600K processor. The paper says 'dynamic second order effects', not inertia. The paper is SparseSoftDECA, not the first SoftDECA."
+  },
+  "A:spring_1": {
+   "paper": "Daniel Holden (2021). Spring-It-On: The Game Developer's Spring-Roll-Call. theorangeduck.com (blog)",
+   "url": "https://theorangeduck.com/page/spring-roll-call",
+   "read": "full text",
+   "who": "none",
+   "how": "Code",
+   "as_printed": "damping = 4*0.69314718056/halflife; y = damping/2; j0 = x-goal; j1 = v+j0*y; e = exp(-y*dt); x = e*(j0+j1*dt)+goal; v = e*(v-j1*y*dt)",
+   "keep_in_mind": "Code adds eps 1e-5 and uses the fast_negexp approximation for e. The author says the half-life is approximate: the position will not be exactly half way after one half-life."
+  },
+  "A:spring_2": {
+   "paper": "Daniel Holden (2021). Spring-It-On: The Game Developer's Spring-Roll-Call. theorangeduck.com (blog)",
+   "url": "https://theorangeduck.com/page/spring-roll-call",
+   "read": "full text",
+   "who": "none",
+   "how": "Code",
+   "as_printed": "stiffness = (2*pi*frequency)^2; fast exp(-x) = 1/(1+x+0.48x^2+0.235x^3)",
+   "keep_in_mind": "Frequency is in cycles per second by the formula; author calls it a pseudo-frequency because damping also changes the real rate."
+  },
+  "A:sticky_1": {
+   "paper": "Leach M, Maddock S (2019). An Evaluation Approach for a Physically-Based Sticky Lip Model. Computers 8(1):24",
+   "url": "https://eprints.whiterose.ac.uk/143406/8/computers-08-00024.pdf",
+   "read": "full text",
+   "who": "few speakers, lips licked (n not stated)",
+   "how": "60 fps video of 'mum' and 'baby'; frames shown every 0.12 s",
+   "as_printed": "distance to the real mouth: area 30.4 without stickiness, 11.1 with; width 1.3 and 0.5; tissue shear modulus 800, bulk 7000 (no units); density 1050 kg/m3; damping 80; time step 0.00001 s; glue strength 0.08 (even), 0.18 (centre)"
+  },
+  "A:superhelix_1": {
+   "paper": "Bertails F, Audoly B, Cani MP, Querleux B, Leroy F, Lévêque JL (2006). Super-Helices for Predicting the Dynamics of Natural Hair. ACM Transactions on Graphics 25(3):1180-1187",
+   "url": "https://core.ac.uk/download/50171753.pdf",
+   "read": "full text",
+   "who": "simulated wisps compared with real wisps filmed in L'Oreal lab",
+   "how": "Appendix B table",
+   "as_printed": "order Asian smooth, Caucasian wavy, Caucasian curly, African fuzzy: radius 50, 35, 50, 50 µm; ellipticity 1, 1.1, 1.1, 1.2; helix radius 0, 1, 0.6, 0.1 cm; helix step 0, 0.5, 0.5, 1 cm; Young's modulus 1, 2, 1.5, 0.5 GPa; density 1.3 g/cm3",
+   "keep_in_mind": "Simulation inputs; Young's modulus was taken from tables (Robbins 2002), not measured here."
+  },
+  "A:superhelix_2": {
+   "paper": "Bertails F, Audoly B, Cani MP, Querleux B, Leroy F, Lévêque JL (2006). Super-Helices for Predicting the Dynamics of Natural Hair. ACM Transactions on Graphics 25(3):1180-1187",
+   "url": "https://core.ac.uk/download/50171753.pdf",
+   "read": "full text",
+   "who": "as above",
+   "how": "Matched by eye against video of real wisps",
+   "as_printed": "internal friction γ 5e-10 to 5e-11 kg m3 s-1; air friction ν 5e-6 (disciplined) to 5e-5 (fuzzy) kg (m s)-1; time step about 1/30 s; 5 to 10 helical elements per guide strand; 100 guide strands wavy/curly, 200 smooth",
+   "keep_in_mind": "Friction values were tuned by matching the simulated motion to filmed wisps, not measured directly."
+  },
+  "A:tressfx_1": {
+   "paper": "Dongsoo Han, Takahiro Harada (2012). Real-time Hair Simulation with Efficient Hair Style Preservation. Workshop on Virtual Reality Interaction and Physical Simulation, VRIPHYS 2012 (pages not shown)",
+   "url": "https://giordi91.github.io/papers/Real-timeHairSimulationwithEf%ef%ac%81cientHairStylePreservation.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "AMD Radeon HD 7970 class GPU",
+   "as_printed": "S_G 0 to 1 (1 = rigid); example S_G = S_L = 0.5; 3 or 4 iterations; 20,000 strands, 0.22 million vertices in under 1 ms; first two vertices fixed to the head",
+   "keep_in_mind": "The 0 to 1 range is stated only for the global pull; for the local one the paper only mentions the value 1 as its full effect. Under 1 ms is the fastest of three methods (0.78 ms on a Radeon HD 7970; the others 1.22 and 4.59 ms). First two vertices follow the head."
+  },
+  "A:velskin_1": {
+   "paper": "Damien Rohmer, Marco Tarini, Niranjan Kalyanasundaram, Faezeh Moshfeghifar, Marie-Paule Cani, Victor Zordan (2021). Velocity Skinning for Real-time Stylized Skeletal Animation. Computer Graphics Forum 40(2):549-561",
+   "url": "https://arxiv.org/pdf/2104.04934",
+   "read": "full text",
+   "who": "4 animators, informal test",
+   "how": "Quadro P3200",
+   "as_printed": "drag bend = -k_floppy x speed, with a limit the user sets (45 deg in one example); squash 1+s along straight motion, 1/sqrt(1+s) across; 750k vertices 34.8 ms against 18.7 ms plain skinning"
+  },
+  "A:xpbd_1": {
+   "paper": "Miles Macklin, Matthias Müller, Nuttapong Chentanez (2016). XPBD: Position-Based Simulation of Compliant Constrained Dynamics. Proceedings of MIG '16, October 10-12, 2016, Burlingame, CA, USA, ACM",
+   "url": "https://matthias-research.github.io/pages/publications/XPBD.pdf",
+   "read": "full text",
+   "who": "none",
+   "how": "Demos",
+   "as_printed": "examples: compliance α 0.001 (oscillator, mass 1), 1e-8 (chain of 20); soft beam E = 10^5, Poisson 0.3, time step 0.008, 20 iterations enough; force error 6%, 2%, 0.5% at 50, 100, 1000 iterations; overhead under 2%",
+   "keep_in_mind": "The 20 iterations are for looking the same by eye. The beam is a computer example, not tissue. Overhead is 'typically' under 2%."
+  },
+  "J:head_jaw_1": {
+   "paper": "Eriksson PO, Zafar H, Nordh E (1998). Concomitant mandibular and head-neck movements during jaw opening-closing in man. Journal of Oral Rehabilitation 25(11):859-870",
+   "url": "https://vufind-test.katalog.k.utb.cz/SummonRecord/FETCH-LOGICAL-c310t-8aeac4168c9e0fb90f99eb8690affb3e47f3448ffa277b6100f01f2f6e5cb6c83",
+   "read": "abstract only",
+   "who": "10 healthy young adults",
+   "how": "Large deliberate opening and closing, slow and fast, 3D tracking",
+   "as_printed": "50% of the mandibular movement on opening; 30-40% on closing",
+   "keep_in_mind": "Closing: 'but significantly smaller (30-40%), during the jaw closing phase'."
+  },
+  "J:head_jaw_2": {
+   "paper": "Wiesinger B, Häggman-Henrikson B, Eklund A, Wänman A, Hellström F (2019). Multimodal Sensory Stimulation of the Masseter Muscle Reduced Precision but Not Accuracy of Jaw-Opening Movements. Frontiers in Neuroscience 13:1083",
+   "url": "https://www.frontiersin.org/articles/10.3389/fnins.2019.01083",
+   "read": "full text",
+   "who": "21 healthy men, 20-34 years",
+   "how": "Opening to 75% of maximum, 50 beats a minute, median (IQR)",
+   "as_printed": "jaw 46.6 (IQR 12.2) mm first cycle, 45.4 (12.3) after; head 8.1 (8.2) mm first, 3.7 (3.4) after",
+   "keep_in_mind": "Medians (IQR), cycle 1 then cycles 2 to 10. The jaw target was 75% of each person's maximum opening, not full opening. 21 healthy men, control trial."
+  },
+  "J:head_jaw_3": {
+   "paper": "Prodoehl J, Thomas P, Krzak JJ, Hanke T, Tojanic J, Thomas J (2022). Effect of Starting Posture on Three-Dimensional Jaw and Head Movement. Journal of Oral and Maxillofacial Research 13(1):e4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9069639",
+   "read": "full text",
+   "who": "14 healthy adults, 23.6 (SD 4.2) years",
+   "how": "Comfortable = at least half of maximum opening, 200 Hz",
+   "as_printed": "comfortable 3.2 deg (SD 0.59), range 2.7 to 3.6; maximal 7.9 deg (SD 1.2), range 1.1 to 22.2; r = 0.74",
+   "keep_in_mind": "The paper calls the brackets SD, but neither fits its range in 14 people: 1.2 is too small for 1.1 to 22.2 (it may be a standard error; the figures use SEM), and 0.59 is too big for 2.7 to 3.6. Do not use them as person to person spread. r = 0.74 is for maximal opening, upright posture only (P = 0.006)."
+  },
+  "J:inertia_1": {
+   "paper": "Bruce M. Bowman (1994). Development of Anthropometric Analogous Headforms. University of Michigan Transportation Research Institute report UMTRI-94-31, October 17, 1994",
+   "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/1083/86554.0001.001.pdf",
+   "read": "as cited by this paper",
+   "who": "31 living men (McConville et al. 1980), as tabulated by Bowman",
+   "how": "Volume based estimates on living people",
+   "as_printed": "mass 4.369 kg; Ixx (tilt) 204.1, Iyy (nod) 232.9, Izz (turn) 150.8 kg-cm2",
+   "keep_in_mind": "31 living males. Mass was not weighed: worked out from volume (4369 ml) at an assumed specific gravity of 1.0. Moments are principal moments about the head centre of mass, with the principal X axis turned 36.05 deg up from the anatomical X axis, so they are not exactly tilt, nod and turn about the neck. In SI 0.0204, 0.0233, 0.0151 kg m2."
+  },
+  "J:inertia_2": {
+   "paper": "Bruce M. Bowman (1994). Development of Anthropometric Analogous Headforms. University of Michigan Transportation Research Institute report UMTRI-94-31, October 17, 1994",
+   "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/1083/86554.0001.001.pdf",
+   "read": "as cited by this paper",
+   "who": "46 living women (Young et al. 1983), as tabulated by Bowman",
+   "how": "Volume based estimates on living people",
+   "as_printed": "mass 3.894 kg; Ixx 160.2, Iyy 189.9, Izz 140.4 kg-cm2",
+   "keep_in_mind": "46 living women; mass from volume at assumed density; principal axes, X axis turned 42.18 deg up; the report says Young's values came from a regression model."
+  },
+  "J:inertia_3": {
+   "paper": "Beier G, Schuller E, Schuck M, Ewing C, Becker E D, Thomas D J (1980). Center of gravity and moments of inertia of human heads. Proceedings of the 5th International IRCOBI Conference on the Biomechanics of Impacts, Birmingham, England, 9-11 September 1980 (Amsterdam 1980), pp 218-228",
+   "url": "https://trid.trb.org/View/185516",
+   "read": "abstract only",
+   "who": "19 male and 2 female unembalmed cadavers",
+   "how": "Cadaver heads",
+   "as_printed": "136 to 274 (X', tilt), 167 to 298 (Y', nod), 110 to 198 (Z', turn) kgm. sq. cm.; mean radii of gyration 6.89, 7.18, 5.85 cm",
+   "keep_in_mind": "19 male and 2 female unembalmed cadaver heads. Unit is kg cm2, so 136 to 274 kg cm2 is 0.0136 to 0.0274 kg m2. Abstract record only."
+  },
+  "J:inertia_4": {
+   "paper": "Bruce M. Bowman (1994). Development of Anthropometric Analogous Headforms. University of Michigan Transportation Research Institute report UMTRI-94-31, October 17, 1994",
+   "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/1083/86554.0001.001.pdf",
+   "read": "as cited by this paper",
+   "who": "living males (Robbins 1983a); n not given in the row, 25 in another table",
+   "how": "Anthropometry",
+   "as_printed": "1.94 cm forward and 5.7 cm upward from the occipital condyles",
+   "keep_in_mind": "Living male subjects, mid-sized man only; axes are the head's own Frankfort axes."
+  },
+  "J:inertia_5": {
+   "paper": "Thomas A. Connor, Niall C. Colgan, Matt Stewart, Aisling Ní Annaidh, M. D. Gilchrist (2023). Inertial properties of a living population for the development of biofidelic headforms. Proc IMechE Part P: Journal of Sports Engineering and Technology 237(1), 52-62",
+   "url": "https://lida.sport-iat.de/twm/Record/4080806",
+   "read": "abstract only",
+   "who": "56 living adults",
+   "how": "Non invasive method",
+   "as_printed": "Head Mass = 0.18 x circumference - 6.08 (kg, cm); Ixx = 79.88 x mass - 132.88; Iyy = 81.70 x mass - 128.38; Izz = 53.88 x mass - 86.66",
+   "keep_in_mind": "Moments of inertia are printed as kg/cm2 on the page, a misprint for kg cm2 (kg times cm squared). 56 living adults, CT based finite element models. Abstract only."
+  },
+  "J:inertia_6": {
+   "paper": "Happee R, de Bruijn E, Forbes PA, van der Helm FCT (2017). Dynamic head-neck stabilization and modulation with perturbation bandwidth investigated using a multisegment neuromuscular model. Journal of Biomechanics 58:203-211",
+   "url": "https://repub.eur.nl/pub/100278/REPUB_100278-OA.pdf",
+   "read": "full text",
+   "who": "model",
+   "how": "Multisegment neck model",
+   "as_printed": "head 4.69 kg; neck 1.63 kg",
+   "keep_in_mind": "Model parameter cited from van der Horst 2002, not measured in this paper. Ratio 0.35."
+  },
+  "J:jaw_bounce_1": {
+   "paper": "Miles TS, Flavel SC, Nordstrom MA (2004). Control of human mandibular posture during locomotion. Journal of Physiology 554(Pt 1), 216-226 (online 2003)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1664734",
+   "read": "full text",
+   "who": "12 adults running; 8 men hopping; 18-51 years",
+   "how": "Treadmill 0.7 to 2.8 m/s, teeth 2-6 mm apart when standing",
+   "as_printed": "about 0.4 mm on level running; usually less than 1 mm; about 0.3 mm in hopping; reflex 7.3 +/- 0.4 ms (running), 7.7 +/- 0.8 ms (heel landing); mandible rises 32 +/- 7 ms after EMG",
+   "keep_in_mind": "The 0.4 mm (level running) and 0.3 mm (hopping, heel landing) figures are each from one example subject. 32 +/- 7 ms is SD; 7.7 +/- 0.8 ms is SEM (n = 8); 7.3 +/- 0.4 ms has no clear label."
+  },
+  "J:jaw_damp_1": {
+   "paper": "Matthijs Tuijt (2017). Keys to an open lock: Subject specific biomechanical modelling of luxations of the human temporomandibular joint. PhD thesis, Universiteit van Amsterdam, ISBN 978-94-6233-542-4",
+   "url": "https://pure.uva.nl/ws/files/8739125/Tuijt_Thesis_complete.pdf",
+   "read": "full text",
+   "who": "model",
+   "how": "Forward dynamic model, 1.0 s open and close",
+   "as_printed": "0.1 Ns/mm for translation; 1 Ns/degree for rotation (as printed)",
+   "keep_in_mind": "Computer model setting, not a measurement on people. Chapter IV prints 1.0 Ns/cm for translation (the same value) and 1.0 Ns/degree. Ns/degree is not a proper unit for rotational damping (a length is missing), so the rotation value can't be converted safely."
+  },
+  "J:jaw_joint_1": {
+   "paper": "Albert C Mehl, Sarah C Woodford, Dale L Robinson, Jaafar Abduo, Peter V S Lee, David C Ackland (2025). Location of centers of rotation and existence of terminal hinge axes during jaw movements: a preliminary in vivo clarification. Clin Oral Investig 29(11):530",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12553608/",
+   "read": "full text",
+   "who": "8 healthy adults, 16 joints",
+   "how": "Living people, jaw opening and closing tracked",
+   "as_printed": "5.51 (+/- 1.05) mm/10 deg; range of whole movement fits 3.26 to 6.81 mm/10 deg; 10 mm of opening = 7 deg (+/- 0.5)",
+   "keep_in_mind": "8 living adults (16 joints), optical tracking with CBCT scans. The paper does not say outright that +/- is SD. Per-segment factors run wider, 0.98 to 10.45 mm/10 deg."
+  },
+  "J:jaw_joint_2": {
+   "paper": "Eric Vatikiotis-Bateson, David J. Ostry (1995). An analysis of the dimensionality of jaw motion in speech. Journal of Phonetics 23:101-117",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/jp1995p101.pdf",
+   "read": "full text",
+   "who": "4 adults (2 English, 2 Japanese speakers)",
+   "how": "Repeated nonsense words, normal, fast and loud",
+   "as_printed": "15 deg with about 10 mm forward and 3-4 mm down; Japanese 6 deg and less than 3 mm; sideways turn 3 deg or less, roll 2 deg or less",
+   "keep_in_mind": "15 deg and 10 mm are one example from one English speaker (EVB), loud 'asasa'. Yaw 3 deg and roll 2 deg are 'typically' or 'usually', not limits."
+  },
+  "J:jaw_joint_3": {
+   "paper": "David J. Ostry, Kevin G. Munhall (1994). Control of Jaw Orientation and Position in Mastication and Speech. Journal of Neurophysiology 71(4): 1528-1545",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/1528.pdf",
+   "read": "full text",
+   "who": "11 adults",
+   "how": "Speech and chewing, normal, fast and loud",
+   "as_printed": "linear functions typically explain >0.95 of variance"
+  },
+  "J:jaw_mass_1": {
+   "paper": "Koolstra JH, van Eijden TMGJ (2006). Prediction of volumetric strain in the human temporomandibular joint cartilage during jaw movement. Journal of Anatomy 209(3):369-380",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2100329",
+   "read": "full text",
+   "who": "model; muscle data from 8 human cadavers",
+   "how": "Forward dynamic jaw model",
+   "as_printed": "0.44 kg; Ixx 0.00086, Iyy 0.00029, Izz 0.00061 kg m2"
+  },
+  "J:jaw_mass_2": {
+   "paper": "Sagl B, Schmid-Schwap M, Piehslinger E, Kundi M, Stavness I (2019). A Dynamic Jaw Model With a Finite-Element Temporomandibular Joint. Frontiers in Physiology 10:1156",
+   "url": "https://www.frontiersin.org/articles/10.3389/fphys.2019.01156/pdf",
+   "read": "full text",
+   "who": "model",
+   "how": "Simulation",
+   "as_printed": "200 g; rest gap 5 mm; maximum opening 30 mm; 1 s = 1000 timesteps",
+   "keep_in_mind": "Computer model, not a measurement. The 30 mm opening is a model result and the paper says it is not in the range reported in living people. 5 mm gap is the model's rest position; 1000 timesteps took 441 s to compute."
+  },
+  "J:jaw_release_1": {
+   "paper": "David J. Ostry, Paul L. Gribble, Mindy F. Levin, Anatol G. Feldman (1997). Phasic and tonic stretch reflexes in muscles with few muscle spindles: human jaw-opener muscles. Experimental Brain Research 116: 299-308",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/ebr97.pdf",
+   "read": "full text",
+   "who": "4 adults",
+   "how": "Load of 10 ms unloading while holding the jaw",
+   "as_printed": "stabilized within 100-200 ms; maximum displacement 3-4 deg; reflex 13 ms (closers), 20 ms (openers)",
+   "keep_in_mind": "The movement figures are for sudden unloading of the jaw OPENERS only; no degrees or settling time are given for closer unloading. Living adults, 3 to 4 per condition; subject means 9 to 16 ms (closers), 19 to 22 ms (openers)."
+  },
+  "J:jaw_release_2": {
+   "paper": "Nagashima T, Slager G, Otten E, Broekhuijsen ML, van Willigen JD (1997). Impact velocities of the teeth after a sudden unloading at various initial bite forces, degrees of mouth opening and distances of travel. Journal of Dental Research 76(11):1751-1759",
+   "url": "https://research.hanze.nl/en/publications/impact-velocities-of-the-teeth-after-a-sudden-unloading-at-variou/",
+   "read": "abstract only",
+   "who": "adults, n not in abstract",
+   "how": "Static bite 40 to 100 N, mouth open 24.5 to 33.5 mm, load removed",
+   "as_printed": "max 0.43 m/s at 100 N; about 4 mm in 12 ms",
+   "keep_in_mind": "'This maximum was reached after a distance of travel of about 4 mm in 12 ms.' Living subjects. Abstract says the limit is not caused by neural control;"
+  },
+  "J:jaw_sim_1": {
+   "paper": "Laboissière R, Lametti DR, Ostry DJ (2009). Impedance Control and Its Relation to Precision in Orofacial Movement. Journal of Neurophysiology 102(1):523-531",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2712273",
+   "read": "full text",
+   "who": "simulation",
+   "how": "Point mass at the incisors, sagittal plane",
+   "as_printed": "effective mass 0.05 kg on both axes; stiffness 2,440 N/m (major) and 608 N/m (minor); damping factors 0.5, 1.0 and 2.0 of critical; 1 kHz",
+   "keep_in_mind": "Stiffness 'major axis 2,440 N/m, minor axis 608 N/m', taken from an average subject. 0.5 = underdamped, 1.0 = critical, 2.0 = overdamped. That the point is the lower incisors is inferred from the methods."
+  },
+  "J:jaw_speech_1": {
+   "paper": "Laboissière R, Lametti DR, Ostry DJ (2009). Impedance Control and Its Relation to Precision in Orofacial Movement. Journal of Neurophysiology 102(1):523-531",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2712273",
+   "read": "full text",
+   "who": "31 adults",
+   "how": "'see sassy', conversational rate",
+   "as_printed": "18.0 +/- 0.77 mm; 366 +/- 8.6 ms",
+   "keep_in_mind": "+/- is SE, not SD. Duration 366 +/- 8.6 ms (SE). 31 living young adults."
+  },
+  "J:jaw_speech_2": {
+   "paper": "D. J. Ostry, J. R. Flanagan (1989). Human jaw movement in mastication and speech. Archives of Oral Biology 34(9):685-693",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/aob1989p685.pdf",
+   "read": "full text",
+   "who": "3 adults",
+   "how": "Repeated syllables and chewing a tube, fast and preferred rate",
+   "as_printed": "speech opening, normal: 0.26, 0.30, 0.22 cm; 3.15, 2.87, 2.78 cm/s; 202, 303, 197 ms. Chewing opening, normal: 0.63, 0.73, 0.53 cm; 7.05, 6.48, 6.92 cm/s; 275, 419, 260 ms",
+   "keep_in_mind": "table columns are fast then normal. Only 3 living subjects."
+  },
+  "J:jaw_speech_3": {
+   "paper": "D. J. Ostry, J. R. Flanagan (1989). Human jaw movement in mastication and speech. Archives of Oral Biology 34(9):685-693",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/aob1989p685.pdf",
+   "read": "as cited by this paper",
+   "who": "other laboratories' data, re-measured by Ostry and Flanagan",
+   "how": "Speech",
+   "as_printed": "time accelerating: opening 0.42, closing 0.36 (reiterant speech, Kelso et al. 1985); slow 0.42 and fast 0.52 opening, 0.44 and 0.30 closing (Nelson et al.)",
+   "keep_in_mind": "Proportions were worked out by Ostry and Flanagan from the cited papers. Fast opening is the exception: 0.52 in Nelson, and their own fast openings were about even."
+  },
+  "J:jaw_stiff_1": {
+   "paper": "Douglas M. Shiller, Guillaume Houle, David J. Ostry (2005). Voluntary control of human jaw stiffness. Journal of Neurophysiology 94: 2207-2217",
+   "url": "https://haskinslabs.org/sites/default/files/files/Reprints/HL1399.pdf",
+   "read": "full text",
+   "who": "7 adults (3 female), 24-29 years",
+   "how": "Robot attached to lower teeth, 1 N ramp and hold pushes in 18 directions",
+   "as_printed": "horizontal 1.23 to 1.74 (mean 1.45) N/mm; vertical 0.71 to 1.07 (0.91) N/mm; lateral 0.61 to 0.99 (0.76) N/mm",
+   "keep_in_mind": "Seven living adults, robot perturbations, null condition (no added load or voluntary stiffening), jaw held at a mid vowel e position. Per axis range is across subjects. Under voluntary force, vertical stiffness rose 39 to 61%, lateral 37 to 51%, horizontal about 9 to 10%."
+  },
+  "J:jaw_stiff_2": {
+   "paper": "Laboissière R, Lametti DR, Ostry DJ (2009). Impedance Control and Its Relation to Precision in Orofacial Movement. Journal of Neurophysiology 102(1):523-531",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2712273",
+   "read": "full text",
+   "who": "31 adults (17 female), 18-32 years",
+   "how": "Repeating 'see sassy', 1 N, 48 ms pushes from a robot",
+   "as_printed": "about two times posture; mid movement lower by about 80 N/m",
+   "keep_in_mind": "Also: 'stiffness during movement is higher by a factor of about two'. The comparison with a still jaw appears to be with an earlier study (Shiller et al. 2002), not the same subjects. The 80 N/m is in the stiffest direction (protrusion and retraction)."
+  },
+  "J:jaw_stiff_3": {
+   "paper": "Laboissière R, Lametti DR, Ostry DJ (2009). Impedance Control and Its Relation to Precision in Orofacial Movement. Journal of Neurophysiology 102(1):523-531",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2712273",
+   "read": "full text",
+   "who": "31 adults",
+   "how": "As jaw_stiff_2",
+   "as_printed": "r = -0.29 (P < 0.001); speech -0.32; nonspeech -0.24",
+   "keep_in_mind": "Speech -0.32 (P < 0.001), nonspeech -0.24 (P < 0.02). A weak correlation."
+  },
+  "J:jitter_1": {
+   "paper": "Maclaren J, Armstrong BSR, Barrows RT, Danishad KA, Ernst T, et al. (2012). Measurement and Correction of Microscopic Head Motion during Magnetic Resonance Imaging of the Brain. PLoS ONE 7(11): e48088",
+   "url": "https://escholarship.org/content/qt7b32q4tx/qt7b32q4tx.pdf",
+   "read": "full text",
+   "who": "3 volunteers; the pulse curve averages 639 beats of one",
+   "how": "LYING in a scanner, optical tracking, mouthpiece",
+   "as_printed": "peak-to-peak 140 micrometres, in only 150 ms",
+   "keep_in_mind": "From one example average of 639 beats (Fig. 5 caption gives 138 µm), not a group mean; three volunteers in the study. Tracked by camera and marker in an MRI scanner, band-passed 0.6 to 10 Hz."
+  },
+  "J:jitter_2": {
+   "paper": "Balakrishnan G, Durand F, Guttag J (2013). Detecting Pulse from Head Motions in Video. IEEE Conference on Computer Vision and Pattern Recognition (CVPR) 2013",
+   "url": "https://people.csail.mit.edu/balakg/cvpr2013_pulsepaper.pdf",
+   "read": "full text",
+   "who": "18 people (7 female, 11 male)",
+   "how": "Sitting still, 1280 x 720 video at 30 fps, 70-90 s, band 0.75 to 5 Hz",
+   "as_printed": "RMS 0.27 (SD 0.07) pixels unfiltered; 0.11 (0.05) pixels at pulse frequency; ratio about 40%",
+   "keep_in_mind": "Filtered row: 'was 0.11 (0.05) pixels'. The text says roughly 40% of other head motions within 0.75 to 5 Hz, so the 0.27 excludes slow sway below that band; larger slow head movement is not covered. Pixel values depend on that camera setup."
+  },
+  "J:jitter_3": {
+   "paper": "Elble RJ, Hellriegel H, Raethjen J, Deuschl G (2016). Assessment of Head Tremor with Accelerometers Versus Gyroscopic Transducers. Movement Disorders Clinical Practice 4(2), 205-211 (online 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6174406",
+   "read": "full text",
+   "who": "26 patients with head tremor (17 dystonia, 9 essential tremor)",
+   "how": "Accelerometer and gyroscope on the head",
+   "as_printed": "below sensor sensitivity; patients: 2.3 to 6.4 Hz, 0.058 cm and 0.256 deg (essential tremor), 0.125 cm and 0.803 deg (dystonia)",
+   "keep_in_mind": "Healthy people were not measured in this study; the sentence reports the authors' own preliminary work. 0.058 cm / 0.256 deg (essential tremor) and 0.125 cm / 0.803 deg (dystonia) are geometric means."
+  },
+  "J:main_seq_1": {
+   "paper": "Murat Saglam, Nadine Lehnen, Stefan Glasauer (2011). Optimal control of natural eye-head movements minimizes the impact of noise. Journal of Neuroscience 31(45):16185-16193",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6633248",
+   "read": "full text",
+   "who": "10 healthy adults, mean +/- SE",
+   "how": "Gaze shifts of 75 to 80 deg to flashed targets in the dark",
+   "as_printed": "natural: 27.71 +/- 1.50 deg, 460.47 +/- 20.12 ms, 203.38 +/- 14.30 deg/s; 3.3 times inertia: 21.47 deg, 586.40 +/- 22.38 ms, 142.83 +/- 10.44 deg/s",
+   "keep_in_mind": "The +/- is SE, not SD (n = 10 living adults, targets 75 and 80 deg). 27.71 and 21.47 deg are 'head contribution', not the whole head turn; the heavier-head value is 21.47 +/- 2.23. 460 ms is time to the head's farthest point."
+  },
+  "J:main_seq_2": {
+   "paper": "Selena Y Cho, Leland E Dibble, Peter C Fino (2025). Continuous Monitoring of Head Turns: Compliance, Kinematics, and Reliability of Wearable Sensing. IEEE Trans Neural Syst Rehabil Eng 33:4374-4385",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12632442/",
+   "read": "full text",
+   "who": "24 healthy adults (15 female), mean 28.3 years",
+   "how": "Worn sensors for about 7 days or more of ordinary life",
+   "as_printed": "small 28.30 +/- 0.36 deg at 68.19 +/- 5.91 deg/s; large 93.61 +/- 4.52 deg at 147.05 +/- 15.63 deg/s; all 58.18 deg at 104.49 deg/s",
+   "keep_in_mind": "The +/- is SD between people's weekly averages. Small means under 45 deg; turns under 10 deg were thrown out. 24 living healthy adults, sensors worn for a week."
+  },
+  "J:overshoot_1": {
+   "paper": "Anastasopoulos D, Naushahi J, Sklavos S, et al. (2015). Fast gaze reorientations by combined movements of the eye, head, trunk and lower extremities. Experimental Brain Research 233:1639-1650",
+   "url": "https://link.springer.com/article/10.1007/s00221-015-4238-4",
+   "read": "full text",
+   "who": "6 healthy adults (3 female), 27 +/- 1.2 years",
+   "how": "Standing, fast turns to targets 45 to 180 deg away, darkness",
+   "as_printed": "0.06 +/- 0.03 (first negative peak / peak head velocity)",
+   "keep_in_mind": "Six healthy standing adults turning the whole body in darkness to targets up to 180 degrees, as fast as possible; measured for head in space. Paper does not say if +/- is SD or SE for this value."
+  },
+  "J:overshoot_2": {
+   "paper": "Saglam M, Glasauer S, Lehnen N (2014). Vestibular and cerebellar contribution to gaze optimality. Brain 137(4), 1080-1094",
+   "url": "https://scispace.com/pdf/vestibular-and-cerebellar-contribution-to-gaze-optimality-1dvgrgi71q.pdf",
+   "read": "full text",
+   "who": "10 healthy (39.7 years), 5 vestibular loss, 9 cerebellar ataxia",
+   "how": "Gaze shifts of 75 to 80 deg to flashed targets",
+   "as_printed": "healthy oscillation measure 2.01 +/- 0.35 natural, 8.91 +/- 1.26 heavier head early, 5.06 +/- 0.71 late; vestibular loss 6.52 +/- 1.31 natural, 22.07 +/- 4.73 heavier",
+   "keep_in_mind": "Measure is the ratio of first negative to first positive peak of head velocity. No unit is readable: values above 1 only make sense as percent, but the text read does not say so. Table does not say SD or SEM; the matching Figure 4 uses SEM. 10 healthy, 5 vestibular loss patients. Heavier head early = first 10 weighted trials; late = last 33."
+  },
+  "J:overshoot_3": {
+   "paper": "Boulanger N, Buisseret F, Burny J, Dierick F, Estievenart W, Teregulov A, White O (2026). A higher-derivative model predicts the smoothness-duration relationship in head-pointing movements. arXiv:2608.17904 (preprint)",
+   "url": "https://arxiv.org/pdf/2608.17904",
+   "read": "full text",
+   "who": "62 healthy adults, 21.2 +/- 2.0 years, 1240 movements per direction",
+   "how": "30 deg amplitude, head mounted laser pointing in a headset, 100 Hz, told to be accurate rather than fast",
+   "as_printed": "T 1.364 s [1.253; 1.542] turn, 1.261 s [1.223; 1.525] nod; overshoot 0.531 deg [0.175; 0.730] turn, 0.358 deg [0.175; 0.730] nod; peak speed 72.3 deg/s [58.1; 88.4] turn, 65.9 [54.5; 82.1] nod",
+   "keep_in_mind": "Median [Q1;Q3], 62 healthy young adults, 30 degrees, VR headset, preprint. Horizontal = turn, vertical = nod. The table prints the same quartiles [0.175; 0.730] for overshoot in both directions, which may be a typing slip in the paper. Turn and nod times do not differ (p 0.850)."
+  },
+  "J:passive_1": {
+   "paper": "Mingyue Liu, Ryan D Quarrington, Baptiste Sandoz, William S P Robertson, Claire F Jones (2024). Evaluation of Apparatus and Protocols to Measure Human Passive Neck Stiffness and Range of Motion. Annals of Biomedical Engineering 52(8):2178-2192",
+   "url": "https://link.springer.com/article/10.1007/s10439-024-03517-w",
+   "read": "full text",
+   "who": "3 men and 3 women, 20-30 years",
+   "how": "Head turned slowly by apparatus, lying, muscles relaxed, 8 +/- 2 deg/s",
+   "as_printed": "middle zone 43 +/- 43 left, 39 +/- 33 right; end zone 78 +/- 22 left (from 58 deg), 80 +/- 23 right (from 57 deg) Nmm/deg; range 75 +/- 17 deg left, 74 +/- 15 deg right"
+  },
+  "J:pitch_dyn_1": {
+   "paper": "Fard MA, Ishihara T, Inooka H (2004). Identification of the head-neck complex in response to trunk horizontal vibration. Biological Cybernetics 90(6):418-426",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_66793893",
+   "read": "abstract only",
+   "who": "seated subjects, n not in abstract",
+   "how": "Trunk fore and aft random vibration, 1.60 m s-2 rms, 50 s, 0.5-3 Hz",
+   "as_printed": "resonance frequency between 1 and 1.4 Hz",
+   "keep_in_mind": "Living seated subjects, trunk fixed to the seatback, random fore and aft vibration 1.60 m/s2 rms, analysed 0.5 to 3 Hz."
+  },
+  "J:pitch_dyn_2": {
+   "paper": "Fard MA, Ishihara T, Inooka H (2003). Transmission of the Translational Trunk Vibration to the Head-Neck Complex. JSME International Journal Series C 46(1), 116-122",
+   "url": "https://www.jstage.jst.go.jp/article/jsmec/46/1/46_1_116/_article/-char/en",
+   "read": "abstract only",
+   "who": "6 seated subjects",
+   "how": "Trunk fore and aft random vibration 1.60 m s-2 rms, 0.5 to 10 Hz",
+   "as_printed": "dominant resonance frequency between 0.8Hz and 1.6Hz",
+   "keep_in_mind": "Six living subjects, trunk fixed to the seat and shaken fore and aft (random motion, 1.60 m/s2 rms, 50 s); flexion-extension (nodding). No stiffness or damping in the abstract."
+  },
+  "J:pitch_dyn_3": {
+   "paper": "Simoneau M, Denninger M, Hain TC (2008). Role of loading on head stability and effective neck stiffness and viscosity. Journal of Biomechanics, pp. 2097-2103 (volume not shown on page)",
+   "url": "https://search.isc.ac/Inventory/10/453128.htm",
+   "read": "abstract only",
+   "who": "7 young healthy adults",
+   "how": "Head pulled forward or backward by dropped weight",
+   "as_printed": "peak head angular velocity decreased by 18.2% (backward) and 19.9% (forward) across preloads 2.22 to 8.89 N",
+   "keep_in_mind": "Abstract only. The preload was a weight and pulley pulling on the head, so it loads the neck indirectly."
+  },
+  "J:pitch_dyn_4": {
+   "paper": "Portero R., Quaine F., Cahouet V., Leouffre M., Serviere C., Portero P. (2015). Influence of Cervical Muscle Fatigue on Musculo-Tendinous Stiffness of the Head-Neck Segment during Cervical Flexion. PLoS ONE, published 2015-09-29 (journal read from the DOI)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4587888/",
+   "read": "full text",
+   "who": "10 healthy men, 21.2 +/- 1.9 years",
+   "how": "Quick release while pushing at 30 and 50% of maximum, first 30 ms",
+   "as_printed": "S from 46 to 199 Nm.rad-1, average 111.15 +/- 40.68",
+   "keep_in_mind": "Quick release in flexion, 10 living men pulling at 30 or 50 percent of maximum, before fatigue. The paper gives no relaxed value, so 'far stiffer than when relaxed' needs another source; it only says stiffness rises with effort."
+  },
+  "J:reflex_1": {
+   "paper": "Wochner I, Nölle LV, Martynenko OV, Schmitt S (2022). 'Falling heads': investigating reflexive responses to head-neck perturbations. BioMedical Engineering OnLine 21:25",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9013062",
+   "read": "full text",
+   "who": "17 adults (7 male), 22-71 years",
+   "how": "Head support released, lying down, EMG",
+   "as_printed": "SCM 33.4 +/- 17.6 ms (supine), 31.5 +/- 12.1 ms (prone); trapezius 49.0 +/- 19.7 ms, 43.8 +/- 13.5 ms",
+   "keep_in_mind": "SD. Healthy living volunteers; EMG onset after a trapdoor release drops the head. Onsets under 10 ms or over 100 ms were discarded."
+  },
+  "J:scm_1": {
+   "paper": "Wang F, Yiu EM-L (2023). Surface electromyographic (sEMG) activity of the suprahyoid and sternocleidomastoid muscles in pitch and loudness control. Frontiers in Physiology 14:1147795",
+   "url": "https://frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1147795/full",
+   "read": "full text",
+   "who": "29 healthy adults (16 female), 20-53 years",
+   "how": "Held vowels at different pitch and loudness, surface EMG",
+   "as_printed": "left SCM on /a/ 7.93 (7.38) %MVC, +10 dB 11.66 (13.84); right 9.55 (7.47), +10 dB 9.09 (6.93); no significant change",
+   "keep_in_mind": "Mean (SD) RMS %MVC, surface EMG, 29 living adults. Right row: 9.55 (7.47), +10 dB 9.09 (6.93). No significant pitch or loudness effect for SCM."
+  },
+  "J:shoulder_1": {
+   "paper": "Xueyan S. Xu, Ren G. Dong, Daniel E. Welcome, Christopher Warren, Thomas W. McDowell, John Z. Wu (2017). Vibrations transmitted from human hands to upper arm, shoulder, back, neck, and head. International Journal of Industrial Ergonomics 62:1-12",
+   "url": "https://stacks.cdc.gov/view/cdc/203200/cdc_203200_DS1.pdf",
+   "read": "full text",
+   "who": "8 adults (6 male, 2 female)",
+   "how": "Hands gripping shaking handles, 4 to 100 Hz",
+   "as_printed": "shoulder peak about 0.5 at 7-9 Hz; back and neck about 0.3 at 6-7 Hz; upper arm 1.5 and above at 7-12 Hz",
+   "keep_in_mind": "Unitless ratio to hand input. Eight living adults (6 men, 2 women), vibration along the forearm through two handles, 4 to 100 Hz, laser vibrometer on skin. Dash restored from a PDF character error."
+  },
+  "J:trunk_1": {
+   "paper": "Selena Y Cho, Leland E Dibble, Peter C Fino (2025). Continuous Monitoring of Head Turns: Compliance, Kinematics, and Reliability of Wearable Sensing. IEEE Trans Neural Syst Rehabil Eng 33:4374-4385",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12632442/",
+   "read": "full text",
+   "who": "24 healthy adults",
+   "how": "Daily life, head and lower back sensors",
+   "as_printed": "72% independent of trunk; head peak 104.49 deg/s against 74.21 deg/s for the lower back",
+   "keep_in_mind": "Lower back turns 74.21 (SD 6.07) deg/s, head 104.49 (SD 12.08). The paper's own counts (4083 of about 5163 turns a day) would give about 79 percent, not 72."
+  },
+  "J:yaw_dyn_1": {
+   "paper": "Peng GC, Hain TC, Peterson BW (1996). A dynamical model for reflex activated head movements in the horizontal plane. Biological Cybernetics 75(4) (page numbers not shown on this page)",
+   "url": "https://ntrs.nasa.gov/citations/20040173120",
+   "read": "abstract only",
+   "who": "model fitted to human data",
+   "how": "Trunk perturbed in the horizontal plane; model compared with human data",
+   "as_printed": "mechanics only: 5.2 dB peak at 2.1 Hz; with VCR and CCR: 1.1 dB at 2.9 Hz; CCR damps about 7%, VCR 75%",
+   "keep_in_mind": "Computer model of horizontal-plane head turning driven by trunk motion, compared with human data; not a direct measurement on people. The model's CCR damped the response by about 7%, VCR damped oscillations by 75%."
+  },
+  "J:yaw_dyn_2": {
+   "paper": "Goldberg JM, Cullen KE (2011). Vestibular control of the head: possible functions of the vestibulocollic reflex. Experimental Brain Research 210:331-345",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4157641",
+   "read": "full text",
+   "who": "review and model; human data from Keshner and Peterson 1995",
+   "how": "Horizontal plane (yaw), passive plant",
+   "as_printed": "I = 0.0148 kg m2; B = 0.1 N m s/rad; K = 2.077 N m/rad; natural frequency 1.89 Hz; peak gain 1.83 slightly above 2 Hz; viscosity <0.3 of critical",
+   "keep_in_mind": "Model constants adopted from Peng et al. 1996/1999, not measured here. sqrt(K/I)/2pi gives 1.89 Hz, so units agree."
+  },
+  "J:yaw_dyn_3": {
+   "paper": "Murat Saglam, Nadine Lehnen, Stefan Glasauer (2011). Optimal control of natural eye-head movements minimizes the impact of noise. Journal of Neuroscience 31(45):16185-16193",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6633248",
+   "read": "full text",
+   "who": "10 healthy adults (1 woman, 9 men; 39.7 +/- 6.3 years)",
+   "how": "Model fitted to natural gaze shifts of 75 to 80 deg",
+   "as_printed": "I = 0.0148 kg m2; b = 0.3 N m s/rad (not 0.1); K = 2.077 N m/rad",
+   "keep_in_mind": "Model values: I and K taken from Peng et al. 1996, b chosen as in Tangorra et al. 2003 because it 'fits the observed head velocity profile better'. Not measured in this paper."
+  },
+  "J:yaw_dyn_4": {
+   "paper": "Dimitri Anastasopoulos, Lysandros Anastasopoulos, Thomas Mergner (2022). Voluntary suppression of neck reflexes during passive head-on-trunk rotations: reflex gain control versus proprioceptive feedback. Journal of Neurophysiology 127(1):161-172 (online 15 Dec 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8858664",
+   "read": "full text",
+   "who": "6 healthy students (3 male, 21-22 years)",
+   "how": "Head turned on still trunk, darkness, asked to relax, perturbations up to 2 deg and 0.7 s",
+   "as_printed": "damping ratio 0.51 (model estimate); inertia 0.048 kg m2 (0.018 from the literature plus 0.030 fitted); passive stiffness 0.008 Nm/deg; passive damping 0.002 Nm s/deg; reflex controller 0.09 Nm/deg and 0.007 Nm s/deg, 50 ms delay"
+  },
+  "J:yaw_dyn_5": {
+   "paper": "Dimitri Anastasopoulos, Lysandros Anastasopoulos, Thomas Mergner (2022). Voluntary suppression of neck reflexes during passive head-on-trunk rotations: reflex gain control versus proprioceptive feedback. Journal of Neurophysiology 127(1):161-172 (online 15 Dec 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8858664",
+   "read": "as cited by this paper",
+   "who": "Tangorra et al. 2003 subjects, no neck effort",
+   "how": "Random torque on the head, horizontal plane",
+   "as_printed": "stiffness 0.12 Nm/deg; damping 0.006 Nm s/deg; inertia 0.018 kg m2",
+   "keep_in_mind": "Cited from Tangorra et al. 2003, not measured in this paper; original not opened. Per degree. The authors warn the information flow in that study was the reverse of theirs."
+  },
+  "J:yaw_dyn_6": {
+   "paper": "James Tangorra, Lynette Jones, Ian Hunter (2003). Dynamics of the Human Head-Neck System in the Horizontal Plane: Joint Properties with Respect to a Static Torque. Annals of Biomedical Engineering 31(5), 606-620",
+   "url": "https://researchdiscovery.drexel.edu/esploro/outputs/journalArticle/Dynamics-of-the-Human-Head-Neck-System/991014877699604721",
+   "read": "abstract only",
+   "who": "human subjects, n not in abstract",
+   "how": "Random torque with steady neck torque held",
+   "as_printed": "second-order, underdamped, passive between 0.5 and 10.0 Hz; damping ratio roughly constant with torque",
+   "keep_in_mind": "Horizontal plane perturbations at different static torques; damping ratio 'remained essentially constant'. Abstract only."
+  },
+  "K:ambroziak2018_1": {
+   "paper": "Ambroziak M, Noszczyk B, Pietruski P, Guz W, Paluch Ł (2018). Elastography reference values of facial skin elasticity. Postepy Dermatologii i Alergologii (Advances in Dermatology and Allergology) 36(5):626-634",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906970",
+   "read": "full text",
+   "who": "71 living women 40 to 67, mean 52, Poland",
+   "how": "shear wave elastography",
+   "as_printed": "dermis 40-49 / 50-59 / >=60 kPa: forehead 17.7/14.3/11.5; under eye 17.9/12.7/11.7; cheek 16.6/13.2/11.4; nose fold 18.9/15.3/11.7; chin 19.3/15.3/8.9. Fat layer: forehead 15.5/12.7/10.7; under eye 16.4/11.7/10.6; cheek 13.9/11.5/10.0; nose fold 9.3/6.2/5.3; chin 15.4/12.6/8.5",
+   "keep_in_mind": "Living women only (71, aged 40 to 67). Shear wave elastography in kPa; the paper calls it elasticity modulus and also strain, and does not say Young's or shear modulus. Fat label in paper: subcutaneous tissue. Dermis drop is 31 to 38%, chin 54%."
+  },
+  "K:beatty2023_1": {
+   "paper": "Mark W. Beatty, Alvin G. Wee, David B. Marx, Lauren Ridgway, Bobby Simetich, Thiago Carvalho De Sousa, Kevin Vakilzadian, Joel Schulte (2023). Viscoelastic Properties of Human Facial Skin and Comparisons with Facial Prosthetic Elastomers. Materials (Basel) 16(5): 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10004410",
+   "read": "full text",
+   "who": "143 living adults 19 to 70, equal groups of Asian, African American, Hispanic, White, USA",
+   "how": "BTC-2000 suction, 1 cm port, ramp 1.33 kPa/s to 20 kPa, 10 s hold",
+   "as_printed": "cheek 22.4 +/- 0.71 kPa/mm, elastic 1.75 +/- 0.031 mm, creep 0.18 +/- 0.005 mm, elasticity 48.0%; forehead 26.2, 1.39 mm, 0.14 mm, 38.2%; chin 23.7, 1.29 mm, 0.15 mm, 50.6%; nose 27.3, 0.87 mm, 0.18 mm, 31.7% (SE)"
+  },
+  "K:beatty2023_2": {
+   "paper": "Mark W. Beatty, Alvin G. Wee, David B. Marx, Lauren Ridgway, Bobby Simetich, Thiago Carvalho De Sousa, Kevin Vakilzadian, Joel Schulte (2023). Viscoelastic Properties of Human Facial Skin and Comparisons with Facial Prosthetic Elastomers. Materials (Basel) 16(5): 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10004410",
+   "read": "full text",
+   "who": "143 living adults, four groups",
+   "how": "same",
+   "as_printed": "0.13 <= p <= 0.96; age affected laxity and creep only (0.003 <= p <= 0.04); women lower laxity, energy and elastic stretch",
+   "keep_in_mind": "Groups were Asian, African American, Hispanic and White, about 6 per cell. Table 2 gives age p 0.008 (laxity) and 0.04 (creep); 0.003 appears only in the text range."
+  },
+  "K:behling2021_1": {
+   "paper": "Behling AV, Giandolini M, von Tscharner V, Nigg BM (2021). Soft-tissue vibration and damping response to footwear changes across a wide range of anthropometrics in running. PLoS ONE 16(8), e0256296",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8370632",
+   "read": "full text",
+   "who": "32 living adults analysed (15 women) of 100 recruited",
+   "how": "treadmill running, accelerometer on gastrocnemius medialis, 148 Hz",
+   "as_printed": "f 10.5 +/- 2.7 Hz (hard shoe), 10.4 +/- 3.0 Hz (soft); damping coefficient c 60.7 +/- 21.7 /s and 57.5 +/- 23.1 /s",
+   "keep_in_mind": "Mean +/- SD, hard then soft shoe. Living runners on a treadmill, gastrocnemius medialis (calf). Damping coefficient is fitted by a model, in 1/s."
+  },
+  "K:bulut2017_1": {
+   "paper": "Bulut O, Liu CYJ, Koca F, Wilkinson C (2017). Comparison of three-dimensional facial morphology between upright and supine positions employing three-dimensional scanner from live subjects. Legal Medicine 27:32-37",
+   "url": "https://researchonline.ljmu.ac.uk/id/eprint/7165/1/T%3A%5Cpapers%5CBulut%20et%20al%202017%20Comp%203D%20facial%20morph%20supine%20and%20upright.pdf",
+   "read": "full text",
+   "who": "44 living adults 22 to 49, normal BMI",
+   "how": "3D scanner upright and supine",
+   "as_printed": "82.4%-86.7% of surface within +/-2 mm; buccal +3 to +7 mm; behind it +8 to +10 mm; nose fold to jowl -3 to -5 mm",
+   "keep_in_mind": "44 living volunteers aged 22 to 49, laser scan, static shape only."
+  },
+  "K:chopra2015_1": {
+   "paper": "Karan Chopra, Daniel Calva, Michael Sosin, Kashyap Komarraju Tadisina, Abhishake Banda, Carla De La Cruz, Muhammad R. Chaudhry, Teklu Legesse, Cinithia B. Drachenberg, Paul N. Manson, Michael R. Christy (2015). A Comprehensive Examination of Topographic Thickness of Skin in the Human Face. Aesthetic Surgery Journal 35(8), 1007-1013",
+   "url": "https://dbpia.nl.go.kr/asj/article/35/8/1007/249004",
+   "read": "abstract only",
+   "who": "10 cadaver heads, 39 sites",
+   "how": "histology",
+   "as_printed": "dermis 1969.2 um lower nasal sidewall, 758.9 um upper medial eyelid; epidermis 62.6 um upper lip, 29.6 um behind ear",
+   "keep_in_mind": "10 human cadaver heads, fixed and paraffin embedded, so absolute living thickness may differ. Abstract only."
+  },
+  "K:chu2010_1": {
+   "paper": "Chu SY, Barlow SM, Kieweg D, Lee J (2010). OroSTIFF: Face-referenced measurement of perioral stiffness in health and disease. Journal of Biomechanics 43(8):1476-1482",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2866840",
+   "read": "full text",
+   "who": "20 healthy living adults 19 to 31 (10 men, 10 women), USA",
+   "how": "slow mouth corner stretch, muscles silent on EMG",
+   "as_printed": "mean 0.073 N/mm (SE 0.002); male Y = 0.04682 - 0.00442 Span + 0.00059 Span^2; female Y = 0.04583 - 0.00396 Span + 0.00054 Span^2; stretch about 20 mm; resting span 47.32 mm (men), 46.46 mm (women)",
+   "keep_in_mind": "Healthy living adults 19 to 31 years, 10 men and 10 women, lips relaxed, measured while the mouth returns from the stretch. Span is not defined in the paper; data points at 25 mm against a 47 mm resting mouth imply it is millimetres beyond rest, not total mouth width. Resting span 47.32 (SD 2.82) men, 46.46 (SD 2.16) women."
+  },
+  "K:flynn2013_1": {
+   "paper": "Flynn C, Taberner AJ, Nielsen PMF, Fels S (2013). Simulating the three-dimensional deformation of in vivo facial skin. Journal of the Mechanical Behavior of Biomedical Materials 28:484-494",
+   "url": "https://pure.atu.ie/en/publications/simulating-the-three-dimensional-deformation-of-in-vivo-facial-sk-3/",
+   "read": "abstract only",
+   "who": "5 living adults, plus 5 more points on one",
+   "how": "micro-robot probe pushed in many directions, finite element fit",
+   "as_printed": "pre-stress 15.9 kPa to 89.4 kPa; model error 11% to 23%",
+   "keep_in_mind": "Estimated by fitting a finite element model to micro-robot tests on five living volunteers, not measured directly. 'error-of-fits ranging from 11% to 23%'."
+  },
+  "K:freytag2021_1": {
+   "paper": "Freytag DL, Alfertshofer MG, Frank K, Melnikov DV, Moellhoff N, Swift A, Heisinger S, Gotkin RH, Ehrl D, Cotofana S (2021). The Difference in Facial Movement Between the Medial and the Lateral Midface: A 3-Dimensional Skin Surface Vector Analysis. Aesthetic Surgery Journal 42(1):1-9",
+   "url": "https://epub.ub.uni-muenchen.de/98198",
+   "read": "abstract only",
+   "who": "21 living adults, mean 30.6, Caucasian",
+   "how": "rest and Duchenne smile, 3D photographs",
+   "as_printed": "up 6.68 (2.4) mm medial midface, 5.20 (2.07) mm lateral, p=0.003; sideways 0.08 (2.0) and -0.08 (1.96) mm",
+   "keep_in_mind": "Abstract only. 21 living Caucasian adults, 3D photos at rest and in a Duchenne smile."
+  },
+  "K:galczynska2025_1": {
+   "paper": "Malgorzata Galczynska-Rusin, Malgorzata Pobudek-Radzikowska, Zofia Maciejewska-Szaniec, Agnieszka Przystanska, Agata Czajka-Jakubowska (2025). Evaluating the reliability of myotonometry for assessing masseter muscle hypertrophy in healthy subjects. J Oral Facial Pain Headache 39(2):175-182",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520428/",
+   "read": "full text",
+   "who": "58 living adults, 18 to 45, mean 28.6 (34 normal masseter, 24 enlarged), Poland",
+   "how": "MyotonPRO light tap over the masseter (side of jaw)",
+   "as_printed": "Right side, normal volume: relaxed 15.7 +/- 4.1 Hz, 330.2 +/- 93.5 N/m, decrement 1.95 +/- 0.36, relaxation time 18.4 +/- 4.5 ms; clenched 18.2 +/- 3.2 Hz, 413.0 +/- 125.1 N/m, decrement 1.51 +/- 0.41, relaxation 13.7 +/- 4.4 ms. Hypertrophy group clenched 20.8 +/- 3.1 Hz, 555.6 +/- 161.4 N/m",
+   "keep_in_mind": "MyotonPRO on the living masseter, 58 people, +/- is SD. Stiffness is a device reading in N/m, not a Young's modulus."
+  },
+  "K:gomi2002_1": {
+   "paper": "Hiroaki Gomi, Masaaki Honda, Takayuki Ito, Emi Z. Murano (2002). Compensatory articulation during bilabial fricative production by regulating muscle stiffness. Journal of Phonetics 30, 261-279",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Gomi2002_JPho.pdf",
+   "read": "full text",
+   "who": "2 living men (sustained), 4 men (sentence), Japan",
+   "how": "4.0 N step on the jaw, optical tracking 250 Hz",
+   "as_printed": "40 ms after load: subject A jaw 2.21 mm, upper lip 0.87 mm in /F/ versus jaw 2.74 mm, lip 0.34 mm in /a/; subject B 2.17 and 1.41 mm versus 1.42 and 0.40 mm; stiffness ratio /F/:/a/ 4.65 +/- 0.20 and 4.78 +/- 0.27",
+   "keep_in_mind": "Column order: subject A /F/, /a/, subject B /F/, /a/. Two living subjects. /F/ is a bilabial fricative (both lips), not the English lip to teeth f. The stiffness ratio is model derived, for the link between upper lip and jaw, not a measured lip stiffness."
+  },
+  "K:green2007_1": {
+   "paper": "Jordan R Green, Erin M Wilson, Yu-Tsai Wang, Christopher A Moore (2007). Estimating Mandibular Motion Based on Chin Surface Targets During Speech. J Speech Lang Hear Res 50(4):928-939",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2745713",
+   "read": "full text",
+   "who": "10 living adults (5 men, 5 women), mean 20;3, USA",
+   "how": "X-ray microbeam 40 Hz, word, sentence, paragraph",
+   "as_printed": "mean error 0.81 mm (7.30%); by marker 0.58 (0.33) to 1.27 (0.53) mm; vertical 1.89 (0.45) mm; lag less than 8 ms",
+   "keep_in_mind": "10 living adults, X-ray microbeam. Brackets are SD. 1.89 mm is the mean error of the vertical signal, not a vertical movement."
+  },
+  "K:hanna2016_1": {
+   "paper": "Noel Hanna, John Smith, Joe Wolfe (2016). Frequencies, bandwidths and magnitudes of vocal tract and surrounding tissue resonances, measured through the lips during phonation. Journal of the Acoustical Society of America 139(5):2924-2936",
+   "url": "https://www.phys.unsw.edu.au/jw/reprints/HannaBandwidth.pdf",
+   "read": "full text",
+   "who": "n=10 living adults (7 men, 3 women), Australia",
+   "how": "acoustic impedance through the lips, sound driven, closed glottis and phonation",
+   "as_printed": "Closed glottis: men 25 +/- 5 Hz, women 20 +/- 5 Hz; bandwidth 40 +/- 20 Hz men, 30 +/- 15 Hz women; Q 0.8 men, 1.0 women; effective mass 0.17 kg men, 0.15 kg women; spring constant 4.3 kN/m men, 2.1 kN/m women",
+   "keep_in_mind": "Living people, worked out from an acoustic measurement through the lips. Mass and stiffness are lumped values for the whole tract wall, not per area and not for cheek skin alone. Table III lists 19 Hz for women and bandwidths 41 and 28 Hz where Table II rounds to 20, 40 and 30."
+  },
+  "K:hernandez2022_1": {
+   "paper": "Hernandez CA, Alfertshofer M, Frank K, et al. (2022). Quantitative Mobility Analysis of the Face and its Relevance for Surgical and Non-surgical Aesthetic Facial Procedures. Aesthetic Plastic Surgery 46, 2237-2245",
+   "url": "https://link.springer.com/doi/10.1007/s00266-022-02921-8",
+   "read": "abstract only",
+   "who": "175 living adults, mean 35.0 (10.2)",
+   "how": "3D imaging, upright and supine",
+   "as_printed": "medial face 0.88 mm up, 0.76 mm lateral; lower face 1.17 mm up, 1.37 mm lateral; volume medial -3.00 cc, lateral +5.86 cc, middle +2.95 cc, lower -0.98 cc",
+   "keep_in_mind": "175 living participants, upright against supine. Up means cranial (toward the top of the head). Abstract only."
+  },
+  "K:hona2023_1": {
+   "paper": "Hona TWP, Stephan CN (2024). Global facial soft tissue thicknesses for craniofacial identification (2023): a review of 140 years of data since Welcker's first study. International Journal of Legal Medicine 138, 519-535 (online 2023)",
+   "url": "https://link.springer.com/content/pdf/10.1007/s00414-023-03087-x.pdf",
+   "read": "full text",
+   "who": "more than 19,500 adults, 139 studies, worldwide",
+   "how": "pooled needle, ultrasound, CT, CBCT, MRI, X-ray",
+   "as_printed": "mm: brow centre 5.5; nose bridge end 3.0; under nose 13.5; mid philtrum 11.5; upper lip 12.0; lower lip 13.5; chin-lip fold 11.0; chin 11.0; under chin 7.0; above eye 7.0; below eye 6.5; cheekbone arch 7.5; jaw corner 12.5; cheek at upper second molar 26.0, lower second molar 22.0; mid ramus 19.5; mid jaw body 11.0",
+   "keep_in_mind": "Weighted means pooled across studies, adults 18 and over, rounded to 0.5 mm. The table uses abbreviations, so site names are matched from those."
+  },
+  "K:hsu2014_1": {
+   "paper": "Vivian M Hsu, Ari M Wes, Youssef Tahiri, Joshua Cornman-Homonoff, Ivona Percec (2014). Quantified Facial Soft-tissue Strain in Animation Measured by Real-time Dynamic 3-Dimensional Imaging. Plast Reconstr Surg Glob Open 2(9):e211",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4229270",
+   "read": "full text",
+   "who": "13 living adults 18 to 70 (8 women, 5 men), USA",
+   "how": "dual camera image correlation",
+   "as_printed": "around mouth 58.4% over 40 vs 33.8% under 40 (P=0.015); nose fold 61.6% vs 32.9% (P=0.007); left-right difference 18.4% vs 5.4% (P=0.03)",
+   "keep_in_mind": "Small groups: 7 under 40, 6 over 40, living. The left-right difference (18.4% vs 5.4%, P = 0.03) is for the nose fold only. The nose fold figure is called overall strain."
+  },
+  "K:ishizaka1975_cited": {
+   "paper": "Noel Hanna, John Smith, Joe Wolfe (2016). Frequencies, bandwidths and magnitudes of vocal tract and surrounding tissue resonances, measured through the lips during phonation. Journal of the Acoustical Society of America 139(5):2924-2936",
+   "url": "https://www.phys.unsw.edu.au/jw/reprints/HannaBandwidth.pdf",
+   "read": "as cited by this paper",
+   "who": "living cheek and neck, original sample not seen",
+   "how": "external mechanical shaker; Ishizaka, French, Flanagan 1975, as tabulated by Hanna et al. 2016 Table III",
+   "as_printed": "relaxed cheek 32 Hz (bandwidth 62 Hz), tense cheek 60 Hz (115 Hz), neck 72 Hz (153 Hz); which column is which site is inferred from the text"
+  },
+  "K:ito2004_1": {
+   "paper": "Takayuki Ito, Hiroaki Gomi, Masaaki Honda (2004). Dynamical simulation of speech cooperative articulation by muscle linkages. Biological Cybernetics 91:275-282",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_BioCyb.pdf",
+   "read": "full text",
+   "who": "3 subjects for stimulation, 4 for jaw push, living, Japan",
+   "how": "electrical stimulation of lip muscle; jaw perturbation; second order fit",
+   "as_printed": "natural frequency 5.70 Hz (SD 0.50); damping ratio 0.755 (SD 0.08); delay 14.2 ms (SD 1.72); upper lip stiffness k1 120 +/- 31.1 N/m, linkage stiffness k2 up to 108 N/m; lip mass set to 0.05 kg; viscosity = 0.02 x stiffness",
+   "keep_in_mind": "Unit is Hz, not rad/s. Three living people, electrical stimulation. Stiffnesses are model fits; k1 stands for the muscles that raise the upper lip, k2 for those between lip and jaw."
+  },
+  "K:kadlecek2019_1": {
+   "paper": "Petr Kadlecek, Ladislav Kavan (2019). Building Accurate Physics-based Face Models from Data. Proc. ACM Comput. Graph. Interact. Tech. 2(2), Article 15, 15 pages",
+   "url": "https://users.cs.utah.edu/~ladislav/kadlecek19building/kadlecek19building.pdf",
+   "read": "full text",
+   "who": "scan based face model",
+   "how": "quasi-static, 21k tetrahedra, 25 iterations, 20 minutes",
+   "as_printed": "Young's modulus 14.5 to 89.3 kPa, average 68.2 kPa; with one stiffness everywhere the face-down simulation was up to 13 mm away from the real scan"
+  },
+  "K:korzekwa2025_1": {
+   "paper": "Korzekwa S, Matusz K, Kukulski M, Wawrzaszek P, Górna N, Rosiński W, Włosiański J, Przystańska A (2025). Quantitative Analysis of the Human Face Skin Thickness: A High-Frequency Ultrasound Study. Journal of Clinical Medicine 14(23):8401",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12693017/",
+   "read": "full text",
+   "who": "45 living women 22 to 73, Poland",
+   "how": "75 MHz ultrasound, 38 sites",
+   "as_printed": "median (IQR) um: upper eyelid 574 (129); lower eyelid 808 (261); temple 1127 (252); jaw corner 1196 (220); cheek 1368 (374); forehead 1457 (440); chin 1606 (560); upper nose fold 1637 (579); nose tip 1907 (456)",
+   "keep_in_mind": "45 living women only, 75 MHz ultrasound. List values are the table's, rounded."
+  },
+  "K:lowney2018_1": {
+   "paper": "Lowney CJ, Hsung TC, Morris DO, Khambay BS (2018). Quantitative dynamic analysis of the nasolabial complex using 3D motion capture: A normative data set. Journal of Plastic, Reconstructive & Aesthetic Surgery 71(9), 1332-1345",
+   "url": "https://core.ac.uk/download/185508566.pdf",
+   "read": "full text",
+   "who": "108 living adults 18 to 40 (54 men, 54 women), Caucasian, UK",
+   "how": "3D video 60 fps, rest to maximal smile",
+   "as_printed": "max displacement mm: corner men 16.9 +/- 3.0 R, 17.5 +/- 3.4 L, women 15.8 +/- 2.8 R, 16.0 +/- 2.7 L; philtrum 7.7 +/- 1.9 men R, 7.2 +/- 1.8 women R; alar base 5.6 +/- 1.7 men R, 5.1 +/- 1.4 women R. Speed to maximum mm/s: corner 42.5 +/- 13.0 men R, 40.1 +/- 10.7 women R; philtrum 19.5 +/- 7.0; alar 14.2 +/- 6.2",
+   "keep_in_mind": "Mean (SD). Philtrum 19.5 (7.0) and alar 14.2 (6.2) mm/s are men, right side. The full range across sexes and sides is 7.2 to 8.3 mm (philtrum) and 4.8 to 6.2 mm (alar base)."
+  },
+  "K:lynch2022_1": {
+   "paper": "Lynch B, Pageon H, Le Blay H, Brizion S, Bastien P, Bornschlögl T, Domanov Y (2022). A mechanistic view on the aging human skin through ex vivo layer-by-layer analysis of mechanics and microstructure of facial and mammary dermis. Scientific Reports 12:849",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8764052",
+   "read": "full text",
+   "who": "22 cheek donors (20 women, 2 men), Caucasian",
+   "how": "EX VIVO dermis, rheometer",
+   "as_printed": "storage modulus median 3.3 to 2.4 kPa from middle aged to oldest group; net elasticity (Ur/Ue) 0.4 to 0.2 from 40-60 to 60-80",
+   "keep_in_mind": "Ex vivo cheek skin (22 cheek donors). G' is shear storage modulus from a rheometer. Ur/Ue is from a compression creep and recovery test on the rheometer, not a cutometer; the text does not say if 0.4 and 0.2 are medians. The paper says mid-aged to older (G') and mid-aged to oldest (Ur/Ue); age bands are 18-40, 40-60, 60-80."
+  },
+  "K:martelly2024_1": {
+   "paper": "Martelly E, Lee S, Martinez K, Rana S, Shimada K (2024). Development of a Novel Soft Tissue Measurement Device for Individualized Finite Element Modeling in Custom-Fit CPAP Mask Evaluation. Annals of Biomedical Engineering 52, 3184-3195",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11560986/",
+   "read": "full text",
+   "who": "28 living adults, 14 female 14 male group, 19 to 54, mean 26.4, USA",
+   "how": "indentation, whole tissue depth down to bone or teeth",
+   "as_printed": "E: chin 53.04 +/- 20.97 kPa; cheek near lip 16.33 +/- 8.37; below cheekbone 27.09 +/- 11.38; cheekbone 64.79 +/- 17.12; cheek 16.20 +/- 5.09 kPa",
+   "keep_in_mind": "Elastic modulus from indentation, 28 living subjects aged 19 to 54 (26 were 19 to 32). All five sites match. Spread appears to be SD."
+  },
+  "K:martelly2024_2": {
+   "paper": "Martelly E, Lee S, Martinez K, Rana S, Shimada K (2024). Development of a Novel Soft Tissue Measurement Device for Individualized Finite Element Modeling in Custom-Fit CPAP Mask Evaluation. Annals of Biomedical Engineering 52, 3184-3195",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11560986/",
+   "read": "full text",
+   "who": "same 28 adults",
+   "how": "ultrasound",
+   "as_printed": "chin 11.97 +/- 2.08 mm; cheek near lip 17.63 +/- 3.07; below cheekbone 16.17 +/- 4.22; cheekbone 7.76 +/- 2.02; cheek 26.67 +/- 5.51 mm",
+   "keep_in_mind": "All five sites match; same 28 living subjects."
+  },
+  "K:meiring2019_1": {
+   "paper": "Meiring KO (2019). Facial Soft Tissue Thickness and Facial Recognition in Black South African Adults. MSc dissertation, University of the Witwatersrand, Johannesburg",
+   "url": "https://wiredspace.wits.ac.za/bitstreams/610bb6fc-f919-4f5f-878f-b18dfd73d551/download",
+   "read": "full text",
+   "who": "60 adults 19 to 70 (47 women, 13 men), Black South African",
+   "how": "CT, lying down",
+   "as_printed": "brow centre women 4.3 mm (SD 1.1), men 4.6 (SD 1.3); nose root 4.4 (SD 1.3), 5.1 (SD 1.6)"
+  },
+  "K:ou2006_1": {
+   "paper": "Ou D, Masotti CJ, Seehra GP (2007). Effect of age and gender on the viscoelastic properties of skin. Journal of Cosmetic Science 58(2):197-198 (abstract from the 2006 Annual Scientific Meeting)",
+   "url": "https://library.scconline.org/is-cacheable/1708708642534/Age-Gender-Viscoelastic-Properties-Skin.pdf",
+   "read": "full text",
+   "who": "430 living adults 20 to 69; Asian, Caucasian, Hispanic; USA",
+   "how": "suction on the cheek, recovery curve",
+   "as_printed": "inflection time 0.068 s, deviation 0.012; overall elasticity 0.562, elastic recovery fraction 0.398, viscous recovery fraction 0.148",
+   "keep_in_mind": "Living cheek skin, 430 people aged 20 to 69, Cutometer SEM575, 2 mm probe, 500 mbar, 1 s suction. A 2 mm probe tests skin only, not deep tissue."
+  },
+  "K:pensalfini2018_1": {
+   "paper": "Marco Pensalfini, Johannes Weickenmeier, Marga Rominger, Roberto Santoprete, Oliver Distler, Edoardo Mazza (2018). Location-specific mechanical response and morphology of facial soft tissues. Journal of the Mechanical Behavior of Biomedical Materials 78:108-115",
+   "url": "https://web.stevens.edu/weickenmeierlab/papers/Pensalfini_JMBBM18.pdf",
+   "read": "full text",
+   "who": "9 living adults 23 to 60 (3 young men, 3 young women, 3 senior women), Switzerland",
+   "how": "Cutometer suction 2 mm and 8 mm, elevation read 0.1 s after 66 to 500 mbar",
+   "as_printed": "8 mm probe: Ue 43% larger at the jaw than the forehead; jaw 52% more elastic (R3/R0); creep measure R6 137% higher at the forehead; fat layer thickness differs 67 to 71%, skin 12 to 13%"
+  },
+  "K:rupani2025_1": {
+   "paper": "Rupani M, Cleland LD, Saal HP (2025). Local postural changes elicit extensive and diverse skin stretch around joints, on the trunk and the face. Journal of The Royal Society Interface 22(223): 20240794",
+   "url": "https://eprints.whiterose.ac.uk/223533/1/royalsocietypublishing.org/journal/rsif",
+   "read": "full text",
+   "who": "15 living adults in total, fewer for the face, UK",
+   "how": "4 camera image correlation, held poses",
+   "as_printed": "upwards of 25% close to the mouth in a roughly 8 x 8 cm cheek patch",
+   "keep_in_mind": "The 25% is one participant's puffed cheek (Fig. 1C), not a mean and not all four poses. The 5% per cm gradient is for neck, back and waist (never above 10% per cm). Living adults, digital image correlation, relative to a relaxed pose."
+  },
+  "K:schelke2021_1": {
+   "paper": "Schelke L, Velthuis PJ, Lowry N, Rohrich RJ, Swift A, Gotkin RH, Moellhoff N, Frank K, Dumbrava M, Cotofana S (2021). The mobility of the superficial and deep midfacial fat compartments: An ultrasound-based investigation. Journal of Cosmetic Dermatology 20(12):3849-3856",
+   "url": "https://epub.ub.uni-muenchen.de/101751",
+   "read": "abstract only",
+   "who": "24 living adults (22 women), 48 midfaces, mean 46.85 (9.8), Caucasian",
+   "how": "18 MHz ultrasound, rest to smile",
+   "as_printed": "superficial 3.7 mm (p<0.001); deep 0.1 mm (p>0.05)",
+   "keep_in_mind": "18 MHz ultrasound, 24 living Caucasian adults (48 midfaces). Full text not open here."
+  },
+  "K:schutte2023_1": {
+   "paper": "Schutte H, Muradin MSM, Bielevelt F, Seubring K, Bleys RLAW, Rosenberg AJWP (2023). The Average Facial Expressions: A Range of Motion Analysis for Different Sex and Age Groups. Plastic and Reconstructive Surgery Global Open 11(1):e4762",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9911205",
+   "read": "full text",
+   "who": "328 living people; adults 78 women, 63 men; Netherlands",
+   "how": "3D photos, rest to maximal closed smile and pout",
+   "as_printed": "adults >16, closed smile: corner F 9.27 (8.54-9.99), M 9.42 (8.70-10.14) mm; lip peak 3.91, 3.93; nostril wing 2.91, 3.14 mm. Pout: corner F 16.63 (15.77-17.48), M 17.78 (16.65-18.92); lip peak 9.64, 11.40; nostril wing 2.20, 3.01 mm",
+   "keep_in_mind": "Brackets are 95% CI of the mean, not ranges. Maximum closed smile. The lip peak point is crista philtri; the nostril wing is alare."
+  },
+  "K:sitsupine_1": {
+   "paper": "Ozsoy U, Sekerci R, Ogut E (2015). Effect of sitting, standing, and supine body positions on facial soft tissue: detailed 3D analysis. International Journal of Oral and Maxillofacial Surgery 44(10):1309-1316",
+   "url": "https://pocketdentistry.com/effect-of-sitting-standing-and-supine-body-positions-on-facial-soft-tissue-detailed-3d-analysis/",
+   "read": "full text",
+   "who": "70 living adults (35 women, 35 men), Caucasian",
+   "how": "3D face scans",
+   "as_printed": "sit to supine, mm by axis x, y, z: jaw corner 4.16, 3.45, 1.42 and -4.28, 3.72, 1.16; cheekbone 2.39, 2.20, 1.04; mouth corner 1.68, 1.09, 1.07; nose tip 0.11, -0.48, -0.35; sit to stand all near 0",
+   "keep_in_mind": "Mean mm, 70 living people (35 women, 35 men). G1 and G2 are the two sides, so the x sign flips. Other side cheekbone: -2.11, 2.50, 0.90. Sit to stand is small, up to 0.5 mm in these rows, not exactly 0."
+  },
+  "K:trotman2018_1": {
+   "paper": "Trotman CA, Faraway J, Hadlock T, Banks C, Jowett N, Jung HJ (2018). Facial Soft-tissue Mobility: Baseline Dynamics of Patients with Unilateral Facial Paralysis. Plastic and Reconstructive Surgery Global Open 6:e1955",
+   "url": "https://core.ac.uk/download/161919168.pdf",
+   "read": "full text",
+   "who": "20 healthy living controls (and 20 with Bell's palsy), USA",
+   "how": "64 markers, 8 cameras, 60 Hz, 4 s",
+   "as_printed": "whole face: largest smile 7.13 (1.12) mm at 37.95 (11.18) mm/s; natural smile 7.77 (1.10) mm at 23.78 (7.99) mm/s; right side: 7.44 at 38.60 and 8.05 at 23.51"
+  },
+  "K:weickenmeier2015_1": {
+   "paper": "J. Weickenmeier, M. Jabareen, E. Mazza (2015). Suction based mechanical characterization of superficial facial soft tissues. Journal of Biomechanics 48:4279-4286",
+   "url": "https://web.stevens.edu/weickenmeierlab/papers/Weickenmeier_JBIOMECH15.pdf",
+   "read": "full text",
+   "who": "1 living man, 29; more than 150 tests, Switzerland",
+   "how": "Cutometer 2 mm and 8 mm aspiration, 300 and 200 mbar, inverse finite element",
+   "as_printed": "initial shear modulus 2.32 kPa skin, 0.05 kPa SMAS; thickness 1.7 mm skin, 3.0 mm SMAS, 5 mm muscle; literature skin 0.5 to 19 kPa, SMAS 0.04 to 8.7 kPa",
+   "keep_in_mind": "kPa throughout. One living man aged 29; jaw, parotid and forehead; over 150 suction tests. Values are a computer model fit, not direct readings."
+  },
+  "K:wu2015_1": {
+   "paper": "Lyndia C. Wu, Vaibhav Nangia, Kevin Bui, Bradley Hammoor, Mehmet Kurt, Fidel Hernandez, Calvin Kuo, David B. Camarillo (2015). In vivo evaluation of wearable head impact sensors. arXiv:1503.03948; published in Annals of Biomedical Engineering 44:1234-1245 (2016)",
+   "url": "https://arxiv.org/pdf/1503.03948",
+   "read": "full text",
+   "who": "n=1 living man, 26 years, Stanford USA",
+   "how": "free response after 6 to 13 g soccer headers at 7 m/s, mouthguard as skull reference, spring-damper-mass fit per impact, stereo video 1000 fps",
+   "as_printed": "AP translation: f 23.8 (2.3) Hz, damping ratio 0.27 (0.09), K 189.4 (46) N/m, C 0.67 (0.16) N.s/m, moving mass 8.5 (1.6) g; sagittal rotation: f 41.6 (5) Hz, damping ratio 0.20 (0.08)",
+   "keep_in_mind": "ONE living person (man, 26), mild headers at 7 m/s ball speed, clenched teeth. Frequency is in Hz and agrees with sqrt(K/m)/2pi. The 8.5 g is sensor plus soft tissue, so bare skin would ring at another frequency."
+  },
+  "M:lipmus_asa_1": {
+   "paper": "Lofqvist A, Gracco VL (1996). Labial kinematics in stop consonant production. 131st Meeting of the Acoustical Society of America, Indianapolis, May 1996, abstract 2aSC6",
+   "url": "https://www.auditory.org/asamtgs/asa96ind/2aSC/2aSC6.html",
+   "read": "abstract only",
+   "who": "n=5, 50 tokens; contact force in 1 subject",
+   "how": "/aCV/ with p or b; magnetometer",
+   "as_printed": "no numbers in the abstract",
+   "keep_in_mind": "Five speakers for movement; contact force and air pressure were recorded in one speaker only. That the lower lip pushes the upper lip is the authors' suggestion ('might be')."
+  },
+  "M:lipmus_bio_1": {
+   "paper": "Takayuki Ito, Hiroaki Gomi, Masaaki Honda (2004). Dynamical simulation of speech cooperative articulation by muscle linkages. Biological Cybernetics 91:275-282",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_BioCyb.pdf",
+   "read": "full text",
+   "who": "n=3 (2 male, 1 female)",
+   "how": "300 microsecond pulses, average of 100 trials, upper lip",
+   "as_printed": "natural frequency 6.26, 5.54, 5.29 Hz, mean 5.70 (0.50); damping ratio mean 0.755 (0.08); time delay mean 14.2 (1.72) ms",
+   "keep_in_mind": "Same table as K:ito2004_1; two men, one woman."
+  },
+  "M:lipmus_bio_2": {
+   "paper": "Takayuki Ito, Hiroaki Gomi, Masaaki Honda (2004). Dynamical simulation of speech cooperative articulation by muscle linkages. Biological Cybernetics 91:275-282",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_BioCyb.pdf",
+   "read": "full text",
+   "who": "4 male Japanese speakers for the stiffness fit",
+   "how": "Speech with a 4.0 N downward jaw perturbation; optical position sensor 250 Hz",
+   "as_printed": "mass 0.05 kg (rough estimate); passive-side stiffness k1 120 +/- 31.1 N/m; muscle stiffness k2 up to 108 N/m; viscosity = 0.02 x stiffness",
+   "keep_in_mind": "Mass is 'a rough estimation' in the paper. 108 N/m is the largest k2 among all subjects. Viscosity ratio 0.02 (seconds) was fixed, not measured."
+  },
+  "M:lipmus_bio_3": {
+   "paper": "Takayuki Ito, Hiroaki Gomi, Masaaki Honda (2004). Dynamical simulation of speech cooperative articulation by muscle linkages. Biological Cybernetics 91:275-282",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_BioCyb.pdf",
+   "read": "as cited by this paper",
+   "who": "not given",
+   "how": "Attributed by Ito et al. to Stevens 1998",
+   "as_printed": "50-100 ms (5-10 Hz); repetitive speech about 6 Hz",
+   "keep_in_mind": "Cited in the paper (Stevens 1998 for 50-100 ms). The paper says unrounded to rounded, not spread to rounded, and calls it the minimum time."
+  },
+  "M:lipmus_bur_1": {
+   "paper": "Burrows AM, Parr LA, Durham EL, Matthews LC, Smith TD (2014). Human Faces Are Slower than Chimpanzee Faces. PLoS ONE 9(10):e110523",
+   "url": "https://scispace.com/pdf/human-faces-are-slower-than-chimpanzee-faces-3booxh65t2.pdf",
+   "read": "full text",
+   "who": "n=3 human cadavers",
+   "how": "Immunohistochemistry",
+   "as_printed": "fast 60% zygomaticus major, 91% orbicularis oris; slow about 15% and 20%",
+   "keep_in_mind": "Slow: 'about 15% in the ZM and 20% in the OOM'. Three human cadavers. Percentages do not add to 100 (75 and 111)."
+  },
+  "M:lipmus_hin_1": {
+   "paper": "Hinton VA, Luschei ES (1992). Validation of a Modern Miniature Transducer for Measurement of Interlabial Contact Pressure During Speech. Journal of Speech and Hearing Research 35(2), 245-251",
+   "url": "https://data.zhenzhi.com/details/1/1010172272",
+   "read": "abstract only",
+   "who": "n=2 adults",
+   "how": "Miniature transducer (Entran Flatline) between the lips",
+   "as_printed": "1.0-3.0 kPa",
+   "keep_in_mind": "Only 2 living subjects, in a set test phrase rather than free speech; abstract only."
+  },
+  "M:lipmus_ito26_1": {
+   "paper": "Yasushi Itoh, Kumi Akataki, Chihiro Momoi, Koji Inui, Katsumi Mita (the page shortens the list, so check for others) (2026). Accelerometer-based characteristics of evoked mechanomyograms in the orbicularis oculi muscle. Experimental Brain Research 244:47",
+   "url": "https://link.springer.com/article/10.1007/s00221-026-07249-2",
+   "read": "full text",
+   "who": "n=25 (20 male, 5 female), 20.1 +/- 0.6 years, Japan",
+   "how": "Facial nerve stimulation, accelerometer on lid muscle, twitch",
+   "as_printed": "5.52 +/- 2.10 ms",
+   "keep_in_mind": "25 living adults, twitches set off by electrical stimulation of the facial nerve, not natural blinks. Peak to peak, not onset to onset. The paper does not label this +/- as SD."
+  },
+  "M:lipmus_jac_1": {
+   "paper": "Jacono AA, Bryant LM, Alemi AS (2020). Optimal Facelift Vector and its Relation to Zygomaticus Major Orientation. Aesthetic Surgery Journal 40(4):351-356",
+   "url": "https://academic.oup.com/asj/article/40/4/351/5445374",
+   "read": "abstract only",
+   "who": "200 hemifaces, facelift patients, USA",
+   "how": "Measured in surgery",
+   "as_printed": "59 deg (SD 6; range 41-72) to the Frankfort horizontal plane",
+   "keep_in_mind": "Abstract only. 100 facelift patients, 200 face halves, measured in surgery."
+  },
+  "M:lipmus_jap_1": {
+   "paper": "Takayuki Ito, Emi Z. Murano, Hiroaki Gomi (2004). Fast force-generation dynamics of human articulatory muscles. Journal of Applied Physiology 96:2318-2324",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_JAP.pdf",
+   "read": "full text",
+   "who": "n=8 per lip muscle, healthy adults, Japan (ages not stated)",
+   "how": "Living muscle; 300 microsecond electrical pulses at 3 to 4 times sensory threshold; force measured; table columns NF, DR, TD, CF, n",
+   "as_printed": "natural frequency 6.10 (0.49) Hz; damping ratio 0.714 (0.036); time delay 14.52 (1.25) ms; cutoff frequency 6.04 (0.61) Hz",
+   "keep_in_mind": "Hz, SD among 8 living subjects, electrical stimulation."
+  },
+  "M:lipmus_jap_2": {
+   "paper": "Takayuki Ito, Emi Z. Murano, Hiroaki Gomi (2004). Fast force-generation dynamics of human articulatory muscles. Journal of Applied Physiology 96:2318-2324",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_JAP.pdf",
+   "read": "full text",
+   "who": "n=8 per lip muscle, healthy adults, Japan (ages not stated)",
+   "how": "Same as above, orbicularis oris inferior",
+   "as_printed": "natural frequency 6.05 (0.46) Hz; damping ratio 0.682 (0.090); time delay 15.55 (1.52) ms; cutoff 6.26 (0.93) Hz",
+   "keep_in_mind": "Hz, SD among 8 subjects."
+  },
+  "M:lipmus_jap_3": {
+   "paper": "Takayuki Ito, Emi Z. Murano, Hiroaki Gomi (2004). Fast force-generation dynamics of human articulatory muscles. Journal of Applied Physiology 96:2318-2324",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_JAP.pdf",
+   "read": "full text",
+   "who": "n=8 study; description of the lip twitch response",
+   "how": "Electrical pulse, force transducer on lip",
+   "as_printed": "rise at 10 ms, peak at 50 ms after stimulation",
+   "keep_in_mind": "Electrical stimulation, not a natural movement."
+  },
+  "M:lipmus_jap_4": {
+   "paper": "Takayuki Ito, Emi Z. Murano, Hiroaki Gomi (2004). Fast force-generation dynamics of human articulatory muscles. Journal of Applied Physiology 96:2318-2324",
+   "url": "https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_JAP.pdf",
+   "read": "full text",
+   "who": "n=9",
+   "how": "Voluntary force contraction, EMG in, force out",
+   "as_printed": "upper lip natural frequency 10.94 (9.04) Hz, damping ratio 2.63 (2.34), delay 22.61 (6.58) ms, cutoff 2.91 (2.11) Hz; lower lip cutoff 1.59 (0.76) Hz, damping 8.71 (8.17)",
+   "keep_in_mind": "9 subjects. Lower lip row: 20.94 (15.62) Hz, 8.71 (8.17), 17.33 (8.53) ms, 1.59 (0.76) Hz. 'Slower' refers to the cutoff; the fitted natural frequency is higher, with a much larger damping ratio."
+  },
+  "M:lipmus_kle_1": {
+   "paper": "Klepetko J, Pflaum L, Rejzek V, Tereshenko V, and 7 more incl. Aszmann OC (2026). Facial Muscle Fiber Composition: Novel Morphological Muscle Cartography for Clinical and Neuromechanical Implications. Research Square preprint",
+   "url": "https://www.researchsquare.com/article/rs-10986487/v1",
+   "read": "full text",
+   "who": "8 cadavers, 66 to 97 years, Austria",
+   "how": "Histology, preprint",
+   "as_printed": "type IIA 66 +/- 16%; type I 20 +/- 14%; IIX 2 +/- 6%; masseter type I 73 +/- 18%",
+   "keep_in_mind": "Preprint, not peer reviewed. Tissue from 8 fresh cadavers. The page does not say whether percent is by fibre count or area. The paper gives both 20 and 21 facial muscles."
+  },
+  "M:lipmus_kwon_1": {
+   "paper": "Kwon IJ, Lee W, Moon HJ, Lee SE (2023). Dynamic Evaluation of Skin Displacement by the Frontalis Muscle Contraction Using Three-Dimensional Skin Displacement Vector Analysis. Yonsei Medical Journal 64(7):440-447",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10307676",
+   "read": "full text",
+   "who": "n=30, 30 to 62 years (median 40.5), Korea",
+   "how": "Vectra H1 3D stills before and after frontalis contraction",
+   "as_printed": "5.6 mm (range 1-11.2); vertical in 63.4%, slanted outward in 33.3%; 40.0% have forehead skin moving down above a line 59.4 mm above the pupil; temple skin moves in all; 86.7% asymmetric",
+   "keep_in_mind": "59.4 mm is the mean height of the turning line above the pupil in the 40% who had one."
+  },
+  "M:lipmus_ling_1": {
+   "paper": "Löfqvist A, Gracco VL (2002). Control of oral closure in lingual stop consonant production. Journal of the Acoustical Society of America 111(6):2811-2827",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2827774/",
+   "read": "as cited by this paper",
+   "who": "refers to Lofqvist and Gracco 1997",
+   "how": "Speech",
+   "as_printed": "no compression in mm given",
+   "keep_in_mind": "No compression in mm found. The lip idea is cited from Löfqvist and Gracco 1997; this paper itself is about the tongue."
+  },
+  "M:lipmus_low_1": {
+   "paper": "Lowney CJ, Hsung TC, Morris DO, Khambay BS (2018). Quantitative dynamic analysis of the nasolabial complex using 3D motion capture: A normative data set. Journal of Plastic, Reconstructive & Aesthetic Surgery 71(9), 1332-1345",
+   "url": "https://core.ac.uk/download/185508566.pdf",
+   "read": "full text",
+   "who": "n=108 (54 male, 54 female) Caucasian adults 18 to 40 years",
+   "how": "3D facial motion capture, maximal smile; columns x, y, z, total, each mean SD CI",
+   "as_printed": "cheilion total 16.9 (3.0) male right, 15.8 (2.8) female right; x 8.6, y 9.4, z 10.7 mm male right; philtrum 7.2 to 8.3; alar base 4.8 to 6.2; upper lip centre 6.9 to 7.7; lower lip centre 6.4 to 7.2 mm"
+  },
+  "M:lipmus_mal_1": {
+   "paper": "Malbouisson JMC, Messias A, Garcia DM, Cechetti SP, Barbosa JC, Velasco Cruz AA (2010). Modeling upper eyelid kinematics during spontaneous and reflex blinks. Journal of Neuroscience Methods 191:119-125",
+   "url": "https://www.academia.edu/10167476/Modeling_upper_eyelid_kinematics_during_spontaneous_and_reflex_blinks",
+   "read": "full text",
+   "who": "n=23: 13 (23 to 60 years) search coil, 77 blinks; 10 (25 to 62 years) video, 60 blinks; Brazil",
+   "how": "Search coil 200 Hz and 2 kHz; video 30 Hz",
+   "as_printed": "median R2 0.990; R2 0.977 +/- 0.005 critically damped, 0.984 +/- 0.002 underdamped",
+   "keep_in_mind": "'The over-damped solution was not applicable to fit any movement.' +/- values are SEM."
+  },
+  "M:lipmus_mal_2": {
+   "paper": "Malbouisson JMC, Messias A, Garcia DM, Cechetti SP, Barbosa JC, Velasco Cruz AA (2010). Modeling upper eyelid kinematics during spontaneous and reflex blinks. Journal of Neuroscience Methods 191:119-125",
+   "url": "https://www.academia.edu/10167476/Modeling_upper_eyelid_kinematics_during_spontaneous_and_reflex_blinks",
+   "read": "full text",
+   "who": "n=13, 53 spontaneous blinks",
+   "how": "Search coil; mean +/- SEM; columns reflex UD, reflex CD, spontaneous UD, spontaneous CD",
+   "as_printed": "spontaneous, critically damped fit: down 105.7 +/- 11.4 ms, 614.9 +/- 70.0 deg/s; up 227.3 +/- 8.3 ms, 223.3 +/- 7.5 deg/s",
+   "keep_in_mind": "+/- is SEM, not SD. Column order: reflex under, reflex critical, spontaneous under, spontaneous critical. Opening to closing ratio 223.3/614.9 = 36% (critical) or 42% (underdamped). The SEM 7.5 also sits beside 223.3 ms in the next column, so it may be a slip in the paper. Mean amplitude 28 to 29 degrees."
+  },
+  "M:lipmus_man_1": {
+   "paper": "Manta AI, Jackson NJ, Dan J, Tran A, Rootman DB (2023). Effect of external eyelid weighting on eyelid and eyebrow position in normal and ptosis patients. Graefe's Archive for Clinical and Experimental Ophthalmology 261, 849-855",
+   "url": "https://link.springer.com/content/pdf/10.1007/s00417-022-05825-0.pdf",
+   "read": "full text",
+   "who": "24 healthy adults, 15 ptosis patients (first column healthy)",
+   "how": "0.2 to 2.4 g stuck on one upper lid, photographs",
+   "as_printed": "lid height slope -0.625 (-0.828, -0.423), brow distance slope +0.827 (0.262, 1.392) per unit weight; >1 mm lid drop at 1.14 +/- 0.66 g",
+   "keep_in_mind": "Unit is mm per gram by implication (weights 0.2 to 2.4 g, positions in mm). 24 healthy adults; brackets are 95% CI. The 1.14 g mean covers only the 21 of 24 who reached a 1 mm change."
+  },
+  "M:lipmus_naz2_1": {
+   "paper": "Nazari MA, Perrier P, Chabanas M, Payan Y (2010). Simulation of dynamic orofacial movements using a constitutive law varying with muscle activation. Computer Methods in Biomechanics and Biomedical Engineering 13(4):469-482",
+   "url": "https://scispace.com/pdf/simulation-of-dynamic-orofacial-movements-using-a-u2azpa0j08.pdf",
+   "read": "full text",
+   "who": "simulation, compared with one published data set (Shaiman et al. 1997)",
+   "how": "Lip protrusion from orbicularis oris",
+   "as_printed": "measured 200 ms, peak 3.9 cm/s, 4.5 mm; model 270 ms, 2.4 cm/s, 4 mm; natural frequencies 0.5 to 15 Hz; Rayleigh alpha 19 per s, beta 0.055 s"
+  },
+  "M:lipmus_naz_1": {
+   "paper": "Mohammad Ali Nazari, Pascal Perrier, Matthieu Chabanas, Yohan Payan (2011). Shaping by stiffening: a modeling study for lips. Motor Control 15(1), 141-168",
+   "url": "https://scispace.com/pdf/shaping-by-stiffening-a-modeling-study-for-lips-1eawr2aar7.pdf",
+   "read": "full text",
+   "who": "simulation",
+   "how": "Orbicularis oris contraction, ANSYS",
+   "as_printed": "E=15 kPa, Poisson 0.499; stiffening factor 1 to 10; at full activation upper lip protrusion 7.38 falls to 5.12 and lip area 20.39 falls to 10.23 when stiffness goes from 1 to 10",
+   "keep_in_mind": "MODEL, not measured. Protrusion in mm, area in mm2, orbicularis oris peripheralis only. Table 3b rows equal the 0.38 activation rows of Table 4 though the top level is 0.4. The effect flips by level: at minimum activation area drops only 23.98 to 19.46. 15 kPa is taken from Chabanas 2003."
+  },
+  "M:lipmus_ofir_1": {
+   "paper": "Shay Ofir, Avner Belkin, Arie Y. Nemet (2018). A Novel Technique for Measuring Eyelid Force. Ophthalmic Plastic and Reconstructive Surgery, issue 5, pp 472-476 (volume not shown on the page)",
+   "url": "https://cris.tau.ac.il/en/publications/a-novel-technique-for-measuring-eyelid-force/",
+   "read": "abstract only",
+   "who": "n=42, 40 to 90 years, no lid disease",
+   "how": "Direct force measurement during upgaze",
+   "as_printed": "53.3 g right, 53.9 g left; 38.4 g and 41.1 g with the brow held; levator to frontalis 3:1",
+   "keep_in_mind": "Grams of force. 42 patients aged 40 to 90. Abstract only, no spread given. 38.4 and 41.1 g were with the frontalis muscle fixed."
+  },
+  "M:lipmus_oka_1": {
+   "paper": "Okazaki S, Suzuki M, Duncan KK (2025). The influence of repeated frowning and smiling on corrugator muscle activity and wrinkles between eyebrows. Scientific Reports 15:1467",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11717934",
+   "read": "full text",
+   "who": "n=36 (10 female, 26 male), 29 to 59 years",
+   "how": "Zygomaticus and corrugator surface EMG 1000 Hz; frown 4 s then relax or say nee smile 2 s",
+   "as_printed": "lowest cross correlation at 22 ms lag, second at -58 ms; median 12.5 ms, range -666 to 616 ms; corrugator drop 0.83 microvolt during and 0.94 after; lasts at least 2 s",
+   "keep_in_mind": "The smile was induced by saying 'Nee' while frowning, with no positive emotion, so it is a posed mouth shape, not a felt smile. The sign convention of the lag is not stated."
+  },
+  "M:lipmus_oro_1": {
+   "paper": "Chu SY, Barlow SM, Kieweg D, Lee J (2010). OroSTIFF: Face-referenced measurement of perioral stiffness in health and disease. Journal of Biomechanics 43(8):1476-1482",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2866840",
+   "read": "full text",
+   "who": "n=20 (10 male, 10 female), 19 to 31 years",
+   "how": "Living relaxed face, tension between mouth corners up to rest + 25 mm; resting span 47.32 mm male, 46.46 mm female",
+   "as_printed": "mean 0.073 N/mm; female Y = .04583 - .00396 x span + .00054 x span^2; male Y = .04682 - .00442 x span + .00059 x span^2 (N/mm, span in mm)",
+   "keep_in_mind": "Healthy living adults 19 to 31 years, 10 men and 10 women, lips relaxed, measured while the mouth returns from the stretch. Span is not defined in the paper; data points at 25 mm against a 47 mm resting mouth imply it is millimetres beyond rest, not total mouth width."
+  },
+  "M:lipmus_per_1": {
+   "paper": "Monica Perusquia-Hernandez, Felix Dollack, Chun Kwang Tan, Shushi Namba, Saho Ayabe-Kanamura, Kenji Suzuki (2020). Facial movement synergies and Action Unit detection from distal wearable Electromyography and Computer Vision. arXiv:2008.08791 (preprint)",
+   "url": "https://arxiv.org/pdf/2008.08791",
+   "read": "full text",
+   "who": "n=41 (19 female), 25.03 years (SD 3.83)",
+   "how": "Electrodes at the side of the face, smiles, computer vision labels",
+   "as_printed": "374 ms mean, median 450 ms, SD 366 ms; 230 ms from proximal electrodes in an earlier study",
+   "keep_in_mind": "The 230 ms is cited from an earlier study. The reason the paper gives is only that EMG comes before skin displacement; 'mostly because small motion is not yet detectable' was not found in the text."
+  },
+  "M:lipmus_per_2": {
+   "paper": "Monica Perusquia-Hernandez, Felix Dollack, Chun Kwang Tan, Shushi Namba, Saho Ayabe-Kanamura, Kenji Suzuki (2020). Facial movement synergies and Action Unit detection from distal wearable Electromyography and Computer Vision. arXiv:2008.08791 (preprint)",
+   "url": "https://arxiv.org/pdf/2008.08791",
+   "read": "full text",
+   "who": "n=41",
+   "how": "EMG with source separation vs computer vision",
+   "as_printed": "together about 90% of the time (human coded); cheek raiser first above 80% in spontaneous and above 60% in posed smiles where both occurred"
+  },
+  "M:lipmus_ram_1": {
+   "paper": "Rams DJ, Alfertshofer M, Batko J, Gotkin RH, Perdikis G, Szczepanek E, Urbanik A, Koziej M, Ostrogórska M, Cotofana S (2024). Investigating the Contraction Pattern of the Zygomaticus Major Muscle and its Clinical Relevance: A Functional MRI Study. Aesthetic Plastic Surgery 48(14), 2722-2729",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11281949/",
+   "read": "full text",
+   "who": "n=34 (17 female, 17 male), 23.6 (2.4) years, Poland",
+   "how": "MRI, held expressions",
+   "as_printed": "44.77 mm (5.1) at rest; joy 85.6% (11.3), 38.5 mm; surprise 104.3% (10.7), 46.6 mm; thickness 108.4% (19.2) in joy",
+   "keep_in_mind": "MRI (1.5 T), 34 healthy living young adults, mean (SD). Surprise 104.3% (10.7), 46.6 mm; thickness in joy 108.4% (19.2)."
+  },
+  "M:lipmus_root_1": {
+   "paper": "Root AA, Stephens JA (2003). Organization of the central control of muscles of facial expression in man. The Journal of Physiology 549(Pt 1), 289-298",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2342913/",
+   "read": "full text",
+   "who": "n=8 healthy volunteers, UK",
+   "how": "Surface EMG cross-correlation, expressions held about 20 s",
+   "as_printed": "8 of 8 people; synchrony index 3.55 +/- 0.75; peak duration 14.25 +/- 1.22 ms; half-width 4.50 +/- 0.53 ms",
+   "keep_in_mind": "SE, not SD. Living adults, motor unit recordings; index is E/M (extra synchronous events over mean)."
+  },
+  "M:lipmus_root_2": {
+   "paper": "Root AA, Stephens JA (2003). Organization of the central control of muscles of facial expression in man. The Journal of Physiology 549(Pt 1), 289-298",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2342913/",
+   "read": "full text",
+   "who": "n=8",
+   "how": "Same",
+   "as_printed": "corrugator with depressor anguli oris 5/8, index 0.54 +/- 0.21; frontalis with zygomaticus 0/8; frontalis with orbicularis oculi 0/8; frontalis with mentalis 1/8; frontalis with depressor anguli oris 3/8",
+   "keep_in_mind": "SE. Frontalis with zygomaticus 0/8, with orbicularis oculi 0/8 and with depressor anguli oris 3/8 were contrived expressions; frontalis with mentalis 1/8 was the horror face."
+  },
+  "M:lipmus_searl_1": {
+   "paper": "Searl J (2025). Changes in Bilabial Contact Pressure as a Function of Vocal Loudness in Individuals with Parkinson's Disease. Applied Sciences 15(18):10165",
+   "url": "https://www.mdpi.com/2076-3417/15/18/10165",
+   "read": "full text",
+   "who": "n=12 adults aged 47 to 80 with Parkinson disease, mostly mild",
+   "how": "Pressure transducer between lips, habitual and loud speech pooled",
+   "as_printed": "/p/ 2.387 (SD 0.663) kPa; /b/ 2.086 (SD 0.730); /m/ 1.558 (SD 0.615); p against b not significant"
+  },
+  "M:lipmus_searl_2": {
+   "paper": "Searl J (2025). Changes in Bilabial Contact Pressure as a Function of Vocal Loudness in Individuals with Parkinson's Disease. Applied Sciences 15(18):10165",
+   "url": "https://www.mdpi.com/2076-3417/15/18/10165",
+   "read": "full text",
+   "who": "n=12 adults aged 47 to 80 with Parkinson disease",
+   "how": "Habitual vs loud",
+   "as_printed": "1.714 kPa habitual to 2.307 kPa loud (+0.593 kPa); /p/ +47.7%, /b/ +35.7%, /m/ +27.4%",
+   "keep_in_mind": "Participants were 12 adults with Parkinson's disease, all on medication; no healthy group was tested."
+  },
+  "M:lipmus_searl_3": {
+   "paper": "Searl J (2025). Changes in Bilabial Contact Pressure as a Function of Vocal Loudness in Individuals with Parkinson's Disease. Applied Sciences 15(18):10165",
+   "url": "https://www.mdpi.com/2076-3417/15/18/10165",
+   "read": "as cited by this paper",
+   "who": "healthy adults, study [28] in Searl 2025",
+   "how": "Speech, habitual loudness",
+   "as_printed": "approximately 1.5 to 2.4 kPa",
+   "keep_in_mind": "Cited from an earlier study (reference 28), not measured here."
+  },
+  "M:lipmus_shaw_1": {
+   "paper": "Alyra J. Shaw, Michael J. Collins, Brett A. Davis, Leo G. Carney (2010). Eyelid Pressure and Contact with the Ocular Surface. Invest Ophthalmol Vis Sci 51:1911-1917",
+   "url": "https://sensorprod.com/wp-content/uploads/2023/08/wp_iovs-2010-04.pdf",
+   "read": "full text",
+   "who": "n=11 (7 female, 4 male), 28 +/- 3 years, Australia",
+   "how": "Piezoresistive sensor on a contact lens, static lid",
+   "as_printed": "8.0 +/- 3.4 mmHg (range 4.4-14.4); contact width 0.60 +/- 0.16 mm",
+   "keep_in_mind": "11 living people, still upper lid, sensor on a rigid contact lens, 10 deg downward gaze. 8.0 mmHg is scaled by the imprint width; the raw whole-cell value was 3.8 mmHg. 8.0 mmHg is about 1.07 kPa."
+  },
+  "M:lipmus_shaw_2": {
+   "paper": "Alyra J. Shaw, Michael J. Collins, Brett A. Davis, Leo G. Carney (2010). Eyelid Pressure and Contact with the Ocular Surface. Invest Ophthalmol Vis Sci 51:1911-1917",
+   "url": "https://sensorprod.com/wp-content/uploads/2023/08/wp_iovs-2010-04.pdf",
+   "read": "as cited by this paper",
+   "who": "earlier study cited by Shaw et al. 2010",
+   "how": "Blink vs hard squeeze",
+   "as_printed": "factor of 18; normal closure 1.7 mmHg (0.50 to 6.7) in one earlier study",
+   "keep_in_mind": "Two earlier studies: factor 18 is Miller 1967, 1.7 mmHg (0.50 to 6.7) is Shikura et al. 1993, a conference abstract."
+  },
+  "M:lipmus_st1_1": {
+   "paper": "Leach M, Maddock S (2018). Physically-based Sticky Lips. EG UK Computer Graphics & Visual Computing 2018, pp. 51-59",
+   "url": "https://diglib.eg.org:443/bitstream/handle/10.2312/cgvc20181207/051-059.pdf",
+   "read": "full text",
+   "who": "simulation",
+   "how": "Finite element lips with saliva elements that break",
+   "as_printed": "saliva shear modulus 7700, bulk 191000; soft tissue shear 800, bulk 7000; density 1050 kg/m3; max glue strength 0.05; damping coefficient 80; time step 0.00001 s; 3414 hexahedral elements",
+   "keep_in_mind": "The table gives no units for moduli, glue strength or damping. 3414 elements cover the simulated lower front half of the face. Model settings, not measurements."
+  },
+  "M:lipmus_st2_1": {
+   "paper": "Leach M, Maddock S (2019). An Evaluation Approach for a Physically-Based Sticky Lip Model. Computers 8(1), 24",
+   "url": "https://www.mdpi.com/2073-431X/8/1/24/htm",
+   "read": "full text",
+   "who": "video of up to three speakers; count unclear",
+   "how": "Real mouth opening filmed at 60 fps vs simulation",
+   "as_printed": "distance to the real mouth: opening area 30.4 without stickiness, 11.1 with; opening width 1.3 without, 0.5 with (no units)"
+  },
+  "M:lipmus_tak_1": {
+   "paper": "Ryo Takemoto, Junya Kobayashi, Yuko Oomori, Kojiro Takahashi, Isao Saito, Mika Kawai, Tetsu Mitsumata (2024). Fabrication of Apparatus Specialized for Measuring the Elasticity of Perioral Tissues. Materials 17(15):3654",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11313372",
+   "read": "full text",
+   "who": "healthy male(s) in their 20s; sample size unclear, text says one",
+   "how": "Living, relaxed; indentation 3 mm with a 9 mm tip, calibrated on polyurethane",
+   "as_printed": "upper lip 45 kPa; left cheek 4.0 kPa; right cheek 9.9 kPa",
+   "keep_in_mind": "A clinical test on one living patient; no spread given. Compression through the skin, so whole tissue, not lip muscle alone. The two cheeks differ by more than two to one, which shows how uncertain it is."
+  },
+  "M:lipmus_tri_1": {
+   "paper": "Trigo JA, Roa L, Gruart A, Delgado-García JM (2003). A kinetic study of blinking responses in cats. Journal of Physiology 549(Pt 1), 195-205",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2342921/",
+   "read": "full text",
+   "who": "3 adult cats",
+   "how": "Air puff blinks",
+   "as_printed": "4.6 +/- 1.5 ms and 23.6 +/- 1.3 ms; peak down speed reached in 10.6 +/- 0.45 ms",
+   "keep_in_mind": "Air puff blinks in three alert cats (animal). The two time constants are model fits for lid movements above 4 deg (over-damped case) only. SD or SEM is not stated for them."
+  },
+  "M:lipmus_uld_1": {
+   "paper": "Elizabeth Uldall (1985). EMG investigation of labial articulations. ARIPUC 19:143-168",
+   "url": "https://tidsskrift.dk/ARIPUC/article/download/131810/177268/280439",
+   "read": "full text",
+   "who": "n=1 (the author)",
+   "how": "Hooked-wire EMG in orbicularis oris; words and syllables",
+   "as_printed": "start about 16-20 cs before (15 cs in another section); peak at implosion; zero 8-9 cs after the peak (1 cs = 10 ms)",
+   "keep_in_mind": "ONE speaker, the author herself, hooked-wire electrodes. 'The activity starts about 16-20 cs earlier'; the other section says 'about 15 cs before the implosion for [p b m]'."
+  },
+  "M:lipmus_ver_1": {
+   "paper": "Verzé L, Bianchi FA, Barla N, Curti SM, Gerbino G, Ramieri GA (2017). Facial Mobility after Maxilla-Mandibular Advancement in Patients with Severe Obstructive Sleep Apnea Syndrome: A Three-Dimensional Study. International Journal of Dentistry 2017: 1574304",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5474255/",
+   "read": "full text",
+   "who": "n=10 sleep apnoea patients before (first value) and 12 months after jaw surgery, 44.9 years, Italy",
+   "how": "Laser scanner, held poses",
+   "as_printed": "knitting brows 3.98 +/- 1.21 mm right; smile corner 11.89 +/- 3.93; lip purse corner 12.88 +/- 1.97",
+   "keep_in_mind": "SD, right side, before surgery. Ten adults with severe sleep apnoea awaiting jaw surgery, not a healthy sample."
+  },
+  "M:lipmus_wat_1": {
+   "paper": "Keith Waters (1987). A Muscle Model for Animating Three-Dimensional Facial Expression. Computer Graphics (SIGGRAPH '87) 21(4):17-24",
+   "url": "https://scispace.com/pdf/a-muscle-model-for-animation-three-dimensional-facial-iosljkswwp.pdf",
+   "read": "full text",
+   "who": "animation model",
+   "how": "Linear muscle; angular factor cosine, radial factor cosine from fall start to fall end",
+   "as_printed": "zone half angle 35.0, fall start 7.0, fall end 14.0, muscle spring constant 0.75, elasticity 1.0; angle 15 to 160 deg possible; node movement rarely over 25 mm",
+   "keep_in_mind": "An example figure in the model's own units, not measured tissue. 'Half angle in degrees' comes from the parameter list in Section 7."
+  },
+  "M:lipmus_wou_1": {
+   "paper": "Wouters RJ, van den Bosch WA, Stijnen T, Bubberman AC, Collewijn H, Lemij HG (1995). Conjugacy of eyelid movements in vertical eye saccades. Invest Ophthalmol Vis Sci 36, 2686-2694 (read as chapter 2 of a thesis)",
+   "url": "https://core.ac.uk/download/18513071.pdf",
+   "read": "full text",
+   "who": "healthy adults in chapter 2",
+   "how": "Search coils on lid and eye, vertical saccades",
+   "as_printed": "qualitative; mostly in downward shifts; seen at all four target sizes"
+  }
+ }
+}

@@ -13,4 +13,4 @@ Yang Zhou, Zhan Xu, Chris Landreth, Evangelos Kalogerakis, Subhransu Maji, Karan
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

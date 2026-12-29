@@ -17,4 +17,4 @@ Fan Y, Lam JCK, Li VOK (2021). Demographic effects on facial emotion expression:
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

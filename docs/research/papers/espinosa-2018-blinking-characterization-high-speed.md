@@ -17,4 +17,4 @@ Espinosa J, Domenech B, Vázquez C, Pérez J, Mas D (2018). Blinking characteriz
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

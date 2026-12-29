@@ -17,4 +17,4 @@ Goettker A, Hayhoe M (2026). Blinks are strategically coupled with head movement
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

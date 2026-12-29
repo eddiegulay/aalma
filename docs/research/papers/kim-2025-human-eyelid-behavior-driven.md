@@ -13,4 +13,4 @@ Jinyoung Kim, Ashley Shirriff, Jordan N Cornwell, Maria Paula Quintero Mutis, Er
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

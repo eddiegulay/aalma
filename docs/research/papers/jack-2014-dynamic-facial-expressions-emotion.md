@@ -17,4 +17,4 @@ Jack RE, Garrod OGB, Schyns PG (2014). Dynamic facial expressions of emotion tra
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

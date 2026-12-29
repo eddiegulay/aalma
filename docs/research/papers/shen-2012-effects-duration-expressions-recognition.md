@@ -17,4 +17,4 @@ Shen XB, Wu Q, Fu XL (2012). Effects of the duration of expressions on the recog
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

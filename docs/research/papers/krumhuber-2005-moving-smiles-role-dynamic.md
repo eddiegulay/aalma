@@ -17,4 +17,4 @@ Krumhuber E, Kappas A (2005). Moving Smiles: The Role of Dynamic Components for 
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

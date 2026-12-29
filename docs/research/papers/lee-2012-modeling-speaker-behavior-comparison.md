@@ -16,4 +16,4 @@ Lee J, Marsella S (2012). Modeling Speaker Behavior: A Comparison of Two Approac
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

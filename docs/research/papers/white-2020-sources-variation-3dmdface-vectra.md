@@ -17,4 +17,4 @@ White JD, Ortega-Castrillon A, Virgo C, Indencleef K, Hoskens H, Shriver MD, Cla
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

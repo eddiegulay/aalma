@@ -17,4 +17,4 @@ Jessica Hodgins, Sophie Jörg, Carol O'Sullivan, Sang Il Park, Moshe Mahler (201
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

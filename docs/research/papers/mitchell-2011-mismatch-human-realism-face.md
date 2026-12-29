@@ -17,4 +17,4 @@ Mitchell WJ, Szerszen KA Sr, Lu AS, Schermerhorn PW, Scheutz M, MacDorman KF (20
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

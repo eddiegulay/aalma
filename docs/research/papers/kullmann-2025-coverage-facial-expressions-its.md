@@ -12,4 +12,4 @@ Kullmann P, Schell T, Menzel T, Botsch M, Latoschik ME (2025). Coverage of Facia
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

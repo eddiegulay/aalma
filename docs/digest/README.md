@@ -1,6 +1,6 @@
 # Digest
 
-The parts taken from the papers, by topic. Each entry gives the finding, the numbers, a short quote with its place in the paper, and the value it feeds in `motion-spec.json`.
+The parts taken from the papers, by topic. Each entry gives the finding, the numbers, a short quote with its place in the paper, and the value it feeds in `motion-spec.json` or `physics-spec.json`.
 
 - [Blinks](blinks.md): 39 papers
 - [Eyes](eyes.md): 24 papers
@@ -15,3 +15,4 @@ The parts taken from the papers, by topic. Each entry gives the finding, the num
 - [What looks fake](what-looks-fake.md): 19 papers
 - [Rule-based and learned systems](rules-and-learned-systems.md): 6 papers
 - [African and Swahili speakers](african-and-swahili-speakers.md): 14 papers
+- [Face physics](face-physics.md): 140 papers

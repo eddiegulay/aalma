@@ -17,4 +17,4 @@ Erin Cvejic, Jeesun Kim, Chris Davis, Guillaume Gibert (2010). Prosody for the E
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

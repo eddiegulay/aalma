@@ -1,6 +1,6 @@
 # How real faces move
 
-What researchers measured about blinks, eyes, heads, breathing and expressions, so Aalma's face can be steered by rules and still look alive. Read and checked on 29 December 2026.
+What researchers measured about blinks, eyes, heads, breathing, expressions and the physics of the face, so Aalma's face can be steered by rules and still look alive. Read and checked on 29 December 2026.
 
 ## Short answer
 
@@ -18,9 +18,9 @@ No measured face, lip, head or blink movement for Swahili speakers turned up.
 
 ## How this was done
 
-- **Search:** six topics, each read from the papers themselves where they were open.
-- **Sources:** 229 papers and official pages. 189 were open in full, 30 only as an abstract, and 10 only through a later paper that cites them.
-- **Second pass:** every source was opened again and its numbers compared. 28 of 400 findings were corrected.
+- **Search:** six topics on movement and four on physics, each read from the papers themselves where they were open.
+- **Sources:** 366 papers and official pages. 300 were open in full, 52 only as an abstract, and 14 only through a later paper that cites them.
+- **Second pass:** every source was opened again and its numbers compared. 52 of 579 findings were corrected.
 - **Labels:** "abstract" and "cited" mark what could not be read in full. Where studies disagree, both are kept.
 
 ## Blinks
@@ -198,6 +198,78 @@ No paper timed one expression passing straight into another.
 
 These figures are about accuracy. No study tested whether more points look smoother to a viewer.
 
+## Face physics
+
+How the head, skin, lips, jaw and hair answer to weight and force. The working and every other value are in the physics table for Aalma.
+
+### Head and neck
+
+| What | Measured | Source |
+|---|---|---|
+| Weight of a woman's head | 3.9 kg. A man's 4.4 kg | [Bowman 1994](https://deepblue.lib.umich.edu/bitstream/handle/2027.42/1083/86554.0001.001.pdf), 46 women and 31 men |
+| Nod, own rhythm of the head | 1 to 1.4 swings a second | [Fard 2004](https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_66793893), abstract, chest shaken |
+| Careful 30 degree turn | 1.36 s, peak 72 degrees a second, passes the target by 0.5 degrees | [Boulanger 2026](https://arxiv.org/pdf/2608.17904), 62 adults, preprint |
+| Careful 30 degree nod | 1.26 s, peak 66 degrees a second, passes by 0.4 degrees | [Boulanger 2026](https://arxiv.org/pdf/2608.17904) |
+| Rebound after a fast turn | 6% of the peak speed | [Anastasopoulos 2015](https://link.springer.com/article/10.1007/s00221-015-4238-4), 6 adults |
+| Trunk stays still | 72% of head turns in daily life | [Cho 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12632442/), 24 adults, one week |
+
+- **The bare neck is springy, real turns are not.** A model of the neck with no reflexes rings at 2.1 swings a second. Reflexes take most of that away ([Peng 1996](https://ntrs.nasa.gov/citations/20040173120), abstract).
+- **The jaw moves the head.** Opening the mouth a comfortable amount tips the head back 3.2 degrees ([Prodoehl 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9069639)).
+- **The heartbeat is tiny.** It moves a resting head 0.14 mm ([Maclaren 2012](https://escholarship.org/content/qt7b32q4tx/qt7b32q4tx.pdf)).
+
+### Skin
+
+| What | Measured | Source |
+|---|---|---|
+| Side of the jaw after a tap | rings at 15.7 swings a second relaxed, 18.2 clenched | [Galczynska-Rusin 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12520428/), 34 adults |
+| Skin over bone, behind the ear | 23.8 swings a second | [Wu 2015](https://arxiv.org/pdf/1503.03948), one man |
+| Cheek springing back | 0.068 s | [Ou 2007](https://library.scconline.org/is-cacheable/1708708642534/Age-Gender-Viscoelastic-Properties-Skin.pdf), 430 adults |
+| Stiffness when pressed | cheek 16 kPa, chin 53, cheekbone 65 | [Martelly 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11560986/), 28 adults |
+| Largest smile | mouth corner 16.9 mm, philtrum 7.7, nostril base 5.6 | [Lowney 2018](https://core.ac.uk/download/185508566.pdf), men |
+| Sliding in a smile | fat under the cheek skin 3.7 mm, deep fat 0.1 mm | [Schelke 2021](https://epub.ub.uni-muenchen.de/101751), abstract |
+| Sitting up to lying down | jaw corner over 4 mm on one axis, nose tip under 0.5 mm on all three | [Ozsoy 2015](https://pocketdentistry.com/effect-of-sitting-standing-and-supine-body-positions-on-facial-soft-tissue-detailed-3d-analysis/), 70 adults |
+
+- **Chin skin rides the jaw.** In speech it follows within 0.008 s ([Green 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2745713)).
+- **No difference by ancestry** in how skin stretched and recovered, across four groups in the USA ([Beatty 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10004410)).
+
+### Lips, jaw and eyelids
+
+| What | Measured | Source |
+|---|---|---|
+| Lip muscle | starts 0.015 s after its signal, own rhythm 6.1 a second, little overshoot | [Ito 2004](https://www.psych.mcgill.ca/labs/mcl/pdf/Ito2004_JAP.pdf), 8 adults |
+| Pressure of the lips | p 2.4 kPa, b 2.1, m 1.6 | [Searl 2025](https://www.mdpi.com/2076-3417/15/18/10165), 12 people with Parkinson disease |
+| Moist lips parting | centre first, then the corners | [Leach 2019](https://www.mdpi.com/2073-431X/8/1/24/htm), few speakers |
+| Jaw path | slides 5.5 mm forward for every 10 degrees it opens | [Mehl 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12553608/), 8 adults |
+| Jaw let go under load | still again in 0.1 to 0.2 s | [Ostry 1997](https://www.psych.mcgill.ca/labs/mcl/pdf/ebr97.pdf), 4 adults |
+| Upper lid on the eye | 8 mmHg over a strip 0.6 mm wide | [Shaw 2010](https://sensorprod.com/wp-content/uploads/2023/08/wp_iovs-2010-04.pdf), 11 adults |
+
+- **Lips meet at close to top speed,** then the lower lip keeps rising ([Lofqvist 1996](https://www.auditory.org/asamtgs/asa96ind/2aSC/2aSC6.html), abstract).
+- **A blink is a push and a spring back.** The return never fitted an overdamped curve ([Malbouisson 2010](https://www.academia.edu/10167476/Modeling_upper_eyelid_kinematics_during_spontaneous_and_reflex_blinks)).
+
+### Muscles
+
+- **Smile and eye ring share one drive** in 8 of 8 people. A brow raise shared none with either ([Root 2003](https://pmc.ncbi.nlm.nih.gov/articles/PMC2342913/)).
+- **A smile shape quiets the frown muscle** at almost the same moment, for at least 2 s ([Okazaki 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11717934)).
+- **A largest brow raise lifts the brow 5.6 mm,** from 1 to 11.2, and was uneven in 86.7% of people ([Kwon 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10307676)).
+
+### Hair
+
+- **Swing:** an 18 cm tress swings most strongly at 1.46 times a second ([Schulze zur Wiesche 2015](https://www.researchgate.net/publication/346008159_Natural_swing_frequency_of_human_hair_-_a_novel_method_to_quantify_natural_hair_collective_movements)).
+- **Viewers saw the difference.** Simulated hair on a talking head took 98.5% of votes for physical believability against hair fixed to the head ([Kabadayi 2026](https://arxiv.org/pdf/2604.06467)), 26 viewers, the authors' own method.
+- **Recorded beat tuned.** Hair learned from recordings took 57.6%, tuned physics 32.6% ([Sklyarova 2026](https://arxiv.org/html/2607.23861v1)), 16 viewers.
+
+### Physics in animated faces
+
+- **Added physics can hurt speech.** In one system plain simulation "overshoots the animated lip motion and lags behind the speech". Its authors then let only head movement and outside forces add motion ([Kozlov 2017](https://la.disneyresearch.com/wp-content/uploads/Enriching-Facial-Blendshape-Rigs-with-Physical-Simulation-Paper2.pdf)).
+- **Many small steps beat many repeats.** On a hanging chain the error was 3.2 m with 100 small steps and 322 m with 100 repeats ([Macklin 2019](https://diglib.eg.org/bitstreams/5ccd0aa4-edd9-48a1-8ed5-1c50d227a37a/download)).
+
+**Where studies disagree**
+
+- **How springy a turn is:** the same neck model uses a damping of 0.1 ([Goldberg 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC4157641)) or 0.3 ([Saglam 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC6633248)). The higher one fitted real turns better.
+- **How far the head goes with the jaw:** half as far ([Eriksson 1998](https://vufind-test.katalog.k.utb.cz/SummonRecord/FETCH-LOGICAL-c310t-8aeac4168c9e0fb90f99eb8690affb3e47f3448ffa277b6100f01f2f6e5cb6c83), abstract), or about 4 mm for 45 mm ([Wiesinger 2019](https://www.frontiersin.org/articles/10.3389/fnins.2019.01083)).
+- **How fast soft tissue rings:** 20 to 25 swings a second for the walls of the mouth and throat ([Hanna 2016](https://www.phys.unsw.edu.au/jw/reprints/HannaBandwidth.pdf)), 32 for a relaxed cheek ([Hanna 2016](https://www.phys.unsw.edu.au/jw/reprints/HannaBandwidth.pdf), cited).
+- **Cheek or lip corner first in a smile:** people coding by eye saw the cheek first, software saw the lip corners ([Perusquia-Hernandez 2020](https://arxiv.org/pdf/2008.08791)).
+
 ## What viewers notice
 
 - **Jitter:** 90% accepted brow shake up to 0.1 mm when looking closely, and 0.6 mm in conversation ([Wilczkowiak 2024](https://www.microsoft.com/en-us/research/uploads/prod/2024/01/2024-ANIVAE-Workshop-AvatarFacialNoiseEvaluationEcologicalValidity.pdf)).
@@ -234,5 +306,6 @@ These figures are about accuracy. No study tested whether more points look smoot
 
 - **Not found:** peak head speed in talk, the length of a shrug, shoulder rise in millimetres, average brow size in speech, and how far away people look in degrees.
 - **No open copy reached, so not used:** VanderWerf 2003 and Cummins 2012 on blinks, Frank 1993 and Ross 2013 on smiles, and Hyde 2014 and Garau 2003 on avatars.
+- **Not found on physics:** a free wobble of the cheek or under-chin, damping of a nod, shoulder movement in degrees against a head turn, how long skin takes to sag, lip squash in millimetres, a measured jaw mass, and any viewer study of skin wobble on a talking face.
 - **Abstract only:** Evinger 1994, Collewijn 1988, Stahl 1999, Boker 2009, Hodgins 2010 and Yan 2013, among others.
 - **Narrow samples.** Most people measured were from Europe, North America or Japan. Several head and speech figures rest on one speaker.

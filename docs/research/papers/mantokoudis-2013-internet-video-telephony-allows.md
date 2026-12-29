@@ -13,4 +13,4 @@ Mantokoudis G, Dähler C, Dubach P, Kompis M, Caversaccio MD, Senn P (2013). Int
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

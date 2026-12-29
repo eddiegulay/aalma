@@ -17,4 +17,4 @@ Ye-Ji Seo, Jae Hyun Park, Na-Young Chang, Hye Young Seo, Jong-Moon Chae (2021). 
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

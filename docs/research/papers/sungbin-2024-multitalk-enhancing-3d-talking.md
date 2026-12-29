@@ -16,4 +16,4 @@ Sung-Bin K, Chae-Yeon L, Son G, Hyun-Bin O, Ju J, Nam S, Oh TH (2024). MultiTalk
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

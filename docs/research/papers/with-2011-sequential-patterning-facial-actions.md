@@ -17,4 +17,4 @@ With S, Kaiser Wehrle S (2011). Sequential Patterning of Facial Actions in the P
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

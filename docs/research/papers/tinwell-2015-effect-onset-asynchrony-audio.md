@@ -17,4 +17,4 @@ Angela Tinwell, Mark Grimshaw, Deborah Abdel Nabi (2015). The effect of onset as
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

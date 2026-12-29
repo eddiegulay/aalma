@@ -17,4 +17,4 @@ Atxa Landa E, Lazkano E, Rodriguez I, Rodriguez-Moreno I, Irigoien I (2025). Eva
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

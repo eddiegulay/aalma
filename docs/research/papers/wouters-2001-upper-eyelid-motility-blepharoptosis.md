@@ -16,4 +16,4 @@ Wouters RJ, van den Bosch WA, Mulder PGH, Lemij HG (2001). Upper Eyelid Motility
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

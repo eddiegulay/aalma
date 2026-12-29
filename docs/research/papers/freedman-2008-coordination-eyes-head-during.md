@@ -13,4 +13,4 @@ Freedman EG (2008). Coordination of the Eyes and Head during Visual Orienting. E
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.

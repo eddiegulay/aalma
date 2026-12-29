@@ -16,4 +16,4 @@ Evinger C, Manning KA, Sibony PA (authors not shown on page read) (1991). Eyelid
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` rests on it.
+- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
