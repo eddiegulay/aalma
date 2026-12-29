@@ -23,9 +23,9 @@ The two example lines are recorded, so they work without the voice file.
 - **Not yet run with the real Era model.** The page, `serve.py` and Era's own script were tested together with a stand-in for the model.
 - Era does not say when each sound is spoken, so those times are estimated. They only move the tongue drawing. The lips follow the real sound.
 
-## Face, Blueprint, Both
+## The blueprint
 
-The switch at the top shows the face, the same face as a blueprint, or both side by side. Both are drawn from one pose, so they always show the same moment.
+The Blueprint button opens a panel with a drawing of the same person and her controls. She stays where she is, at the same size. Both are drawn from one pose, so they always show the same moment. The drawing has its own Face and Body views.
 
 In the blueprint, drag a point or use a slider. Your pose stays while the face speaks. Double click a point to let go of it, or press Reset. The drawing from the side shows lips, teeth, jaw and tongue. The lips and jaw come from the moving face. **The tongue is estimated** from where phonetics charts place it for each sound, at the times the voice says them. Nothing measures it.
 
