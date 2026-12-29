@@ -1,0 +1,95 @@
+// The whole chain behind one call:  face.say('any text')
+// A language model or voice agent can call say() later in place of the text box. Nothing else has to change.
+import { parseHead, Poser } from './head-pose.js';
+import { HeadView } from './head-gl.js';
+import { Face, between } from './expression.js';
+import { guessLanguage, splitText } from './text.js';
+import { tongueTrack, REST } from './tongue.js';
+import { Blueprint } from './blueprint.js';
+const RATE = 24000, FPS = 25, root = new URL('../', import.meta.url).href;
+export const VOICE_FILE = 'talking-face-voice.bin', VOICE_SIZE = 92883406, VOICE_HASH = 'b55079baeaca8b5dc9645bbf757ddf973c00f0f509cfa430cd1f5bd13b2a9376';
+
+// The voice is one file on the person's own computer: "TFVOICE1", the length of the model, the length of the voice style, then both.
+async function readVoice(file) {
+  const bytes = await file.slice(0, 16).arrayBuffer(), wrong = `That is not the voice file. Choose ${VOICE_FILE}.`;
+  if (bytes.byteLength < 16 || new TextDecoder().decode(bytes.slice(0, 8)) !== 'TFVOICE1') throw new Error(wrong);
+  if (file.size !== VOICE_SIZE) throw new Error('This voice file is not complete. Copy or download it again.');
+  const whole = await file.arrayBuffer(), [model, style] = new Uint32Array(bytes, 8, 2);
+  if (globalThis.crypto?.subtle) { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', whole))].map(b => b.toString(16).padStart(2, '0')).join(''); if (h !== VOICE_HASH) throw new Error('This voice file is damaged. Copy or download it again.'); }
+  return { model: new Uint8Array(whole, 16, model), styles: { af_heart: new Float32Array(whole.slice(16 + model, 16 + model + style)) } };
+}
+// The page's own example lines, spoken ahead of time by this same chain, so the face can speak before the voice has loaded.
+export const SAMPLES = {
+  'Hello. You type a line, and I say it for you.': ['hello', 'en'],
+  'Good morning. Please bring my blue bag, and I will tell you a wonderful story.': ['en', 'en'],
+  'Habari za leo. Karibu Tanzania. Mimi ni msaidizi wako, na ninaweza kuongea Kiswahili.': ['sw', 'sw'],
+};
+async function sample(name) {
+  const [wav, made] = await Promise.all([fetch(root + `samples/${name}.wav`).then(r => r.arrayBuffer()), fetch(root + `samples/${name}.json`).then(r => r.json())]);
+  const v = new DataView(wav); let o = 12; while (v.getUint32(o) !== 0x64617461) o += 8 + v.getUint32(o + 4, true) + v.getUint32(o + 4, true) % 2;   // find the sound, past any notes in the file
+  return { ...made, audio: Float32Array.from({ length: v.getUint32(o + 4, true) >> 1 }, (_, i) => v.getInt16(o + 8 + i * 2, true) / 32768) };
+}
+
+class Helper {   // a worker you can await
+  constructor() { this.w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); this.n = 0; this.wait = new Map(); this.w.onmessage = ({ data }) => { const p = this.wait.get(data.id); this.wait.delete(data.id); data.error ? p.no(new Error(data.error)) : p.yes(data.result); }; this.w.onerror = e => { for (const p of this.wait.values()) p.no(new Error(e.message || 'The worker stopped')); this.wait.clear(); }; }
+  drop() { this.w.postMessage({ drop: this.n }); }   // forget work nobody is waiting for any more
+  do(job, args) { return new Promise((yes, no) => { const id = ++this.n; this.wait.set(id, { yes, no }); this.w.postMessage({ id, job, args }); }); }
+}
+export class TalkingFace extends EventTarget {
+  constructor(canvas, plan) { super(); this.canvas = canvas; this.plan = plan; this.show = 'face'; this.queue = []; this.turn = 0; this.voices = { en: 'af_heart', sw: 'af_heart' }; this.stats = {}; }
+  tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
+  async showHead() {   // small, so the face is there first
+    const [meta, bin] = await Promise.all([fetch(root + 'models/head/head.json').then(r => r.json()), fetch(root + 'models/head/head.bin').then(r => r.arrayBuffer())]);
+    const head = parseHead(meta, bin); this.poser = new Poser(head); this.view = new HeadView(this.canvas, head); this.face = new Face(head.names); if (this.plan) this.blueprint = new Blueprint(this.plan, this.poser, this.face);
+    const loop = () => { this.frame(); requestAnimationFrame(loop); }; loop();
+  }
+  async loadVoice(file) {   // a File the person chose. It is read here and sent nowhere
+    if (this.speakers) return; const voice = await readVoice(file), desktop = (navigator.hardwareConcurrency || 2) >= 8 && !/Mobi|Android|iPhone|iPad/.test(navigator.userAgent) && !self.crossOriginIsolated;
+    const motion = new Helper(), first = new Helper(); await Promise.all([motion.do('loadMotion').then(n => { this.face.names = n; }), first.do('loadVoice', voice)]);
+    this.motion = motion; this.speakers = [first]; this.tell('ready');
+    if (desktop) { const h = new Helper(); h.do('loadVoice', voice).then(() => this.speakers.push(h)).catch(() => {}); }   // a second voice worker, so long text does not pause
+  }
+  // When the page runs from this folder with serve.py, the voice file sits beside it and is picked up by itself.
+  async findVoice() {
+    if (!['localhost', '127.0.0.1'].includes(location.hostname)) return null;
+    const r = await fetch(root + VOICE_FILE).catch(() => null); return r?.ok ? r.blob() : null;
+  }
+  set mood(m) { this.face.mood = m; } get mood() { return this.face.mood; }
+
+  canSay(text) { return SAMPLES[text.trim()]; }   // true for a line that needs no loaded voice
+
+  // text in, face speaks. Resolves when the last word has been said.
+  async say(text, { language = 'auto', speed = 1 } = {}) {
+    this.stop(); const turn = this.turn, lang = SAMPLES[text.trim()]?.[1] || (language === 'auto' ? guessLanguage(text) : language), pieces = splitText(text); if (!pieces.length) return;
+    this.ctx ??= new AudioContext({ latencyHint: 'interactive' }); if (this.ctx.state !== 'running') await this.ctx.resume();
+    const began = performance.now(); this.tell('thinking', { language: lang });
+    const kept = this.canSay(text), made = kept ? [sample(kept[0]).then(({ audio, sounds, frames, names }) => { this.face.names = names; return { audio, frames, tongue: tongueTrack(sounds) }; })] : pieces.map((piece, i) => { const h = this.speakers[i % this.speakers.length]; return h.do('say', { text: piece, language: lang, voice: this.voices[lang], speed }).then(async ({ audio, sounds }) => ({ audio, tongue: tongueTrack(sounds), frames: turn === this.turn && audio.length ? await this.motion.do('move', { audio }) : [] })); });
+    made.forEach(p => p.catch(() => {}));
+    let at = 0;
+    for (const [i, p] of made.entries()) {
+      let part; try { part = await p; } catch (e) { if (turn !== this.turn) return; throw e; }
+      const { audio, frames, tongue } = part; if (turn !== this.turn) return; if (!frames.length) continue;
+      const buf = this.ctx.createBuffer(1, audio.length, RATE); buf.copyToChannel(audio, 0); const src = this.ctx.createBufferSource(); src.buffer = buf; src.connect(this.ctx.destination);
+      at = Math.max(at, this.ctx.currentTime + 0.06); src.start(at); this.queue.push({ start: at, end: at + buf.duration, frames, tongue, src }); if (i === 0) { this.stats.wait = (performance.now() - began) / 1000; this.tell('speaking', { language: lang }); }
+      at += buf.duration;
+    }
+    while (turn === this.turn && this.ctx.currentTime < at) await new Promise(r => setTimeout(r, 50));
+    if (turn === this.turn) this.tell('done');
+  }
+  stop() { this.turn++; for (const q of this.queue) try { q.src.stop(); } catch {} this.queue = []; this.speakers?.forEach(h => h.drop()); this.motion?.drop(); }
+
+  // The voice's own clock decides which moment of the motion is on screen. Sound leaves the speaker a little after it is played, so allow for that.
+  frame() {
+    const now = performance.now() / 1000; let m = null, tongue = null;
+    if (this.queue.length) {
+      const t = this.ctx.currentTime - (this.ctx.outputLatency || this.ctx.baseLatency || 0) + 0.03, q = this.queue.find(q => t >= q.start && t < q.end);
+      if (q) { m = between(q.frames, FPS, t - q.start); tongue = q.tongue(t - q.start);
+        if (q !== this.playing) { this.shift = this.pose ? ['neck', 'chest', 'travel'].map(k => this.pose[k].map((v, i) => v - m[k][i])) : null; this.shiftAt = now; this.playing = q; }
+        if (this.shift) { const f = Math.exp(-(now - this.shiftAt) / 0.25); ['neck', 'chest', 'travel'].forEach((k, a) => { m[k] = m[k].map((v, i) => v + this.shift[a][i] * f); }); }   // glide between sentences instead of jumping
+        this.pose = m; }
+    }
+    // one pose, drawn by either view or both, so they always show the same moment
+    this.poser.pose(this.state = this.face.at(now, m, tongue)); const T = tongue || { ...REST, sound: '' }, by = this.face.hand; this.tongue = { ...T, tip: [Math.max(T.tip[0], by.tongueUp || 0), Math.max(T.tip[1], by.tongueOut ? .55 + by.tongueOut / 2 : 0)] };
+    if (this.show !== 'blueprint') this.view.draw(this.poser); if (this.show !== 'face') this.blueprint?.draw(this.state, this.tongue, !!m);
+  }
+}

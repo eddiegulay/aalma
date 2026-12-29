@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Aalma</title>
+<meta name="claude:search" content="A near realistic 3D face that speaks typed text. A person types a line in English or Swahili and the face says it with lips, eyes, brows and head moving with the voice. A blueprint view shows the net of the face, points and sliders that move it by hand, and the mouth from the side. Everything runs in the browser. Its name is Aalma. Also known as a talking head, digital human or avatar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap');
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#142426;--panel:#f7f5f1;--line:#c9c4ba;--go:#c2412d;--plan:#10354f}
+body{margin:0;color-scheme:light;background:#b9cdd0;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;height:100vh;height:100dvh;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;overflow:hidden}
+#stage{position:relative;grid-area:1/1;display:grid;background:radial-gradient(ellipse 70% 80% at 50% 38%,#d6e2e2,#a9c1c5)}
+#stage>canvas{grid-area:1/1;width:100%;height:100%;display:block}
+#plan{background:var(--plan);touch-action:none}
+[data-show=face] #plan,[data-show=blueprint] #face{display:none}
+[data-show=both] #stage{grid-template-columns:repeat(2,minmax(0,1fr))}[data-show=both] #plan{grid-area:1/2}
+#top{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+#made{margin:0;font-size:14px}[data-show=blueprint] #made{color:#dcebf5}
+#show{display:flex;border:0;margin:0;padding:3px;border-radius:10px;background:#fff;pointer-events:auto}
+#show label{gap:0;font-weight:500}#show input{position:absolute;opacity:0;width:1px;height:1px}
+#show span{padding:7px 14px;border-radius:8px;cursor:pointer}#show :checked+span{background:var(--plan);color:#fff}#show :focus-visible+span{outline:3px solid #1d6f7a;outline-offset:2px}
+#state{position:absolute;left:0;right:0;bottom:14px;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:6px 14px;border-radius:8px;background:#142426;color:#fff;font-size:15px;text-align:center}
+#state:empty{display:none}
+[data-voice=on] #load{display:none}
+#load input{position:absolute;opacity:0;width:1px;height:1px}#load{cursor:pointer;font-weight:500;border:1px solid var(--ink);border-radius:10px;min-height:44px;padding:0 14px}#load:focus-within{outline:3px solid #1d6f7a;outline-offset:2px}
+.over #stage{outline:4px dashed var(--go);outline-offset:-10px}
+#panel{grid-area:1/2;width:304px;overflow-y:auto;background:var(--panel);padding:14px 16px 20px}
+[data-show=face] #panel{display:none}
+#panel h2{font-size:15px;font-weight:600;margin:16px 0 2px}#panel p{margin:0 0 8px;font-size:14px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:8px;font-size:14px;min-height:34px}
+.c div{position:relative;height:26px}.c input{position:absolute;inset:0;width:100%;margin:0;accent-color:var(--plan);background:none;height:22px}
+.c b{position:absolute;left:0;bottom:0;height:3px;border-radius:2px;background:#e08a00;width:0}
+form{grid-area:2/1/3/3;background:var(--panel);border-top:1px solid var(--line);padding:14px 16px 16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto}
+textarea{grid-column:1;width:100%;height:76px;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;background:#fff}
+button{font:inherit;cursor:pointer}
+#go{grid-column:2;min-width:112px;border:0;border-radius:10px;background:var(--go);color:#fff;font-weight:600;font-size:17px}
+#go:disabled{background:#6f6c66;cursor:default}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+label{display:flex;align-items:center;gap:8px;font-size:15px}select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:inherit}
+.try{border:0;background:none;padding:0;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+:focus-visible{outline:3px solid #1d6f7a;outline-offset:2px}
+@media(min-width:900px){form{padding:16px max(16px,calc(50vw - 440px)) 18px}}
+@media(max-width:760px){body{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}#panel{grid-area:2/1;width:auto;height:30vh;height:30dvh}form{grid-area:3/1;padding:10px 12px 12px;gap:8px}textarea{height:52px}#go{min-width:88px}[data-show=both] #stage{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}[data-show=both] #plan{grid-area:2/1}#top{left:10px;right:10px}#made{font-size:13px;line-height:1.2}#show span{padding:6px 10px}}
+</style></head><body data-show="face">
+<main id="stage"><canvas id="face" role="img" aria-label="A realistic face that speaks what you type"></canvas><canvas id="plan" role="img" aria-label="The same face as a blueprint, with points you can drag. The sliders beside it do the same."></canvas>
+  <div id="top"><p id="made">AI-made face and voice</p><fieldset id="show" aria-label="View"><label><input type="radio" name="show" value="face" checked><span>Face</span></label><label><input type="radio" name="show" value="blueprint"><span>Blueprint</span></label><label><input type="radio" name="show" value="both"><span>Both</span></label></fieldset></div>
+  <p id="state" role="status">Loading the face</p></main>
+<aside id="panel" aria-label="Move the face by hand"><p>Drag a point, or use a slider. The orange line shows what the face is doing now.</p><div class="tools"><label><input type="checkbox" id="mirror" checked> Move both sides</label><button type="button" class="try" id="reset">Reset</button></div><div id="controls"></div></aside>
+<form id="form">
+  <textarea id="text" maxlength="1200" aria-label="What should the face say?" placeholder="Type what the face should say">Hello. You type a line, and I say it for you.</textarea>
+  <button id="go" disabled>Speak</button>
+  <div class="row">
+    <label id="load"><input type="file" id="file" accept=".bin"><span>Load voice file</span></label>
+    <label>Mood <select id="mood"><option value="warm">Warm</option><option value="happy">Happy</option><option value="calm">Calm</option><option value="concern">Concerned</option></select></label>
+    <label>Language <select id="language"><option value="auto">Work it out</option><option value="en">English</option><option value="sw">Swahili</option></select></label>
+    <button type="button" class="try" data-say="Good morning. Please bring my blue bag, and I will tell you a wonderful story.">Try English</button>
+    <button type="button" class="try" data-say="Habari za leo. Karibu Tanzania. Mimi ni msaidizi wako, na ninaweza kuongea Kiswahili.">Try Swahili</button>
+  </div>
+</form>
+<script type="module">
+import { TalkingFace } from './js/talking-face.js';
+import { CONTROLS } from './js/blueprint.js';
+const $ = id => document.getElementById(id), state = t => { $('state').textContent = t; };
+const face = window.face = new TalkingFace($('face'), $('plan'));
+let ready = false, talking = false, head = false, loaded = '';
+const buttons = () => { $('go').disabled = !head; $('go').textContent = talking ? 'Stop' : 'Speak'; };
+face.addEventListener('ready', () => { ready = true; loaded = ''; document.body.dataset.voice = 'on'; state(''); buttons(); });
+face.addEventListener('thinking', () => state('Preparing the voice'));
+face.addEventListener('speaking', () => state(''));
+// ---- the voice comes from a file on this computer
+const NEED = 'To say your own words, load talking-face-voice.bin from your Downloads. The two example lines work without it.';
+let busy = false;
+async function load(file) {
+  if (!file || busy || ready) return; busy = true; state(loaded = 'Reading the voice file, and fetching the lip motion parts (34 MB the first time)');
+  try { await face.loadVoice(file); } catch (e) { console.error(e); state(e.message); loaded = ''; } busy = false; $('file').value = '';
+}
+$('file').addEventListener('change', e => load(e.target.files[0]));
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('over'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('over'); });
+addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('over'); load(e.dataTransfer.files[0]); });
+let go = 0;
+async function speak() {
+  if (talking) { go++; face.stop(); talking = false; state(loaded); return buttons(); }
+  const text = $('text').value.trim(); if (!text) return $('text').focus();
+  if (!ready && !face.canSay(text)) return state(busy ? 'The voice is still getting ready' : NEED);
+  const mine = ++go; talking = true; buttons();
+  try { await face.say(text, { language: $('language').value }); } catch (e) { if (mine !== go) return; console.error(e); state('That line did not work: ' + e.message); talking = false; return buttons(); }
+  if (mine !== go) return;   // another line has taken over
+  talking = false; state(loaded); buttons();
+}
+$('form').addEventListener('submit', e => { e.preventDefault(); speak(); });
+$('text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (head && !talking) speak(); } });
+$('mood').addEventListener('change', e => { face.mood = e.target.value; });
+for (const b of document.querySelectorAll('[data-say]')) b.addEventListener('click', () => { $('text').value = b.dataset.say; if (head) { if (talking) face.stop(); talking = false; speak(); } });
+// ---- the hand controls: a slider and its point are two ways to move the same thing
+const rows = [];
+for (const [group, items] of CONTROLS) {
+  const h = document.createElement('h2'); h.textContent = group; $('controls').append(h);
+  for (const [label, plus, minus] of items) {
+    const head = typeof plus === 'number', row = document.createElement('label'), box = document.createElement('div'), input = document.createElement('input'), live = document.createElement('b');
+    row.className = 'c'; row.append(label, box); box.append(input, live); Object.assign(input, { type: 'range', min: minus || head ? -100 : 0, max: 100, value: 0 }); $('controls').append(row); rows.push({ plus, minus, head, input, live });
+    input.addEventListener('input', () => { const v = input.value / 100; if (head) face.face.handNeck[plus] = v * (plus === 1 ? .6 : .45) * (plus === 0 ? 1 : 1); else { for (const n of plus) face.face.hand[n] = Math.max(0, v); for (const n of minus || []) face.face.hand[n] = Math.max(0, -v); } });
+  }
+}
+const place = () => { const f = face.face; for (const r of rows) r.input.value = 100 * (r.head ? f.handNeck[r.plus] / (r.plus === 1 ? .6 : .45) : Math.max(...r.plus.map(n => f.hand[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => f.hand[n] || 0))); };
+setInterval(() => { const s = face.state; if (!s || document.body.dataset.show === 'face') return; for (const r of rows) { const v = r.head ? s.neck[r.plus] / (r.plus === 1 ? .6 : .45) : Math.max(...r.plus.map(n => s.weights[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => s.weights[n] || 0)), two = r.minus || r.head, a = Math.min(1, Math.abs(v)) * (two ? 50 : 100); r.live.style.left = (two ? (v < 0 ? 50 - a : 50) : 0) + '%'; r.live.style.width = a + '%'; } }, 66);
+$('reset').addEventListener('click', () => { face.face.hand = {}; face.face.handNeck = [0, 0, 0]; place(); });
+$('mirror').addEventListener('change', e => { face.blueprint.mirror = e.target.checked; });
+for (const r of document.querySelectorAll('[name=show]')) r.addEventListener('change', () => { document.body.dataset.show = face.show = r.value; });
+try { await face.showHead(); face.blueprint.changed = place; face.mood = $('mood').value; head = true; buttons(); state(''); const mine = await face.findVoice(); if (mine) await load(mine); } catch (e) { console.error(e); state('The face could not start: ' + e.message); }
+</script></body></html>
