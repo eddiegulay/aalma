@@ -6,7 +6,7 @@
 export const ENERGY = { calm: .70, concern: .75, warm: 1, happy: 1.2 };
 
 // ---- how close you see her: a portrait, or down to the waist
-export const VIEW = { close: { eye: [0, 1.664, 1.0], fov: 18.5 }, waist: { eye: [0, 1.402, 2.62], fov: 19.9 } };
+export const VIEW = { close: { eye: [0, 1.664, 1.0], look: 1.664, fov: 18.5 }, waist: { eye: [0, 1.645, 2.62], look: 1.418, fov: 19.9 } };   // eye: the camera, level with her eyes. look: the height in the middle of the picture
 
 // ---- time
 // Every size and time that decides how the face moves, in one place. Seconds, degrees, and shares from 0 to 1.
@@ -106,12 +106,12 @@ export const JOINTS = {
 // Where a hand can be, for the left side; the right is its mirror. at: the wrist, in metres. to: where the fingers point. palm: which way the palm faces.
 // elbow: which way the elbow points. curl: thumb to little finger, 0 straight to 1 closed
 export const HANDS = {
-  rest: { at: [.082, 1.042, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
-  open: { at: [.215, 1.139, .285], to: [.34, .10, .94], palm: [-.80, .58, .10], elbow: [.38, -.80, -.46], curl: [.22, .15, .21, .29, .37], spread: .045 },
-  offer: { at: [.165, 1.104, .300], to: [.29, -.01, .955], palm: [-.62, .78, .19], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
-  beat: { at: [.150, 1.164, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
-  self: { at: [.115, 1.239, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
-  small: { at: [.120, 1.094, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
+  rest: { at: [.082, 1.047, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
+  open: { at: [.215, 1.144, .285], to: [.34, .10, .94], palm: [-.80, .58, .10], elbow: [.38, -.80, -.46], curl: [.22, .15, .21, .29, .37], spread: .045 },
+  offer: { at: [.165, 1.109, .300], to: [.29, -.01, .955], palm: [-.62, .78, .19], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
+  beat: { at: [.150, 1.169, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
+  self: { at: [.115, 1.244, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
+  small: { at: [.120, 1.099, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
 };
 
 // ---- where the measured ones come from
