@@ -86,14 +86,14 @@ float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mi
 void main(){
   // 0 blazer, 1 skin, 2 shirt, 4 hands, 5 lapels and collar of the blazer, 6 shirt buttons, 7 trousers
   int k=int(kind+.5); bool skin=k==1||k==4, wool=k==0||k==5||k==7; vec3 n=normalize(N), a, v=normalize(eye-P); float px=length(fwidth(rest)), edge=T.x*.05;
-  if(k==0||k==4||k==7){ vec3 dx=dFdx(P), dy=dFdy(P); vec2 tx=dFdx(T), ty=dFdy(T); float det=tx.x*ty.y-tx.y*ty.x; if(abs(det)>1e-12){ vec3 tan=normalize((dx*ty.y-dy*tx.y)/det), bit=normalize((dy*tx.x-dx*ty.x)/det), m=texture(bump,T).xyz*2.-1.; float s=k==4?1.1:1.35; n=normalize(tan*m.x*s-bit*m.y*s+n*max(m.z,.3)); } }
+  if(k==0||k==4||k==7){ vec3 dx=dFdx(P), dy=dFdy(P); vec2 tx=dFdx(T), ty=dFdy(T); float det=tx.x*ty.y-tx.y*ty.x; if(abs(det)>1e-12){ vec3 tan=normalize((dx*ty.y-dy*tx.y)/det), bit=normalize((dy*tx.x-dx*ty.x)/det), m=texture(bump,T).xyz*2.-1.; float s=k==4?1.45:1.35; n=normalize(tan*m.x*s-bit*m.y*s+n*max(m.z,.3)); } }
   bool inner=!gl_FrontFacing; if(inner) n=-n; float crease=0.;
   if((wool||k==2)&&squeeze>.01){   // folds stack along the sleeve or down the body. They keep their place on the cloth and only rise and sink
     float s=dot(rest,normalize(stack+1e-5)); vec2 c=vec2(rest.x*1.3+rest.z,rest.y-rest.z*.4); float warp=noise(c*7.)*5.5+noise(c*19.)*1.6, a1=(s+rest.z*.55)*6.2832/.036+warp*1.9, a2=(s-rest.z*.8)*6.2832/.019-warp*2.3+1.7, where=smoothstep(.34,.74,noise(c*11.+3.7)), other=smoothstep(.40,.70,noise(c*8.+9.1)), f=squeeze*(.10+.90*where);
     n=normalize(n-normalize(along+1e-5)*(cos(a1)*1.15*f+cos(a2)*.8*squeeze*squeeze*other)); crease=f*(.5-.5*sin(a1)); }
   vec2 q=vec2(rest.x+rest.z*.6,rest.y+rest.z*.25); float cloudy=noise(q*22.)*.6+noise(q*55.)*.4-.5;
   if(wool){ float worn=k==0?texture(color,T).r:.5; a=vec3(.135,.146,.178)*(k==7?.80:1.)*(.72+.56*worn)*(1.-.42*crease);
-    float thread=(noise(q*vec2(900.,900.))-.5)*smoothstep(.0011,.0003,px)*.30+(noise(q*vec2(330.,520.))-.5)*smoothstep(.0035,.001,px)*.20; a*=1.+thread+cloudy*.10;
+    float thread=(noise(q*vec2(900.,900.))-.5)*smoothstep(.0011,.0003,px)*.19+(noise(q*vec2(330.,520.))-.5)*smoothstep(.0035,.001,px)*.10; a*=1.+thread+cloudy*.07;
     if(k==5){ float line=abs(edge-.0052), w=max(.0006,px*.6); a*=1.-.34*smoothstep(w*1.8,w*.5,line)*min(1.,.0011/w)*step(edge,.02); a*=1.+.30*smoothstep(.0026,.0,edge); } }
   if(k==1){ float x=abs(rest.x), bone=1.507+.30*x-1.6*x*x, dy=(rest.y-bone)/.007; float line=exp(-dy*dy)*smoothstep(.006,.018,x), below=exp(-(dy+1.9)*(dy+1.9))*smoothstep(.006,.018,x), dip=exp(-(x*x)/.00007-(rest.y-1.502)*(rest.y-1.502)/.00013);
     a=mix(vec3(.865,.712,.622),vec3(.775,.625,.535),smoothstep(.016,.056,x)); a*=1.+.03*line-.06*below-.09*dip+cloudy*.035+(noise(rest.xy*1500.)-.5)*.03*smoothstep(.0012,.0003,px); a.gb*=1.-.02*noise(rest.xy*70.); }
@@ -103,7 +103,7 @@ void main(){
   // one soft window, high and in front, as on her face
   vec3 key=normalize(vec3(.10,.62,.78)), side=normalize(vec3(-.8,.2,.55)); float d=dot(n,key), soft=max(0.,(d+.30)/1.30), s2=max(0.,(dot(n,side)+.4)/1.4), sky=.5+.5*n.y, nv=max(dot(n,v),0.); vec3 h=normalize(key+v), c;
   if(k==1) c=a*(.60+.36*soft+.07*s2);
-  else if(k==4){ vec3 l=vec3(.63,.595,.580)+vec3(.31,.335,.345)*soft+vec3(.08)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.05; }
+  else if(k==4){ vec3 l=vec3(.63,.595,.580)+vec3(.31,.335,.345)*soft+vec3(.08)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.04; float L=dot(c,vec3(.333)); c=mix(vec3(L),c,1.10)*(.84+.16*smoothstep(.76,.52,L)); c+=vec3(.040,.026,.020)*smoothstep(.62,.30,L); }   // her hands answer the light as her face does: no hotter in the light, no darker between the fingers
   else if(k==2&&inner) c=a*(vec3(.70,.675,.66)+.14*soft);   // inside a collar or cuff, light comes back warm off her skin
   else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
   else c=a*(vec3(.34,.35,.37)+vec3(1.18,1.16,1.12)*pow(soft,1.45)+.20*s2+.16*sky)+vec3(.115,.12,.135)*pow(1.-nv,3.2)*(.35+.65*soft);   // wool scatters a little light at its edges
