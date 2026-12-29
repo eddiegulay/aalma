@@ -7,9 +7,9 @@ const LR = ['Left', 'Right'], both = n => LR.map(s => n + s);
 const POINTS = {
   browIn: { up: 'browInnerUp', down: 'browDown*' }, brow: { up: 'browOuterUp*', down: 'browDown*' }, browOut: { up: 'browOuterUp*', down: 'browDown*' },
   lidUp: { down: 'eyeBlink*', up: 'eyeWide*' }, lidLow: { up: 'eyeSquint*' }, nose: { up: 'noseSneer*' }, cheek: { up: 'cheekSquint*', out: 'cheekPuff' },
-  corner: { up: 'mouthSmile*', down: 'mouthFrown*', out: 'mouthStretch*', in: 'mouthPucker' }, lipUp: { up: 'mouthUpperUp*', down: 'mouthRollUpper' }, lipLow: { down: 'mouthLowerDown*', up: 'mouthRollLower' }, eye: {},
+  corner: { up: 'mouthSmile*', down: 'mouthFrown*', out: 'mouthStretch*', in: 'mouthPucker' }, lipUp: { up: 'mouthUpperUp*', down: 'mouthRollUpper' }, lipLow: { down: 'mouthLowerDown*', up: 'mouthRollLower' }, eye: {}, shoulder: { up: 'shoulderUp*', down: 'shoulderDown*' }, chest: { up: 'breathIn' },
 };
-export const POINT_NAMES = { browIn: 'Inner brow', brow: 'Brow', browOut: 'Outer brow', lidUp: 'Upper lid', lidLow: 'Lower lid', eye: 'Gaze', nose: 'Nose wing', cheek: 'Cheek', corner: 'Mouth corner', lipUp: 'Upper lip', lipLow: 'Lower lip', chin: 'Jaw', forehead: 'Head' };
+export const POINT_NAMES = { browIn: 'Inner brow', brow: 'Brow', browOut: 'Outer brow', lidUp: 'Upper lid', lidLow: 'Lower lid', eye: 'Gaze', nose: 'Nose wing', cheek: 'Cheek', corner: 'Mouth corner', lipUp: 'Upper lip', lipLow: 'Lower lip', chin: 'Jaw', forehead: 'Head', shoulder: 'Shoulder', chest: 'Breath' };
 export const CONTROLS = [   // [group, [[label, shapes for plus, shapes for minus]]]
   ['Brows', [['Inner up', ['browInnerUp']], ['Outer up', both('browOuterUp')], ['Down', both('browDown')]]],
   ['Eyes', [['Close', both('eyeBlink')], ['Widen', both('eyeWide')], ['Squint', both('eyeSquint')], ['Look sideways', ['eyeLookOutLeft', 'eyeLookInRight'], ['eyeLookInLeft', 'eyeLookOutRight']], ['Look up or down', both('eyeLookUp'), both('eyeLookDown')]]],
@@ -17,6 +17,7 @@ export const CONTROLS = [   // [group, [[label, shapes for plus, shapes for minu
   ['Lips', [['Smile', both('mouthSmile')], ['Frown', both('mouthFrown')], ['Pucker', ['mouthPucker']], ['Round', ['mouthFunnel']], ['Stretch', both('mouthStretch')], ['Upper lip up', both('mouthUpperUp')], ['Lower lip down', both('mouthLowerDown')], ['Press', both('mouthPress')], ['Shift sideways', ['mouthLeft'], ['mouthRight']]]],
   ['Jaw and tongue', [['Open', ['jawOpen']], ['Forward', ['jawForward']], ['Jaw sideways', ['jawLeft'], ['jawRight']], ['Tongue tip up', ['tongueUp']], ['Tongue out', ['tongueOut']]]],
   ['Head', [['Turn', 1], ['Nod', 0], ['Tilt', 2]]],
+  ['Body', [['Shoulders', both('shoulderUp'), both('shoulderDown')], ['Breath in', ['breathIn']]]],
 ];
 const INK = '#dcebf5', DIM = 'rgba(150,196,226,.34)', FAR = 'rgba(150,196,226,.12)', HOT = '#ffb545';
 export class Blueprint {
@@ -25,6 +26,7 @@ export class Blueprint {
     const used = [...new Set([...h.net, ...h.profileTop, ...h.profileLow, ...Object.values(h.marks)])], where = new Map(used.map((v, i) => [v, i]));
     this.list = Uint16Array.from(used); this.net = Uint16Array.from(h.net, v => where.get(v)); this.top = [...h.profileTop].map(v => where.get(v)); this.low = [...h.profileLow].map(v => where.get(v));
     this.chin = { at: Math.max(0, [...h.profileLow].indexOf(h.marks.chin)), rest: h.surface[h.marks.chin * 3 + 1], back: h.surface[h.marks.chin * 3 + 2] }; this.points = []; for (const name in h.marks) { const m = name.match(/^(.*?)(Left|Right)?$/); if (POINT_NAMES[m[1]]) this.points.push({ name, kind: m[1], side: m[2] || '', v: h.marks[name], i: where.get(h.marks[name]) }); }
+    const grid = poser.bodyGrid(); for (const name in grid.marks) { const m = name.match(/^(.*?)(Left|Right)?$/); this.points.push({ name, kind: m[1], side: m[2] || '', body: grid.marks[name] }); }
     canvas.addEventListener('pointerdown', e => this.grab(e)); canvas.addEventListener('pointermove', e => this.drag(e)); for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { this.held = null; });
     canvas.addEventListener('pointerleave', () => { this.over = null; }); canvas.addEventListener('dblclick', e => { const p = this.find(e); if (p) this.clear(p); });
   }
@@ -38,7 +40,7 @@ export class Blueprint {
     const { p, x, y, hand, neck } = this.held, [X, Y] = this.at(e), m = this.metre, dx = (X - x) / m, up = (y - Y) / m, H = this.face.hand;
     if (p.kind === 'forehead') { this.face.handNeck = [Math.max(-.45, Math.min(.45, neck[0] - up * 8)), Math.max(-.6, Math.min(.6, neck[1] + dx * 8)), neck[2]]; return this.changed?.(); }
     // one pull works a pair of opposite shapes as a single line from -1 to 1
-    const pull = (plus, minus, move, axis, dir = 1) => { const val = n => n ? hand[n[0]] || 0 : 0, reach = n => n ? Math.max(.0025, Math.abs(this.poser.reach(p.v, n[0].replace(/(Left|Right)$/, s => p.side || s))[axis])) : .008, from = val(plus) - val(minus), to = Math.max(minus ? -1 : 0, Math.min(plus ? 1 : 0, from + dir * move / reach(from + dir * move >= 0 ? plus : minus))); for (const n of plus || []) H[n] = Math.max(0, to); for (const n of minus || []) H[n] = Math.max(0, -to); };
+    const pull = (plus, minus, move, axis, dir = 1) => { const val = n => n ? hand[n[0]] || 0 : 0, reach = n => p.body !== undefined ? .02 : n ? Math.max(.0025, Math.abs(this.poser.reach(p.v, n[0].replace(/(Left|Right)$/, s => p.side || s))[axis])) : .008, from = val(plus) - val(minus), to = Math.max(minus ? -1 : 0, Math.min(plus ? 1 : 0, from + dir * move / reach(from + dir * move >= 0 ? plus : minus))); for (const n of plus || []) H[n] = Math.max(0, to); for (const n of minus || []) H[n] = Math.max(0, -to); };
     if (p.kind === 'eye') { pull(['eyeLookOutLeft', 'eyeLookInRight'], ['eyeLookInLeft', 'eyeLookOutRight'], dx, 0); pull(both('eyeLookUp'), both('eyeLookDown'), up, 1); }
     else if (p.kind === 'chin') { pull(null, ['jawOpen'], up, 1); pull(['jawLeft'], ['jawRight'], dx, 0); }
     else { const d = POINTS[p.kind], real = n => !n ? null : n.includes('*') ? (this.mirror ? both(n.slice(0, -1)) : [n.replace('*', p.side)]) : [n]; if (d.up || d.down) pull(real(d.up), real(d.down), up, 1); if (d.out || d.in) pull(real(d.out), real(d.in), dx * (p.side === 'Left' ? 1 : -1), 0); }
@@ -51,9 +53,11 @@ export class Blueprint {
     const flat = this.poser.skin(this.list), side = this.sideShape(flat), p = this.poser.turnSkin(this.list, flat), f = H / 2 / Math.tan(FOV * Math.PI / 360), sx = i => mid + f * (p[i * 3] - EYE[0]) / (EYE[2] - p[i * 3 + 2]), sy = i => H / 2 - f * (p[i * 3 + 1] - EYE[1]) / (EYE[2] - p[i * 3 + 2]); this.metre = f / .91; const S = Math.max(150, Math.min(270, W * .36, H * .5)), mid = Math.max(W / 2, Math.min(W - .25 * H, S + 14 + .24 * H));   // keep the face clear of the side drawing
     const X = this.X ??= new Float32Array(this.list.length), Y = this.Y ??= new Float32Array(this.list.length); for (let i = 0; i < X.length; i++) { X[i] = sx(i); Y[i] = sy(i); }
     for (const near of [false, true]) { g.beginPath(); for (let k = 0; k < this.net.length; k += 2) { const a = this.net[k], b = this.net[k + 1]; if ((p[a * 3 + 2] > .055) === near) { g.moveTo(X[a], Y[a]); g.lineTo(X[b], Y[b]); } } g.strokeStyle = near ? DIM : FAR; g.lineWidth = .8; g.stroke(); }
+    // neck, chest and shoulders: the grid moves with the same body
+    const grid = this.poser.turnGrid(), o = grid.out, gx = i => mid + f * (o[i * 3] - EYE[0]) / (EYE[2] - o[i * 3 + 2]), gy = i => H / 2 - f * (o[i * 3 + 1] - EYE[1]) / (EYE[2] - o[i * 3 + 2]); g.beginPath(); for (let k = 0; k < grid.lines.length; k += 2) { const a = grid.lines[k], b = grid.lines[k + 1]; g.moveTo(gx(a), gy(a)); g.lineTo(gx(b), gy(b)); } g.strokeStyle = 'rgba(150,196,226,.32)'; g.lineWidth = .8; g.stroke();
     // each point grows and warms with how hard its shapes are working right now
     for (const q of this.points) {
-      q.x = X[q.i]; q.y = Y[q.i]; const work = Math.min(1, q.kind === 'forehead' ? Math.hypot(...state.neck) * 3 : q.kind === 'eye' ? Math.max(...['Up', 'Down', 'In', 'Out'].map(n => state.weights[`eyeLook${n}${q.side}`] || 0)) * 2 : Math.max(0, ...this.shapesOf(q).filter(n => !q.side || !/(Left|Right)$/.test(n) || n.endsWith(q.side)).map(n => state.weights[n] || 0))), on = this.held?.p === q || this.over === q, R = 3.6 + work * 4 + (on ? 2 : 0);
+      if (q.body !== undefined) { q.x = gx(q.body); q.y = Math.min(H - 8, gy(q.body)); } else { q.x = X[q.i]; q.y = Y[q.i]; } const work = Math.min(1, q.kind === 'forehead' ? Math.hypot(...state.neck) * 3 : q.kind === 'eye' ? Math.max(...['Up', 'Down', 'In', 'Out'].map(n => state.weights[`eyeLook${n}${q.side}`] || 0)) * 2 : Math.max(0, ...this.shapesOf(q).filter(n => !q.side || !/(Left|Right)$/.test(n) || n.endsWith(q.side)).map(n => state.weights[n] || 0))), on = this.held?.p === q || this.over === q, R = 3.6 + work * 4 + (on ? 2 : 0);
       g.beginPath(); g.arc(q.x, q.y, R, 0, 7); g.fillStyle = work > .12 || on ? HOT : '#10354f'; g.globalAlpha = on ? 1 : .35 + .65 * Math.max(work, .35); g.fill(); g.globalAlpha = 1; g.strokeStyle = on ? '#fff' : work > .12 ? HOT : INK; g.lineWidth = 1.4; g.stroke();
     }
     const q = this.held?.p || this.over; if (q) { g.font = '600 14px Figtree,system-ui,sans-serif'; const t = (this.mirror || !q.side ? '' : q.side + ' ') + (this.mirror || !q.side ? POINT_NAMES[q.kind] : POINT_NAMES[q.kind].toLowerCase()), w = g.measureText(t).width + 16, x = Math.min(W - w - 6, q.x + 14), y = Math.max(8, q.y - 34); g.fillStyle = HOT; g.beginPath(); g.roundRect(x, y, w, 25, 5); g.fill(); g.fillStyle = '#0c2a40'; g.fillText(t, x + 8, y + 17); }

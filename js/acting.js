@@ -30,56 +30,59 @@ function hear(audio, rate) {
 export function plan({ audio, rate = 24000, sounds, text, mood = 'warm', last = true, seed = 1 }) {
   const R = random(seed), span = (a, b) => a + R() * (b - a), end = audio.length / rate, first = sounds[0]?.from ?? .3, stop = sounds.at(-1)?.to ?? end - .2, { loud, tune } = hear(audio, rate);
   const words = text.toLowerCase().match(/[\p{L}\p{N}']+/gu) || [], count = (sounds.at(-1)?.w ?? 0) + 1, strokes = [], poses = [], looks = [], blinks = [], ask = /\?["')”\s]*$/.test(text), shout = /!["')”\s]*$/.test(text), life = { calm: .7, concern: .8, warm: 1, happy: 1.25 }[mood] || 1;
-  const stroke = (at, up, hold, down, shapes, neck, lead = 0) => strokes.push({ from: at - up - lead, up, hold, down, shapes, neck: neck?.map(v => v * DEG * life) });
+  const breaths = [], stroke = (at, up, hold, down, shapes, neck, lead = 0) => strokes.push({ from: at - up - lead, up, hold, down, shapes, neck: neck?.map(v => v * DEG * life) }), shrug = (a, b = a) => ({ shoulderUpLeft: a * life, shoulderUpRight: b * life });
   // ---- how much each stressed vowel stands out from the rest
   const mean = (a, f, t, ok) => { let s = 0, n = 0; for (let i = Math.max(0, f * 50 | 0); i <= Math.min(a.length - 1, t * 50); i++) if (ok(a[i])) { s += a[i]; n++; } return n ? s / n : null; }, base = mean(loud, first, stop, v => v > -45) ?? -25, line = mean(tune, 0, end, v => v > 0) ?? 7.6;
   const beats = sounds.filter(q => q.hit).map(q => ({ at: q.from + Math.min(.05, (q.to - q.from) / 2), w: q.w, p: ((mean(loud, q.from, q.to, v => v > -50) ?? base) - base) / 6 + ((mean(tune, q.from, q.to, v => v > 0) ?? line) - line) * 2.2 + (q.to - q.from - .1) * 3 + (WORDS.strong.has(words[Math.round(q.w * words.length / count)]) ? .7 : 0) }));
-  const strong = []; for (const b of [...beats].sort((a, b) => b.p - a.p)) if (strong.every(q => Math.abs(q.at - b.at) > .62) && strong.length < (stop - first) / .85 + 1) strong.push(b); strong.sort((a, b) => a.at - b.at); const top = Math.max(...strong.map(b => b.p), .01), low = Math.min(...strong.map(b => b.p), 0);
-  // ---- a nod, a brow raise, or both, on the words that stand out. Never the same twice, and not on every one
-  let lastKind = '';
-  strong.forEach((b, i) => {
-    const s = .45 + .55 * (b.p - low) / (top - low + 1e-3), r = R(); let kind = b.p === top ? 'both' : r < .34 ? 'nod' : r < .56 ? 'both' : r < .80 ? 'brow' : 'rest'; if (kind === lastKind && kind !== 'nod') kind = 'nod'; lastKind = kind;
-    if (kind === 'nod' || kind === 'both') { const side = span(-1, 1); stroke(b.at + .03, span(.16, .22), .02, span(.32, .46), {}, [s * span(2.6, 4.6), side * 1.4, -side * .9]); stroke(b.at - .2, .16, .02, .16, {}, [-s * span(.5, 1.2), 0, 0]); }   // a small lift, then the nod
-    if (kind === 'brow' || kind === 'both') { const lean = span(.72, 1), one = R() < .5, v = s * span(.42, .68), up = span(.18, .26); stroke(b.at, up, span(.06, .16), span(.28, .44), { browInnerUp: v * .75, browOuterUpLeft: v * (one ? 1 : lean), browOuterUpRight: v * (one ? lean : 1), eyeWideLeft: v * .28, eyeWideRight: v * .28 }, null, .04); }
-    if (s > .85 && R() < .5) blinks.push({ at: b.at + span(.2, .34), slow: R() < .35 });
-    if (kind === 'rest' && R() < .6) stroke(b.at + .1, .2, .15, .35, { cheekSquintLeft: .25, cheekSquintRight: .22, eyeSquintLeft: .22, eyeSquintRight: .22 }, null);
+  const strong = []; for (const b of [...beats].sort((a, b) => b.p - a.p)) if (strong.every(q => Math.abs(q.at - b.at) > 1.15)) strong.push(b); strong.sort((a, b) => a.at - b.at); const top = Math.max(...strong.map(b => b.p), .01), low = Math.min(...strong.map(b => b.p), 0);
+  // ---- the glide: the head travels slowly from side to side and arrives on the stressed words, never faster than the talk
+  const turn0 = R() < .5 ? -1 : 1, glide = [{ at: Math.max(0, first - .5), v: 0 }]; strong.forEach((b, i) => glide.push({ at: b.at + .08, v: turn0 * (i % 2 ? -1 : 1) * span(.65, 1) * (.6 + .4 * (b.p - low) / (top - low + 1e-3)) })); glide.push({ at: Math.max(stop + .7, (glide.at(-1).at) + .9), v: 0 });
+  // ---- on some of those words, one quiet gesture: a slow nod, a brow that lifts or gathers. Most words get none
+  let quiet = 0; strong.forEach((b, i) => {
+    const s = .5 + .5 * (b.p - low) / (top - low + 1e-3), r = R(), best = b.p === top; if (!best && (quiet > 0 || r < .3)) { quiet = 0; return; } quiet = 1; const kind = best ? 'both' : r < .55 ? 'nod' : r < .8 ? 'brow' : 'gather', one = R() < .5;
+    if (kind === 'nod' || kind === 'both') { stroke(b.at + .1, span(.36, .46), .06, span(.6, .8), {}, [s * span(2, 3.2), 0, 0]); stroke(b.at + .18, .45, .1, .9, one ? shrug(s * .15, s * .07) : shrug(s * .07, s * .15), null); }
+    if (kind === 'brow' || kind === 'both') { const lean = span(.74, .92), v = s * span(.34, .48); stroke(b.at + .06, span(.34, .44), span(.18, .32), span(.6, .85), { browInnerUp: v * .8, browOuterUpLeft: v * (one ? 1 : lean), browOuterUpRight: v * (one ? lean : 1), eyeWideLeft: v * .18, eyeWideRight: v * .18 }, null); }
+    if (kind === 'gather') stroke(b.at + .1, .42, .25, .75, { browDownLeft: s * (one ? .26 : .2), browDownRight: s * (one ? .2 : .26), eyeSquintLeft: .14, eyeSquintRight: .14, cheekSquintLeft: .10 }, null);
+    if (best && R() < .5) blinks.push({ at: b.at + span(.35, .55), slow: true });
   });
   // ---- what the words mean
-  const when = i => sounds.find(q => q.w >= Math.round(i * count / Math.max(1, words.length)))?.from ?? first; let mark = 0;
+  const when = i => sounds.find(q => q.w >= Math.round(i * count / Math.max(1, words.length)))?.from ?? first; let mark = 0, warmed = -1;
   words.forEach((w, i) => {
-    const at = when(i); if (WORDS.glad.has(w)) { stroke(at + .25, .34, .3, .9, { mouthSmileLeft: .3, mouthSmileRight: .26, cheekSquintLeft: .32, cheekSquintRight: .28, eyeSquintLeft: .16, eyeSquintRight: .15, mouthDimpleLeft: .1 }, [-1.2, 0, 1.2]); }
-    if (WORDS.sad.has(w)) stroke(at + .2, .3, .5, .9, { browInnerUp: .5, browDownLeft: .2, browDownRight: .2, mouthFrownLeft: .16, mouthFrownRight: .16 }, [2.2, 0, 2]);
-    if (WORDS.no.has(w) && at > mark) { mark = at + 1.4; for (const [k, v] of [[0, 3.4], [.21, -3.6], [.42, 2]]) stroke(at + .1 + k, .17, 0, .19, {}, [0, v, 0]); stroke(at + .15, .2, .2, .4, { browDownLeft: .28, browDownRight: .24 }, null); }
-    if (WORDS.unsure.has(w)) { stroke(at + .2, .28, .35, .5, { browOuterUpLeft: .4, browDownRight: .22, mouthPressLeft: .1, eyeSquintLeft: .15, eyeSquintRight: .2 }, [0, 0, 3]); looks.push({ at: at - .05, to: [span(8, 12) * (R() < .5 ? -1 : 1), span(4, 8)] }, { at: at + span(.55, .8), to: null }); }
-    if (WORDS.you.has(w) && R() < .6) { looks.push({ at: at - .1, to: null }); stroke(at + .1, .2, .1, .4, {}, [-1.6, 0, 0]); }
+    const at = when(i); if (WORDS.glad.has(w)) { if (at > warmed) { warmed = at + 2.4; stroke(at + .45, .7, .6, 1.5, { mouthSmileLeft: .26, mouthSmileRight: .21, cheekSquintLeft: .26, cheekSquintRight: .22, eyeSquintLeft: .12, eyeSquintRight: .11, mouthDimpleLeft: .1 }, [-.8, 0, 1]); } }
+    if (WORDS.sad.has(w)) stroke(at + .4, .65, .7, 1.4, { browInnerUp: .42, browDownLeft: .16, browDownRight: .16, mouthFrownLeft: .16, mouthFrownRight: .16, shoulderDownLeft: .45, shoulderDownRight: .45 }, [2.2, 0, 2]);
+    if (WORDS.no.has(w) && at > mark) { mark = at + 2.4; for (const [k, v] of [[0, 2.8], [.46, -2.6]]) stroke(at + .2 + k, .36, 0, .44, {}, [0, v, 0]); stroke(at + .3, .4, .3, .7, { browDownLeft: .2, browDownRight: .17 }, null); }
+    if (WORDS.unsure.has(w)) { stroke(at + .35, .5, .45, .9, { browOuterUpLeft: .34, browDownRight: .22, mouthPressLeft: .1, eyeSquintLeft: .15, eyeSquintRight: .2, ...shrug(.5, .4) }, [0, 0, 3]); looks.push({ at: at - .05, to: [span(8, 12) * (R() < .5 ? -1 : 1), span(4, 8)] }, { at: at + span(.55, .8), to: null }); }
+    if (WORDS.you.has(w) && R() < .6) { looks.push({ at: at - .1, to: null }); stroke(at + .25, .45, .15, .7, {}, [-1.1, 0, 0]); }
   });
   // ---- breath in through parted lips before the first sound, then the lips settle after the last one
-  strokes.push({ from: Math.max(0, first - .34), up: .2, hold: 0, down: .16, shapes: { jawOpen: .035, mouthLowerDownLeft: .08, mouthLowerDownRight: .08, mouthUpperUpLeft: .06, mouthUpperUpRight: .06, noseSneerLeft: .05, noseSneerRight: .05 }, breath: 1 });
-  strokes.push({ from: stop + .06, up: .2, hold: .12, down: .5, shapes: { mouthPressLeft: .22, mouthPressRight: .2, mouthDimpleLeft: .12, mouthRollLower: .08 } });
+  strokes.push({ from: Math.max(0, first - .34), up: .2, hold: 0, down: .16, shapes: { jawOpen: .035, mouthLowerDownLeft: .08, mouthLowerDownRight: .08, mouthUpperUpLeft: .06, mouthUpperUpRight: .06, noseSneerLeft: .05, noseSneerRight: .05 } }); breaths.push(Math.max(0, first - .36));
+  strokes.push({ from: stop + .06, up: .38, hold: .15, down: .8, shapes: { mouthPressLeft: .16, mouthPressRight: .14, mouthDimpleLeft: .1, mouthRollLower: .08 } });
   // ---- where the head rests: a new place at the start, and at pauses inside the line
-  const rest = t => { const y = span(-1, 1); poses.push({ at: t, over: span(.5, .85), neck: [span(-1.6, 1.4), y * 4.6, -y * 1.6 + span(-2.4, 2.4)].map(v => v * DEG * life), lean: span(-.002, .006) }); };
-  rest(first - .2); for (let i = 1; i < sounds.length; i++) if (sounds[i].from - sounds[i - 1].to > .13 && sounds[i].from - (poses.at(-1)?.at ?? 0) > .8) { rest(sounds[i].from - .1); blinks.push({ at: sounds[i - 1].to + span(0, .08) }); }
-  while (stop - poses.at(-1).at > 3.2) rest(poses.at(-1).at + span(1.7, 2.6));
-  if (ask) { poses.push({ at: stop - .55, over: .6, neck: [-1.2 * DEG, 0, (R() < .5 ? -5 : 5) * DEG], lean: .011 }); stroke(stop - .1, .4, .9, .7, { browInnerUp: .42, browOuterUpLeft: .5, browOuterUpRight: .42, eyeWideLeft: .16, eyeWideRight: .16 }, null); }
-  else poses.push({ at: stop - .35, over: .7, neck: [(shout ? -1.5 : 1.2) * DEG, span(-1.5, 1.5) * DEG, span(-2, 2) * DEG], lean: shout ? .008 : 0 });
-  // ---- the eyes: often away while a thought starts, back on the listener for the words that matter and at the end
-  if (stop - first > 1.6 && R() < .6) { looks.push({ at: Math.max(0, first - .22), to: [span(6, 13) * (R() < .5 ? -1 : 1), span(-6, 5)] }, { at: Math.max(first + .35, (strong[0]?.at ?? first + .6) - .12), to: null }); }
-  for (let t = first + span(2, 3); t < stop - 1.3; t += span(2, 3.6)) looks.push({ at: t, to: [span(4, 9) * (R() < .5 ? -1 : 1), span(-6, 3)] }, { at: t + span(.35, .75), to: null });
-  looks.push({ at: stop - span(.5, .8), to: null }); blinks.push({ at: stop + span(.02, .14), slow: R() < .4 });
-  if (last && !ask) { const g = { calm: .12, concern: 0, warm: .3, happy: .42 }[mood] ?? .2; if (g) stroke(stop + .75, .45, .7, 1.5, { mouthSmileLeft: g, mouthSmileRight: g * .86, cheekSquintLeft: g * .8, cheekSquintRight: g * .7, browOuterUpLeft: g * .4, browOuterUpRight: g * .34 }, [2, 0, 0]); }
-  return { strokes, looks: looks.sort((a, b) => a.at - b.at), poses: poses.sort((a, b) => a.at - b.at), blinks: blinks.sort((a, b) => a.at - b.at), feel: feeling(text), beats: strong.map(b => b.at), first, stop, end };
+  const rest = t => { const y = span(-1, 1); poses.push({ at: t, over: span(1.1, 1.6), neck: [span(-1.2, 1.1), y * 2.8, -y * 1.2 + span(-1.8, 1.8)].map(v => v * DEG * life), lean: span(-.002, .006), sway: y * span(.002, .006), tip: span(-1, 1) }); };
+  rest(first - .2); for (let i = 1; i < sounds.length; i++) if (sounds[i].from - sounds[i - 1].to > .13 && sounds[i].from - (poses.at(-1)?.at ?? 0) > 1.6) { rest(sounds[i].from - .3); if (sounds[i].from - sounds[i - 1].to > .2) breaths.push(sounds[i - 1].to + .02); blinks.push({ at: sounds[i - 1].to + span(0, .08) }); }
+  while (stop - poses.at(-1).at > 4.4) rest(poses.at(-1).at + span(2.6, 3.4));
+  if (ask) { poses.push({ at: stop - .9, over: 1.2, neck: [-1 * DEG, 0, (R() < .5 ? -4 : 4) * DEG], lean: .010 }); stroke(stop, .6, .9, 1.1, { browInnerUp: .36, browOuterUpLeft: .42, browOuterUpRight: .35, eyeWideLeft: .1, eyeWideRight: .1, ...shrug(.22, .17) }, null); }
+  else poses.push({ at: stop - .6, over: 1.3, neck: [(shout ? -1.5 : 1.2) * DEG, span(-1.5, 1.5) * DEG, span(-2, 2) * DEG], lean: shout ? .008 : 0 });
+  // ---- the eyes: mostly on the listener. Now and then away while a thought forms, and back for the words that matter
+  if (stop - first > 2.6 && R() < .4) looks.push({ at: Math.max(0, first - .15), to: [span(5, 9) * (R() < .5 ? -1 : 1), span(-5, 3)] }, { at: Math.max(first + .7, (strong[0]?.at ?? first + 1) - .1), to: null });
+  for (let t = first + span(3, 4.4); t < stop - 1.8; t += span(3.6, 5.4)) looks.push({ at: t, to: [span(4, 7) * (R() < .5 ? -1 : 1), span(-5, 2)] }, { at: t + span(.7, 1.1), to: null });
+  looks.push({ at: stop - span(.7, 1), to: null }); blinks.push({ at: stop + span(.05, .2), slow: R() < .6 });
+  if (last && !ask) { const g = { calm: .12, concern: 0, warm: .3, happy: .42 }[mood] ?? .2; if (g) stroke(stop + 1.1, .9, .9, 2, { mouthSmileLeft: g, mouthSmileRight: g * .86, cheekSquintLeft: g * .8, cheekSquintRight: g * .7, browOuterUpLeft: g * .4, browOuterUpRight: g * .34 }, [1.6, 0, 0]); }
+  return { glide, sway: 2.6 * life, breaths, strokes, looks: looks.sort((a, b) => a.at - b.at), poses: poses.sort((a, b) => a.at - b.at), blinks: blinks.sort((a, b) => a.at - b.at), feel: feeling(text), beats: strong.map(b => b.at), first, stop, end };
 }
 // The sum of every stroke at time t
 export function strokesAt(p, t) {
-  const w = {}, neck = [0, 0, 0]; let breath = 0;
-  for (const s of p.strokes) { const x = t - s.from; if (x <= 0 || x >= s.up + s.hold + s.down) continue; const k = x < s.up ? jerk(x / s.up) : x < s.up + s.hold ? 1 : 1 - jerk((x - s.up - s.hold) / s.down); for (const n in s.shapes) w[n] = (w[n] || 0) + s.shapes[n] * k; if (s.neck) for (let i = 0; i < 3; i++) neck[i] += s.neck[i] * k; if (s.breath) breath += k; }
-  return { w, neck, breath };
+  const w = {}, neck = [0, 0, 0];
+  for (const s of p.strokes) { const x = t - s.from; if (x <= 0 || x >= s.up + s.hold + s.down) continue; const k = x < s.up ? jerk(x / s.up) : x < s.up + s.hold ? 1 : 1 - jerk((x - s.up - s.hold) / s.down); for (const n in s.shapes) w[n] = (w[n] || 0) + s.shapes[n] * k; if (s.neck) for (let i = 0; i < 3; i++) neck[i] += s.neck[i] * k; }
+  // the glide: turn first, tilt a little behind it, a slight dip in the middle, so the head draws an arc and not a line
+  if (!p.glide) return { w, neck }; const at = x => { const g = p.glide; if (x <= g[0].at || x >= g.at(-1).at) return 0; let i = 1; while (g[i].at < x) i++; const a = g[i - 1], b = g[i]; return a.v + (b.v - a.v) * (.5 - .5 * Math.cos(Math.PI * (x - a.at) / (b.at - a.at))); }, y = at(t), late = at(t - .32); neck[1] += y * p.sway * DEG; neck[2] -= late * p.sway * .62 * DEG; neck[0] += Math.abs(y - late) * p.sway * .3 * DEG;
+  return { w, neck, glide: late };
 }
 // The speech model hears the voice well, but its head, brows and eyes tremble many times a second. People do not.
 // Its lips are kept nearly as they are. Everything slower is steadied, looking both ways in time so nothing arrives late.
 export function steady(frames, names) {
   const blur = (get, set, r) => { const v = frames.map(get), n = Math.ceil(r * 3), g = Array.from({ length: 2 * n + 1 }, (_, i) => Math.exp(-(((i - n) / r) ** 2) / 2)); frames.forEach((f, i) => { let s = 0, k = 0; for (let j = -n; j <= n; j++) { const x = v[Math.max(0, Math.min(v.length - 1, i + j))]; s += x * g[j + n]; k += g[j + n]; } set(f, s / k); }); };
-  names.forEach((name, i) => { const slow = /^(brow|cheek|nose)/.test(name) ? 2.4 : /^eye/.test(name) ? 2 : /Smile|Frown|Dimple|Stretch|Left$|Right$/.test(name) && !/LowerDown|UpperUp/.test(name) ? 1.2 : .62; blur(f => f.weights[i], (f, v) => { f.weights[i] = v; }, slow); });
-  for (const a of ['neck', 'chest', 'travel']) for (const c of [0, 1, 2]) blur(f => f[a][c], (f, v) => { f[a][c] = v; }, a === 'neck' ? 3.2 : 5);
+  names.forEach((name, i) => { const slow = /^(brow|cheek|nose)/.test(name) ? 2.4 : /^eye/.test(name) ? 2 : /Smile|Frown|Dimple|Stretch|Left$|Right$/.test(name) && !/LowerDown|UpperUp/.test(name) ? 1.5 : /jaw|LowerDown|UpperUp|Close|Pucker|Funnel/.test(name) ? .8 : 1; blur(f => f.weights[i], (f, v) => { f.weights[i] = v; }, slow); });
+  for (const a of ['neck', 'chest', 'travel']) for (const c of [0, 1, 2]) blur(f => f[a][c], (f, v) => { f[a][c] = v; }, a === 'neck' ? 6 : 8);
   return frames;
 }

@@ -8,6 +8,11 @@ export const MOODS = {   // smile: how much, at rest. The rest are shapes under 
   concern: { smile: 0, shapes: { browInnerUp: .42, browDownLeft: .14, browDownRight: .12, mouthFrownLeft: .14, mouthFrownRight: .14, eyeSquintLeft: .08, eyeSquintRight: .08 } },
 };
 const DEG = Math.PI / 180, ease = t => t * t * (3 - 2 * t), wave = (t, s) => Math.sin(t * .43 + s) * .5 + Math.sin(t * .71 + s * 2.3) * .3 + Math.sin(t * .19 + s * 4.1) * .4;   // slow only: nothing here may tremble
+// The head has weight: it starts late, gathers speed, drifts a hair past where it is going and settles back.
+class Weight {
+  constructor() { this.v = 0; this.d = 0; }
+  to(goal, dt, rate, settle = .8) { const n = Math.max(1, Math.ceil(dt / .01)), h = dt / n; for (let i = 0; i < n; i++) { this.d += (rate * rate * (goal - this.v) - 2 * settle * rate * this.d) * h; this.v += this.d * h; } return this.v; }
+}
 class Spring {   // follows a goal the way something with weight does
   constructor(v = 0) { this.v = v; this.d = 0; }
   to(goal, dt, time) { const w = 3.2 / time, n = Math.max(1, Math.ceil(dt / .02)), h = dt / n; for (let i = 0; i < n; i++) { this.d += (w * w * (goal - this.v) - 2 * w * this.d) * h; this.v += this.d * h; } return this.v; }
@@ -15,34 +20,34 @@ class Spring {   // follows a goal the way something with weight does
 export class Face {
   constructor(names, random = Math.random) {
     Object.assign(this, { names, random, mood: 'warm', talk: 0, last: null, hand: {}, handNeck: [0, 0, 0], mode: 'idle', feel: {}, glow: 0, glowUntil: 0, own: null, heard: '' });
-    this.smile = new Spring(); this.smileLate = new Spring(); this.lean = new Spring(); this.neck = [new Spring(), new Spring(), new Spring()]; this.follow = [new Spring(), new Spring()]; this.interest = new Spring();
+    this.smile = new Spring(); this.smileLate = new Spring(); this.lean = new Spring(); this.neck = [new Spring(), new Spring(), new Spring()]; this.follow = [new Spring(), new Spring()]; this.interest = new Spring(); this.sway = new Spring(); this.head = [new Weight(), new Weight(), new Weight()]; this.calmed = {}; this.tip = new Spring(); this.sag = new Spring(); this.air = .3; this.breath = { at: -9, from: .3 }; this.nextSwallow = 14;
     this.pose = { from: [0, 0, 0], neck: [0, 0, 0], at: -9, over: 1, lean: 0 }; this.gaze = { from: [0, 0], to: [0, 0], at: -9, over: .04, rest: 2, away: false }; this.blinks = []; this.nextBlink = 1.2; this.lastBlink = -9; this.nextPose = 1.5; this.done = {};
   }
   span(a, b) { return a + this.random() * (b - a); }
-  blink(now, slow = false) { if (now - this.lastBlink < 1.1) return; this.lastBlink = now; this.blinks.push({ at: now, slow, size: this.span(.86, 1) }); this.nextBlink = now + 1.6 + 3.4 * this.random() ** 1.4; }
+  blink(now, slow = false) { if (now - this.lastBlink < 1.9) return; this.lastBlink = now; this.blinks.push({ at: now, slow, size: this.span(.86, 1) }); this.nextBlink = now + 2.6 + 3.6 * this.random(); }
   // to: degrees away from the listener's eyes, right and up. null means look at them
   look(now, to) {
-    const away = !!to, g = this.gaze, now2 = this.gazeAt(now), goal = to || [this.span(-1.1, 1.1), this.span(-1, .5)], far = Math.hypot(goal[0] - now2[0], goal[1] - now2[1]); if (far < .25) return;
-    Object.assign(g, { from: now2, to: goal, at: now, over: .022 + .0022 * far, rest: now + (away ? this.span(.5, 1.1) : this.span(.5, 2.2)), away }); if (far > 7 && this.random() < .55) this.blink(now);
+    const away = !!to, g = this.gaze, now2 = this.gazeAt(now), goal = to || [this.span(-.7, .7), this.span(-.6, .4)], far = Math.hypot(goal[0] - now2[0], goal[1] - now2[1]); if (far < .25) return;
+    Object.assign(g, { from: now2, to: goal, at: now, over: .045 + .0035 * far, rest: now + (away ? this.span(.9, 1.6) : this.span(1.4, 3.6)), away }); if (far > 7 && this.random() < .55) this.blink(now);
   }
   gazeAt(now) { const g = this.gaze, k = jerk((now - g.at) / g.over); return [0, 1].map(i => g.from[i] + (g.to[i] - g.from[i]) * k); }
-  rest(now, neck, over, lean = 0) { this.pose = { from: this.poseAt(now), neck, at: now, over, lean }; }
+  rest(now, neck, over, lean = 0, sway = this.span(-.004, .004), tip = this.span(-1, 1)) { this.pose = { from: this.poseAt(now), neck, at: now, over, lean, sway, tip }; }
   poseAt(now) { const p = this.pose, k = jerk((now - p.at) / p.over); return p.neck.map((v, i) => p.from[i] + (v - p.from[i]) * k); }
   // ---- reactions of its own, outside a spoken line
   act(now, strokes) { this.own = { at: now, strokes: [...(this.own ? this.own.strokes.map(s => ({ ...s, from: s.from - (now - this.own.at) })).filter(s => s.from + s.up + s.hold + s.down > 0) : []), ...strokes] }; }
-  nod(now, size = 3, twice = false) { const one = (from, v) => ({ from, up: .2, hold: .02, down: .32, shapes: {}, neck: [v * DEG, 0, 0] }); this.act(now, twice ? [one(0, size), one(.44, size * .7)] : [one(0, size)]); }
+  nod(now, size = 3, twice = false) { const one = (from, v) => ({ from, up: .38, hold: .05, down: .62, shapes: {}, neck: [v * DEG, 0, 0] }); this.act(now, twice ? [one(0, size), one(.9, size * .6)] : [one(0, size)]); }
   // Called as the person types: it attends, nods at the end of a thought, and lets the words show on its face
   hear(text, now = this.last ?? 0) {
     const was = this.heard; this.heard = text; if (this.talk > .1 || this.mode === 'think') return; const start = this.mode !== 'listen'; this.mode = 'listen'; this.listenUntil = now + 2.6; if (text.length <= was.length) return;
-    if (start) { this.rest(now, [this.span(0, 1.5) * DEG, this.span(-3, 3) * DEG, (this.random() < .5 ? -1 : 1) * this.span(2.5, 4.5) * DEG], .7, .008); this.look(now, [this.span(-3, 3), -11]); this.gaze.rest = now + .7; }
+    if (start) { this.rest(now, [this.span(0, 1.5) * DEG, this.span(-3, 3) * DEG, (this.random() < .5 ? -1 : 1) * this.span(2, 3.6) * DEG], 1.2, .008); this.look(now, [this.span(-3, 3), -11]); this.gaze.rest = now + .7; }
     const added = text.slice(was.length), f = feeling(text.slice(-40)); if (/[.,!;:]/.test(added)) this.nod(now + .12, this.span(2.4, 3.8), this.random() < .35); else if (/\s/.test(added) && ++this.wordsHeard % 6 === 0) { this.random() < .6 ? this.nod(now, this.span(1.6, 2.6)) : this.look(now, [this.span(-3, 3), -11]); }
-    if (/\?/.test(added)) this.act(now, [{ from: .05, up: .22, hold: .5, down: .6, shapes: { browInnerUp: .35, browOuterUpLeft: .5, browOuterUpRight: .38, eyeWideLeft: .15, eyeWideRight: .15 }, neck: [-1.5 * DEG, 0, 2 * DEG] }]);
+    if (/\?/.test(added)) this.act(now, [{ from: .05, up: .45, hold: .6, down: 1, shapes: { browInnerUp: .3, browOuterUpLeft: .4, browOuterUpRight: .32, eyeWideLeft: .1, eyeWideRight: .1 }, neck: [-1.2 * DEG, 0, 2 * DEG] }]);
     if (f && /\s|[.!?]/.test(added)) { this.glow = f; this.glowUntil = now + 2.2; }
   }
   wordsHeard = 0;
   // While the voice is being prepared it looks away to think, then comes back just before it speaks
   think(on, now = this.last ?? 0) {
-    if (on) { this.mode = 'think'; const s = this.random() < .5 ? -1 : 1; this.look(now, [s * this.span(9, 14), this.span(5, 9)]); this.rest(now, [-1.5 * DEG, s * 3 * DEG, -s * 2 * DEG], .8); this.act(now, [{ from: .15, up: .3, hold: .7, down: .6, shapes: { mouthPressLeft: .22, mouthPressRight: .16, browOuterUpLeft: .16, eyeSquintLeft: .14, eyeSquintRight: .16 } }]); }
+    if (on) { this.mode = 'think'; const s = this.random() < .5 ? -1 : 1; this.look(now, [s * this.span(9, 14), this.span(5, 9)]); this.rest(now, [-1.5 * DEG, s * 3 * DEG, -s * 2 * DEG], 1.3); this.act(now, [{ from: .15, up: .5, hold: .7, down: .9, shapes: { mouthPressLeft: .22, mouthPressRight: .16, browOuterUpLeft: .16, eyeSquintLeft: .14, eyeSquintRight: .16 } }]); }
     else if (this.mode === 'think') { this.mode = 'idle'; this.look(now, null); }
   }
   // now: seconds on any steady clock. speech: the motion at this moment of the voice, or null when quiet. tongue: from tongue.js.
@@ -55,31 +60,39 @@ export class Face {
     if (s) this.names.forEach((n, i) => { const v = s.weights[i] * k; if (/^eye(Blink|Look)/.test(n)) return; w[n] = v * (/Frown/.test(n) ? .32 : /^brow/.test(n) ? .7 : /^eye/.test(n) ? .8 : /Dimple/.test(n) ? .7 : 1); });
     // the plan: fire what has come due, once each
     if (plan) {
-      if (this.done.plan !== plan) this.done = { plan, look: 0, pose: 0, blink: 0 };
+      if (this.done.plan !== plan) this.done = { plan, look: 0, pose: 0, blink: 0, breath: 0 };
       for (; plan.looks[this.done.look]?.at <= t; this.done.look++) { this.look(now, plan.looks[this.done.look].to); this.gaze.rest = now + (this.gaze.away ? 3 : this.span(.7, 1.8)); }
-      for (; plan.poses[this.done.pose]?.at <= t; this.done.pose++) { const p = plan.poses[this.done.pose]; this.rest(now, p.neck, p.over, p.lean); this.nextPose = now + 3; }
+      for (; plan.poses[this.done.pose]?.at <= t; this.done.pose++) { const p = plan.poses[this.done.pose]; this.rest(now, p.neck, p.over, p.lean, p.sway, p.tip); this.nextPose = now + 3; }
       for (; plan.blinks[this.done.blink]?.at <= t; this.done.blink++) this.blink(now, plan.blinks[this.done.blink].slow);
+      for (; plan.breaths[this.done.breath] <= t; this.done.breath++) this.breath = { at: now, from: this.air };
     }
-    const acted = [plan && strokesAt(plan, t), this.own && strokesAt(this.own, now - this.own.at)].filter(Boolean), turn = [0, 0, 0]; let breath = 0; for (const a of acted) { for (const n in a.w) add(n, a.w[n]); a.neck.forEach((v, i) => { turn[i] += v; }); breath += a.breath; }
+    const acted = [plan && strokesAt(plan, t), this.own && strokesAt(this.own, now - this.own.at)].filter(Boolean), turn = [0, 0, 0]; for (const a of acted) { for (const n in a.w) add(n, a.w[n]); a.neck.forEach((v, i) => { turn[i] += v; }); }
     // left alone: it shifts its head now and then, glances off and comes back
-    if (this.mode === 'idle' && !speech && now > this.nextPose) { this.nextPose = now + this.span(3, 6.5); this.rest(now, [this.span(-1, 1.6) * DEG, this.span(-3, 3) * DEG, this.span(-2, 2) * DEG], this.span(.7, 1.2)); }
-    if (now > this.gaze.rest && this.mode !== 'think') { if (this.gaze.away) this.look(now, null); else if (this.mode === 'idle' && !speech && this.random() < .2) this.look(now, [this.span(5, 11) * (this.random() < .5 ? -1 : 1), this.span(-7, 4)]); else this.look(now, null); if (now > this.gaze.rest) this.gaze.rest = now + this.span(.5, 1.6); }
+    if (this.mode === 'idle' && !speech && now > this.nextPose) { this.nextPose = now + this.span(4, 8); this.rest(now, [this.span(-.8, 1.2) * DEG, this.span(-2.6, 2.6) * DEG, this.span(-1.8, 1.8) * DEG], this.span(1.4, 2.2)); }
+    if (now > this.gaze.rest && this.mode !== 'think') { if (this.gaze.away) this.look(now, null); else if (this.mode === 'idle' && !speech && this.random() < .16) this.look(now, [this.span(4, 8) * (this.random() < .5 ? -1 : 1), this.span(-7, 4)]); else this.look(now, null); if (now > this.gaze.rest) this.gaze.rest = now + this.span(1.4, 3.4); }
     if (now > this.nextBlink) this.blink(now, this.random() < .12);
     // the smile is never still: it swells and fades, starts a little on one side, and gives way when the lips push forward (oo, w)
     const m = MOODS[this.mood] || MOODS.calm, glow = Math.max(-1, Math.min(1, (speech && plan ? plan.feel * .6 : 0) + (now < this.glowUntil ? this.glow : 0))), round = Math.min(1, (w.mouthPucker || 0) * 1.3 + (w.mouthFunnel || 0));
-    const smile = Math.max(0, this.smile.to(Math.max(0, m.smile * (1 + .38 * wave(now, 5)) * (speech ? .72 : 1) + .38 * Math.max(0, glow) - .5 * Math.max(0, -glow)), dt, .9)), late = Math.max(0, this.smileLate.to(smile * .88, dt, .22)), room = 1 - .75 * round;
+    const smile = Math.max(0, this.smile.to(Math.max(0, m.smile * (1 + .38 * wave(now, 5)) * (speech ? .72 : 1) + .38 * Math.max(0, glow) - .5 * Math.max(0, -glow)), dt, 1.5)), late = Math.max(0, this.smileLate.to(smile * .88, dt, .35)), room = 1 - .75 * round;
     add('mouthSmileLeft', smile * room); add('mouthSmileRight', late * room); add('cheekSquintLeft', smile * .6); add('cheekSquintRight', late * .6); add('eyeSquintLeft', smile * .26); add('eyeSquintRight', late * .28); add('mouthDimpleLeft', smile * .55 * room); add('mouthDimpleRight', late * .48 * room);
-    const goal = { ...m.shapes }; if (glow < 0) for (const [n, v] of [['browInnerUp', .5], ['browDownLeft', .15], ['browDownRight', .15], ['mouthFrownLeft', .15], ['mouthFrownRight', .15]]) goal[n] = (goal[n] || 0) - glow * v; for (const n of new Set([...Object.keys(this.feel), ...Object.keys(goal)])) { this.feel[n] = (this.feel[n] || 0) + ((goal[n] || 0) - (this.feel[n] || 0)) * (dt ? 1 - Math.exp(-dt / .4) : 1); add(n, this.feel[n]); }
+    const goal = { ...m.shapes }; if (glow < 0) for (const [n, v] of [['browInnerUp', .5], ['browDownLeft', .15], ['browDownRight', .15], ['mouthFrownLeft', .15], ['mouthFrownRight', .15]]) goal[n] = (goal[n] || 0) - glow * v; for (const n of new Set([...Object.keys(this.feel), ...Object.keys(goal)])) { this.feel[n] = (this.feel[n] || 0) + ((goal[n] || 0) - (this.feel[n] || 0)) * (dt ? 1 - Math.exp(-dt / .8) : 1); add(n, this.feel[n]); }
     const keen = this.interest.to(this.mode === 'listen' ? 1 : 0, dt, .6); add('browInnerUp', .10 * keen); add('browOuterUpLeft', .16 * keen); add('browOuterUpRight', .12 * keen); add('eyeWideLeft', .06 * keen); add('eyeWideRight', .06 * keen); add('browOuterUpLeft', Math.max(0, .05 * wave(now, 9))); add('browInnerUp', Math.max(0, .06 * wave(now, 11)));
     // ---- blinks: down fast, up slower. The brow, the lower lid and the head give a little too
-    let shut = 0; this.blinks = this.blinks.filter(b => now - b.at < .7); for (const b of this.blinks) { const x = now - b.at, [d, h, u] = b.slow ? [.12, .10, .30] : [.075, .025, .19]; shut = Math.max(shut, b.size * (x < d ? jerk(x / d) : x < d + h ? 1 : 1 - ease(Math.min(1, (x - d - h) / u)))); }
+    let shut = 0; this.blinks = this.blinks.filter(b => now - b.at < .9); for (const b of this.blinks) { const x = now - b.at, [d, h, u] = b.slow ? [.17, .09, .42] : [.105, .035, .27]; shut = Math.max(shut, b.size * (x < d ? jerk(x / d) : x < d + h ? 1 : 1 - ease(Math.min(1, (x - d - h) / u)))); }
     add('browDownLeft', .06 * shut); add('browDownRight', .06 * shut); add('cheekSquintLeft', .06 * shut); add('cheekSquintRight', .06 * shut);
     // ---- the head: where it rests, the strokes on top, a little of the speech model, and slow drift
     const look = this.gazeAt(now), fx = this.follow[0].to(look[0] * .30 * DEG, dt, .45), fy = this.follow[1].to(-look[1] * .25 * DEG, dt, .45), pose = this.poseAt(now), mix = (a, i) => (s ? s[a][i] * k : 0), drift = [wave(now, 1) * .006, wave(now, 2) * .010, wave(now, 3) * .006];
-    const neck = [0, 1, 2].map(i => pose[i] + turn[i] + mix('neck', i) * .75 + drift[i] + [fy + .006 * shut, fx, 0][i] + this.handNeck[i]);
-    const br = Math.sin(now * 1.45), air = br > 0 ? br : br * .8, lean = this.lean.to(this.pose.lean || 0, dt, .8), chest = [mix('chest', 0) * .7 - .0035 * air - .008 * breath, mix('chest', 1) * .7 + pose[1] * .10, mix('chest', 2) * .7 + pose[2] * .08];
+    const neck = [0, 1, 2].map(i => this.head[i].to(pose[i] + turn[i] + mix('neck', i) * .5 + drift[i] + [fy + .004 * shut, fx, 0][i], dt, [8, 7, 5.5][i]) + this.handNeck[i]);   // turn, nod and tilt each have their own weight, so they overlap
+    // ---- breath: a quick one in before speaking, let out slowly through the words; slow and even when quiet
+    const since = now - this.breath.at; if (speech || since < 1) { this.air = since < .34 ? this.breath.from + (1 - this.breath.from) * jerk(since / .34) : Math.max(0, this.air - dt * .30); this.calm = now; }
+    else { const c = ((now - (this.calm ?? now)) % 4.3) / 4.3, goal = c < .15 ? .12 : c < .52 ? .12 + .5 * ease((c - .15) / .37) : .62 - .5 * ease((c - .52) / .48); this.air += (goal - this.air) * (1 - Math.exp(-dt / .35)); }
+    // ---- the body under the head: it leans and turns a little with it, later and less. Shoulders settle unevenly, rise with a laugh and sink when sad
+    const lean = this.lean.to(this.pose.lean || 0, dt, .8), sway = this.sway.to(this.pose.sway || 0, dt, 1.1), tip = this.tip.to(this.pose.tip || 0, dt, 1.2), sag = this.sag.to(this.mood === 'concern' || glow < -.3 ? 1 : 0, dt, .9);
+    w.breathIn = this.air; add('shoulderUpLeft', Math.max(0, .10 * tip) + .10 * smile * (.5 + .5 * wave(now, 7)) + .05 * keen); add('shoulderUpRight', Math.max(0, -.10 * tip) + .10 * smile * (.5 + .5 * wave(now, 7)) + .05 * keen); add('shoulderDownLeft', .4 * sag); add('shoulderDownRight', .4 * sag);
+    if (this.mode === 'idle' && !speech && now > this.nextSwallow) { this.nextSwallow = now + this.span(16, 34); this.act(now, [{ from: .05, up: .25, hold: .08, down: .4, shapes: { swallow: 1, mouthPressLeft: .16, mouthPressRight: .16 } }]); }
+    if (this.bodyYaw === undefined) this.bodyYaw = [new Spring(), new Spring(), new Spring()]; const [cx, cy, cz] = this.bodyYaw.map((q, i) => q.to([neck[0] * .10, neck[1] * .24, neck[2] * .20][i], dt, .7)), chest = [mix('chest', 0) * .7 + cx - .006 * (this.air - .3), mix('chest', 1) * .7 + cy, mix('chest', 2) * .7 + cz - sway * 1.2];
     // ---- the eyes stay on the listener while the head moves: turn them back by as much as the head has turned
-    const yaw = look[0] - (neck[1] + chest[1] - this.handNeck[1] * .35) / DEG, up = look[1] + (neck[0] + chest[0] - this.handNeck[0] * .35) / DEG, side = (n, v) => add(n, Math.max(0, Math.min(1, v)));
+    const yaw = look[0] - (neck[1] + chest[1] - this.handNeck[1] * .35) / DEG - sway * 57, up = look[1] + (neck[0] + chest[0] - this.handNeck[0] * .35) / DEG, side = (n, v) => add(n, Math.max(0, Math.min(1, v)));
     side('eyeLookOutLeft', yaw / 25.8); side('eyeLookInRight', yaw / 12.9); side('eyeLookInLeft', -yaw / 12.9); side('eyeLookOutRight', -yaw / 25.8); for (const e of ['Left', 'Right']) { side('eyeLookUp' + e, up / 12.9); side('eyeLookDown' + e, -up / 14.7); }
     for (const e of ['Left', 'Right']) { const down = w['eyeLookDown' + e] || 0; add('eyeWide' + e, .25 * (w['eyeLookUp' + e] || 0)); w['eyeWide' + e] *= 1 - shut; const lid = .34 * down; w['eyeBlink' + e] = lid + (1 - lid) * shut; }   // the lids travel with the eyes
     if (tongue) {
@@ -87,9 +100,11 @@ export class Face {
       const c = tongue.shut * k; if (c > 0) { w.mouthClose = (w.mouthClose || 0) + ((w.jawOpen || 0) - (w.mouthClose || 0)) * c; for (const n of ['mouthLowerDownLeft', 'mouthLowerDownRight', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'mouthFunnel']) if (w[n]) w[n] *= 1 - .9 * c; add('mouthPressLeft', .12 * c); add('mouthPressRight', .12 * c); }
       w.tongueUp = tongue.tip[0] * k; w.tongueOut = Math.max(0, tongue.tip[1] - .55) * 2 * k; w.tongueBack = Math.max(0, tongue.body[1] - .3) * k;
     }
+    // nothing on the face but the lips, the jaw and the lids may move abruptly: ease what is left, twice, so it starts and stops softly
+    for (const n in w) if (/^(brow|cheek|nose|eyeSquint|eyeWide|mouthSmile|mouthFrown|mouthDimple|shoulder)/.test(n)) { const q = this.calmed[n] ??= [w[n], w[n]], g = 1 - Math.exp(-dt / .075); q[0] += (w[n] - q[0]) * g; q[1] += (q[0] - q[1]) * g; w[n] = q[1]; }
     for (const n in this.hand) if (this.hand[n]) w[n] = (w[n] || 0) + this.hand[n];
     for (const n in w) w[n] = Math.max(0, Math.min(1, w[n]));
-    return { weights: w, neck, chest, travel: [mix('travel', 0) * .6 + pose[1] * .02, mix('travel', 1) * .6 + .0012 * air + .002 * breath, mix('travel', 2) * .6 + lean] };
+    return { weights: w, neck, chest, travel: [mix('travel', 0) * .6 + sway, mix('travel', 1) * .6 + .0008 * this.air, mix('travel', 2) * .6 + lean] };
   }
 }
 // The motion between two of the 25 frames a second, read at the voice's own time, on a smooth curve through four of them

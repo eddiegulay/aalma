@@ -42,8 +42,8 @@ From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck =
 | The living face | `js/expression.js` | Eyes that stay on the viewer while the head turns, blinks, breath, a smile that comes and goes, reactions while you type |
 | Sound times for Era | `js/guess-times.js` | Estimated |
 | Sounds to tongue places | `js/tongue.js` | Estimated, see above |
-| The blueprint | `js/blueprint.js` | Net, points, sliders and side drawing |
-| Motion to a head | `js/head-pose.js`, `js/head-gl.js` | 20,000 soft points from a LAM head, drawn with WebGL 2 |
+| The blueprint | `js/blueprint.js` | Net, points, sliders, shoulders and breath, side drawing |
+| Motion to a head, neck and shoulders | `js/head-pose.js`, `js/head-gl.js` | 20,000 soft points from a LAM head, drawn with WebGL 2 |
 
 ## Adding a language model or voice agent later
 
@@ -58,7 +58,10 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 ## Why it moves the way it does
 
 - The speech model shook the head several times a second. Everything slower than the lips is now smoothed, looking both ways in time so nothing is late.
-- Brow raises start about 0.27 s before their word and last 0.3 to 0.6 s, as measured in people: https://pmc.ncbi.nlm.nih.gov/articles/PMC9854528/
+- The head glides in slow arcs and arrives on the stressed words. Turn, nod and tilt each have their own weight, so they overlap and settle instead of stopping dead.
+- Only some stressed words get a gesture, and never two in a row. Everything but the lips, jaw and lids is eased at both ends.
+- Shoulders and chest follow the head later and less. She breathes in before a line and lets it out through the words.
+- Brow raises are timed to the stressed word, as in people: https://pmc.ncbi.nlm.nih.gov/articles/PMC9854528/
 - The eyes jump, rest and hold on the viewer. They turn back by as much as the head turns.
 - The voice model names each sound about 80 ms after it is heard, so its times are moved earlier. Without that, lips closed late on m, b and p.
 - This head was made with weak expressions, so smiles and brows are strengthened in `js/head-pose.js`.

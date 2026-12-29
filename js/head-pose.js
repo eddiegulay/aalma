@@ -20,8 +20,28 @@ function turn([x, y, z]) {   // axis-angle to a 3x3, row by row
   const a = x / t, b = y / t, c = z / t, C = Math.cos(t), S = Math.sin(t), v = 1 - C;
   return [C + a * a * v, a * b * v - c * S, a * c * v + b * S, a * b * v + c * S, C + b * b * v, b * c * v - a * S, a * c * v - b * S, b * c * v + a * S, C + c * c * v];
 }
+// ---- the body. The head came with weights for the face and neck only, so the chest and shoulders get theirs here, once.
+const soft = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const bodyMask = (x, y, z, neck) => [1 - neck, soft(.035, .125, x), soft(.035, .125, -x), soft(-.02, .05, z), soft(.032, .008, Math.abs(x)) * soft(1.535, 1.552, y) * soft(1.592, 1.572, y) * soft(.0, .03, z)];
+function bodyOf(h) {
+  if (h.body) return; const at = [], mask = [], lip = [38500, 22500, 22500]; h.color = h.color.slice(); h.headWeight = h.headWeight.slice(); h.neckWeight = h.neckWeight.slice();
+  for (let i = 0; i < h.count; i++) {
+    const [x, y, z] = [0, 1, 2].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]), light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605;
+    if (y < 1.565 && light < .24 && z > -.06) { h.headWeight[i] *= .08; h.neckWeight[i] *= .3; }   // the jacket stays on the shoulders when the neck turns
+    if (y < 1.6) { const m = bodyMask(x, y, z, h.neckWeight[i] / 65535); if (m[0] > .01 || m[4] > .01) { at.push(i); mask.push(...m); } }
+    // a few grey-blue flecks sit in the corners of the lower lip and show when it smiles: give them the colour of the lip
+    if (!h.part[i] && z > .06 && Math.abs(x) > .010 && Math.abs(x) < .030 && y > 1.614 && y < 1.633 && light < .5 && h.color[i * 3 + 2] > h.color[i * 3] * .80) for (const c of [0, 1, 2]) h.color[i * 3 + c] = h.color[i * 3 + c] * .25 + lip[c] * .75;
+  }
+  h.body = { at: Uint16Array.from(at), mask: Float32Array.from(mask) };
+}
+// shoulders up and down, breath in the chest, and the throat when swallowing. All in metres
+export function bodyMove(w) {
+  const L = .020 * ((w.shoulderUpLeft || 0) - .5 * (w.shoulderDownLeft || 0)), R = .020 * ((w.shoulderUpRight || 0) - .5 * (w.shoulderDownRight || 0)), b = w.breathIn || 0, g = w.swallow || 0;
+  if (!L && !R && !b && !g) return null;
+  return (p, k, m, j) => { const B = m[j], l = m[j + 1] * B, r = m[j + 2] * B; p[k] += -.28 * (L * l - R * r) + .0022 * b * (l - r); p[k + 1] += L * (l + .10 * B) + R * (r + .10 * B) + b * B * (.0026 + .0028 * (m[j + 1] + m[j + 2])) + .007 * g * m[j + 4]; p[k + 2] += b * B * .005 * m[j + 3] - .10 * (L * l + R * r); };
+}
 export class Poser {
-  constructor(head) { this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; }
+  constructor(head) { bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; }
   // Turn one point with the head. Two thirds of the turn is at the base of the skull and one third lower in the neck, as in a person.
   frameOf({ neck = [0, 0, 0], chest = [0, 0, 0], travel = [0, 0, 0] }) {
     const { head: a, neckLower: b, chestUpper: c } = this.h.pivots, A = turn(neck.map(v => v * 0.65)), B = turn(neck.map(v => v * 0.35)), C = turn(chest);
@@ -40,6 +60,7 @@ export class Poser {
       const v = weights[name], s = h.shapes[name]; if (!s || Math.abs(v) < 1e-3) continue;
       const { at, move } = s, k = v * s.scale; for (let j = 0, m = 0; j < at.length; j++) { const p = at[j] * 3; pos[p] += move[m++] * k; pos[p + 1] += move[m++] * k; pos[p + 2] += move[m++] * k; }
     }
+    const shift = bodyMove(weights), body = h.body; if (shift) for (let j = 0; j < body.at.length; j++) shift(pos, body.at[j] * 3, body.mask, j * 5);
     // the eyeball sits slightly in front of the lids in this kind of head, so tuck it back as the lids close
     const shut = [0, weights.eyeBlinkLeft || 0, weights.eyeBlinkRight || 0].map(b => Math.min(1, Math.max(0, (b - 0.25) / 0.6)));
     const open = Math.max(0, (weights.jawOpen || 0) - (weights.mouthClose || 0)) * 1.5 + Math.max(weights.mouthLowerDownLeft || 0, weights.mouthUpperUpLeft || 0) * 0.5;
@@ -63,6 +84,16 @@ export class Poser {
     return out;
   }
   turnSkin(list, out) { const move = this.frameOf(this.now), h = this.h; list.forEach((v, i) => move(out, i * 3, h.headWeight[v] / 65535, h.neckWeight[v] / 65535)); return out; }
+  // The chest, shoulders and neck as a grid, for the blueprint. The head file has no net there, so one is laid over its points
+  bodyGrid() {
+    if (this.grid) return this.grid; const { h } = this, dx = .0125, dy = .0115, cols = 31, rows = 13, y0 = 1.578, P = [], W = [], M = [], id = new Map(), lines = [];
+    const near = Array.from({ length: rows * cols }, () => []); for (let i = 0; i < h.count; i++) { if (h.opacity[i] < 26000) continue; const x = h.surface[i * 3] + h.offset[i * 3], y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], z = h.surface[i * 3 + 2] + h.offset[i * 3 + 2]; if (y > 1.59) continue; const c = Math.round(x / dx) + 15, r = Math.round((y0 - y) / dy); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const C = c + a, Q = r + b; if (C >= 0 && C < cols && Q >= 0 && Q < rows) near[Q * cols + C].push([z, i, Math.hypot(x - (C - 15) * dx, y - (y0 - Q * dy))]); } }
+    near.forEach((l, k) => { const ok = l.filter(q => q[2] < .0125); if (!ok.length) return; const front = Math.max(...ok.map(q => q[0])), keep = ok.filter(q => q[0] > front - .03), x = (k % cols - 15) * dx, y = y0 - (k / cols | 0) * dy, z = keep.reduce((s, q) => s + q[0], 0) / keep.length, nw = keep.reduce((s, q) => s + h.neckWeight[q[1]], 0) / keep.length / 65535, hw = keep.reduce((s, q) => s + h.headWeight[q[1]], 0) / keep.length / 65535; id.set(k, P.length / 3); P.push(x, y, z); W.push(hw, nw); M.push(...bodyMask(x, y, z, nw)); });
+    for (const [k, a] of id) { if (k % cols < cols - 1 && id.has(k + 1)) lines.push(a, id.get(k + 1)); if (id.has(k + cols)) lines.push(a, id.get(k + cols)); }
+    const spot = (x, y) => { let best = 0, d = 9; for (let i = 0; i < P.length / 3; i++) { const q = Math.hypot(P[i * 3] - x, P[i * 3 + 1] - y); if (q < d) { d = q; best = i; } } return best; };
+    return this.grid = { rest: Float32Array.from(P), weight: W, mask: M, lines: Uint16Array.from(lines), out: new Float32Array(P.length), marks: { shoulderLeft: spot(.115, 1.522), shoulderRight: spot(-.115, 1.522), chest: spot(0, 1.51) } };
+  }
+  turnGrid() { const g = this.bodyGrid(), move = this.frameOf(this.now), shift = bodyMove(this.now.weights || {}); g.out.set(g.rest); for (let i = 0; i < g.out.length / 3; i++) { if (shift) shift(g.out, i * 3, g.mask, i * 5); move(g.out, i * 3, g.weight[i * 2], g.weight[i * 2 + 1]); } return g; }
   // how far one point goes, in metres, when a shape goes from 0 to 1
   reach(vertex, name) { const s = this.h.shapes[name], j = s ? s.at.indexOf(vertex) : -1; return j < 0 ? [0, 0, 0] : [0, 1, 2].map(c => s.move[j * 3 + c] * s.scale); }
 }
