@@ -86,6 +86,8 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 - LAM head format: github.com/aigc3d/LAM, Apache 2.0. Built on the FLAME head model, which has its own licence for commercial use.
 - Kokoro: Apache 2.0. callable-lipsync: Apache 2.0. ONNX Runtime: MIT. phonemizer: Apache 2.0. **It contains eSpeak NG, which is GPL 3**, and that affects how a product built on this can be shared.
 
+- The new person in `person/`, not on the page yet: ICT FaceKit (MIT) and Microsoft Rocketbox (MIT). See `person/README.md`.
+
 The licence texts are in `licences/`. Aalma itself has no licence yet.
 
 Label the output as AI-made wherever it is shown.
