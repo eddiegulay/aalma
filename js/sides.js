@@ -1,0 +1,20 @@
+// Her sides. The head was made from one front picture, so the depth of each soft spot was a guess. Here every spot that shows
+// slides along the line of sight onto the true surface and tilts to lie on it. Along that line the front cannot change.
+// Spots the picture never saw (behind the ears, the back of the hair, under the jaw) are added and appear only as she turns.
+import { EYE } from './head-gl.js';
+const TYPES = { int16: Int16Array, uint16: Uint16Array, uint8: Uint8Array };
+export function addSides(h, meta, buffer) {
+  if (!meta || meta.count !== h.count) return h; const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }, by = n => meta.blocks[n].scale, n0 = h.count, more = meta.added, n = n0 + more;
+  const grow = (a, w, fill) => { const b = new a.constructor(n * w); b.set(a); fill?.(b); return b; }, host = get('host'), at = get('at'), axes = get('axes'), color = get('color'), op = get('opacity'), slide = get('slide'), tilt = get('tilt'), keep = get('keep');
+  h.sideMove = new Float32Array(n * 3); h.sideTurn = new Float32Array(n * 9); h.sideShow = new Float32Array(n).fill(1); h.sideGrow = new Float32Array(n).fill(1);
+  for (let i = 0; i < n0; i++) { const k = i * 3, d = [0, 1, 2].map(c => h.surface[k + c] + h.offset[k + c] - EYE[c]), l = Math.hypot(...d), s = slide[i] * by('slide'); h.sideShow[i] = keep[i] / 255; h.sideGrow[i] = (l + s) / l; for (let c = 0; c < 3; c++) { h.sideMove[k + c] = d[c] / l * s; for (let a = 0; a < 3; a++) h.sideTurn[i * 9 + a * 3 + c] = d[c] / l * tilt[k + a] * by('tilt'); } }
+  const rim = get('rim'), rc = get('rimColor'); h.rim = Array.from(rim, (i, j) => ({ i, was: [0, 1, 2].map(c => h.color[i * 3 + c]), clean: [0, 1, 2].map(c => rc[j * 3 + c] * 257) }));   // spots at the rim that took the colour of the wall
+  const copy = w => b => { for (let j = 0; j < more; j++) for (let c = 0; c < w; c++) b[(n0 + j) * w + c] = b[host[j] * w + c]; };
+  h.surface = grow(h.surface, 3, copy(3)); h.headWeight = grow(h.headWeight, 1, copy(1)); h.neckWeight = grow(h.neckWeight, 1, copy(1)); h.part = grow(h.part, 1, b => b.fill(4, n0));
+  h.offset = grow(h.offset, 3, b => { for (let j = 0; j < more; j++) for (let c = 0; c < 3; c++) b[(n0 + j) * 3 + c] = at[j * 3 + c] * by('at') + (c === 1 ? 1.6 : 0) - h.surface[(n0 + j) * 3 + c]; });
+  h.axes = grow(h.axes, 9, b => { for (let j = 0; j < more * 9; j++) b[n0 * 9 + j] = axes[j] * by('axes'); }); h.color = grow(h.color, 3, b => { for (let j = 0; j < more * 3; j++) b[n0 * 3 + j] = color[j] * 257; }); h.opacity = grow(h.opacity, 1, b => { for (let j = 0; j < more; j++) b[n0 + j] = op[j] * 257; });
+  // the added spots follow the face through the spot they hang on: the skin under the jaw opens with it
+  const hung = new Map(); host.forEach((v, j) => hung.has(v) ? hung.get(v).push(n0 + j) : hung.set(v, [n0 + j]));
+  for (const s of Object.values(h.shapes)) { const a = [], m = []; s.at.forEach((v, j) => { for (const i of hung.get(v) || []) { a.push(i); m.push(s.move[j * 3], s.move[j * 3 + 1], s.move[j * 3 + 2]); } }); if (!a.length) continue; const A = new s.at.constructor(s.at.length + a.length), M = new s.move.constructor(s.move.length + m.length); A.set(s.at); A.set(a, s.at.length); M.set(s.move); M.set(m, s.move.length); s.at = A; s.move = M; }
+  h.first = n0; h.count = n; return h;
+}

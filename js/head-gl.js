@@ -52,14 +52,14 @@ export class HeadView {
     if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE && this.deep) { this.deep = false; c.width = 0; this.resize(); }
   }
   draw(poser, { eye = EYE, fov = FOV } = {}) {
-    this.resize(); const { gl, h, data, order, key, bins } = this, { pos, axes, opacity, light } = poser, n = h.count, W = this.canvas.width, H = this.canvas.height;
+    this.resize(); const { gl, h, data, order, key, bins } = this, { pos, axes, opacity, light } = poser, n = poser.count ?? h.count, W = this.canvas.width, H = this.canvas.height;
     bins.fill(0); for (let i = 0; i < n; i++) { const z = Math.max(0, Math.min(65535, (pos[i * 3 + 2] + 0.4) * 81920)) | 0; key[i] = z; bins[z + 1]++; }
     for (let i = 0; i < 65536; i++) bins[i + 1] += bins[i]; for (let i = 0; i < n; i++) order[bins[key[i]]++] = i;   // far points first
     for (let j = 0, o = 0; j < n; j++) { const i = order[j]; for (let k = 0; k < 3; k++) data[o++] = pos[i * 3 + k]; for (let k = 0; k < 9; k++) data[o++] = axes[i * 9 + k]; const lit = light ? light[i] / 65535 : 1 / 65535; for (let k = 0; k < 3; k++) data[o++] = h.color[i * 3 + k] * lit; data[o++] = opacity[i]; }
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(this.prog); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform3fv(this.u.eye, eye); gl.uniform2f(this.u.size, W, H); gl.uniform1f(this.u.f, H / 2 / Math.tan(fov * Math.PI / 360)); gl.uniform1f(this.u.soft, 0.25);
-    gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+    gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * 16); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.BLEND); gl.useProgram(this.copy); gl.uniform1f(this.time, Math.random() * 10); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.bindVertexArray(this.vao2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 }

@@ -39,14 +39,7 @@ function bodyOf(h) {
     if (!h.part[i] && z > .06 && Math.abs(x) > .010 && Math.abs(x) < .030 && y > 1.614 && y < 1.633 && light < .5 && h.color[i * 3 + 2] > h.color[i * 3] * .80) for (const c of [0, 1, 2]) h.color[i * 3 + c] = h.color[i * 3 + c] * .25 + lip[c] * .75;
   }
   h.body = { at: Uint16Array.from(at), mask: Float32Array.from(mask) };
-  // Along the edge of the cheeks and jaw some ovals took the pale colour of the wall behind her. From the front they are a thin rim.
-  // Turned, they would show as white lines, so each one also gets the colour of the skin round it, used only as the head turns
-  const near = [], edge = []; for (let i = 0; i < h.count; i++) { const [x, y, z] = [0, 1, 2].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]); if (h.part[i] === 0 && Math.abs(x) > .036 && Math.abs(x) < .082 && y > 1.545 && y < 1.725 && z > -.05) near.push([i, x, y, z, (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605, h.color[i * 3 + 2] / (h.color[i * 3] + 1)]); }
-  const cells = new Map(), key = (x, y, z) => Math.floor(x / .009) * 1e6 + Math.floor(y / .009) * 1e3 + Math.floor(z / .009); for (const q of near) { const k = key(q[1], q[2], q[3]); cells.has(k) ? cells.get(k).push(q) : cells.set(k, [q]); }
-  for (const q of near) { if (Math.abs(q[1]) < .050 || Math.abs(q[1]) > .0735 || q[2] > 1.678 || q[3] < -.02) continue; const l = []; for (const a of [-.009, 0, .009]) for (const b of [-.009, 0, .009]) for (const c of [-.009, 0, .009]) for (const r of cells.get(key(q[1] + a, q[2] + b, q[3] + c)) || []) if (r[4] > .3) l.push(r); if (l.length < 8) continue; l.sort((a, b) => a[4] - b[4]); const mid = l[l.length >> 1]; if (q[4] > mid[4] + .05 && q[5] > mid[5] - .02) { const near = l.slice(l.length * .4 | 0, l.length * .65 + 1 | 0), clean = [0, 1, 2].map(c => near.reduce((s, r) => s + h.color[r[0] * 3 + c], 0) / near.length); edge.push({ i: q[0], side: Math.sign(q[1]), was: [0, 1, 2].map(c => h.color[q[0] * 3 + c]), clean }); } }
-  h.edge = edge;
-  // and a few dark clouds of hair float behind her neck, hidden from the front. They fade as she turns
-  h.behind = []; for (let i = 0; i < h.count; i++) { const [x, y, z] = [0, 1, 2].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]); if (h.part[i] === 0 && z < -.05 && y < 1.71 && y > 1.55 && (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605 < .42) h.behind.push(i); }
+  h.edge = h.rim || [];
 }
 // shoulders up and down, breath in the chest, and the throat when swallowing. All in metres
 export function bodyMove(w) {
@@ -69,7 +62,9 @@ export class Poser {
   // now: { weights: { shapeName: 0..1 }, neck and chest: axis-angle in radians, travel: metres, time: seconds, for what swings and settles }
   pose(now) {
     this.now = now; const { h, pos, axes } = this, { surface, offset, count } = h, weights = now.weights || {}, neck = now.neck || [0, 0, 0], chest = now.chest || [0, 0, 0];
-    for (let i = 0; i < pos.length; i++) pos[i] = surface[i] + offset[i];
+    // how far she is turned from the front decides how much of her corrected sides is used. Facing you, none
+    const go = h.sideMove && this.layers.sides ? Math.hypot(neck[1] + chest[1], .45 * (neck[0] + chest[0])) : 0, ramp = (a, b) => { const r = Math.min(1, Math.max(0, (go - a) / (b - a))); return r * r * (3 - 2 * r); }, m = this.sideways = ramp(.05, .13), show = ramp(.13, .24);   // first the spots slide into depth, which the front can't see, then the hidden parts come in
+    if (m) { const mv = h.sideMove; for (let i = 0; i < pos.length; i++) pos[i] = surface[i] + offset[i] + m * mv[i]; } else for (let i = 0; i < pos.length; i++) pos[i] = surface[i] + offset[i];
     for (const name in weights) {
       const v = weights[name], s = h.shapes[name]; if (!s || Math.abs(v) < 1e-3) continue;
       const { at, move } = s, k = v * s.scale; for (let j = 0, m = 0; j < at.length; j++) { const p = at[j] * 3; pos[p] += move[m++] * k; pos[p + 1] += move[m++] * k; pos[p + 2] += move[m++] * k; }
@@ -82,16 +77,17 @@ export class Poser {
     const open = Math.max(0, (weights.jawOpen || 0) - (weights.mouthClose || 0)) * 1.5 + Math.max(weights.mouthLowerDownLeft || 0, weights.mouthUpperUpLeft || 0) * 0.5;
     const inside = Math.min(1, open / 0.06), move = this.frameOf(now);   // the inside of the mouth is hidden while the lips are together
     if (on.skin) flesh.swing(move, now.time); else flesh.started = false; this.light = null; if (on.skin && on.light) { flesh.shade(); this.light = flesh.light; }
-    for (let i = 0; i < count; i++) {
+    const turns = [], last = this.count = show || !h.first ? count : h.first;   // the added spots cost nothing while she faces you
+    for (let i = 0; i < last; i++) {
       const k = i * 3, g = h.part[i], full = h.opacity[i] / 65535, w1 = h.headWeight[i] / 65535, w2 = h.neckWeight[i] / 65535;
-      if (g === 3) this.opacity[i] = full * inside; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
+      if (g === 3) this.opacity[i] = full * inside; else if (g === 4) this.opacity[i] = full * show; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
       move(pos, k, w1, w2);
-      // small turns add up, so one combined turn is enough for the blob's own direction
-      const m = i => S[i] * w1 + (1 - S[i]) * w2, rx = neck[0] * m(0) + chest[0], ry = neck[1] * m(1) + chest[1], rz = neck[2] * m(2) + chest[2], a = i * 9, src = h.axes;
-      for (let c = a; c < a + 9; c += 3) { const x = src[c], y = src[c + 1], z = src[c + 2]; axes[c] = x - rz * y + ry * z; axes[c + 1] = y + rz * x - rx * z; axes[c + 2] = z - ry * x + rx * y; }
+      // the soft spot's own direction turns by its share of the neck's two joints. Spots with nearly the same share use the same turn
+      const key = Math.round(w1 * 24) * 25 + Math.round(w2 * 24), R = turns[key] ??= turn([0, 1, 2].map(q => neck[q] * (S[q] * w1 + (1 - S[q]) * w2) + chest[q])), a = i * 9, src = h.axes; if (m && g !== 4) this.opacity[i] *= 1 - show * (1 - h.sideShow[i]);
+      for (let c = a; c < a + 9; c += 3) { let x = src[c], y = src[c + 1], z = src[c + 2]; if (m) { const gr = 1 + m * (h.sideGrow[i] - 1), t = h.sideTurn; x = x * gr + m * t[c]; y = y * gr + m * t[c + 1]; z = z * gr + m * t[c + 2]; } axes[c] = R[0] * x + R[1] * y + R[2] * z; axes[c + 1] = R[3] * x + R[4] * y + R[5] * z; axes[c + 2] = R[6] * x + R[7] * y + R[8] * z; }
     }
     if (on.skin) flesh.give(pos, flesh.sway);
-    if (this.much) for (const i of h.behind) this.opacity[i] *= 1 - this.much; const side = Math.abs(neck[1] + chest[1]), much = on.light ? Math.min(1, Math.max(0, (side - .015) / .07)) : 0; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
+    const much = show; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
     return this;
   }
   // A lid slides over a ball. Its shape moves each point along a straight line, which would cut through the eye half way, so lift it by the arc

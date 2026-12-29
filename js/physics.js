@@ -1,6 +1,6 @@
 // The numbers behind the physical face, in one place. Metres, seconds, cycles a second.
 // Every layer can be switched off alone: face.layers.skin = false, and so on.
-export const LAYERS = { muscle: true, skin: true, light: true, contact: true, weight: true, intent: true };
+export const LAYERS = { muscle: true, skin: true, light: true, contact: true, weight: true, sides: true };
 export const PHYSICS = {
   step: 1 / 120, most: .1,          // fixed steps, so the same line always moves the same way. After a long pause the skin simply catches up
   // How firmly skin sits on what is under it: [cycles a second, damping (1 = no swing back), how much it bulges, how much it slides]
@@ -14,5 +14,5 @@ export const PHYSICS = {
   // Muscles. A smile starts at the lip corners; the cheeks and then the lower lids follow. It lets go slower than it pulls
   smile: { up: .55, down: 1.25, cheekLater: .30, lidLater: .42, otherSideLater: .12, wobble: .05, wobbles: .78, corner: .80, dimple: .50, wide: .55, cheek: 1, lid: .40, most: .9 },
   against: { frown: 1.2, brow: .5 },     // opposite muscles give way to each other
-  head: { force: 95, most: [.24, .30, .24] },   // most: how far she nods, turns and tilts, in radians. force: degrees a second each second: the most the neck can push, so a larger move takes longer
+  head: { force: 95, most: [.30, .70, .26] },   // most: how far she nods, turns and tilts, in radians. force: degrees a second each second: the most the neck can push, so a larger move takes longer
 };
