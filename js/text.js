@@ -1,6 +1,6 @@
 // Text to speech sounds. English goes through eSpeak rules; Swahili is spelled
 // the way it sounds, so its letters are read directly.
-import { phonemize } from '../vendor/phonemizer.js';
+let rules; const phonemize = async (...a) => (rules ??= await import('../vendor/phonemizer.js')).phonemize(...a);   // 1.3 MB, so only fetched for a typed English line
 
 // ---------- numbers in Swahili ----------
 const ONES = ['sifuri', 'moja', 'mbili', 'tatu', 'nne', 'tano', 'sita', 'saba', 'nane', 'tisa'];
