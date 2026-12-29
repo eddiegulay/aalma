@@ -115,7 +115,7 @@ void main(){ if(lamping>.5) return;
   // one soft window, high and in front, as on her face
   vec3 key=normalize(vec3(.10,.62,.78)), side=normalize(vec3(-.8,.2,.55)); float d=dot(n,key), soft=max(0.,(d+.30)/1.30), s2=max(0.,(dot(n,side)+.4)/1.4), sky=.5+.5*n.y, nv=max(dot(n,v),0.); vec3 h=normalize(key+v), c; float dim=shaded(n)*smoothstep(-.15,.25,dot(n,sun)); soft*=1.-(wool?.78:.60)*dim; s2*=1.-.35*dim;
   if(k==1) c=a*(.60+.36*soft+.07*s2)*mix(vec3(1.),vec3(.82,.735,.69),dim);
-  else if(k==4){ vec3 l=vec3(.63,.595,.580)+vec3(.31,.335,.345)*soft+vec3(.08)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.04; float L=dot(c,vec3(.333)); c=mix(vec3(L),c,1.00)*vec3(1.01,1.,1.)*(.84+.16*smoothstep(.76,.52,L)); c+=vec3(.040,.026,.020)*smoothstep(.62,.30,L); }   // her hands answer the light as her face does: no hotter in the light, no darker between the fingers
+  else if(k==4){ vec3 l=vec3(.63,.595,.580)+vec3(.31,.335,.345)*soft+vec3(.08)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.04; float L=dot(c,vec3(.333)); c=mix(vec3(L),c,1.00)*vec3(1.01,1.,1.)*(.84+.16*smoothstep(.76,.52,L)); c+=vec3(.040,.026,.020)*smoothstep(.62,.30,L); c*=mix(vec3(1.),vec3(.90,.85,.83),dim); }   // her hands answer the light as her face does: no hotter in the light, no darker between the fingers
   else if(k==2&&inner) c=a*(vec3(.80,.765,.74)+.12*soft);   // inside a collar or cuff, light comes back warm off her skin
   else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
   else if(k==8) c=a*(.55+.75*soft+.2*sky)+pow(max(dot(n,h),0.),26.)*.22*(1.-dim);

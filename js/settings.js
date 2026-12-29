@@ -17,7 +17,7 @@ export const TIMING = {
   blink: { close: .042, hold: .073, open: .185, openCurve: 9.3, slow: { close: .06, hold: .12, open: .25 }, gapTalking: [1.95, .7], gapQuiet: [.865, .89], gapMost: 9, gapAtLeast: 1.2, depth: [.86, 1], slowShareQuiet: .12, slowShareAtEnd: .15, withLook: [[10, .875], [6, .55], [3, .2]], beforeSmileEnds: .7 },
   eyes: { jump: .0247, jumpPerDegree: .0028, rest: [.8, 2.2], spots: [[-1.3, .3], [1.3, .3], [0, -1.8]], drift: .25, awayFor: [.9, 1.6], awaySizeQuiet: [4, 8], awayShareQuiet: .16,
     startAwayShare: .73, startAwayIfLongerThan: 2.4, startAwaySize: [5, 11], startBack: [.8, 1.7], startWays: [.21, .30], talkAwayFirst: [2.8, 4.2], talkAwayEvery: [3.2, 5.2], talkAwayFor: [1.2, 2.2], talkAwaySize: [6, 13], talkWays: [.14, .29], backBeforeEnd: [1.9, 2.6],   // ways: share up, share down. The rest go sideways
-     headFollows: [.25, .13], headFollowTime: .45, lidWithEye: .34, lidPlay: .30 },
+     headFollows: [.25, .13], headFollowTime: .45, lidWithEye: .34, lidPlay: .20 },
   head: { weight: [8, 10.7, 6.2], settle: .8, glide: 2.6, glideTilt: .62, glideTiltLater: .32, wordsApart: 1.15, nod: { size: [2.6, 4.2], up: [.38, .48], hold: .06, down: [.56, .76], after: .1 }, rest: { over: [1.1, 1.6], turn: 2.8, nod: [-1.2, 1.1], tilt: 1.8 }, restEveryQuiet: [4, 8], fromVoice: .4, phraseEnd: { share: .26, size: [2.6, 3.8], up: [.36, .46], down: [.52, .7], again: .34, more: .08, next: .55, fade: .85 } },
   // Each stressed word is decided once for all of her. still: share where nothing moves. hand: share of the rest that a free hand takes. together: how often the face joins the hand.
   // faceAlone: how often the face answers a word without a hand. nod, brow: what the face does then; the rest gather the brow. bothOnBest: nod and brow together on the strongest word
@@ -66,7 +66,7 @@ export const PHYSICS = {
   // Muscles. * Lip corners, cheeks and lower lids are driven together. It lets go slower than it pulls
   smile: { up: .55, down: 1.25, cheekLater: .005, lidLater: .005, otherSideLater: .06, wobble: .05, wobbles: .78, corner: .80, dimple: .50, wide: .55, cheek: 1, lid: .40, most: .9 },
   against: { frown: 1.2, brow: .5 },     // opposite muscles give way to each other
-  jaw: { forward: .24, more: 1.08, fromLip: .11, lipLeft: .74 },             // * the jaw slides forward as it opens. The head's own shape has part of that; this is the rest, as a share of how far each point drops
+  jaw: { cheek: [.010, .008], forward: .24, more: 1.08, fromLip: .11, lipLeft: .74 },             // * the jaw slides forward as it opens. The head's own shape has part of that; this is the rest, as a share of how far each point drops
   head: { force: 95, most: [.30, .70, .26] },   // most: how far she nods, turns and tilts, in radians. force: degrees a second each second: the most the neck can push, so a larger move takes longer
 };
 // Her clothes. loose: 0 sits firmly on her, 1 hangs free
@@ -107,11 +107,11 @@ export const JOINTS = {
 // elbow: which way the elbow points. curl: thumb to little finger, 0 straight to 1 closed
 export const HANDS = {
   rest: { at: [.082, 1.047, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
-  open: { at: [.150, 1.150, .270], to: [-.25, .22, .94], palm: [-.62, .76, .10], elbow: [.38, -.80, -.46], curl: [.20, .20, .24, .29, .34], spread: .022 },
-  offer: { at: [.120, 1.115, .285], to: [-.15, .05, .98], palm: [-.35, .92, .10], elbow: [.40, -.80, -.45], curl: [.18, .17, .21, .26, .31], spread: .020 },
-  beat: { at: [.105, 1.170, .255], to: [-.55, .35, .75], palm: [-.80, -.10, -.55], elbow: [.46, -.76, -.46], curl: [.28, .34, .40, .46, .50], spread: .016 },
+  open: { at: [.150, 1.150, .270], to: [-.25, .22, .94], palm: [-.62, .76, .10], elbow: [.38, -.80, -.46], curl: [.20, .23, .25, .28, .32], spread: .004 },
+  offer: { at: [.120, 1.115, .285], to: [-.15, .05, .98], palm: [-.35, .92, .10], elbow: [.40, -.80, -.45], curl: [.18, .19, .21, .24, .28], spread: .004 },
+  beat: { at: [.105, 1.170, .255], to: [-.55, .35, .75], palm: [-.80, -.10, -.55], elbow: [.46, -.76, -.46], curl: [.26, .33, .36, .39, .43], spread: 0 },
   self: { at: [.115, 1.244, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
-  small: { at: [.100, 1.100, .240], to: [-.62, .10, .78], palm: [-.62, .45, -.60], elbow: [.44, -.74, -.50], curl: [.24, .25, .30, .36, .41], spread: .018 },
+  small: { at: [.100, 1.100, .240], to: [-.62, .10, .78], palm: [-.62, .45, -.60], elbow: [.44, -.74, -.50], curl: [.22, .27, .30, .33, .37], spread: .002 },
 };
 
 // ---- where the measured ones come from

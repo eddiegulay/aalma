@@ -22,8 +22,8 @@ function clean(h) {
     else if (Math.abs(x) < .0145 && y > 1.6212 && y < 1.6285 && z < .0905 && z > .08 && Math.max(r, g, b) - Math.min(r, g, b) < .2 && l > .62) h.opacity[i] = 0;
   }
 }
-const shapeOf = () => ({ surface: [], axes: [], color: [], opacity: [], part: [], low: [] });
-function put(o, p, axes, color, opacity, part, low = 0) { o.surface.push(...p); o.axes.push(...axes); o.color.push(...color.map(v => Math.max(0, Math.min(1, v)) * FULL)); o.opacity.push(opacity * FULL); o.part.push(part); o.low.push(low); }
+const shapeOf = () => ({ root: [], surface: [], axes: [], color: [], opacity: [], part: [], low: [] });
+function put(o, p, axes, color, opacity, part, low = 0) { o.surface.push(...p); o.axes.push(...axes); o.color.push(...color.map(v => Math.max(0, Math.min(1, v)) * FULL)); o.opacity.push(opacity * FULL); o.part.push(part); o.low.push(low); o.root.push(-1); }
 const TEETH = [[.0084, .0098], [.0066, .0088], [.0074, .0096], [.0068, .0082], [.0066, .0076], [.0090, .0070]];   // width and height, from the middle out
 const LOWER = [[.0053, .0082], [.0058, .0082], [.0067, .0092], [.0069, .0080], [.0070, .0075]];
 // one row of teeth along a curve. Each tooth is a rounded tile of soft spots, darker towards the cheeks, with a fine shade between neighbours
@@ -49,11 +49,17 @@ function hairs(o, h) {
   const r = rand(11), rim = []; for (let i = 0; i < h.base; i++) { const x = spotAt(h, i, 0), y = spotAt(h, i, 1); if (h.part[i] || y < 1.69 || Math.hypot(x, y - 1.71) < .082 || h.opacity[i] < 20000 || h.color[i * 3] < h.color[i * 3 + 2] + 2600 || tone(h, i) > .52) continue; const a = Math.atan2(x, y - 1.71), R = Math.hypot(x, y - 1.71), k = Math.round((a + 1.9) / 3.8 * 90); if (k >= 0 && k <= 90 && (!rim[k] || R > rim[k].R)) rim[k] = { R, a, i, z: spotAt(h, i, 2) }; }
   for (let n = 0; n < 250; n++) { const far = n % 7 === 0;
     const q = rim[Math.floor(r() * 91)]; if (!q) continue; const back = r() < .5 ? -1 : 1, len = far ? .014 + .020 * r() : .008 + .020 * r() * r(), rise = far ? .0035 + .0050 * r() * r() : .0006 + .0032 * r() * r(), a0 = q.a + (r() - .5) * .04, c = [0, 1, 2].map(k => h.color[q.i * 3 + k] / FULL * (.85 + .45 * r())), wide = (far ? .00020 : .00013) + .00008 * r(), S = 7;
-    let prev = null; for (let s = 0; s <= S; s++) { const u = s / S, a = a0 + back * len * u / q.R, R = q.R - .0020 + rise * Math.sin(Math.PI * Math.min(1, u * .8)) + .0012 * u, p = [Math.sin(a) * R, 1.71 + Math.cos(a) * R, q.z + (r() - .5) * .001]; if (prev) { const d = p.map((v, k) => (v - prev[k]) * .42), l = Math.hypot(...d), t = d.map(v => v / l); put(o, p.map((v, k) => (v + prev[k]) / 2), [...d, -t[1] * wide, t[0] * wide, 0, 0, 0, wide], c, .62 * (1 - u * .7), 5); } prev = p; }
+    let prev = null; for (let s = 0; s <= S; s++) { const u = s / S, a = a0 + back * len * u / q.R, R = q.R - .0020 + rise * Math.sin(Math.PI * Math.min(1, u * .8)) + .0012 * u, p = [Math.sin(a) * R, 1.71 + Math.cos(a) * R, q.z + (r() - .5) * .001]; if (prev) { const d = p.map((v, k) => (v - prev[k]) * .42), l = Math.hypot(...d), t = d.map(v => v / l); put(o, p.map((v, k) => (v + prev[k]) / 2), [...d, -t[1] * wide, t[0] * wide, 0, 0, 0, wide], c, .62 * (1 - u * .7), 5); o.root[o.root.length - 1] = q.i; } prev = p; }
   }
 }
+// along her jaw many thin spots each carry their own light, which draws scratches. They take the colour of the broad skin around them
+function even(h) {
+  const wide = [], thin = [], out = h.even = new Map(); for (let i = 0; i < h.count; i++) { const a = Math.abs(spotAt(h, i, 0)), y = spotAt(h, i, 1), z = spotAt(h, i, 2); if (h.part[i] || a < .020 || y < 1.572 || y > 1.634 || z < -.030 || z > .092 || h.opacity[i] < 5000) continue; const [, mid] = spread(h, i), l = tone(h, i), q = h.color[i * 3] / h.color[i * 3 + 1]; if (l < .30 || q > 1.42) continue; if (mid > .0009) wide.push(i); if (mid < .0016 && a > .026 && !(a < .036 && y > 1.612)) thin.push(i); }
+  for (const i of thin) { const p = [0, 1, 2].map(c => spotAt(h, i, c)), s = [0, 0, 0]; let w = 0; for (const j of wide) { const dx = spotAt(h, j, 0) - p[0], dy = spotAt(h, j, 1) - p[1], dz = spotAt(h, j, 2) - p[2], d = dx * dx + dy * dy + dz * dz * .5; if (d > 4e-4) continue; const [, m, L] = spread(h, j), k = Math.exp(-d / 9e-5) * h.opacity[j] * m * L; w += k; for (const c of [0, 1, 2]) s[c] += k * h.color[j * 3 + c]; } if (w) out.set(i, s.map(v => v / w)); }
+  for (const [i, c] of out) for (const q of [0, 1, 2]) h.color[i * 3 + q] = c[q];
+}
 export function addDetails(h) {
-  h.base = h.count; clean(h); const o = shapeOf();
+  h.base = h.count; clean(h); even(h); const o = shapeOf();
   row(o, LOWER, { edge: 1.6196, z0: .0850, bend: 30, dir: -1, low: 1, bright: .72 }); row(o, TEETH, { edge: 1.6212, z0: .0890, bend: 24, dir: 1, low: 0, bright: .845 }); hairs(o, h);
   const more = o.part.length, n0 = h.count, n = n0 + more, grow = (name, w, from) => { const b = new h[name].constructor(n * w); b.set(h[name]); for (let j = 0; j < more * w; j++) b[n0 * w + j] = from(j); h[name] = b; };
   grow('surface', 3, j => o.surface[j]); grow('offset', 3, () => 0); grow('axes', 9, j => o.axes[j]); grow('color', 3, j => o.color[j]); grow('opacity', 1, j => o.opacity[j]); grow('part', 1, j => o.part[j]); grow('headWeight', 1, () => FULL); grow('neckWeight', 1, () => FULL);
@@ -74,5 +80,6 @@ export function addDetails(h) {
   const S = [.2110, .6140, .7604], BALL = [[[0, 1.715, 0], [.080, .112, .092]], [[0, 1.628, .032], [.050, .046, .058]]]; for (let i = 0; i < h.base; i++) { const q = [0, 1, 2].map(c => spotAt(h, i, c)); if (h.part[i] || q[1] > 1.606 || q[2] > .052) continue; let b = 0; for (const [c, r] of BALL) { const u = q.map((v, k) => (v - c[k]) / r[k]), w = S.map((v, k) => v / r[k]), t = -(u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / (w[0] ** 2 + w[1] ** 2 + w[2] ** 2); if (t > 0) { const l = Math.hypot(...u.map((v, k) => v + w[k] * t)), k = Math.max(0, Math.min(1, (1.10 - l) / .30)); b = Math.max(b, k * k * (3 - 2 * k)); } } b *= Math.max(0, Math.min(1, (1.606 - q[1]) / .012)) * Math.max(0, Math.min(1, (.052 - q[2]) / .012)); [.74, .655, .61].forEach((v, c) => { h.color[i * 3 + c] *= 1 - (1 - v) * b; }); }
   // the tongue: paler and wet in front, dark towards the throat, with a groove down the middle
   for (let i = 0; i < h.base; i++) if (h.part[i] === 3 && h.color[i * 3] > .24 * FULL) { const x = spotAt(h, i, 0), f = Math.max(0, Math.min(1, (spotAt(h, i, 2) + 10 * x * x - .0735) / .010)), g = 1 - .22 * Math.exp(-((x / .0016) ** 2)) - 9 * Math.abs(x), v = (.30 + .70 * f * f) * g; [.74, .37, .36].forEach((c, k) => { h.color[i * 3 + k] = c * v * FULL; }); }
+  h.roots = new Map(); o.root.forEach((r, q) => { if (r >= 0) h.roots.set(n0 + q, r); });   // so loose hairs move with the hair they grow from
   h.count = n; return h;
 }

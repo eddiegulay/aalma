@@ -42,7 +42,9 @@ export function bodyMove(w) {
   return (p, k, m, j) => { const B = m[j], l = m[j + 1] * B, r = m[j + 2] * B; p[k] += -.28 * (L * l - R * r) + .0022 * b * (l - r); p[k + 1] += L * (l + .10 * B) + R * (r + .10 * B) + b * B * (.0026 + .0028 * (m[j + 1] + m[j + 2])) + .007 * g * m[j + 4]; p[k + 2] += b * B * .005 * m[j + 3] - .10 * (L * l + R * r); };
 }
 // the jaw is not a hinge: it slides forward as it opens
-function slideJaw(h) { const q = h.shapes.jawOpen; if (!q || h.jawSlides) return; h.jawSlides = true; q.move = Float32Array.from(q.move); for (let j = 0; j < q.at.length; j++) q.move[j * 3 + 2] += PHYSICS.jaw.forward * Math.max(0, -q.move[j * 3 + 1]); }
+function slideJaw(h) { const q = h.shapes.jawOpen; if (!q || h.jawSlides) return; h.jawSlides = true; q.move = Float32Array.from(q.move); for (let j = 0; j < q.at.length; j++) q.move[j * 3 + 2] += PHYSICS.jaw.forward * Math.max(0, -q.move[j * 3 + 1]);
+  // her cheeks follow: as the jaw drops they are drawn down and hollow a little beside the mouth
+  const K = PHYSICS.jaw.cheek; for (let j = 0; j < q.at.length; j++) { const i = q.at[j]; if (h.part[i] || h.surface[i * 3 + 2] < .02) continue; const x = Math.abs(h.surface[i * 3]), y = h.surface[i * 3 + 1], w = Math.exp(-(((x - .040) / .013) ** 2) - ((y - 1.642) / .017) ** 2) / q.scale; q.move[j * 3 + 1] -= K[0] * w; q.move[j * 3 + 2] -= K[1] * w; } }
 function joinOf(h) { const j = new Float32Array(h.count).fill(1); for (let i = 0; i < h.count; i++) { const y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605; if (y < 1.585 && light < .36) j[i] = 0; else { const wide = Math.abs(h.surface[i * 3] + h.offset[i * 3]); j[i] = (y < 1.56 ? soft(1.500, 1.533, y) : 1) * (h.part[i] === 4 && y < 1.590 ? soft(.0045, -.0025, wide - (y < 1.545 ? .0535 : .0535 + .0065 * soft(1.545, 1.590, y))) : 1); } } return j; }
 export class Poser {
   worn = 0; air = 0;
@@ -78,7 +80,7 @@ export class Poser {
     const turns = [], last = this.count = show || !h.first ? count : h.first;   // the added spots cost nothing while she faces you
     for (let i = 0; i < last; i++) {
       const k = i * 3, g = h.part[i], full = h.opacity[i] / 65535, w1 = h.headWeight[i] / 65535, w2 = h.neckWeight[i] / 65535;
-      if (g === 3) this.opacity[i] = inside ? full * inside * this.lips.within(pos[k], pos[k + 1]) : 0; else if (g === 4) this.opacity[i] = full * show; else if (g === 5) this.opacity[i] = full * Math.max(0, 1 - m * 2.5); else if (g === 6) this.opacity[i] = inside ? full * inside * this.lips.seen(pos[k], pos[k + 1]) : 0; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
+      if (g === 3) this.opacity[i] = inside ? full * inside * this.lips.within(pos[k], pos[k + 1]) : 0; else if (g === 4) this.opacity[i] = full * show; else if (g === 5) this.opacity[i] = full * Math.max(0, Math.min(1, 1.6 - m * 1.6)); else if (g === 6) this.opacity[i] = inside ? full * inside * this.lips.seen(pos[k], pos[k + 1]) : 0; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
       move(pos, k, w1, w2);
       // the soft spot's own direction turns by its share of the neck's two joints. Spots with nearly the same share use the same turn
       const key = Math.round(w1 * 24) * 25 + Math.round(w2 * 24), R = turns[key] ??= shared(now, w1, w2), a = i * 9, src = h.axes; if (m && g !== 4) this.opacity[i] *= 1 - show * (1 - h.sideShow[i]);
