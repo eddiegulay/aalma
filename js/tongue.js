@@ -13,9 +13,9 @@ export const REST = { body: [.5, .55], tip: [.35, .5] };
 export const SPELL = { 'ʧ': 'ch', 'ʤ': 'j', 'ʃ': 'sh', 'ʒ': 'zh', 'θ': 'th', 'ð': 'dh', 'ŋ': 'ng', 'ɲ': 'ny', 'ɡ': 'g', 'ɣ': 'gh', x: 'kh', 'ɹ': 'r', 'ɾ': 'r', j: 'y', A: 'ay', O: 'oh', I: 'eye', Y: 'oy', W: 'ow', i: 'ee', 'ɪ': 'ih', 'ɛ': 'eh', 'æ': 'ae', a: 'ah', 'ɑ': 'ah', 'ʌ': 'uh', 'ɐ': 'uh', 'ə': 'uh', 'ɜ': 'er', 'ɔ': 'aw', 'ʊ': 'oo', u: 'oo', 'ᵻ': 'ih' };
 const ease = t => t * t * (3 - 2 * t);
 // sounds: [{ s, from, to }] in seconds. Returns a function of time.
-export function tongueTrack(sounds) {
+export function tongueTrack(sounds, lipsToo = true) {   // lipsToo: false when the times are a guess. A lip closed at the wrong moment looks worse than none
   const keys = { body: [], tip: [] }, lips = [];
-  for (const { s, from, to } of sounds) { const p = P[s], mid = (from + to) / 2; if ('mbp'.includes(s)) lips.push([from, to]); for (const k of ['body', 'tip']) if (p?.[k]) keys[k].push([Math.max(from, mid - .03), p[k]], [Math.min(to, mid + .03), p[k]]); }
+  for (const { s, from, to } of sounds) { const p = P[s], mid = (from + to) / 2; if (lipsToo && 'mbp'.includes(s)) lips.push([from, to]); for (const k of ['body', 'tip']) if (p?.[k]) keys[k].push([Math.max(from, mid - .03), p[k]], [Math.min(to, mid + .03), p[k]]); }
   const end = sounds.at(-1)?.to || 0; for (const k of ['body', 'tip']) { keys[k].unshift([-.15, REST[k]]); keys[k].push([end + .25, REST[k]]); }
   const read = (list, t) => { let j = list.findIndex(q => q[0] > t); if (j < 0) return list.at(-1)[1]; if (!j) return list[0][1]; const [a, A] = list[j - 1], [b, B] = list[j], f = ease(Math.max(0, Math.min(1, (t - Math.max(a, b - .12)) / Math.max(1e-3, b - Math.max(a, b - .12))))); return A.map((v, i) => v + (B[i] - v) * f); };
   return t => {

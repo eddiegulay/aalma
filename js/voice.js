@@ -14,7 +14,10 @@ export class Voice {
     });
     // The model also says how many 1/40 second steps it gave each sound, so we know when each one is spoken
     const steps = out['/encoder/Clip_output_0']?.data, timed = []; let t = steps ? steps[0] : 0, from = null;
-    if (steps) known.forEach((s, i) => { const to = t + steps[i + 1]; if ('ˈˌ'.includes(s)) from ??= t; else { if (!' ;:,.!?—…"()'.includes(s)) timed.push({ s, from: (from ?? t) / 40, to: to / 40 }); from = null; } t = to; });
+    const late = .08;   // measured: the sound comes this much before the step the model names
+    let w = 0, hit = 0; if (steps) known.forEach((c, i) => {   // hit: the voice stresses this sound. w: which word it is in
+      const to = t + steps[i + 1]; if ('ˈˌ'.includes(c)) { from ??= t; hit = c === 'ˈ' ? 2 : 1; } else { if (c === ' ') { if (timed.length && timed.at(-1).w === w) w++; } else if (!';:,.!?—…"()'.includes(c)) { timed.push({ s: c, from: Math.max(0, (from ?? t) / 40 - late), to: Math.max(.02, to / 40 - late), w, hit: hit === 2 && 'AIOQWYaeiouæɑɒɐɔəɜɛɪʊʌᵻᵊ'.includes(c) }); if ('AIOQWYaeiouæɑɒɐɔəɜɛɪʊʌᵻᵊ'.includes(c)) hit = 0; } from = null; } t = to;
+    });
     return { audio: out.waveform.data, sounds: timed };
   }
 }

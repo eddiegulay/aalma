@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Aalma</title>
-<meta name="claude:search" content="A near realistic 3D face that speaks typed text. A person types a line in English or Swahili and the face says it with lips, eyes, brows and head moving with the voice. A blueprint view shows the net of the face, points and sliders that move it by hand, and the mouth from the side. Everything runs in the browser. Its name is Aalma. Also known as a talking head, digital human or avatar.">
+<meta name="claude:search" content="A near realistic 3D face that speaks typed text. A person types a line in English or Swahili and the face says it with lips, eyes, brows and head moving with the voice. A blueprint view shows the net of the face, points and sliders that move it by hand, and the mouth from the side. Everything runs in the browser. Also known as a talking head, digital human or avatar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap');
@@ -37,6 +37,7 @@ button{font:inherit;cursor:pointer}
 .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 label{display:flex;align-items:center;gap:8px;font-size:15px}select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:inherit}
 .try{border:0;background:none;padding:0;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid #1d6f7a;outline-offset:2px}
 @media(min-width:900px){form{padding:16px max(16px,calc(50vw - 440px)) 18px}}
 @media(max-width:760px){body{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}#panel{grid-area:2/1;width:auto;height:30vh;height:30dvh}form{grid-area:3/1;padding:10px 12px 12px;gap:8px}textarea{height:52px}#go{min-width:88px}[data-show=both] #stage{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}[data-show=both] #plan{grid-area:2/1}#top{left:10px;right:10px}#made{font-size:13px;line-height:1.2}#show span{padding:6px 10px}}
@@ -53,6 +54,7 @@ label{display:flex;align-items:center;gap:8px;font-size:15px}select{font:inherit
     <label>Mood <select id="mood"><option value="warm">Warm</option><option value="happy">Happy</option><option value="calm">Calm</option><option value="concern">Concerned</option></select></label>
     <label>Language <select id="language"><option value="auto">Work it out</option><option value="en">English</option><option value="sw">Swahili</option></select></label>
     <button type="button" class="try" data-say="Good morning. Please bring my blue bag, and I will tell you a wonderful story.">Try English</button>
+    <button type="button" class="try" id="asha" hidden>Hear Asha</button>
     <button type="button" class="try" data-say="Habari za leo. Karibu Tanzania. Mimi ni msaidizi wako, na ninaweza kuongea Kiswahili.">Try Swahili</button>
   </div>
 </form>
@@ -67,7 +69,7 @@ face.addEventListener('ready', () => { ready = true; loaded = ''; document.body.
 face.addEventListener('thinking', () => state('Preparing the voice'));
 face.addEventListener('speaking', () => state(''));
 // ---- the voice comes from a file on this computer
-const NEED = 'To say your own words, load talking-face-voice.bin from your Downloads. The two example lines work without it.';
+const NEED = 'To say your own words, load talking-face-voice.bin from your Downloads. The example lines work without it.';
 let busy = false;
 async function load(file) {
   if (!file || busy || ready) return; busy = true; state(loaded = 'Reading the voice file, and fetching the lip motion parts (34 MB the first time)');
@@ -77,18 +79,20 @@ $('file').addEventListener('change', e => load(e.target.files[0]));
 addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('over'); });
 addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('over'); });
 addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('over'); load(e.dataTransfer.files[0]); });
+$('asha').addEventListener('click', () => { if (head) { if (talking) face.stop(); talking = false; speak('asha'); } });
 let go = 0;
-async function speak() {
+async function speak(clip = null) {
   if (talking) { go++; face.stop(); talking = false; state(loaded); return buttons(); }
-  const text = $('text').value.trim(); if (!text) return $('text').focus();
-  if (!ready && !face.canSay(text)) return state(busy ? 'The voice is still getting ready' : NEED);
+  const text = clip ? 'clip' : $('text').value.trim(); if (!text) return $('text').focus();
+  if (!clip && !face.can(text, $('language').value)) return state(busy ? 'The voice is still getting ready' : NEED);
   const mine = ++go; talking = true; buttons();
-  try { await face.say(text, { language: $('language').value }); } catch (e) { if (mine !== go) return; console.error(e); state('That line did not work: ' + e.message); talking = false; return buttons(); }
+  try { await face.say(text, { language: clip ? 'sw' : $('language').value, clip }); } catch (e) { if (mine !== go) return; console.error(e); state('That line did not work: ' + e.message); talking = false; return buttons(); }
   if (mine !== go) return;   // another line has taken over
   talking = false; state(loaded); buttons();
 }
 $('form').addEventListener('submit', e => { e.preventDefault(); speak(); });
 $('text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (head && !talking) speak(); } });
+$('text').addEventListener('input', () => face.face?.hear($('text').value));   // it attends while you type
 $('mood').addEventListener('change', e => { face.mood = e.target.value; });
 for (const b of document.querySelectorAll('[data-say]')) b.addEventListener('click', () => { $('text').value = b.dataset.say; if (head) { if (talking) face.stop(); talking = false; speak(); } });
 // ---- the hand controls: a slider and its point are two ways to move the same thing
@@ -106,5 +110,7 @@ setInterval(() => { const s = face.state; if (!s || document.body.dataset.show =
 $('reset').addEventListener('click', () => { face.face.hand = {}; face.face.handNeck = [0, 0, 0]; place(); });
 $('mirror').addEventListener('change', e => { face.blueprint.mirror = e.target.checked; });
 for (const r of document.querySelectorAll('[name=show]')) r.addEventListener('change', () => { document.body.dataset.show = face.show = r.value; });
-try { await face.showHead(); face.blueprint.changed = place; face.mood = $('mood').value; head = true; buttons(); state(''); const mine = await face.findVoice(); if (mine) await load(mine); } catch (e) { console.error(e); state('The face could not start: ' + e.message); }
+try { await face.showHead(); face.blueprint.changed = place; face.mood = $('mood').value; head = true; buttons(); state(''); fetch('samples/asha.json').then(r => { $('asha').hidden = !r.ok; }, () => {});   // her recording is private, so not every copy has it
+  face.findEra().then(e => { if (e) state(`Swahili speaks with Era, ${e.voice}`); else if (face.eraNote) console.info('Era: ' + face.eraNote); }, e => console.error(e));
+  const mine = await face.findVoice(); if (mine) await load(mine); } catch (e) { console.error(e); state('The face could not start: ' + e.message); }
 </script></body></html>

@@ -4,7 +4,9 @@ export function parseHead(meta, buffer) {
   const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); };
   const h = { count: meta.count, pivots: meta.pivots, names: meta.shapes, marks: meta.marks, surface: get('surface'), offset: get('offset'), color: get('color'), opacity: get('opacity'),
     headWeight: get('headWeight'), neckWeight: get('neckWeight'), part: get('part'), net: get('net'), profileTop: get('profileTop'), profileLow: get('profileLow'), shapes: {} };
-  for (const s of meta.shapes) h.shapes[s] = { at: get('i:' + s), move: get('d:' + s), scale: meta.blocks['d:' + s].scale / 32767 };
+  // This kind of head was made with timid expressions: a full smile hardly shows. Strengthen them as far as the face still looks right.
+  const more = n => /^brow/.test(n) ? 1.5 : /^mouthSmile/.test(n) ? 1.35 : /^(mouthDimple|cheekSquint|eyeSquint)/.test(n) ? 1.2 : /^eyeWide/.test(n) ? 1.3 : 1;
+  for (const s of meta.shapes) h.shapes[s] = { at: get('i:' + s), move: get('d:' + s), scale: meta.blocks['d:' + s].scale / 32767 * more(s) };
   // Each point is a small stretched blob. Keep its shape as three axes, so turning the head only turns the axes.
   const q = get('quat'), sc = get('scale'); h.axes = new Float32Array(h.count * 9);
   for (let i = 0; i < h.count; i++) {

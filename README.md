@@ -12,6 +12,17 @@ If the voice file is not found, press **Load voice file** on the page and choose
 
 The two example lines are recorded, so they work without the voice file.
 
+## Speak Swahili with Era
+
+`serve.py` can run Era on your computer and the page then uses it for Swahili. English keeps the built-in voice. If Era is not there, Swahili falls back to the built-in voice too.
+
+    python3 serve.py --era ~/era --release ~/era/release_sw --voice asha
+
+- `--era` is the Era repo. `--release` is the folder with the three `neutts-*.gguf` files.
+- Use the Python that has the patched `neutts` package. The Era README says how to build it.
+- **Not yet run with the real Era model.** The page, `serve.py` and Era's own script were tested together with a stand-in for the model.
+- Era does not say when each sound is spoken, so those times are estimated. They only move the tongue drawing. The lips follow the real sound.
+
 ## Face, Blueprint, Both
 
 The switch at the top shows the face, the same face as a blueprint, or both side by side. Both are drawn from one pose, so they always show the same moment.
@@ -26,8 +37,10 @@ From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck =
 |---|---|---|
 | Text to speech sounds | `js/text.js` | eSpeak rules for English. Our own letter rules for Swahili |
 | Sounds to a voice | `js/voice.js` | Kokoro 82M |
-| Voice to face motion | `js/motion.js` | callable-lipsync "tiny": lips, jaw, cheeks, brows, blinks, gaze, head |
-| Mood and idle life | `js/expression.js` | Smile, concern, blinking and breathing while quiet |
+| Voice to face motion | `js/motion.js` | callable-lipsync "tiny": lips and jaw, with part of its cheeks, brows and head. Its blinks and gaze are replaced |
+| What a person does while saying it | `js/acting.js` | Plans nods, brow raises, looks, blinks and smiles from the words, the stress and the tune of the voice |
+| The living face | `js/expression.js` | Eyes that stay on the viewer while the head turns, blinks, breath, a smile that comes and goes, reactions while you type |
+| Sound times for Era | `js/guess-times.js` | Estimated |
 | Sounds to tongue places | `js/tongue.js` | Estimated, see above |
 | The blueprint | `js/blueprint.js` | Net, points, sliders and side drawing |
 | Motion to a head | `js/head-pose.js`, `js/head-gl.js` | 20,000 soft points from a LAM head, drawn with WebGL 2 |
@@ -40,12 +53,20 @@ The text box only calls one function. Anything else can call it too:
     face.mood = 'happy';   // warm, happy, calm, concern
     face.stop();
 
-To use another voice, such as Era, replace `say` in `js/voice.js`. It must return `{ audio, sounds }`, with 24,000 samples a second. `sounds` may be empty. The lips need only the sound. Without sound timings the tongue drawing stays at rest.
+A voice must give 24,000 samples a second. The lips need only the sound.
+
+## Why it moves the way it does
+
+- The speech model shook the head several times a second. Everything slower than the lips is now smoothed, looking both ways in time so nothing is late.
+- Brow raises start about 0.27 s before their word and last 0.3 to 0.6 s, as measured in people: https://pmc.ncbi.nlm.nih.gov/articles/PMC9854528/
+- The eyes jump, rest and hold on the viewer. They turn back by as much as the head turns.
+- The voice model names each sound about 80 ms after it is heard, so its times are moved earlier. Without that, lips closed late on m, b and p.
+- This head was made with weak expressions, so smiles and brows are strengthened in `js/head-pose.js`.
 
 ## What was swapped, and why
 
 - **Voice to motion:** callable-lipsync in place of LAM_Audio2Expression and Audio2Face-3D. Those want a graphics card or weights this machine could not reach. By its makers' own test it is ahead of both on lip timing.
-- **Swahili voice:** Kokoro reads Swahili sounds in an English voice, so the accent is foreign. Era comes next.
+- **Swahili voice:** Kokoro reads Swahili sounds in an English voice, so the accent is foreign. Era replaces it where it can run.
 - **Inside of the mouth:** the LAM head has teeth but no tongue or dark throat. `tools/pack_head.py` adds them.
 
 ## Where the parts come from
