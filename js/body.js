@@ -89,13 +89,13 @@ void main(){
     if(k==5){ float line=abs(edge-.0052), w=max(.0006,px*.6); a*=1.-.34*smoothstep(w*1.8,w*.5,line)*min(1.,.0011/w)*step(edge,.02); a*=1.+.30*smoothstep(.0026,.0,edge); } }
   if(k==1){ float x=abs(rest.x), bone=1.507+.30*x-1.6*x*x, dy=(rest.y-bone)/.007; float line=exp(-dy*dy)*smoothstep(.006,.018,x), below=exp(-(dy+1.9)*(dy+1.9))*smoothstep(.006,.018,x), dip=exp(-(x*x)/.00007-(rest.y-1.502)*(rest.y-1.502)/.00013);
     a=mix(vec3(.865,.712,.622),vec3(.775,.625,.535),smoothstep(.016,.056,x)); a*=1.+.03*line-.06*below-.09*dip+cloudy*.035+(noise(rest.xy*1500.)-.5)*.03*smoothstep(.0012,.0003,px); a.gb*=1.-.02*noise(rest.xy*70.); }
-  if(k==4) a=mix(texture(color,T).rgb,vec3(.86,.70,.61),.14)*vec3(1.05,1.05,1.06)*(1.+vec3(.03,-.02,-.02)*(noise(rest.xy*60.+rest.z*40.)-.5)*2.)*(1.+(noise(T*900.)-.5)*.05*smoothstep(.0012,.0003,px));
+  if(k==4) a=mix(texture(color,T).rgb,vec3(.88,.735,.65),.34)*vec3(1.05,1.05,1.06)*(1.+vec3(.03,-.02,-.02)*(noise(rest.xy*60.+rest.z*40.)-.5)*2.)*(1.+(noise(T*900.)-.5)*.05*smoothstep(.0012,.0003,px));
   if(k==2){ a=vec3(.885,.885,.88)*(1.-.10*crease); float w=max(.0005,px*.6); a*=1.-.10*smoothstep(w*1.8,w*.5,abs(edge-.0045))*min(1.,.001/w)*step(edge,.02); a*=1.+cloudy*.03; vec2 g=vec2(noise(q*vec2(48.,16.))-noise(q*vec2(48.,16.)+vec2(.35,0.)),noise(q*vec2(30.,20.))-noise(q*vec2(30.,20.)+vec2(0.,.35))); n=normalize(n+vec3(g*.28,0.)); }
   if(k==6) a=vec3(.86,.85,.82)*(edge<.0016?.80:1.);
   // one soft window, high and in front, as on her face
   vec3 key=normalize(vec3(.10,.62,.78)), side=normalize(vec3(-.8,.2,.55)); float d=dot(n,key), soft=max(0.,(d+.30)/1.30), s2=max(0.,(dot(n,side)+.4)/1.4), sky=.5+.5*n.y, nv=max(dot(n,v),0.); vec3 h=normalize(key+v), c;
   if(k==1) c=a*(.60+.36*soft+.07*s2);
-  else if(k==4){ vec3 l=vec3(.47,.415,.395)+vec3(.45,.47,.48)*soft+vec3(.10)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.05; }
+  else if(k==4){ vec3 l=vec3(.63,.595,.580)+vec3(.31,.335,.345)*soft+vec3(.08)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.05; }
   else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
   else c=a*(vec3(.34,.35,.37)+vec3(1.18,1.16,1.12)*pow(soft,1.45)+.20*s2+.16*sky)+vec3(.115,.12,.135)*pow(1.-nv,3.2)*(.35+.65*soft);   // wool scatters a little light at its edges
   if(!gl_FrontFacing) c*=k==2?vec3(1.,.975,.945):vec3(.45); o=vec4(min(c,1.),1.); }`;
