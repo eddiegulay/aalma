@@ -26,5 +26,5 @@ export const CLOTH = {
   firm: 15, free: 2.3, dampFirm: .9, dampFree: .34,           // cycles a second and damping, from firm to free. Wool swings about twice, then rests
   link: .55, air: .18,                                        // how much neighbours move together, and how much the air holds loose cloth back
   hang: .022, most: .028, inside: .0025,                      // metres: how far a loose underside falls, the furthest cloth may stand off her, and how far it may press in
-  fold: 3.4, always: .24,                                     // how quickly squeezing raises folds, and the folds loose cloth always has
+  fold: 3.4, always: .13,                                     // how quickly squeezing raises folds, and the folds loose cloth always has
 };

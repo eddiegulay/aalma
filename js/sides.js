@@ -3,11 +3,13 @@
 // Spots the picture never saw (behind the ears, the back of the hair, under the jaw) are added and appear only as she turns.
 import { EYE } from './head-gl.js';
 const TYPES = { int16: Int16Array, uint16: Uint16Array, uint8: Uint8Array };
+// a few dark spots belong to the hairline or the nostrils and only sit well from the front. As she turns they would drift onto clear skin
+function stray(h, i) { if (h.part[i]) return false; const [x, y] = [0, 1].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]), light = (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605, a = Math.abs(x); return light < .655 && a < .056 && y > 1.730 && y < 1.752 && h.surface[i * 3 + 2] > .045 || light < .62 && a < .028 && y > 1.6525 && y < 1.675; }
 export function addSides(h, meta, buffer) {
   if (!meta || meta.count !== h.count) return h; const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }, by = n => meta.blocks[n].scale, n0 = h.count, more = meta.added, n = n0 + more;
   const grow = (a, w, fill) => { const b = new a.constructor(n * w); b.set(a); fill?.(b); return b; }, host = get('host'), at = get('at'), axes = get('axes'), color = get('color'), op = get('opacity'), slide = get('slide'), tilt = get('tilt'), keep = get('keep');
   h.sideMove = new Float32Array(n * 3); h.sideTurn = new Float32Array(n * 9); h.sideShow = new Float32Array(n).fill(1); h.sideGrow = new Float32Array(n).fill(1);
-  for (let i = 0; i < n0; i++) { const k = i * 3, d = [0, 1, 2].map(c => h.surface[k + c] + h.offset[k + c] - EYE[c]), l = Math.hypot(...d), s = slide[i] * by('slide'); h.sideShow[i] = keep[i] / 255; h.sideGrow[i] = (l + s) / l; for (let c = 0; c < 3; c++) { h.sideMove[k + c] = d[c] / l * s; for (let a = 0; a < 3; a++) h.sideTurn[i * 9 + a * 3 + c] = d[c] / l * tilt[k + a] * by('tilt'); } }
+  for (let i = 0; i < n0; i++) { const k = i * 3, d = [0, 1, 2].map(c => h.surface[k + c] + h.offset[k + c] - EYE[c]), l = Math.hypot(...d), s = slide[i] * by('slide'); h.sideShow[i] = keep[i] / 255 * (stray(h, i) ? 0 : 1); h.sideGrow[i] = (l + s) / l; for (let c = 0; c < 3; c++) { h.sideMove[k + c] = d[c] / l * s; for (let a = 0; a < 3; a++) h.sideTurn[i * 9 + a * 3 + c] = d[c] / l * tilt[k + a] * by('tilt'); } }
   const rim = get('rim'), rc = get('rimColor'); h.rim = Array.from(rim, (i, j) => ({ i, was: [0, 1, 2].map(c => h.color[i * 3 + c]), clean: [0, 1, 2].map(c => rc[j * 3 + c] * 257) }));   // spots at the rim that took the colour of the wall
   const copy = w => b => { for (let j = 0; j < more; j++) for (let c = 0; c < w; c++) b[(n0 + j) * w + c] = b[host[j] * w + c]; };
   h.surface = grow(h.surface, 3, copy(3)); h.headWeight = grow(h.headWeight, 1, copy(1)); h.neckWeight = grow(h.neckWeight, 1, copy(1)); h.part = grow(h.part, 1, b => b.fill(4, n0));
