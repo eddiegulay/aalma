@@ -493,7 +493,7 @@ Parts taken from each paper: the numbers, a short quote, and the value in `physi
 
 - **Plain dynamic simulation on top of a blendshape face made the lips overshoot and lag speech; the fix is to add motion only from head movement and outside forces.** no lag value printed.
   - Quote: "traditional dynamic simulation overshoots the animated lip motion and lags behind the speech sequence" (section not shown by the page reader)
-  - Feeds: `physics-spec: methods.physics_only_from_head_and_touch`, `physics-spec: with_the_lip_model.physics_never_drives_the_mouth`
+  - Feeds: `physics-spec: methods.physics_only_from_head_and_touch`, `physics-spec: with_the_lip_model.physics_never_drives_the_mouth`, `body-spec: how_parts_share.cloth_follows_never_leads`
 - **Soft tissue settings for that face, stiffening when an expression is active.** time step 1/300 s; density 1100 kg/m3; Lamé µ 3000 Pa at rest up to 20000 Pa; λ 2500 Pa; about 5k to 9k nodes; about 10 iterations, up to 4 s each.
   - Quote: "For all human faces λ is set to 2500 Pa, and for the Fantasy Creature it varies from 1000 Pa to 2500 Pa." (section not shown by the page reader)
   - Feeds: `physics-spec: skin.contraction_stiffens`, `physics-spec: methods.physics_only_from_head_and_touch`, `physics-spec: methods.flesh_settings`, `physics-spec: with_the_lip_model.active_skin_wobbles_less`

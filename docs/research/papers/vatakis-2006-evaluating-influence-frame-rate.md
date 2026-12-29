@@ -12,4 +12,4 @@ Vatakis A, Spence C (2006). Evaluating the influence of frame rate on the tempor
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.

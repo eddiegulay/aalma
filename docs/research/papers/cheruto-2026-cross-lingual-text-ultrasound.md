@@ -12,4 +12,4 @@ Stacy Cheruto, Victor T Olufemi (2026). Cross-Lingual Text-to-Ultrasound Synthes
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.

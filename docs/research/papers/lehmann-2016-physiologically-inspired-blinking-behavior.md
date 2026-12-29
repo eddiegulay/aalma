@@ -16,4 +16,4 @@ Hagen Lehmann, Alessandro Roncone, Ugo Pattacini, Giorgio Metta (2016). Physiolo
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.

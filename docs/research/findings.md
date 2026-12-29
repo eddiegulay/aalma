@@ -1,6 +1,6 @@
 # How real faces move
 
-What researchers measured about blinks, eyes, heads, breathing, expressions and the physics of the face, so Aalma's face can be steered by rules and still look alive. Read and checked on 29 December 2026.
+What researchers measured about blinks, eyes, heads, breathing, expressions, the physics of the face, and the body and hands, so Aalma can be steered by rules and still look alive. Read and checked on 29 December 2026.
 
 ## Short answer
 
@@ -18,9 +18,9 @@ No measured face, lip, head or blink movement for Swahili speakers turned up.
 
 ## How this was done
 
-- **Search:** six topics on movement and four on physics, each read from the papers themselves where they were open.
-- **Sources:** 366 papers and official pages. 300 were open in full, 52 only as an abstract, and 14 only through a later paper that cites them.
-- **Second pass:** every source was opened again and its numbers compared. 52 of 579 findings were corrected.
+- **Search:** six topics on movement, four on physics and six on the body, each read from the papers themselves where they were open.
+- **Sources:** 598 papers and official pages. 503 were open in full, 72 only as an abstract, and 23 only through a later paper that cites them.
+- **Second pass:** every source but one was opened again and its numbers compared. 76 of 1,183 findings were corrected.
 - **Labels:** "abstract" and "cited" mark what could not be read in full. Where studies disagree, both are kept.
 
 ## Blinks
@@ -270,6 +270,113 @@ How the head, skin, lips, jaw and hair answer to weight and force. The working a
 - **How fast soft tissue rings:** 20 to 25 swings a second for the walls of the mouth and throat ([Hanna 2016](https://www.phys.unsw.edu.au/jw/reprints/HannaBandwidth.pdf)), 32 for a relaxed cheek ([Hanna 2016](https://www.phys.unsw.edu.au/jw/reprints/HannaBandwidth.pdf), cited).
 - **Cheek or lip corner first in a smile:** people coding by eye saw the cheek first, software saw the lip corners ([Perusquia-Hernandez 2020](https://arxiv.org/pdf/2008.08791)).
 
+## Body, arms and hands
+
+From the waist up. Sizes are for women; most were measured in the USA.
+
+### Sizes and shoulders
+
+| What | Measured | Source |
+|---|---|---|
+| Head | 218 mm from chin to crown | [FAA 2009](https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch14_Anthropometry_and_biomechanics_Oct2009.pdf) |
+| Shoulders, over the muscles | 431 mm | [FAA 2009](https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch14_Anthropometry_and_biomechanics_Oct2009.pdf), same survey |
+| Neck, around | 340 mm; 357 in Black women, 334 in White women | [Bradtmiller 2004](https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf), 793 women |
+| Hand length | 180 mm; 167 in Amhara women in Ethiopia | [NCSU Ergonomics Center 2014](https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf), [Tiruneh 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10947709) |
+| Raising the arm | the shoulder blade turns 1 degree for about every 2.2 of the arm | [Ludewig 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311), 12 adults |
+| The first 30 degrees | mostly the arm: 3.7 to 1, very uneven between people | [Braman 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046), 12 adults |
+| Collarbone in a full raise | lifts 6 degrees, swings back 16, rolls back 31 | [Ludewig 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311), 12 adults |
+| Relaxed elbow, standing | bent 15 degrees | [Yoshida 2022](https://link.springer.com/content/pdf/10.1186/s13018-022-03113-5.pdf), 54 women |
+| Chest turn from the spine | 30 degrees to one side | [Ichikawa 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10904216) |
+
+- **Forearm skin turns bit by bit.** With the palm turned over, skin near the elbow lagged the bone by about 7 cm and skin near the wrist by 1 cm ([Kulesh 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4849262)), arms of people who had died.
+
+### Hands
+
+| What | Measured | Source |
+|---|---|---|
+| Resting index finger | bent 27, 26 and 10 degrees from knuckle to tip | [Lee 2014](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf), 40 students |
+| Resting little finger | bent 29, 34 and 12 degrees | [Lee 2014](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf), 40 students |
+| End joint against middle joint | index 0.32, middle 0.36, ring 0.16, little 0.25 | [Kamper 2003](https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf), 10 adults |
+| Neighbours moving together | index and middle 0.92, ring and little 0.61 | [Kamper 2003](https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf), 10 adults |
+| Speed in daily life | under 10 degrees a second half of the time | [Ingram 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901), 6 men |
+| Hand held in the air | shakes about 7 times a second | [Santos 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9547012/), 28 adults |
+
+- **Two combined movements covered 84% of hand shapes** when people grasped imagined objects ([Santello 1998](https://pmc.ncbi.nlm.nih.gov/articles/PMC6793309)). Across a whole day two covered 60% ([Ingram 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901)).
+- **Slow drift makes up most of the visible tremor.** Taking out the fast part cut its size by under 3% ([Carignan 2010](https://link.springer.com/doi/10.1007/s00221-009-2132-7), abstract).
+- **The thumb starts first and stops last,** in closing and in opening ([Li 2023](https://hub.hku.hk/bitstream/10722/337849/1/content.pdf)).
+
+### Gestures in talk
+
+| What | Measured | Source |
+|---|---|---|
+| How often | about 15 with meaning and 7 beats a minute, telling a cartoon | [Alibali 2001](https://alibali.psych.wisc.edu/wp-content/uploads/sites/371/2018/02/AlibaliHeathMyers2001.pdf), 16 people |
+| Hand starts before its word | 0.64 s, SD 0.65 | [ter Bekke 2024](https://pure.mpg.de/pubman/item/item_3565972_2/component/file_3565973/TerBekke_Drijvers_Holler_2024_hand%20gestures%20have....pdf), 34 pairs |
+| Stroke starts before its word | 0.19 s, SD 0.62 | [ter Bekke 2024](https://pure.mpg.de/pubman/item/item_3565972_2/component/file_3565973/TerBekke_Drijvers_Holler_2024_hand%20gestures%20have....pdf), 34 pairs |
+| Stroke | mean 0.58 s, half of them under 0.42 | [Ghaleb 2024](https://arxiv.org/html/2404.14952v1), 38 people |
+| Hold | mean 0.54 s, SD 0.58 | [Kita 1998](https://pure.mpg.de/rest/items/item_3018209_1/component/file_3018210/content), 4 speakers |
+| Pause between strokes in a run | 0.87 to 1.12 s | [Shattuck-Hufnagel 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6137092), 1 lecturer |
+| Hand speed at its fastest | left 0.59 m a second, right 0.70 | [Ferstl 2020](https://arxiv.org/pdf/2010.00995), 2 men |
+| Touching the own body | a quarter of story time | [Pang 2022](https://aura.abdn.ac.uk/bitstreams/e9a83322-3da7-41e0-8776-d1fb4ca4db92/download), 127 adults |
+
+- **People differ hugely.** Picture-like gestures ran from 0 to 19 for every 100 words ([Chu 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3970852)).
+- **Most strokes are not strong.** In one talk 9% were ([Myslyvyi 2026](https://www.isca-archive.org/speechprosody_2026/myslyvyi26_speechprosody.pdf)).
+- **Gestures sit on stressed syllables.** 55% of peaks fell inside one, 85% within one syllable of it ([Myslyvyi 2026](https://www.isca-archive.org/speechprosody_2026/myslyvyi26_speechprosody.pdf)), one speaker.
+- **When speech breaks off, about half of gestures break off too** ([Kosmala 2019](https://digital.ub.uni-paderborn.de/hs/download/pdf/3197526)).
+
+### Posture and breathing
+
+| What | Measured | Source |
+|---|---|---|
+| Standing freely | a posture change about every 20 s | [Duarte 2010](https://bmclab.pesquisa.ufabc.edu.br/pubs/pmcvii.pdf), cited |
+| Typing for an hour | 9.6 shifts, SD 8.3 | [Akkarakittichoke 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5447416), 23 office workers |
+| Sway of the balance point | 3.5 mm front to back | [Hagio 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5973601), young men |
+| Quiet breath, sitting | 15.4 a minute, using 11 to 18% of the chest's reach | [Kaneko 2012](https://rc.rcjournal.com/content/57/9/1442), 100 adults |
+| Reading aloud | 25.5 breaths in 100 s | [Heller Murray 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6062009), 12 adults |
+| Laugh | mean 2.9 s, with fast shaking at 3.5 to 6 a second | [Niewiadomski 2014](https://radoslawniewiadomski.github.io/papers/ICMI14_niewiadomskietal.pdf), 5 people |
+| Swallow | larynx rises 26 mm | [Wong 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5330896), 21 adults |
+
+- **Chest and belly rise together.** In reading they moved in opposite directions 0.76% of the time ([Heller Murray 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6062009)).
+- **Young women move the chest more than the belly** when standing ([Bai 2023](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10304263/)).
+- **Passive arm springs:** a relaxed wrist swings at about 2 a second ([Lakie 1984](https://pmc.ncbi.nlm.nih.gov/articles/PMC1193306)), a moving elbow at under 3 ([Bennett 1992](https://www.doi.org/10.1007/BF02259118)), both abstracts.
+
+### Skin and clothes over joints
+
+| What | Measured | Source |
+|---|---|---|
+| Elbow bent to 90 degrees | front skin 41% shorter, back 44% longer | [Maiti 2016](https://eprints.whiterose.ac.uk/101138/1/WRRO_101138.pdf), cited |
+| Finger bend | skin slides 0.55 mm for every 10 degrees | [Metcalf 2020](https://eprints.soton.ac.uk/438210/1/Metcalf2020_Article_QuantifyingSoftTissueArtefacts.pdf), 10 adults |
+| Arms from down to raised | skin slides 30 to 70 mm over the shoulder blade | [Yoshida 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9460682/), 10 men |
+| Reaching forward | back widens 15 to 16% at the blades, 31 to 37% at the armpits | [Mahnić Naglić 2025](https://dlib.si/stream/URN:NBN:SI:DOC-USJY5RJ2/0dbbc9d4-f7ec-47e5-8d48-c61bdb3d8b95/PDF), 3 women |
+| Wool suit cloth | 166 to 198 g a square metre | [Eryuruk 2014](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-50cb3c03-5c9d-4d99-8c08-f95e36b3bae1/c/FTEE_105_79.pdf), 6 cloths |
+| Cloth sliding on itself | friction 0.5 to 0.7 | [Chassagne 2019](https://core.ac.uk/download/249994901.pdf), bandages |
+
+- **Bending alone does not thicken the biceps** ([Ateş 2023](https://link.springer.com/article/10.1038/s41598-023-47468-z)).
+- **Sleeve folds follow the nearest joint,** and at the elbow sit mostly on the inner side ([Wang 2010](https://escholarship.org/content/qt6rz0j7q2/qt6rz0j7q2.pdf)).
+- **Simple joint blending is not enough for folds,** say the makers of one talking avatar. They added 20 small learned shapes for the body ([Chen 2025](https://arxiv.org/html/2503.17032v2)).
+
+### How digital bodies are built
+
+- **The usual faults:** simple blending shrinks a twisted forearm ([Lewis 2000](https://www.scribblethink.org/Work/PSD/PSD.pdf)) and thins a bent elbow, and the common cure makes the bend swell ([Toothman 2019](https://www.cs.ucdavis.edu/~neff/papers/mig19-springs.pdf)). Turning along the bone first and bending second removed both ([Kavan 2012](https://www-old.cs.utah.edu/~ladislav/kavan12elasticity/kavan12elasticity.pdf)).
+- **Same cost, less stretch:** 30 small cloth steps against one step with 30 passes, 13.5 and 12.4 ms ([Macklin 2019](https://diglib.eg.org/bitstreams/5ccd0aa4-edd9-48a1-8ed5-1c50d227a37a/download)).
+- **Open for commercial use:** the MHR body, 127 joints ([Ferguson 2025](https://github.com/facebookresearch/MHR)), and Anny, 163 bones ([Brégier 2025](https://arxiv.org/pdf/2511.03589v2)), are both under Apache 2.0.
+- **Research only:** SMPL-X ([Pavlakos 2019](https://github.com/GuyTevet/smplx)) and the MANO hand ([Max-Planck-Gesellschaft 2020](https://mano.is.tue.mpg.de/license.html)).
+
+### What viewers notice in hands and bodies
+
+- **Frozen hands were liked least** of eight kinds. Smoothed hands did as well as true ones ([Adkins 2023](https://www.uni-bamberg.de/fileadmin/cg/publications/adkins23/Adkins23_CommunicationPaper.pdf)), 871 people.
+- **Slight shaking of the hands** already looked less natural ([Adkins 2022](https://par.nsf.gov/servlets/purl/10394435)).
+- **Late gestures lose.** Side by side, 0.2 s late lost to 0.2 s early in all 8 sentences ([Wang 2013](https://www.cs.ucdavis.edu/~neff/papers/ProsodyAlignment_WangNeff_2013)), 40 people.
+- **Changing a real gesture hurts.** Opening the hand more was the worst change ([Ferstl 2020](https://arxiv.org/pdf/2010.00995)), 60 people.
+- **Real motion on a plain figure** scored a middle value of 71 of 100 for looking human, the best machine 69 ([Kucherenko 2023](https://arxiv.org/pdf/2308.12646)).
+- **A swaying, breathing body** let viewers see pain in a face sooner than a frozen one ([Treal 2021](https://www.nature.com/articles/s41598-021-91710-5)), 30 people.
+- **Clothes with moving folds** looked more real than without ([Alcon 2013](https://dspace.zcu.cz/bitstream/11025/10599/1/Alcon.pdf)), 30 people.
+
+**Where studies disagree**
+
+- **How far off a gesture can be:** half a second went unseen on an animated speaker ([Nirme 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7280344)), but was noticed on real video ([Giorgolo 2008](https://www.isca-archive.org/avsp_2008/giorgolo08_avsp.pdf)).
+- **Back curves:** on the skin the low back curve is 35 degrees in standing women ([Cepková 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10697567/)). On X-ray it is 50 in a mixed group ([Sun 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC9344504)).
+- **How much of talk has hands moving:** 88% in interviews with actors ([Cantalini 2020](https://flore.unifi.it/bitstream/2158/1206430/1/193-1167-1-PB%20%281%29.pdf)), but students kept hands at rest in 64% of speech breaks ([Kosmala 2019](https://digital.ub.uni-paderborn.de/hs/download/pdf/3197526)).
+
 ## What viewers notice
 
 - **Jitter:** 90% accepted brow shake up to 0.1 mm when looking closely, and 0.6 mm in conversation ([Wilczkowiak 2024](https://www.microsoft.com/en-us/research/uploads/prod/2024/01/2024-ANIVAE-Workshop-AvatarFacialNoiseEvaluationEcologicalValidity.pdf)).
@@ -292,6 +399,8 @@ How the head, skin, lips, jaw and hair answer to weight and force. The working a
 - **Tanzania:** Hadza participants matched still, posed faces to the expected feeling less often than people in the US ([Gendron 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7051983)). No movement was involved.
 - **Mozambique:** moving faces helped Mwani children no more than still ones ([Crivelli 2016](https://minerva-access.unimelb.edu.au/server/api/core/bitstreams/bc7de37a-7c0b-4654-a165-ec465f33d487/content)).
 - **Cameroon and Nigeria:** hand gestures land very close to vowel starts ([Franich 2024](https://par.nsf.gov/servlets/purl/10644458)). Heads were not measured.
+- **South Africa:** isiZulu adults made 1.3 gestures for each clause when retelling a cartoon, with no pointing ([Kunene-Nicolas 2015](https://perlinguam.journals.ac.za/pub/article/view/560/658)).
+- **Ghana:** many people hold pointing with the left hand to be taboo ([Kita 2001](https://www.jbe-platform.com/content/journals/10.1075/gest.1.1.06kit), abstract).
 
 ## What the sources recommend
 
@@ -300,6 +409,7 @@ How the head, skin, lips, jaw and hair answer to weight and force. The working a
 - **Cosker and colleagues:** not every movement needs a curved path ([Cosker 2010](https://researchportal.bath.ac.uk/en/publications/perception-of-linear-and-nonlinear-motion-properties-using-a-facs/), abstract).
 - **Birkholz and colleagues:** ten equal smoothing steps in a row give a natural speed curve ([Birkholz 2011](https://www.vocaltractlab.de/publications/birkholz-2011-ieee.pdf)).
 - **Bickel and colleagues:** treat skin as a thin shell that can part at the mouth and eyes ([Bickel 2007](https://cdfg.mit.edu/pdf/journal/2007-bickel-multi-scale-capture-of-facial-geometry-and-motion.pdf)).
+- **Wang and colleagues:** the inner damping of cloth should be measured too ([Wang 2011](https://wanghmin.github.io/publication/wang-2011-dde/Wang-2011-DDE.pdf)).
 - **Pedersen and colleagues:** at 25 pictures a second, treat face movement above 8 a second as noise ([Pedersen 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9295967/)).
 
 ## What could not be found or read
@@ -307,5 +417,6 @@ How the head, skin, lips, jaw and hair answer to weight and force. The working a
 - **Not found:** peak head speed in talk, the length of a shrug, shoulder rise in millimetres, average brow size in speech, and how far away people look in degrees.
 - **No open copy reached, so not used:** VanderWerf 2003 and Cummins 2012 on blinks, Frank 1993 and Ross 2013 on smiles, and Hyde 2014 and Garau 2003 on avatars.
 - **Not found on physics:** a free wobble of the cheek or under-chin, damping of a nod, shoulder movement in degrees against a head turn, how long skin takes to sag, lip squash in millimetres, a measured jaw mass, and any viewer study of skin wobble on a talking face.
+- **Not found on the body:** how long hands stay in each resting place, the height and time of a shrug, shoulder travel with each breath, hand tremor in millimetres, how suit cloth is damped, a printed neck length for women, and any gesture or body measurements from Tanzania.
 - **Abstract only:** Evinger 1994, Collewijn 1988, Stahl 1999, Boker 2009, Hodgins 2010 and Yan 2013, among others.
 - **Narrow samples.** Most people measured were from Europe, North America or Japan. Several head and speech figures rest on one speaker.

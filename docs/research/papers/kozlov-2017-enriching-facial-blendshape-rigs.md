@@ -23,6 +23,7 @@ Kozlov Y, Bradley D, Bächer M, Thomaszewski B, Beeler T, Gross M (2017). Enrich
 
 - `physics-spec: methods.physics_only_from_head_and_touch`
 - `physics-spec: with_the_lip_model.physics_never_drives_the_mouth`
+- `body-spec: how_parts_share.cloth_follows_never_leads`
 - `physics-spec: skin.contraction_stiffens`
 - `physics-spec: methods.flesh_settings`
 - `physics-spec: with_the_lip_model.active_skin_wobbles_less`

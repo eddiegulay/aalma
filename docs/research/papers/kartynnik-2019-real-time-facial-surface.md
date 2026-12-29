@@ -12,4 +12,4 @@ Yury Kartynnik, Artsiom Ablavatski, Ivan Grishchenko, Matthias Grundmann (2019).
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.

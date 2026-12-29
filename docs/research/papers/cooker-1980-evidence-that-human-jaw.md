@@ -17,4 +17,4 @@ Cooker HS, Larson CR, Luschei ES (1980). Evidence that the human jaw stretch ref
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.

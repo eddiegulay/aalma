@@ -13,4 +13,4 @@ Byun JS, Hwang K, Lee SY, Song JM, Kim H (2018). Forces Required to Pull the Sup
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.

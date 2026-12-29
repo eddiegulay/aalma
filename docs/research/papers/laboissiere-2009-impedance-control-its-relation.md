@@ -17,4 +17,4 @@ Laboissière R, Lametti DR, Ostry DJ (2009). Impedance control and its relation 
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.

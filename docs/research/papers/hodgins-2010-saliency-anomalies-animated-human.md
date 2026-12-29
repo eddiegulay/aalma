@@ -10,11 +10,13 @@ Jessica Hodgins, Sophie Jörg, Carol O'Sullivan, Sang Il Park, Moshe Mahler (201
 ## What was measured, and on whom
 
 - **Faults in the face stood out strongly even when the body motion had large faults.** no numbers in the abstract. Who: not in abstract. How: three vignettes of an arguing couple; questionnaires and two-alternative forced choice.
+- **Faults in the face stand out more than faults in the body, even large ones.** no numbers in the abstract. Who: not in the abstract. How: three animated scenes of a couple arguing.
 
 ## Keep in mind
 
 - Continues "even when very significant body animation anomalies are present.".
+- Abstract only.
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- `body-spec: viewers.face_faults_matter_more`

@@ -17,4 +17,4 @@ Gendron M, Hoemann K, Crittenden AN, Mangola SM, Ruark GA, Barrett LF (2020). Em
 
 ## Used in Aalma for
 
-- Background only. No value in `motion-spec.json` or `physics-spec.json` rests on it.
+- Background only. No value in the three spec files rests on it.
