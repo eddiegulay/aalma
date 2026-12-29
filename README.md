@@ -29,6 +29,8 @@ The switch at the top shows the face, the same face as a blueprint, or both side
 
 In the blueprint, drag a point or use a slider. Your pose stays while the face speaks. Double click a point to let go of it, or press Reset. The drawing from the side shows lips, teeth, jaw and tongue. The lips and jaw come from the moving face. **The tongue is estimated** from where phonetics charts place it for each sound, at the times the voice says them. Nothing measures it.
 
+The small points pull the skin near them, strongest at the point and fading out softly.
+
 From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck = [nod, turn, tilt]` moves the head.
 
 ## How a line becomes a face
@@ -40,8 +42,10 @@ From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck =
 | Voice to face motion | `js/motion.js` | callable-lipsync "tiny": lips and jaw, with part of its cheeks, brows and head. Its blinks and gaze are replaced |
 | What a person does while saying it | `js/acting.js` | Plans nods, brow raises, looks, blinks and smiles from the words, the stress and the tune of the voice |
 | The living face | `js/expression.js` | Eyes that stay on the viewer while the head turns, blinks, breath, a smile that comes and goes, reactions while you type |
+| Every time and size in that movement | `js/timing.js` | One table. Change the movement here |
 | Sound times for Era | `js/guess-times.js` | Estimated |
 | Sounds to tongue places | `js/tongue.js` | Estimated, see above |
+| The extra points | `js/skin.js`, `tools/spread.py` | 40 points with a soft edge, and expressions spread wider over the skin |
 | The blueprint | `js/blueprint.js` | Net, points, sliders, shoulders and breath, side drawing |
 | Motion to a head, neck and shoulders | `js/head-pose.js`, `js/head-gl.js` | 20,000 soft points from a LAM head, drawn with WebGL 2 |
 
@@ -71,6 +75,10 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 - **Voice to motion:** callable-lipsync in place of LAM_Audio2Expression and Audio2Face-3D. Those want a graphics card or weights this machine could not reach. By its makers' own test it is ahead of both on lip timing.
 - **Swahili voice:** Kokoro reads Swahili sounds in an English voice, so the accent is foreign. Era replaces it where it can run.
 - **Inside of the mouth:** the LAM head has teeth but no tongue or dark throat. `tools/pack_head.py` adds them.
+
+## Reading behind it
+
+`docs/research/` holds the sources, our measurements and why each part was chosen. `docs/digest/` holds what was taken from each source.
 
 ## Where the parts come from
 

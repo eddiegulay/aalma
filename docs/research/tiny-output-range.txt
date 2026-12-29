@@ -1,0 +1,57 @@
+51
+name | sw mean p95 max active%% | en mean p95 max
+mouthLowerDownRight  0.21 0.55 1.00   67% | 0.20 0.51 0.77
+mouthLowerDownLeft   0.21 0.55 1.00   67% | 0.20 0.51 0.76
+mouthPucker          0.17 0.54 0.99   53% | 0.12 0.46 0.77
+mouthFrownRight      0.15 0.36 0.60   54% | 0.15 0.36 0.40
+mouthFrownLeft       0.13 0.34 0.60   52% | 0.14 0.34 0.39
+jawOpen              0.14 0.34 0.59   60% | 0.12 0.31 0.46
+browInnerUp          0.14 0.30 0.43   65% | 0.10 0.22 0.30
+browOuterUpRight     0.13 0.28 0.40   64% | 0.09 0.21 0.30
+browOuterUpLeft      0.13 0.28 0.39   63% | 0.09 0.21 0.29
+eyeBlinkLeft         0.06 0.27 0.82   10% | 0.08 0.58 0.77
+eyeBlinkRight        0.05 0.25 0.76    9% | 0.07 0.53 0.71
+mouthUpperUpRight    0.07 0.24 0.30   31% | 0.07 0.21 0.28
+mouthRollLower       0.10 0.23 0.36   45% | 0.08 0.20 0.24
+jawForward           0.09 0.22 0.29   40% | 0.07 0.18 0.22
+mouthUpperUpLeft     0.06 0.21 0.27   28% | 0.06 0.20 0.26
+mouthShrugLower      0.04 0.21 0.45   15% | 0.04 0.21 0.35
+mouthSmileLeft       0.06 0.20 0.36   26% | 0.06 0.20 0.30
+mouthSmileRight      0.06 0.20 0.36   25% | 0.06 0.19 0.30
+jawLeft              0.06 0.19 0.27   24% | 0.05 0.17 0.23
+mouthRollUpper       0.08 0.18 0.35   34% | 0.07 0.14 0.21
+jawRight             0.05 0.18 0.26   22% | 0.04 0.16 0.23
+mouthDimpleLeft      0.04 0.17 0.37   15% | 0.04 0.14 0.21
+mouthDimpleRight     0.04 0.17 0.38   15% | 0.04 0.14 0.22
+eyeWideRight         0.05 0.15 0.30   17% | 0.06 0.18 0.21
+eyeLookOutRight      0.03 0.14 0.29   12% | 0.04 0.11 0.14
+eyeSquintLeft        0.04 0.14 0.29   12% | 0.04 0.14 0.21
+eyeLookDownLeft      0.03 0.13 0.34   10% | 0.02 0.07 0.15
+mouthStretchRight    0.03 0.12 0.24    9% | 0.02 0.08 0.20
+eyeWideLeft          0.04 0.12 0.29    8% | 0.05 0.19 0.25
+eyeSquintRight       0.03 0.11 0.27    7% | 0.03 0.13 0.19
+eyeLookInRight       0.04 0.11 0.17    8% | 0.01 0.05 0.06
+mouthStretchLeft     0.03 0.11 0.22    6% | 0.02 0.06 0.18
+eyeLookDownRight     0.03 0.09 0.34    5% | 0.01 0.05 0.14
+mouthClose           0.02 0.07 0.14    1% | 0.01 0.05 0.11
+mouthShrugUpper      0.01 0.07 0.35    2% | 0.02 0.09 0.31
+eyeLookOutLeft       0.03 0.07 0.12    0% | 0.02 0.06 0.07
+eyeLookUpLeft        0.02 0.07 0.11    0% | 0.00 0.02 0.03
+cheekPuff            0.01 0.07 0.14    1% | 0.01 0.06 0.14
+mouthPressLeft       0.01 0.06 0.10    0% | 0.01 0.04 0.06
+cheekSquintLeft      0.01 0.06 0.22    1% | 0.01 0.06 0.14
+mouthPressRight      0.01 0.05 0.11    0% | 0.01 0.04 0.07
+cheekSquintRight     0.01 0.05 0.22    1% | 0.01 0.06 0.16
+eyeLookInLeft        0.01 0.05 0.15    1% | 0.01 0.04 0.05
+browDownLeft         0.01 0.04 0.29    2% | 0.01 0.03 0.19
+eyeLookUpRight       0.01 0.04 0.11    0% | 0.01 0.04 0.05
+browDownRight        0.01 0.04 0.29    2% | 0.01 0.03 0.16
+noseSneerLeft        0.00 0.04 0.13    0% | 0.00 0.03 0.11
+mouthFunnel          0.00 0.03 0.07    0% | 0.00 0.03 0.07
+mouthRight           0.01 0.03 0.06    0% | 0.01 0.03 0.03
+noseSneerRight       0.00 0.03 0.12    0% | 0.00 0.03 0.09
+mouthLeft            0.00 0.02 0.06    0% | 0.00 0.01 0.03
+asha neck deg range [ -5.6  -2.  -10.8] [3.3 6.  1.7]
+asha2 neck deg range [-5.9 -4.1 -5.1] [2.5 7.6 0.9]
+en neck deg range [-1.2 -1.4 -0.7] [3.6 1.9 4.9]
+[('browDownLeft', 'browDownRight', np.float64(1.0)), ('browOuterUpLeft', 'browOuterUpRight', np.float64(1.0)), ('cheekSquintLeft', 'cheekSquintRight', np.float64(0.96)), ('eyeBlinkLeft', 'eyeBlinkRight', np.float64(1.0)), ('eyeLookDownLeft', 'eyeLookDownRight', np.float64(0.89)), ('eyeLookInLeft', 'eyeLookInRight', np.float64(-0.31)), ('eyeLookOutLeft', 'eyeLookOutRight', np.float64(-0.43)), ('eyeLookUpLeft', 'eyeLookUpRight', np.float64(0.59)), ('eyeSquintLeft', 'eyeSquintRight', np.float64(0.95)), ('eyeWideLeft', 'eyeWideRight', np.float64(0.9)), ('jawLeft', 'jawRight', np.float64(0.99)), ('mouthDimpleLeft', 'mouthDimpleRight', np.float64(1.0)), ('mouthFrownLeft', 'mouthFrownRight', np.float64(1.0)), ('mouthLeft', 'mouthRight', np.float64(0.63)), ('mouthLowerDownLeft', 'mouthLowerDownRight', np.float64(1.0)), ('mouthPressLeft', 'mouthPressRight', np.float64(0.99)), ('mouthSmileLeft', 'mouthSmileRight', np.float64(1.0)), ('mouthStretchLeft', 'mouthStretchRight', np.float64(0.97)), ('mouthUpperUpLeft', 'mouthUpperUpRight', np.float64(1.0)), ('noseSneerLeft', 'noseSneerRight', np.float64(0.98))]
