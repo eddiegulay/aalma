@@ -78,7 +78,7 @@ export class Poser {
     const turns = [], last = this.count = show || !h.first ? count : h.first;   // the added spots cost nothing while she faces you
     for (let i = 0; i < last; i++) {
       const k = i * 3, g = h.part[i], full = h.opacity[i] / 65535, w1 = h.headWeight[i] / 65535, w2 = h.neckWeight[i] / 65535;
-      if (g === 3) this.opacity[i] = full * inside; else if (g === 4) this.opacity[i] = full * show; else if (g === 5) this.opacity[i] = full * Math.max(0, 1 - m * 2.5); else if (g === 6) this.opacity[i] = inside ? full * inside * this.lips.seen(pos[k], pos[k + 1]) : 0; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
+      if (g === 3) this.opacity[i] = inside ? full * inside * this.lips.within(pos[k], pos[k + 1]) : 0; else if (g === 4) this.opacity[i] = full * show; else if (g === 5) this.opacity[i] = full * Math.max(0, 1 - m * 2.5); else if (g === 6) this.opacity[i] = inside ? full * inside * this.lips.seen(pos[k], pos[k + 1]) : 0; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
       move(pos, k, w1, w2);
       // the soft spot's own direction turns by its share of the neck's two joints. Spots with nearly the same share use the same turn
       const key = Math.round(w1 * 24) * 25 + Math.round(w2 * 24), R = turns[key] ??= shared(now, w1, w2), a = i * 9, src = h.axes; if (m && g !== 4) this.opacity[i] *= 1 - show * (1 - h.sideShow[i]);
@@ -86,7 +86,7 @@ export class Poser {
     }
     if (this.worn) { const j = h.join ??= joinOf(h), k = this.worn; for (let i = 0; i < last; i++) if (j[i] < 1) this.opacity[i] *= 1 - k * (1 - j[i]); }   // with the body on, her neck runs down into its collar and the painted jacket goes
     if (on.skin) flesh.give(pos, flesh.sway);
-    const part = Math.min(1, Math.max(0, open - .004) / .10); if (h.seam && part !== this.parted) { this.parted = part; for (const e of h.seam) { h.opacity[e.i] = e.full * (1 - part * (e.x > .0195 ? .6 : .1)); for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * part; } }
+    const part = Math.min(1, Math.max(0, open - .004) / .10); if (h.seam && part !== this.parted) { this.parted = part; const soon = Math.min(1, part * 2.6); for (const e of h.seam) { const p = e.soon ? soon : part; h.opacity[e.i] = e.full * (1 - p * (e.soon ? .4 : .1)); for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * p; } }
     const much = 1; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
     return this;
   }

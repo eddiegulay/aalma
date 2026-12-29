@@ -15,12 +15,14 @@ function evenSkin(h, n0) {
     for (const [i, c] of fix) c.forEach((v, k) => { h.color[i * 3 + k] = v; });
     for (const q of near) if (light(q.i) > .46) { h.opacity[q.i] = 65000; for (let k = 0; k < 9; k++) h.axes[q.i * 9 + k] *= 1.3; } }   // and they close up, so no dark hair shows through from behind
 }
+// under her jaw the rim is no lighter than the skin beside it, or it shows as pale threads
+const calm = (h, i, c) => { const x = h.surface[i * 3] + h.offset[i * 3], y = h.surface[i * 3 + 1] + h.offset[i * 3 + 1], l = (c[0] + c[1] + c[2]) / 196605, most = y > 1.632 || Math.abs(x) < .034 ? 1 : (x < 0 ? .495 : .550) - .045 * Math.max(0, Math.min(1, (1.590 - y) / .02)) + .30 * Math.max(0, Math.min(1, (y - (x < 0 ? 1.612 : 1.598)) / .018)) + .15 * Math.max(0, Math.min(1, (.052 - Math.abs(x)) / .015)) * (y > 1.60 ? 1 : 0); return l > most ? c.map(v => v * most / l) : c; };
 export function addSides(h, meta, buffer) {
   if (!meta || meta.count !== (h.base ?? h.count)) return h; const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }, by = n => meta.blocks[n].scale, n0 = h.count, base = meta.count, more = meta.added, n = n0 + more;
   const grow = (a, w, fill) => { const b = new a.constructor(n * w); b.set(a); fill?.(b); return b; }, host = get('host'), at = get('at'), axes = get('axes'), color = get('color'), op = get('opacity'), slide = get('slide'), tilt = get('tilt'), keep = get('keep');
   h.sideMove = new Float32Array(n * 3); h.sideTurn = new Float32Array(n * 9); h.sideShow = new Float32Array(n).fill(1); h.sideGrow = new Float32Array(n).fill(1);
   for (let i = 0; i < base; i++) { const k = i * 3, d = [0, 1, 2].map(c => h.surface[k + c] + h.offset[k + c] - EYE[c]), l = Math.hypot(...d), s = slide[i] * by('slide'); h.sideShow[i] = keep[i] / 255 * (stray(h, i) ? 0 : 1); h.sideGrow[i] = (l + s) / l; for (let c = 0; c < 3; c++) { h.sideMove[k + c] = d[c] / l * s; for (let a = 0; a < 3; a++) h.sideTurn[i * 9 + a * 3 + c] = d[c] / l * tilt[k + a] * by('tilt'); } }
-  const rim = get('rim'), rc = get('rimColor'); h.rim = Array.from(rim, (i, j) => ({ i, was: [0, 1, 2].map(c => h.color[i * 3 + c]), clean: [0, 1, 2].map(c => rc[j * 3 + c] * 257) }));   // spots at the rim that took the colour of the wall
+  const rim = get('rim'), rc = get('rimColor'); h.rim = Array.from(rim, (i, j) => ({ i, was: [0, 1, 2].map(c => h.color[i * 3 + c]), clean: calm(h, i, [0, 1, 2].map(c => rc[j * 3 + c] * 257)) }));   // spots at the rim that took the colour of the wall
   const copy = w => b => { for (let j = 0; j < more; j++) for (let c = 0; c < w; c++) b[(n0 + j) * w + c] = b[host[j] * w + c]; };
   h.surface = grow(h.surface, 3, copy(3)); h.headWeight = grow(h.headWeight, 1, copy(1)); h.neckWeight = grow(h.neckWeight, 1, copy(1)); h.part = grow(h.part, 1, b => b.fill(4, n0));
   h.offset = grow(h.offset, 3, b => { for (let j = 0; j < more; j++) for (let c = 0; c < 3; c++) b[(n0 + j) * 3 + c] = at[j * 3 + c] * by('at') + (c === 1 ? 1.6 : 0) - h.surface[(n0 + j) * 3 + c]; });

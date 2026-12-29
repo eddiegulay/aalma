@@ -22,8 +22,13 @@ export class Lips {
     if (!this.ok) return 0; const a = Math.abs(x); if (a > .021) return 0; const { cols, line } = this, f = (Math.max(-HALF, Math.min(HALF, x)) + HALF) / (2 * HALF) * (COLS - 1), k = Math.min(COLS - 2, Math.floor(f)), t = f - k, end = Math.max(0, Math.min(1, (.0195 - a) / .004)), up = line[k * 2] * (1 - t) + line[k * 2 + 2] * t, low = line[k * 2 + 1] * (1 - t) + line[k * 2 + 3] * t, s = v => { const q = Math.max(0, Math.min(1, v / .0016)); return q * q * (3 - 2 * q); };
     return end * s(up + .0022 - y) * s(y - low + .0022) * Math.max(0, Math.min(1, (up - low) / .0012));
   }
+  // the same for the tongue and the dark behind it, with more room, so nothing dark shows outside her lips
+  within(x, y) {
+    if (!this.ok) return 1; const { line } = this, a = Math.abs(x) / this.wide, f = (Math.max(-HALF, Math.min(HALF, x)) + HALF) / (2 * HALF) * (COLS - 1), k = Math.min(COLS - 2, Math.floor(f)), t = f - k, up = line[k * 2] * (1 - t) + line[k * 2 + 2] * t, low = line[k * 2 + 1] * (1 - t) + line[k * 2 + 3] * t, s = v => Math.max(0, Math.min(1, v));
+    return s((.0190 - a) / .0025) * s((up + .0055 - y) / .002) * s((y - low + .0065) / .002);
+  }
   // where the edges of her two lips are at this moment
-  edges(pos) { const l = this.line ??= new Float32Array(COLS * 2), o = this.h.offset; if (this.ok) this.cols.forEach((c, i) => { l[i * 2] = pos[c.up * 3 + 1] - o[c.up * 3 + 1]; l[i * 2 + 1] = pos[c.low * 3 + 1] - o[c.low * 3 + 1]; }); }
+  edges(pos) { const l = this.line ??= new Float32Array(COLS * 2), o = this.h.offset; if (this.ok) this.cols.forEach((c, i) => { l[i * 2] = pos[c.up * 3 + 1] - o[c.up * 3 + 1]; l[i * 2 + 1] = pos[c.low * 3 + 1] - o[c.low * 3 + 1]; }); const p = this.h.surface, w = c => (pos[c.up * 3] - o[c.up * 3]) / p[c.up * 3]; this.wide = this.ok ? Math.max(.5, Math.min(1.3, (w(this.cols[0]) + w(this.cols[COLS - 1])) / 2)) : 1; }
   // shut: 0 to 1, how firmly the sound of this moment closes the lips (m, b, p). press: p presses hardest, m least
   touch(pos, time, shut = 0, press = 1) {
     if (!this.ok) return; const { h, cols, at, col, part, side, y, low, z } = this, o = h.offset, L = P.lips, dt = time === undefined || this.time === null ? 1 : Math.max(0, Math.min(1, time - this.time)); this.time = time ?? null; let any = 0;

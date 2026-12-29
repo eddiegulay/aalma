@@ -101,7 +101,7 @@ void main(){ if(lamping>.5) return;
   vec2 q=vec2(rest.x+rest.z*.6,rest.y+rest.z*.25); float cloudy=noise(q*22.)*.6+noise(q*55.)*.4-.5;
   if(wool){ float worn=k==0?texture(color,T).r:.20; a=vec3(.135,.146,.178)*(k==7?.80:1.)*(.72+.56*worn)*(1.-.42*crease);
     float thread=(noise(q*vec2(900.,900.))-.5)*smoothstep(.0011,.0003,px)*.19+(noise(q*vec2(330.,520.))-.5)*smoothstep(.0035,.001,px)*.10; a*=1.+thread+cloudy*.07;
-    float ax=abs(rest.x), hole=(ax-.158)*.86+(rest.y-1.455)*-.30+.012*sin((rest.y-1.40)*22.); if(k==0&&rest.y>1.33){ float q2=smoothstep(max(.0011,px),.0003,abs(hole)), fall=smoothstep(.0,.010,hole)*smoothstep(.022,.008,hole); a*=1.-.42*q2-.07*fall; }   // the seam where the sleeve is set in
+    float ax=abs(rest.x), hole=(ax-.158)*.86+(rest.y-1.455)*-.30+.012*sin((rest.y-1.40)*22.); if(k==0&&rest.y>1.33){ float q2=smoothstep(max(.0010,px),.0002,abs(hole))*(.55+.45*smoothstep(1.50,1.42,rest.y)), fall=smoothstep(.0,.010,hole)*smoothstep(.022,.008,hole); a*=1.-.26*q2-.09*fall+.05*smoothstep(-.006,-.0015,hole)*step(hole,-.0008); }   // the seam where the sleeve is set in
     if(k==5){ float line=abs(edge-.0052), w=max(.0006,px*.6); a*=1.-.22*smoothstep(w*1.8,w*.5,line)*min(1.,.0011/w)*step(edge,.02); a*=1.+.10*smoothstep(.0022,.0,edge); } }
   if(k==1){ float x=abs(rest.x), bone=1.499+.30*x-1.6*x*x, dy=(rest.y-bone)/.007; float line=exp(-dy*dy)*smoothstep(.006,.018,x), below=exp(-(dy+1.9)*(dy+1.9))*smoothstep(.006,.018,x), dip=exp(-(x*x)/.00007-(rest.y-1.494)*(rest.y-1.494)/.00013);
     a=mix(vec3(.865,.712,.622),vec3(.775,.625,.535),smoothstep(.016,.056,x)); a*=1.+.055*line-.10*below-.07*dip+cloudy*.035+(noise(rest.xy*1500.)-.5)*.03*smoothstep(.0012,.0003,px); a.gb*=1.-.02*noise(rest.xy*70.); }
