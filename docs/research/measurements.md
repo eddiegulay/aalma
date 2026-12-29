@@ -26,7 +26,7 @@ So the model drives the lips and jaw. Rules in `js/acting.js` and `js/expression
 
 ## Timings taken from the research
 
-`js/timing.js` now follows `motion-spec.json` where people were measured. Blinks and eye jumps run at real speed, because slow ones are what look artificial. The head, brows and smile stay on the slow side of what was measured, so she stays calm.
+`js/settings.js` now follows `motion-spec.json` where people were measured. Blinks and eye jumps run at real speed, because slow ones are what look artificial. The head, brows and smile stay on the slow side of what was measured, so she stays calm.
 
 | | Before | Now | Measured in people |
 |---|---|---|---|

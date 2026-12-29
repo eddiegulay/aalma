@@ -1,6 +1,6 @@
 # What she uses of the body research
 
-Every entry of [body-spec.json](body-spec.json), and whether it is in her. The numbers are in `js/joints.js`, `js/timing.js`, `js/posture.js` and `js/physics.js`.
+Every entry of [body-spec.json](body-spec.json), and whether it is in her. The numbers are in `js/settings.js`.
 
 - **In:** 59 entries work in her as measured.
 - **In part:** 28 work with a change, and the table says which.

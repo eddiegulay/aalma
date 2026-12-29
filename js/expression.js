@@ -1,6 +1,6 @@
 // The living face: takes the speech motion and the acting plan, and adds eyes that hold on the listener, blinks,
 // breath, a smile that comes and goes, and small reactions while the person types.
-import { LAYERS, MOODS, PHYSICS as P, TIMING as T } from './settings.js';
+import { ENERGY, LAYERS, MOODS, PHYSICS as P, TIMING as T } from './settings.js';
 import { Posture } from './posture.js';
 import { jerk, strokesAt, feeling } from './acting.js';
 const EASE = {}; for (const part in T.ease) for (const end of ['', 'Left', 'Right', ...(part === 'shoulder' ? ['UpLeft', 'UpRight', 'DownLeft', 'DownRight'] : [])]) EASE[part + end] = T.ease[part];
@@ -70,7 +70,8 @@ export class Face {
       for (; plan.breaths[this.done.breath] <= t; this.done.breath++) this.breath = { at: now, from: this.air };
     }
     const acted = [plan && strokesAt(plan, t), this.own && strokesAt(this.own, now - this.own.at)].filter(Boolean), turn = [0, 0, 0]; for (const a of acted) { for (const n in a.w) add(n, a.w[n]); a.neck.forEach((v, i) => { turn[i] += v; }); }
-    // left alone: it shifts its head now and then, glances off and comes back
+    // left alone: it shifts its head now and then, glances off and comes back. When her weight moves, her head finds a new rest with it, and often a blink
+    if (this.stand.moved && !speech && this.mode === 'idle') { this.nextPose = now; if (this.random() < .5) this.nextBlink = Math.min(this.nextBlink, now + this.span(.1, .5)); }
     if (this.mode === 'idle' && !speech && now > this.nextPose) { this.nextPose = now + this.of(T.head.restEveryQuiet); this.rest(now, [this.span(-.8, 1.2) * DEG, this.span(-2.6, 2.6) * DEG, this.span(-1.8, 1.8) * DEG], this.span(1.4, 2.2)); }
     if (now > this.gaze.rest && this.mode !== 'think') { if (this.gaze.away) this.look(now, null); else if (this.mode === 'idle' && !speech && this.random() < T.eyes.awayShareQuiet) this.look(now, [this.of(T.eyes.awaySizeQuiet) * (this.random() < .5 ? -1 : 1), this.span(-7, 4)]); else this.look(now, null); if (now > this.gaze.rest) this.gaze.rest = now + this.of(T.eyes.rest); }
     if (now > this.nextBlink) this.blink(now, this.random() < T.blink.slowShareQuiet);
@@ -96,7 +97,7 @@ export class Face {
     const since = now - this.breath.at; if (speech || since < 1) { this.air = since < T.breath.in ? this.breath.from + (1 - this.breath.from) * jerk(since / T.breath.in) : Math.max(0, this.air - dt * T.breath.out); this.calm = now; }
     else { const n = T.breath.quiet, [lo, hi] = T.breath.quietDepth, c = ((now - (this.calm ?? now)) % n) / n, goal = c < .15 ? lo : c < .52 ? lo + (hi - lo) * ease((c - .15) / .37) : hi - (hi - lo) * ease((c - .52) / .48); this.air += (goal - this.air) * (1 - Math.exp(-dt / .35)); }
     // ---- the body under the head: it leans and turns a little with it, later and less. Shoulders settle unevenly, rise with a laugh and sink when sad
-    const stand = this.stand.at(now, !!speech), lean = this.lean.to(this.pose.lean || 0, dt, T.body.lean), sway = this.sway.to(this.pose.sway || 0, dt, T.body.sway), tip = this.tip.to(this.pose.tip || 0, dt, 1.2), sag = this.sag.to(this.mood === 'concern' || glow < -.3 ? 1 : 0, dt, .9);
+    const stand = this.stand.at(now, !!speech && !plan?.pauses.some(([a, b]) => t >= a && t < b), ENERGY[this.mood] ?? 1), lean = this.lean.to(this.pose.lean || 0, dt, T.body.lean), sway = this.sway.to(this.pose.sway || 0, dt, T.body.sway), tip = this.tip.to(this.pose.tip || 0, dt, 1.2), sag = this.sag.to(this.mood === 'concern' || glow < -.3 ? 1 : 0, dt, .9);
     w.breathIn = this.air; add('shoulderUpLeft', Math.max(0, .10 * tip) + .10 * smile * (.5 + .5 * wave(now, 7)) + .05 * keen); add('shoulderUpRight', Math.max(0, -.10 * tip) + .10 * smile * (.5 + .5 * wave(now, 7)) + .05 * keen); add('shoulderDownLeft', .4 * sag); add('shoulderDownRight', .4 * sag);
     if (this.mode === 'idle' && !speech && now > this.nextSwallow) { this.nextSwallow = now + this.span(16, 34); this.act(now, [{ from: .05, up: .25, hold: .08, down: .4, shapes: { swallow: 1, mouthPressLeft: .16, mouthPressRight: .16 } }]); }
     if (this.bodyYaw === undefined) this.bodyYaw = [new Spring(), new Spring(), new Spring()]; const [cx, cy, cz] = this.bodyYaw.map((q, i) => q.to(neck[i] * T.body.chestFollows[i], dt, T.body.later)), chest = [mix('chest', 0) * .7 + cx - .006 * (this.air - .3), mix('chest', 1) * .7 + cy, mix('chest', 2) * .7 + cz - sway * 1.2].map((v, i) => v + stand.chest[i]);

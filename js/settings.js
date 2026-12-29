@@ -19,7 +19,9 @@ export const TIMING = {
     startAwayShare: .73, startAwayIfLongerThan: 2.4, startAwaySize: [5, 11], startBack: [.8, 1.7], startWays: [.21, .30], talkAwayFirst: [2.8, 4.2], talkAwayEvery: [3.8, 5.8], talkAwayFor: [1.2, 2.2], talkAwaySize: [4, 10], talkWays: [.14, .29], backBeforeEnd: [1.9, 2.6],   // ways: share up, share down. The rest go sideways
      headFollows: [.25, .13], headFollowTime: .45, lidWithEye: .34 },
   head: { weight: [8, 10.7, 6.2], settle: .8, glide: 2.6, glideTilt: .62, glideTiltLater: .32, wordsApart: 1.15, nod: { size: [2.6, 4.2], up: [.38, .48], hold: .06, down: [.56, .76], after: .1 }, rest: { over: [1.1, 1.6], turn: 2.8, nod: [-1.2, 1.1], tilt: 1.8 }, restEveryQuiet: [4, 8], fromVoice: .4, phraseEnd: { share: .26, size: [2.6, 3.8], up: [.36, .46], down: [.52, .7], again: .34, more: .08, next: .55, fade: .85 } },
-  gestures: { none: .50, nod: .06, brow: .44, headWithBrow: .35, both: .20 },   // of the stressed words that may carry one: share with none, then nod, then brow. The rest gather the brow
+  // Each stressed word is decided once for all of her. still: share where nothing moves. hand: share of the rest that a free hand takes. together: how often the face joins the hand.
+  // faceAlone: how often the face answers a word without a hand. nod, brow: what the face does then; the rest gather the brow. bothOnBest: nod and brow together on the strongest word
+  moments: { still: .34, hand: .92, together: .45, faceAlone: .55, nod: .06, brow: .54, headWithBrow: .35, bothOnBest: .20 },
   brow: { lift: [.40, .55], up: [.30, .38], hold: [.16, .28], down: [.5, .7], after: .06, inner: .8, otherSide: [.74, .92], lids: .18, gather: [.2, .26] },
   // A smile comes in bouts. base: what is left between them. size: of a bout. In talk one lasts about two seconds, and it can start before the words
   smile: { rest: { calm: .10, warm: .30, happy: .50, concern: 0 }, whileTalking: .45, swell: .3, otherSide: .92, bout: { calm: [.14, .22], warm: [.36, .54], happy: [.55, .8], concern: [0, 0] }, up: [.6, 1], hold: [.5, 1.3], down: [1.1, 1.8], beforeWords: .5, atPause: .4, apart: 3, quietEvery: [9, 18] },
@@ -28,11 +30,11 @@ export const TIMING = {
   breath: { in: .58, before: .60, out: .30, quiet: 3.8, quietDepth: [.12, .62] },
   neck: { nod: .30, turn: .73, tilt: .30 },   // how much of each movement the top of the neck does; the base of the neck does the rest
   // Hands rest in front of her and move on a few of the stressed words. Times are from people talking (docs/research/body-spec.json); how often is kept low, because she is composed
-  // none: share of those words left alone. apart: seconds before the next one. before: the hand arrives this far ahead of the stress. kinds: beat, small, open, offer
-  hands: { none: .38, apart: 2.7, before: [-.05, .14], up: [.74, .98], hold: [.15, 1.0], down: [.9, 1.15], size: { calm: .7, concern: .7, warm: .9, happy: 1 }, both: .26, right: .68, kinds: [.46, .26, .14, .14], weak: .45, drift: .0007, lag: [.06, .20], less: [.80, .97], vary: { at: .014, to: .14, curl: .10, spread: .03 } },   // lag and less: the second hand comes a little later and goes a little less far. vary: how much one gesture's shape differs from the next (our own choice). drift *: a raised hand floats at 1 to 3.5 cycles a second and never shakes; how far, in metres, is our own setting
-  body: { chestFollows: [.10, .24, .20], later: .7, shoulderOnWord: .15, lean: 1.3, sway: 1.8, shiftShare: .34, shift: [.007, .012] },
+  // apart: seconds before the next one. before: the hand arrives this far ahead of the stress. kinds: beat, small, open, offer
+  hands: { apart: 2.7, before: [-.05, .14], up: [.74, .98], hold: [.15, 1.0], down: [.9, 1.15], size: .9, both: .26, right: .68, kinds: [.46, .26, .14, .14], weak: .45, drift: .0007, lag: [.06, .20], less: [.80, .97], vary: { at: .014, to: .14, curl: .10, spread: .03 } },   // lag and less: the second hand comes a little later and goes a little less far. vary: how much one gesture's shape differs from the next (our own choice). drift *: a raised hand floats at 1 to 3.5 cycles a second and never shakes; how far, in metres, is our own setting
+  body: { chestFollows: [.10, .24, .20], later: .7, shoulderOnWord: .15, lean: 1.3, sway: 1.8 },
   // Standing. every *: seconds between changes, uneven. sway *: metres. The rest is our own choice, kept small. patience: how long a change waits for a pause. Angles in radians
-  posture: { every: 20, least: 6, most: 48, first: [5, 11], patience: 5, takes: [1.9, 2.9], shift: .017, drop: .002, head: .55, tilt: .016, hipTilt: .030, turn: .020, nod: .008, sway: .0022, swayTalking: .7 },
+  posture: { every: 20, least: 6, most: 48, first: [5, 11], patience: 8, takes: [1.9, 2.9], shift: .017, drop: .002, head: .55, tilt: .016, hipTilt: .030, turn: .020, nod: .008, sway: .0022, swayTalking: .7 },
   lipsByMood: { calm: 1, warm: 1.06, happy: 1.2, concern: .86 },   // how far the lips and jaw open
   steady: { lips: .8, corners: 1.5, brows: 2.4, lids: 2, head: 6, chest: 8 },   // smoothing of the speech model, in its own frames of 0.04 s
 };
@@ -110,4 +112,28 @@ export const HANDS = {
   beat: { at: [.150, 1.190, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
   self: { at: [.115, 1.265, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
   small: { at: [.120, 1.120, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
+};
+
+// ---- where the measured ones come from
+// setting: file:entry in docs/research. No mark: the value is the measured one. ~: guided by it, not equal. *: calmer than what was measured, on purpose
+export const SOURCES = {
+  'TIMING.blink.close': 'motion:blink.close_time', 'TIMING.blink.hold': 'motion:blink.closed_time', 'TIMING.blink.open': 'motion:blink.open_time', 'TIMING.blink.openCurve': 'motion:blink.open_curve',
+  'TIMING.blink.gapTalking': 'motion:blink.gap_talking *', 'TIMING.blink.gapQuiet': 'motion:blink.gap_quiet', 'TIMING.blink.withLook': 'motion:blink.with_gaze_shift ~',
+  'TIMING.eyes.jump': 'motion:eyes.jump_time', 'TIMING.eyes.jumpPerDegree': 'motion:eyes.jump_time', 'TIMING.eyes.talkAwayFor': 'motion:eyes.away_time_talking ~', 'TIMING.eyes.talkAwayEvery': 'motion:eyes.away_every_talking ~',
+  'TIMING.eyes.awayFor': 'motion:eyes.away_time_listening ~', 'TIMING.eyes.startAwayShare': 'motion:eyes.away_at_turn_start', 'TIMING.eyes.backBeforeEnd': 'motion:eyes.back_before_turn_end ~', 'TIMING.eyes.talkAwaySize': 'motion:eyes.away_angle ~',
+  'TIMING.eyes.rest': 'motion:eyes.stay_on_one_part ~', 'TIMING.eyes.headFollows': 'motion:eyes.head_share ~', 
+  'TIMING.head.nod.size': 'motion:head.nod_size ~', 'TIMING.head.nod.up': 'motion:head.nod_time *', 'TIMING.head.nod.after': 'motion:head.nod_place_in_word ~',
+  'TIMING.moments.still': 'body:gesture.per_minute *', 
+  'TIMING.brow.up': 'motion:brow.rise_time *', 'TIMING.brow.down': 'motion:brow.fall_time ~', 'TIMING.brow.otherSide': 'motion:brow.two_sides ~',
+  'TIMING.smile.up': 'motion:smile.rise_time ~', 'TIMING.smile.hold': 'motion:smile.hold_time ~', 'TIMING.smile.down': 'motion:smile.fall_time ~', 'TIMING.smile.beforeWords': 'motion:smile.start_before_words ~', 'TIMING.smile.otherSide': 'motion:smile.two_sides ~',
+  'TIMING.breath.in': 'motion:breath.talk_in', 'TIMING.breath.quiet': 'motion:breath.quiet_in_out', 'TIMING.neck.nod': 'motion:neck.nod_split ~', 'TIMING.neck.turn': 'motion:neck.turn_split', 'TIMING.neck.tilt': 'motion:neck.tilt_split ~',
+  'TIMING.hands.before': 'body:gesture.stroke_starts_before_word ~', 'TIMING.hands.up': 'body:gesture.get_ready_time ~', 'TIMING.hands.hold': 'body:gesture.hold_time ~', 'TIMING.hands.down': 'body:gesture.return_time ~', 'TIMING.hands.kinds': 'body:gesture.kinds_in_chat ~', 'TIMING.hands.both': 'body:gesture.hands_used', 'TIMING.hands.right': 'body:gesture.hands_used',
+  'TIMING.body.chestFollows': 'motion:body.joins_turn ~', 'TIMING.posture.every': 'body:posture.shift_every_standing', 'TIMING.posture.sway': 'body:posture.standing_sway ~', 'TIMING.lipsByMood': 'motion:lips.mood_multiplier *', 
+  'PHYSICS.region': 'physics:skin.stiffness_by_region ~', 'PHYSICS.region.cheek': 'physics:skin.wobble_frequency ~', 'PHYSICS.region.underChin': 'physics:skin.wobble_damping_ratio', 'PHYSICS.sag': 'physics:skin.sag_with_tilt', 'PHYSICS.thick': 'physics:skin.thickness ~',
+  'PHYSICS.lips.bySound': 'physics:lips.press_by_sound', 'PHYSICS.smile.cheekLater': 'physics:muscles.smile_and_eye_ring_together', 'PHYSICS.smile.lidLater': 'physics:muscles.smile_and_eye_ring_together',
+  'PHYSICS.against': 'physics:muscles.smile_quiets_frown ~', 'PHYSICS.jaw.forward': 'physics:jaw.slides_as_it_opens ~',
+  'JOINTS.girdle.lift': 'body:shoulder.collarbone_per_arm_degree', 'JOINTS.girdle.back': 'body:shoulder.collarbone_per_arm_degree', 'JOINTS.girdle.blade': 'body:shoulder.arm_to_blade_ratio', 'JOINTS.girdle.below': 'body:arm.shoulder_centre_below_tip',
+  'JOINTS.bladeShape.tall': 'body:proportions.shoulder_blade', 'JOINTS.bladeShape.turnedIn': 'body:shoulder.at_rest', 'JOINTS.arm.bent': 'body:elbow.range', 'JOINTS.forearm.share': 'body:forearm.roll_share', 'JOINTS.forearm.down': 'body:forearm.range', 'JOINTS.forearm.up': 'body:forearm.range',
+  'JOINTS.wrist.forward': 'body:wrist.range', 'JOINTS.wrist.back': 'body:wrist.range', 'JOINTS.finger.end': 'body:hand.end_joint_follows_middle', 'JOINTS.finger.most': 'body:hand.range ~', 'JOINTS.alone': 'body:hand.how_alone_each_finger_moves', 'HANDS.rest.curl': 'body:hand.rest_pose ~',
+  
 };
