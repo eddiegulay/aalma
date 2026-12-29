@@ -102,7 +102,7 @@ export class BodyView {   // draws into its own picture with smooth edges, and k
     this.resize(w, h); const { gl, u, body } = this; gl.bindTexture(gl.TEXTURE_2D, this.bones); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 3, body.n, 0, gl.RGBA, gl.FLOAT, body.mats);
     gl.useProgram(this.prog); gl.uniform1i(u.bones, 2); gl.uniform1i(u.color, 0); gl.uniform1i(u.bump, 1); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.bones); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.bump); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.color);
     gl.uniform3fv(u.eye, eye); gl.uniform2f(u.size, w, h); gl.uniform1f(u.f, f); gl.uniform1f(u.unit, body.unit); gl.uniform1f(u.air, air); gl.bindVertexArray(this.vao); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clearColor(0, 0, 0, 0);
-    for (const fb of [this.fbSmooth, this.fbFar]) { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT | (fb === this.fbSmooth ? gl.COLOR_BUFFER_BIT : 0)); gl.drawElements(gl.TRIANGLES, body.tri.length, gl.UNSIGNED_SHORT, 0); }
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fbSmooth); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.fbOut); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbSmooth); gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, body.tri.length, gl.UNSIGNED_SHORT, 0);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fbSmooth); for (const [to, what] of [[this.fbOut, gl.COLOR_BUFFER_BIT], [this.fbFar, gl.DEPTH_BUFFER_BIT]]) { gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, what, gl.NEAREST); } gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(null);
   }
 }

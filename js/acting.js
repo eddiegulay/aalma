@@ -12,7 +12,7 @@ const WORDS = {
   no: list("no not never none nothing cannot can't don't won't isn't doesn't didn't hapana si sio siyo hakuna kamwe hata bila"),
   unsure: list('maybe perhaps possibly think guess wonder probably might labda huenda pengine nadhani sijui'),
   strong: list('very really so must always every all only most huge important never today now sana kweli kabisa lazima kila yote wote tu muhimu leo sasa mno'),
-  me: list('i i\'m i\'ll i\'ve me my mine myself mimi yangu wangu langu zangu changu ni'.replace(' ni', '')),
+  me: list('i i\'m i\'ll i\'ve me my mine myself mimi yangu wangu langu zangu changu'),
   you: list('you your yours yourself wewe yako wako lako zako ninyi yenu wenu'),
 };
 export function feeling(text) {   // -1 sad to 1 glad, from the words alone
