@@ -7,7 +7,7 @@ export const JOINTS = {
   arm: { straight: .985 },                                   // an arm never locks: the most of its length it uses
   forearm: { roll: .5, most: 1.1 },                          // the forearm's two bones take this share of the hand's turn, up to this far
   // * for a curl of 1: how far the knuckle and the middle joint bend, and how much of the middle joint's bend the end joint adds. Every finger has its own mix
-  finger: { knuckle: [1.42, 1.60, 1.15, 1.30], middle: 1.60, end: [.32, .36, .16, .25], most: [1.45, 1.80], fan: 1 },   // index, middle, ring, little
+  finger: { knuckle: [1.42, 1.60, 1.15, 1.30], middle: 1.60, end: [.32, .36, .16, .25], most: [1.45, 1.80], fan: 1, close: [-.075, 0, .02, .13] },   // index, middle, ring, little. close: the body file holds its fingers apart, so this turns them back beside each other
   shoulder: { lift: .10 },                                   // * the shoulder rises with the arm: degrees of lift for each degree the arm is raised
   thumb: { bend: [.45, .55, .70], fan: .5 },
   curl: [-.1, 1], palm: 1.3,                                 // how far a finger opens past straight and closes. palm: how far the palm can be turned by hand

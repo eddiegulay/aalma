@@ -13,11 +13,11 @@ import { JOINTS as JT } from './joints.js';
 import { Cloth } from './cloth.js';
 export const HANDS = {
   rest: { at: [.082, 1.068, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
-  open: { at: [.215, 1.165, .285], to: [.22, .42, .88], palm: [-.42, .84, -.34], elbow: [.38, -.80, -.46], curl: [.18, .20, .25, .30, .34], spread: .14 },
-  offer: { at: [.165, 1.130, .300], to: [.10, .20, .97], palm: [-.50, .82, -.10], elbow: [.40, -.80, -.45], curl: [.20, .22, .27, .31, .35], spread: .12 },
-  beat: { at: [.150, 1.190, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.30, .34, .44, .50, .55], spread: .07 },
+  open: { at: [.215, 1.165, .285], to: [.34, .10, .94], palm: [-.80, .58, .10], elbow: [.38, -.80, -.46], curl: [.22, .15, .21, .29, .37], spread: .045 },
+  offer: { at: [.165, 1.130, .300], to: [.42, -.04, .90], palm: [-.62, .76, .20], elbow: [.40, -.80, -.45], curl: [.22, .16, .22, .29, .37], spread: .04 },
+  beat: { at: [.150, 1.190, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.32, .32, .44, .52, .58], spread: .035 },
   self: { at: [.115, 1.265, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
-  small: { at: [.120, 1.120, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.22, .24, .32, .38, .42], spread: .08 },
+  small: { at: [.120, 1.120, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.27, .23, .32, .40, .47], spread: .04 },
 };
 const PARTS = ['at', 'to', 'palm', 'elbow', 'curl'];
 export function blendHands(list) {   // [[pose, share]], shares adding to 1
@@ -51,7 +51,7 @@ export class Body {
       // the forearm takes part of the hand's roll, as the two bones in it do
       const ax = V.unit(V.sub(W, E)), rel = M.mul(hand, M.flip(low)), sinT = (rel[7] - rel[5]) * ax[0] + (rel[2] - rel[6]) * ax[1] + (rel[3] - rel[1]) * ax[2], roll = Math.atan2(sinT / 2, (rel[0] + rel[4] + rel[8] - 1) / 2);
       this.put(a.i.S, up1, S); this.put(a.i.E, M.mul(M.about(ax, Math.max(-JT.forearm.most, Math.min(JT.forearm.most, roll * JT.forearm.roll))), low), E); this.put(a.i.H, hand, W);
-      a.fingers.forEach((f, k) => { const g = h.curl[k], fan = (k - 2.2) * -h.spread * m * (k ? JT.finger : JT.thumb).fan; f.j.forEach((i, n) => { const p = this.parents[i], turn = M.about(M.on(this.R[p], f.axis), k ? bend(k - 1, g)[n] : g * JT.thumb.bend[n]), fanned = n ? turn : M.mul(turn, M.about(M.on(this.R[p], f.side), fan)); this.child(i, fanned); }); });
+      a.fingers.forEach((f, k) => { const g = h.curl[k], fan = m * ((k - 2.2) * -h.spread * (k ? JT.finger : JT.thumb).fan + (k ? JT.finger.close[k - 1] : 0)); f.j.forEach((i, n) => { const p = this.parents[i], turn = M.about(M.on(this.R[p], f.axis), k ? bend(k - 1, g)[n] : g * JT.thumb.bend[n]), fanned = n ? turn : M.mul(turn, M.about(M.on(this.R[p], f.side), fan)); this.child(i, fanned); }); });
     }
     this.over = over; return this;
   }
@@ -79,7 +79,7 @@ void main(){
   // 0 blazer, 1 skin, 2 shirt, 4 hands, 5 lapels and collar of the blazer, 6 shirt buttons, 7 trousers
   int k=int(kind+.5); bool skin=k==1||k==4, wool=k==0||k==5||k==7; vec3 n=normalize(N), a, v=normalize(eye-P); float px=length(fwidth(rest)), edge=T.x*.05;
   if(k==0||k==4||k==7){ vec3 dx=dFdx(P), dy=dFdy(P); vec2 tx=dFdx(T), ty=dFdy(T); float det=tx.x*ty.y-tx.y*ty.x; if(abs(det)>1e-12){ vec3 tan=normalize((dx*ty.y-dy*tx.y)/det), bit=normalize((dy*tx.x-dx*ty.x)/det), m=texture(bump,T).xyz*2.-1.; float s=k==4?1.1:1.35; n=normalize(tan*m.x*s-bit*m.y*s+n*max(m.z,.3)); } }
-  if(!gl_FrontFacing) n=-n; float crease=0.;
+  bool inner=!gl_FrontFacing; if(inner) n=-n; float crease=0.;
   if((wool||k==2)&&squeeze>.01){   // folds stack along the sleeve or down the body. They keep their place on the cloth and only rise and sink
     float s=dot(rest,normalize(stack+1e-5)); vec2 c=vec2(rest.x*1.3+rest.z,rest.y-rest.z*.4); float warp=noise(c*7.)*5.5+noise(c*19.)*1.6, a1=(s+rest.z*.55)*6.2832/.036+warp*1.9, a2=(s-rest.z*.8)*6.2832/.019-warp*2.3+1.7, where=smoothstep(.34,.74,noise(c*11.+3.7)), other=smoothstep(.40,.70,noise(c*8.+9.1)), f=squeeze*(.10+.90*where);
     n=normalize(n-normalize(along+1e-5)*(cos(a1)*1.15*f+cos(a2)*.8*squeeze*squeeze*other)); crease=f*(.5-.5*sin(a1)); }
@@ -96,6 +96,7 @@ void main(){
   vec3 key=normalize(vec3(.10,.62,.78)), side=normalize(vec3(-.8,.2,.55)); float d=dot(n,key), soft=max(0.,(d+.30)/1.30), s2=max(0.,(dot(n,side)+.4)/1.4), sky=.5+.5*n.y, nv=max(dot(n,v),0.); vec3 h=normalize(key+v), c;
   if(k==1) c=a*(.60+.36*soft+.07*s2);
   else if(k==4){ vec3 l=vec3(.63,.595,.580)+vec3(.31,.335,.345)*soft+vec3(.08)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.05; }
+  else if(k==2&&inner) c=a*(vec3(.70,.675,.66)+.14*soft);   // inside a collar or cuff, light comes back warm off her skin
   else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
   else c=a*(vec3(.34,.35,.37)+vec3(1.18,1.16,1.12)*pow(soft,1.45)+.20*s2+.16*sky)+vec3(.115,.12,.135)*pow(1.-nv,3.2)*(.35+.65*soft);   // wool scatters a little light at its edges
   if(!gl_FrontFacing) c*=k==2?vec3(1.,.975,.945):vec3(.45); o=vec4(min(c,1.),1.); }`;
