@@ -3,11 +3,14 @@
 import { parseHead, Poser } from './head-pose.js';
 import { HeadView } from './head-gl.js';
 import { Face, between } from './expression.js';
+import { fetcher } from './parts.js';
 import { guessLanguage, splitText } from './text.js';
 import { tongueTrack, REST } from './tongue.js';
 import { plan, steady } from './acting.js';
 import { Blueprint } from './blueprint.js';
 const RATE = 24000, FPS = 25, root = new URL('../', import.meta.url).href;
+// the head, in bytes. Written by tools/sizes.py whenever a file changes
+const HEAD = {"models/head/head.json": 12273, "models/head/head.bin": 2296716};
 export const VOICE_FILE = 'talking-face-voice.bin', VOICE_SIZE = 92883406, VOICE_HASH = 'b55079baeaca8b5dc9645bbf757ddf973c00f0f509cfa430cd1f5bd13b2a9376';
 
 // The voice is one file on the person's own computer: "TFVOICE1", the length of the model, the length of the voice style, then both.
@@ -45,9 +48,10 @@ export class TalkingFace extends EventTarget {
   constructor(canvas, plan) { super(); this.canvas = canvas; this.plan = plan; this.show = 'face'; this.queue = []; this.turn = 0; this.voices = { en: 'af_heart', sw: 'af_heart' }; this.stats = {}; }
   tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
   async showHead() {   // small, so the face is there first
-    const [meta, bin] = await Promise.all([fetch(root + 'models/head/head.json').then(r => r.json()), fetch(root + 'models/head/head.bin').then(r => r.arrayBuffer())]);
+    const get = fetcher(root, HEAD, (share, again) => this.tell('loading', { share, again })), [meta, bin] = await Promise.all([get('models/head/head.json').then(b => JSON.parse(new TextDecoder().decode(b))), get('models/head/head.bin')]);
     const head = parseHead(meta, bin); this.poser = new Poser(head); this.view = new HeadView(this.canvas, head); this.face = new Face(head.names); if (this.plan) this.blueprint = new Blueprint(this.plan, this.poser, this.face);
-    const loop = () => { this.frame(); requestAnimationFrame(loop); }; loop();
+    let failed = 0; const loop = () => { requestAnimationFrame(loop); if (failed > 20) return; try { this.frame(); failed = 0; } catch (e) { if (!failed++) console.error(e); if (failed > 20) this.tell('trouble', e.message); } }; loop();
+    this.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.tell('trouble', 'the graphics stopped'); });
   }
   startMotion() {   // the lip motion parts, needed for any line that is not recorded
     return this.moving ??= (async () => { const h = new Helper(), names = await h.do('loadMotion'); this.face.names = names; return this.motion = h; })().catch(e => { this.moving = null; throw e; });

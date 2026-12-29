@@ -66,7 +66,7 @@ export class Blueprint {
       if (q.body !== undefined) { q.x = gx(q.body); q.y = Math.min(H - 8, gy(q.body)); } else { q.x = X[q.i]; q.y = Y[q.i]; } const work = q.kind === 'pull' ? q.moved : Math.min(1, q.kind === 'forehead' ? Math.hypot(...state.neck) * 3 : q.kind === 'eye' ? Math.max(...['Up', 'Down', 'In', 'Out'].map(n => state.weights[`eyeLook${n}${q.side}`] || 0)) * 2 : Math.max(0, ...this.shapesOf(q).filter(n => !q.side || !/(Left|Right)$/.test(n) || n.endsWith(q.side)).map(n => state.weights[n] || 0))), on = this.held?.p === q || this.over === q, small = q.kind === 'pull', R = (small ? 1.9 + work * 1.8 : 3.6 + work * 4) + (on ? 2.5 : 0);
       g.beginPath(); g.arc(q.x, q.y, R, 0, 7); g.fillStyle = work > .12 || on ? HOT : small ? '#9cc4de' : '#10354f'; g.globalAlpha = on ? 1 : small && work <= .12 ? .8 : .35 + .65 * Math.max(work, .35); g.fill(); g.globalAlpha = 1; g.strokeStyle = on ? '#fff' : work > .12 ? HOT : INK; g.lineWidth = 1.4; if (!small || on) g.stroke();
     }
-    const q = this.held?.p || this.over; if (q) { g.font = '600 14px Figtree,system-ui,sans-serif'; const t = (this.mirror || !q.side ? '' : q.side + ' ') + (n => this.mirror || !q.side ? n : n.toLowerCase())(q.kind === 'pull' ? EXTRA_NAMES[q.base] : POINT_NAMES[q.kind]), w = g.measureText(t).width + 16, x = Math.min(W - w - 6, q.x + 14), y = Math.max(8, q.y - 34); g.fillStyle = HOT; g.beginPath(); g.roundRect(x, y, w, 25, 5); g.fill(); g.fillStyle = '#0c2a40'; g.fillText(t, x + 8, y + 17); }
+    const q = this.held?.p || this.over; if (q) { g.font = '600 14px system-ui,sans-serif'; const t = (this.mirror || !q.side ? '' : q.side + ' ') + (n => this.mirror || !q.side ? n : n.toLowerCase())(q.kind === 'pull' ? EXTRA_NAMES[q.base] : POINT_NAMES[q.kind]), w = g.measureText(t).width + 16, x = Math.min(W - w - 6, q.x + 14), y = Math.max(8, q.y - 34); g.fillStyle = HOT; g.beginPath(); g.roundRect(x, y, w, 25, 5); g.fill(); g.fillStyle = '#0c2a40'; g.fillText(t, x + 8, y + 17); }
     this.drawSide(side, tongue, speaking, S, H);
   }
   // The profile comes from the same moving face. y and z of the points down the middle, before the head turns.
@@ -86,7 +86,7 @@ export class Blueprint {
     const T = [[.036, 1.588 - d * .5], [.033, 1.603 - d * .4], [hx - .013, hy - .0055], [hx, hy], [hx + .010, (hy * .6 + ty * .4) - .0005], [tx - .004, ty + .0002], [tx, ty - .0012], [tx - .002, ty - .0042], [.069, floor], [.058, floor - .006], [.036, 1.588 - d * .5]];
     curve(T); g.fillStyle = 'rgba(232,108,108,.55)'; g.fill(); g.strokeStyle = '#ff9d94'; g.lineWidth = 1.8; g.setLineDash([5, 3]); g.stroke(); g.setLineDash([]);
     g.restore(); g.strokeStyle = 'rgba(150,196,226,.4)'; g.lineWidth = 1; g.beginPath(); g.roundRect(x0, y0, S, S, 8); g.stroke();
-    g.fillStyle = INK; g.font = '500 13px Figtree,system-ui,sans-serif'; g.fillText('From the side', x0 + 10, y0 + 19); g.fillStyle = '#0b2b43'; g.fillRect(x0 + 6, y0 + S - 26, g.measureText('Tongue: estimated').width + 10, 20); g.fillStyle = '#ffb3ab'; g.fillText('Tongue: estimated', x0 + 10, y0 + S - 11);
-    if (speaking && tongue.sound) { const t = SPELL[tongue.sound] || tongue.sound; g.fillStyle = HOT; g.font = '600 30px Figtree,system-ui,sans-serif'; g.fillText(t, x0 + 10, y0 + 52); }
+    g.fillStyle = INK; g.font = '500 13px system-ui,sans-serif'; g.fillText('From the side', x0 + 10, y0 + 19); g.fillStyle = '#0b2b43'; g.fillRect(x0 + 6, y0 + S - 26, g.measureText('Tongue: estimated').width + 10, 20); g.fillStyle = '#ffb3ab'; g.fillText('Tongue: estimated', x0 + 10, y0 + S - 11);
+    if (speaking && tongue.sound) { const t = SPELL[tongue.sound] || tongue.sound; g.fillStyle = HOT; g.font = '600 30px system-ui,sans-serif'; g.fillText(t, x0 + 10, y0 + 52); }
   }
 }

@@ -3,10 +3,9 @@
 <meta name="claude:search" content="A near realistic 3D face that speaks typed text. A person types a line in English or Swahili and the face says it with lips, eyes, brows and head moving with the voice. A blueprint view shows the net of the face, points and sliders that move it by hand, and the mouth from the side. Everything runs in the browser. Also known as a talking head, digital human or avatar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap');
 *{box-sizing:border-box;min-width:0}
 :root{--ink:#142426;--panel:#f7f5f1;--line:#c9c4ba;--go:#c2412d;--plan:#10354f}
-body{margin:0;color-scheme:light;background:#b9cdd0;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;height:100vh;height:100dvh;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;overflow:hidden}
+body{margin:0;color-scheme:light;background:#b9cdd0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;height:100vh;height:100dvh;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;overflow:hidden}
 #stage{position:relative;grid-area:1/1;display:grid;background:radial-gradient(ellipse 70% 80% at 50% 38%,#d6e2e2,#a9c1c5)}
 #stage>canvas{grid-area:1/1;width:100%;height:100%;display:block}
 #plan{background:var(--plan);touch-action:none}
@@ -65,6 +64,8 @@ const $ = id => document.getElementById(id), state = t => { $('state').textConte
 const face = window.face = new TalkingFace($('face'), $('plan'));
 let ready = false, talking = false, head = false, loaded = '';
 const buttons = () => { $('go').disabled = !head; $('go').textContent = talking ? 'Stop' : 'Speak'; };
+face.addEventListener('loading', ({ detail: { share, again } }) => { if (!head) state(again ? 'The connection dropped. Trying again' : share < 1 ? `Loading the head, ${Math.floor(share * 100)}%` : 'Building the head'); });
+face.addEventListener('trouble', e => state(`The face stopped: ${e.detail}. Reload the page.`));
 face.addEventListener('ready', () => { ready = true; loaded = ''; document.body.dataset.voice = 'on'; state(''); buttons(); });
 face.addEventListener('thinking', () => state('Preparing the voice'));
 face.addEventListener('speaking', () => state(''));
@@ -112,5 +113,5 @@ $('mirror').addEventListener('change', e => { face.blueprint.mirror = e.target.c
 for (const r of document.querySelectorAll('[name=show]')) r.addEventListener('change', () => { document.body.dataset.show = face.show = r.value; });
 try { await face.showHead(); face.blueprint.changed = place; face.mood = $('mood').value; head = true; buttons(); state(''); fetch('samples/asha.json').then(r => { $('asha').hidden = !r.ok; }, () => {});   // her recording is private, so not every copy has it
   face.findEra().then(e => { if (e) state(`Swahili speaks with Era, ${e.voice}`); else if (face.eraNote) console.info('Era: ' + face.eraNote); }, e => console.error(e));
-  const mine = await face.findVoice(); if (mine) await load(mine); } catch (e) { console.error(e); state('The face could not start: ' + e.message); }
+  const mine = await face.findVoice(); if (mine) await load(mine); } catch (e) { console.error(e); state('The face could not load: ' + e.message + '. Reload the page to try again.'); }
 </script></body></html>
