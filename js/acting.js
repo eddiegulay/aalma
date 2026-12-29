@@ -50,8 +50,8 @@ export function plan({ audio, rate = 24000, sounds, text, mood = 'warm', last = 
   // ---- the hands: one or both open on a word that matters, arrive just ahead of it, wait, and go home slowly
   const D = T.hands, hands = []; let free = -9; for (const b of strong) {
     const best = b.p === top; if (b.at < free || (!best && R() < D.none)) continue; const n = Math.round(b.w * words.length / count), near = k => [n - 1, n, n + 1].some(i => words[i] && WORDS[k].has(words[i])), up = of(D.up), hold = of(D.hold), r = R();
-    let kind = best ? (r < .55 ? 'open' : 'offer') : r < .4 ? 'beat' : r < .75 ? 'small' : 'offer', side = best || R() < D.both ? 'both' : R() < D.right ? 'R' : 'L'; if (near('glad')) { kind = 'open'; side = 'both'; } else if (near('me') && !hands.some(h => h.kind === 'self')) { kind = 'self'; side = 'R'; } else if (near('you')) kind = 'offer'; else if (near('no')) { kind = 'small'; side = 'both'; }
-    hands.push({ from: b.at - up - D.before, up, hold, down: of(D.down), kind, side, late: R() < .5 ? 'L' : 'R', size: Math.min(1, D.size[mood] ?? .9) * (best ? 1 : span(.7, .95)) }); free = b.at + hold + D.apart;
+    let kind = best ? (r < .55 ? 'open' : 'offer') : r < D.kinds[0] ? 'beat' : r < D.kinds[0] + D.kinds[1] ? 'small' : r < 1 - D.kinds[3] ? 'open' : 'offer', side = R() < (best ? .6 : D.both) ? 'both' : R() < D.right ? 'R' : 'L'; if (near('glad')) { kind = 'open'; side = 'both'; } else if (near('me') && !hands.some(h => h.kind === 'self')) { kind = 'self'; side = 'R'; } else if (near('you')) kind = 'offer'; else if (near('no')) { kind = 'small'; side = 'both'; }
+    hands.push({ from: b.at - up - of(D.before), up, hold, down: of(D.down), kind, side, late: R() < .5 ? 'L' : 'R', size: Math.min(1, D.size[mood] ?? .9) * (best ? 1 : R() < D.weak ? span(.5, .7) : span(.75, .95)) }); free = b.at + hold + D.apart;
   }
   // ---- what the words mean
   const when = i => sounds.find(q => q.w >= Math.round(i * count / Math.max(1, words.length)))?.from ?? first; let mark = 0;

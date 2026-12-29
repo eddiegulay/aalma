@@ -1,0 +1,3438 @@
+{
+ "about": {
+  "name": "Aalma body spec",
+  "date": "2026-12-29",
+  "units": "millimetres, degrees, seconds, metres a second and shares from 0 to 1, as each value says. Angles in code are radians: multiply degrees by 0.0174533.",
+  "status": {
+   "measured": "the number was measured on people in the source",
+   "paper_suggestion": "a model setting, rule or advice from the source",
+   "derived": "worked out here from printed numbers; the working is shown"
+  },
+  "how_to_read": "\"use\" is the value, \"variation\" its spread, \"studies_disagree\" the other findings, \"limits\" who was measured and what the number does not cover. Sources are at the end by key.",
+  "who": "Values for adult women wherever they were found. Most come from US surveys; African groups are given beside them where they exist.",
+  "beside": "motion-spec.json holds the face and head in talk, physics-spec.json how parts answer to force. Names in all three stay the same from now on.",
+  "checked": "Sources were opened twice, in separate passes. A source marked \"checked\": \"once\" still waits for its second pass.",
+  "part": "Proportions, shoulder, elbow, forearm, wrist, hand and gesture are ready. Spine, posture, breathing, skin and clothing, rigs and what viewers notice follow in this same file."
+ },
+ "proportions": {
+  "head_height": {
+   "use": 218,
+   "unit": "millimetres, chin to crown",
+   "status": "measured",
+   "variation": {
+    "p5_p95": [
+     204,
+     232
+    ]
+   },
+   "limits": "US military women. Hair not counted: the headboard presses to the skull.",
+   "sources": [
+    "S:faa_head"
+   ]
+  },
+  "head_heights_in_body": {
+   "use": 7.5,
+   "unit": "head heights",
+   "status": "derived",
+   "working": "1627 / 218 = 7.46.",
+   "sources": [
+    "S:faa_head",
+    "S:faa_stature"
+   ]
+  },
+  "shoulders_over_head_height": {
+   "use": {
+    "over_muscles": 1.98,
+    "bone_to_bone": 1.67
+   },
+   "unit": "shoulder breadth / head height",
+   "status": "derived",
+   "working": "431 / 218 = 1.98, same survey. 365 / 218 = 1.67, bone breadth from the 2012 survey.",
+   "studies_disagree": [
+    "450 / 218 = 2.06 with the 2012 shoulder breadth"
+   ],
+   "limits": "Without clothes. A jacket adds to it.",
+   "sources": [
+    "S:faa_shoulder",
+    "S:faa_head",
+    "S:bb_ncsu_9"
+   ]
+  },
+  "shoulders_over_head_width": {
+   "use": {
+    "over_muscles": 3.06,
+    "bone_to_bone": 2.48
+   },
+   "unit": "shoulder breadth / head breadth",
+   "status": "derived",
+   "working": "450 / 147 = 3.06 and 365 / 147 = 2.48.",
+   "sources": [
+    "S:bb_ncsu_8",
+    "S:bb_ncsu_9",
+    "S:bb_ncsu_17"
+   ]
+  },
+  "head_width": {
+   "use": 147,
+   "unit": "millimetres",
+   "status": "measured",
+   "variation": {
+    "p5_p95": [
+     140,
+     156
+    ]
+   },
+   "studies_disagree": [
+    "146.8 (SD 5.6), 1,453 working women in the USA",
+    "146.7 (SD 5.7), Black women in the same study"
+   ],
+   "sources": [
+    "S:bb_ncsu_17",
+    "S:gap_niosh_head_breadth",
+    "S:gap_niosh_black_head_breadth"
+   ]
+  },
+  "head_depth": {
+   "use": 190,
+   "unit": "millimetres",
+   "status": "measured",
+   "studies_disagree": [
+    "187.5 (SD 7.2) and, for Black women, 190.0 (SD 6.9)"
+   ],
+   "sources": [
+    "S:bb_ncsu_16",
+    "S:gap_niosh_head_length",
+    "S:gap_niosh_black_head_length"
+   ]
+  },
+  "head_width_over_height": {
+   "use": 0.67,
+   "unit": "share",
+   "status": "derived",
+   "working": "147 / 218 = 0.674.",
+   "sources": [
+    "S:bb_ncsu_17",
+    "S:faa_head"
+   ]
+  },
+  "neck_front_length": {
+   "use": 80,
+   "unit": "millimetres, chin level to the notch of the breastbone",
+   "status": "derived",
+   "controls": "neck",
+   "working": "Chin height = 1627 - 218 = 1409. Less the notch height 1329 = 80 mm. Middle values of one survey, head level.",
+   "studies_disagree": [
+    "84 mm printed for the front of a mid-sized man's neck (USAARL 1988)"
+   ],
+   "limits": "No printed neck length for women was open. It shortens as the chin drops.",
+   "sources": [
+    "S:faa_stature",
+    "S:faa_head",
+    "S:faa_notch",
+    "S:usaarl_neck"
+   ]
+  },
+  "neck_length_over_head_height": {
+   "use": 0.37,
+   "unit": "share",
+   "status": "derived",
+   "controls": "neck",
+   "working": "80 / 218 = 0.37.",
+   "sources": [
+    "S:faa_stature",
+    "S:faa_head",
+    "S:faa_notch"
+   ]
+  },
+  "neck_girth": {
+   "use": 340,
+   "unit": "millimetres around",
+   "status": "measured",
+   "variation": {
+    "sd": 31
+   },
+   "studies_disagree": [
+    "356.5 (SD 30.4), Black women; 334.3 (SD 30.1), White women"
+   ],
+   "limits": "793 working women in the USA.",
+   "sources": [
+    "S:gap_niosh_neck_circumference",
+    "S:gap_niosh_black_neck_circumference"
+   ]
+  },
+  "neck_width_over_head_width": {
+   "use": 0.74,
+   "unit": "share",
+   "status": "derived",
+   "working": "A round neck of 340 mm is 340 / pi = 108 mm wide; 108 / 147 = 0.74.",
+   "limits": "Necks are not quite round.",
+   "sources": [
+    "S:gap_niosh_neck_circumference",
+    "S:bb_ncsu_17"
+   ]
+  },
+  "face_height": {
+   "use": 113,
+   "unit": "millimetres, chin to nose root",
+   "status": "measured",
+   "variation": {
+    "sd": 6.1
+   },
+   "studies_disagree": [
+    "116.5 (SD 6.4), Black women"
+   ],
+   "sources": [
+    "S:gap_niosh_face_height",
+    "S:gap_niosh_black_face_height"
+   ]
+  },
+  "face_width": {
+   "use": 135,
+   "unit": "millimetres across the cheekbones",
+   "status": "measured",
+   "variation": {
+    "sd": 6.5
+   },
+   "studies_disagree": [
+    "137.5 (SD 6.2), Black women"
+   ],
+   "sources": [
+    "S:gap_niosh_face_breadth",
+    "S:gap_niosh_black_face_breadth"
+   ]
+  },
+  "hand_length": {
+   "use": {
+    "usa": 180,
+    "ethiopia": 167
+   },
+   "unit": "millimetres, wrist crease to middle fingertip",
+   "status": "measured",
+   "variation": {
+    "usa_p5_p95": [
+     165,
+     199
+    ],
+    "ethiopia_sd": 8.3
+   },
+   "limits": "US Army women; 156 Ethiopian students, right hand, the only East African hands found.",
+   "sources": [
+    "S:bb_ncsu_18",
+    "N:hand_garrett_1",
+    "N:hand_tiru_1"
+   ]
+  },
+  "hand_width": {
+   "use": {
+    "usa": 78,
+    "ethiopia": 77.5
+   },
+   "unit": "millimetres across the knuckles",
+   "status": "measured",
+   "variation": {
+    "usa_sd": 3.8,
+    "ethiopia_sd": 5.2
+   },
+   "sources": [
+    "S:bb_ncsu_19",
+    "N:hand_garrett_2",
+    "N:hand_tiru_2"
+   ]
+  },
+  "hand_over_head_height": {
+   "use": 0.83,
+   "unit": "share",
+   "status": "derived",
+   "working": "180 / 218 = 0.826. An open hand reaches from the chin to about the upper forehead.",
+   "sources": [
+    "S:bb_ncsu_18",
+    "S:faa_head"
+   ]
+  },
+  "hand_over_face_height": {
+   "use": 1.59,
+   "unit": "hand length / chin to nose root",
+   "status": "derived",
+   "working": "180 / 113.4 = 1.59, two surveys.",
+   "sources": [
+    "S:bb_ncsu_18",
+    "S:gap_niosh_face_height"
+   ]
+  },
+  "hand_width_over_face_width": {
+   "use": 0.58,
+   "unit": "share",
+   "status": "derived",
+   "working": "78 / 135.1 = 0.577.",
+   "sources": [
+    "S:bb_ncsu_19",
+    "S:gap_niosh_face_breadth"
+   ]
+  },
+  "collarbone": {
+   "use": 140,
+   "unit": "millimetres",
+   "status": "measured",
+   "variation": {
+    "sd": 8.2
+   },
+   "studies_disagree": [
+    "145 to 146 (SD 4.5), Nigerian women, X-ray",
+    "136 (SD 8.3), mixed group",
+    "143 (SD 13), Chinese women"
+   ],
+   "limits": "30 South African women.",
+   "sources": [
+    "S:bb_smal_1",
+    "S:bb_john_1",
+    "S:bb_font_1",
+    "S:bb_yang_1"
+   ]
+  },
+  "shoulder_blade": {
+   "use": {
+    "height": 136,
+    "width": 95
+   },
+   "unit": "millimetres",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     8.1,
+     5.3
+    ]
+   },
+   "limits": "30 South African women.",
+   "sources": [
+    "S:bb_smal_2",
+    "S:bb_smal_3"
+   ]
+  },
+  "upper_arm": {
+   "use": 275,
+   "unit": "millimetres, joint centre to joint centre",
+   "status": "measured",
+   "limits": "15 women, mean height 1735 mm: 15.9% of height, so 258 mm at 1627 mm.",
+   "sources": [
+    "S:bb_leva_4",
+    "S:bb_dran_4"
+   ]
+  },
+  "forearm": {
+   "use": 264,
+   "unit": "millimetres, joint centre to joint centre",
+   "status": "measured",
+   "limits": "Same 15 women: 15.2% of height, so 248 mm at 1627 mm.",
+   "sources": [
+    "S:bb_leva_5"
+   ]
+  },
+  "sitting_shoulder_height": {
+   "use": 564,
+   "unit": "millimetres above the seat",
+   "status": "measured",
+   "limits": "US Army women, 2012, middle values. Sitting height 857, eye height 748.",
+   "sources": [
+    "S:bb_ncsu_6",
+    "S:bb_ncsu_4",
+    "S:bb_ncsu_5"
+   ]
+  },
+  "chest_and_waist_depth": {
+   "use": {
+    "chest": 245,
+    "belly": 227
+   },
+   "unit": "millimetres front to back",
+   "status": "measured",
+   "limits": "US Army women, 2012, middle values.",
+   "sources": [
+    "S:bb_ncsu_11",
+    "S:bb_ncsu_12"
+   ]
+  },
+  "hip_width": {
+   "use": 353,
+   "unit": "millimetres",
+   "status": "measured",
+   "limits": "US Army women, 2012, middle values. The page does not say standing or sitting.",
+   "sources": [
+    "S:bb_ncsu_10"
+   ]
+  }
+ },
+ "shoulder": {
+  "arm_to_blade_ratio": {
+   "use": {
+    "whole_raise": 2.2,
+    "under_30_deg": 3.7,
+    "over_30_deg": 2.5
+   },
+   "unit": "degrees of arm-in-socket for each degree the shoulder blade turns up",
+   "status": "measured",
+   "variation": {
+    "sd_under_30": 2.15,
+    "sd_30_60": 0.75
+   },
+   "controls": "upper arm, shoulder blade",
+   "studies_disagree": [
+    "2.1 sideways, 2.4 forward, 2.2 between (Ludewig 2009)",
+    "1.7 between, 2.0 forward (McClure 2001)",
+    "2.60 while lowering, but 2.67 under 30 degrees (Braman 2009)"
+   ],
+   "limits": "12 adults, sensors on bone pins. Under 30 degrees, where talking hands mostly stay, people vary most.",
+   "sources": [
+    "S:bb_lud_8",
+    "S:bb_bra_1",
+    "S:bb_mcc_1"
+   ]
+  },
+  "share_of_small_raise": {
+   "use": {
+    "arm_in_socket": 0.79,
+    "blade": 0.21
+   },
+   "unit": "share of the raise",
+   "status": "derived",
+   "controls": "upper arm, shoulder blade",
+   "working": "3.71 / 4.71 = 0.79. Over the whole raise 2.37 / 3.37 = 0.70 and 0.30.",
+   "limits": "First 30 degrees.",
+   "sources": [
+    "S:bb_bra_1"
+   ]
+  },
+  "collarbone_in_full_raise": {
+   "use": {
+    "lifts": 6,
+    "swings_back": 16,
+    "rolls_back": 31
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "collarbone",
+   "studies_disagree": [
+    "Lifts about 10, swings back about 20 (McClure 2001)"
+   ],
+   "limits": "Arm raised sideways to about 120 degrees or more.",
+   "sources": [
+    "S:bb_lud_2",
+    "S:bb_lud_3",
+    "S:bb_lud_4",
+    "S:bb_mcc_3",
+    "S:bb_mcc_4"
+   ]
+  },
+  "collarbone_per_arm_degree": {
+   "use": {
+    "lifts": 0.05,
+    "swings_back": 0.13,
+    "rolls_back": 0.26
+   },
+   "unit": "degrees for each degree of raise",
+   "status": "derived",
+   "controls": "collarbone",
+   "working": "6, 16 and 31 divided by 120.",
+   "limits": "An average. The roll comes mostly late in the raise in the plotted curves; no figure for under 30 degrees was found.",
+   "sources": [
+    "S:bb_lud_2",
+    "S:bb_lud_3",
+    "S:bb_lud_4"
+   ]
+  },
+  "blade_in_full_raise": {
+   "use": {
+    "turns_up": 39,
+    "tips_back": 21
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "shoulder blade",
+   "studies_disagree": [
+    "50 (SD 4.8) up, 30 (SD 13) back (McClure 2001)"
+   ],
+   "sources": [
+    "S:bb_lud_5",
+    "S:bb_lud_6",
+    "S:bb_mcc_2"
+   ]
+  },
+  "at_rest": {
+   "use": {
+    "blade_turned_up": 9.4,
+    "blade_turned_in": 28.7,
+    "blade_tipped_forward": 7.0
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "variation": {
+    "iqr_up": [
+     5.3,
+     12.9
+    ],
+    "iqr_in": [
+     24.8,
+     33.6
+    ],
+    "iqr_forward": [
+     3.3,
+     10.2
+    ]
+   },
+   "controls": "shoulder blade",
+   "studies_disagree": [
+    "5.4, 41.1 and 13.5 by bone pins (Ludewig 2009)",
+    "Women 4.5 up and 34 in (Schwartz)"
+   ],
+   "limits": "54 women, standing scan, middle values.",
+   "sources": [
+    "S:bb_yos_4",
+    "S:bb_yos_5",
+    "S:bb_yos_6",
+    "S:bb_lud_1",
+    "S:bb_sch_1"
+   ]
+  },
+  "range": {
+   "use": {
+    "raise_forward": 172
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "upper arm",
+   "studies_disagree": [
+    "165 (SD 10) and 157 (SD 6), 11 women"
+   ],
+   "limits": "US women of 20 to 44.",
+   "sources": [
+    "S:bb_cdc_1",
+    "S:bb_sch_2",
+    "S:bb_sch_3"
+   ]
+  }
+ },
+ "elbow": {
+  "at_rest": {
+   "use": {
+    "bend": 15.2,
+    "carrying_angle": 10.4
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "variation": {
+    "iqr_bend": [
+     12.8,
+     17.3
+    ],
+    "iqr_carrying": [
+     7.8,
+     13.1
+    ]
+   },
+   "controls": "elbow",
+   "studies_disagree": [
+    "Carrying angle 13.4, Indian women",
+    "15.6 to 18.7, Nigerian women of 18 to 35"
+   ],
+   "limits": "54 women standing with arms down. Carrying angle: the forearm slants outward when the arm is straight and palm forward.",
+   "sources": [
+    "S:bb_yos_1",
+    "S:bb_yos_3",
+    "S:bb_thak_1",
+    "S:bb_nige_1"
+   ]
+  },
+  "range": {
+   "use": {
+    "bend": 150,
+    "past_straight": 4.7
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "variation": {
+    "ci_bend": [
+     149,
+     151
+    ],
+    "ci_past": [
+     3.9,
+     5.5
+    ]
+   },
+   "controls": "elbow",
+   "limits": "US women of 20 to 44.",
+   "sources": [
+    "S:bb_cdc_2",
+    "S:bb_cdc_3",
+    "S:bb_zwe_1"
+   ]
+  }
+ },
+ "forearm": {
+  "range": {
+   "use": {
+    "palm_down": 82,
+    "palm_up": 91
+   },
+   "unit": "degrees from thumb up",
+   "status": "measured",
+   "variation": {
+    "ci_down": [
+     81,
+     83
+    ],
+    "ci_up": [
+     89,
+     92
+    ]
+   },
+   "controls": "forearm twist",
+   "limits": "US women of 20 to 44.",
+   "sources": [
+    "S:bb_cdc_4",
+    "S:bb_cdc_5",
+    "S:bb_zwe_1"
+   ]
+  },
+  "roll_share": {
+   "use": {
+    "place_from_elbow_to_wrist": [
+     0,
+     0.14,
+     0.29,
+     0.43,
+     0.57,
+     0.71,
+     0.86,
+     1
+    ],
+    "skin_share_of_turn": [
+     0,
+     0.17,
+     0.3,
+     0.45,
+     0.56,
+     0.62,
+     0.77,
+     0.86
+    ]
+   },
+   "unit": "share of the wrist's turn that the skin shows",
+   "status": "derived",
+   "controls": "forearm twist joints",
+   "working": "Skin lag behind the turning bone at 70 degrees palm down, eight levels from elbow to wrist: palm side 72, 52, 43, 32, 25, 20, 17, 10 mm; back 81, 76, 65, 53, 46, 35, 21, 12; thumb side 80, 67, 56, 45, 32, 35, 15, 10. Share = 1 - lag / lag at the first level, then the mean of the three sides. Level positions taken as evenly spaced.",
+   "studies_disagree": [
+    "Bone, not skin: the forearm still turned 43% of its full amount when fixed 10 cm from the elbow tip, 79% at 18 cm and all of it at 25 cm (Lee 2020, 5 bodies)"
+   ],
+   "limits": "34 pairs of arms from bodies. Assumes the skin at the elbow does not turn. Close to an even spread from elbow to wrist. The last 14% falls at the wrist itself.",
+   "sources": [
+    "U:surf_kul_1",
+    "U:surf_kul_2",
+    "U:surf_kul_3"
+   ]
+  },
+  "upper_arm_roll_share": {
+   "use": {
+    "whole_upper_arm": 0.61,
+    "near_elbow": 0.79
+   },
+   "unit": "share of the arm's roll that the skin shows",
+   "status": "derived",
+   "controls": "upper arm twist joints",
+   "working": "76.0 / 124.7 = 0.61 and 98.5 / 124.4 = 0.79 (Warner 2025).",
+   "studies_disagree": [
+    "Skin near the elbow missed only 9 to 15% of the bone's arc (Hamming 2012, 19 adults, bone pins)"
+   ],
+   "limits": "13 wheelchair users. The skin at the shoulder stays, the skin at the elbow turns.",
+   "sources": [
+    "U:surf_war_1",
+    "U:surf_war_2",
+    "U:surf_ham_1"
+   ]
+  }
+ },
+ "wrist": {
+  "at_rest": {
+   "use": {
+    "arm_hanging": 16,
+    "arm_forward_45_palm_in": -16,
+    "arm_forward_45_palm_down": -8,
+    "arm_forward_45_palm_up": 26
+   },
+   "unit": "degrees, plus is bent back, minus is dropped forward",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     6,
+     8,
+     5,
+     7
+    ]
+   },
+   "controls": "wrist",
+   "limits": "40 students, 20 of them women, seated, hand fully relaxed.",
+   "sources": [
+    "N:hand_lee14_8"
+   ]
+  },
+  "range": {
+   "use": {
+    "forward": 74,
+    "back": 67
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     13.0,
+     14.1
+    ]
+   },
+   "controls": "wrist",
+   "limits": "Table page only; the group and the labels of its two sideways values (28.8 and 39.4) were not shown.",
+   "sources": [
+    "S:bb_wri_1"
+   ]
+  }
+ },
+ "hand": {
+  "rest_pose": {
+   "use": {
+    "index": [
+     27,
+     26,
+     10
+    ],
+    "middle": [
+     32,
+     27,
+     10
+    ],
+    "ring": [
+     24,
+     32,
+     8
+    ],
+    "little": [
+     29,
+     34,
+     12
+    ],
+    "thumb": [
+     47,
+     43,
+     9
+    ]
+   },
+   "unit": "degrees of bend: base, middle, end joint (thumb: root, base, end)",
+   "status": "measured",
+   "variation": {
+    "sd": {
+     "index": [
+      4,
+      8,
+      5
+     ],
+     "middle": [
+      4,
+      11,
+      5
+     ],
+     "ring": [
+      5,
+      9,
+      4
+     ],
+     "little": [
+      7,
+      11,
+      7
+     ],
+     "thumb": [
+      10,
+      10,
+      6
+     ]
+    }
+   },
+   "trigger": "rest",
+   "controls": "finger joints",
+   "limits": "40 students, 20 women, seated, arm hanging, thumb side forward.",
+   "sources": [
+    "N:hand_lee14_1",
+    "N:hand_lee14_2",
+    "N:hand_lee14_3",
+    "N:hand_lee14_4",
+    "N:hand_lee14_7"
+   ]
+  },
+  "rest_pose_palm_up": {
+   "use": {
+    "index": [
+     26,
+     42,
+     14
+    ],
+    "middle": [
+     35,
+     45,
+     16
+    ],
+    "ring": [
+     29,
+     44,
+     12
+    ],
+    "little": [
+     27,
+     49,
+     19
+    ]
+   },
+   "unit": "degrees of bend: base, middle, end joint",
+   "status": "measured",
+   "variation": {
+    "sd": {
+     "index": [
+      10,
+      9,
+      5
+     ],
+     "middle": [
+      11,
+      10,
+      7
+     ],
+     "ring": [
+      9,
+      17,
+      7
+     ],
+     "little": [
+      11,
+      7,
+      11
+     ]
+    }
+   },
+   "controls": "finger joints",
+   "limits": "Arm 45 degrees forward.",
+   "sources": [
+    "N:hand_lee14_5"
+   ]
+  },
+  "rest_pose_palm_down": {
+   "use": {
+    "index": [
+     27,
+     24,
+     9
+    ],
+    "middle": [
+     29,
+     27,
+     10
+    ],
+    "ring": [
+     21,
+     31,
+     8
+    ],
+    "little": [
+     30,
+     36,
+     10
+    ]
+   },
+   "unit": "degrees of bend: base, middle, end joint",
+   "status": "measured",
+   "controls": "finger joints",
+   "limits": "Arm 45 degrees forward.",
+   "sources": [
+    "N:hand_lee14_6"
+   ]
+  },
+  "end_joint_follows_middle": {
+   "use": {
+    "index": 0.32,
+    "middle": 0.36,
+    "ring": 0.16,
+    "little": 0.25
+   },
+   "unit": "degrees of end joint for each degree of middle joint",
+   "status": "measured",
+   "variation": {
+    "fit_r2": [
+     0.65,
+     0.71,
+     0.51,
+     0.59
+    ]
+   },
+   "controls": "finger joints",
+   "studies_disagree": [
+    "0.69 (SD 0.36), index fingers of bodies pulled by their tendons (2008)"
+   ],
+   "limits": "10 adults reaching for objects. The often used two thirds is not what these hands did.",
+   "sources": [
+    "N:hand_kamper_1",
+    "N:hand_kamper_2",
+    "N:hand_kamper_3",
+    "N:hand_kamper_4",
+    "N:hand_kamper_5",
+    "N:hand_tendon_1"
+   ]
+  },
+  "middle_joint_follows_base": {
+   "use": {
+    "index": 0.26,
+    "middle": 0.37,
+    "ring": 0.72,
+    "little": 0.7
+   },
+   "unit": "degrees of middle joint for each degree of base joint",
+   "status": "measured",
+   "variation": {
+    "fit_r2": [
+     0.31,
+     0.36,
+     0.46,
+     0.47
+    ]
+   },
+   "controls": "finger joints",
+   "limits": "Same 10 adults. A loose link.",
+   "sources": [
+    "N:hand_kamper_1",
+    "N:hand_kamper_2",
+    "N:hand_kamper_3",
+    "N:hand_kamper_4"
+   ]
+  },
+  "neighbours_move_together": {
+   "use": {
+    "index_middle": 0.92,
+    "middle_ring": 0.93,
+    "ring_little": 0.61,
+    "index_ring": 0.82,
+    "middle_little": 0.53,
+    "index_little": 0.44
+   },
+   "unit": "correlation of the base joints",
+   "status": "measured",
+   "controls": "finger joints",
+   "limits": "Reaching for objects. Middle joints: 0.82, 0.83, 0.85 between neighbours.",
+   "sources": [
+    "N:hand_kamper_6",
+    "N:hand_hager_1",
+    "N:hand_ingram_5"
+   ]
+  },
+  "how_alone_each_finger_moves": {
+   "use": {
+    "thumb": 0.98,
+    "index": 0.98,
+    "middle": 0.94,
+    "ring": 0.91,
+    "little": 0.94
+   },
+   "unit": "1 = moves with no other finger moving",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     0.013,
+     0.012,
+     0.034,
+     0.046,
+     0.042
+    ]
+   },
+   "controls": "finger joints",
+   "limits": "10 right-handed adults, 6 women.",
+   "sources": [
+    "N:hand_hager_1",
+    "N:hand_hager_2"
+   ]
+  },
+  "few_shapes_cover_most": {
+   "use": {
+    "first_two": 0.84,
+    "first_three": 0.9
+   },
+   "unit": "share of the spread in hand shape",
+   "status": "measured",
+   "controls": "finger joints",
+   "studies_disagree": [
+    "Two cover 60% of joint speeds in daily life, ten cover 94% (Ingram 2008)"
+   ],
+   "limits": "5 people shaping the hand to imagined objects.",
+   "sources": [
+    "N:hand_sant_1",
+    "N:hand_ingram_4",
+    "N:hand_sant_2"
+   ]
+  },
+  "daily_pose": {
+   "use": {
+    "index": [
+     32,
+     34,
+     15
+    ],
+    "middle": [
+     34,
+     38,
+     16
+    ],
+    "ring": [
+     21,
+     40,
+     12
+    ],
+    "little": [
+     19,
+     38,
+     20
+    ]
+   },
+   "unit": "degrees of bend, average over a day",
+   "status": "measured",
+   "variation": {
+    "sd": {
+     "index": [
+      16,
+      13,
+      10
+     ],
+     "middle": [
+      17,
+      14,
+      12
+     ],
+     "ring": [
+      15,
+      16,
+      10
+     ],
+     "little": [
+      20,
+      16,
+      12
+     ]
+    }
+   },
+   "controls": "finger joints",
+   "limits": "6 men, data glove, everyday tasks.",
+   "sources": [
+    "N:hand_ingram_7",
+    "N:hand_ingram_8",
+    "N:hand_ingram_9",
+    "N:hand_ingram_10",
+    "N:hand_ingram_11",
+    "N:hand_ingram_12",
+    "N:hand_ingram_13",
+    "N:hand_ingram_14",
+    "N:hand_ingram_15",
+    "N:hand_ingram_16",
+    "N:hand_ingram_17",
+    "N:hand_ingram_18"
+   ]
+  },
+  "finger_speed_daily": {
+   "use": {
+    "half_the_time_under": 10,
+    "rarely_over": 100
+   },
+   "unit": "degrees a second",
+   "status": "measured",
+   "controls": "finger joints",
+   "studies_disagree": [
+    "As fast as possible: 1,110 to 1,394 (Li 2023)"
+   ],
+   "limits": "6 men. Some finger is moving 40% of the time.",
+   "sources": [
+    "N:hand_ingram_1",
+    "N:hand_ingram_2",
+    "N:hand_ingram_3",
+    "N:hand_li23_1"
+   ]
+  },
+  "bones_over_hand_length": {
+   "use": {
+    "index": [
+     0.282,
+     0.171,
+     0.171
+    ],
+    "middle": [
+     0.33,
+     0.193,
+     0.174
+    ],
+    "ring": [
+     0.298,
+     0.196,
+     0.172
+    ],
+    "little": [
+     0.25,
+     0.14,
+     0.155
+    ]
+   },
+   "unit": "share of hand length: first, middle, end segment, joint centre to joint centre",
+   "status": "measured",
+   "controls": "finger bones",
+   "limits": "28 adults, half women. Here hand length runs from the wrist bones to the middle fingertip, not from the skin crease. First segment starts at the knuckle joint.",
+   "sources": [
+    "N:hand_leez_1",
+    "N:hand_leez_2",
+    "N:hand_leez_3"
+   ]
+  },
+  "palm_bones": {
+   "use": {
+    "index": 67.7,
+    "middle": 65.4,
+    "ring": 58.2,
+    "little": 52.7
+   },
+   "unit": "millimetres",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     3.6,
+     3.6,
+     3.4,
+     3.1
+    ]
+   },
+   "limits": "25 women, X-ray.",
+   "sources": [
+    "N:hand_licht_1"
+   ]
+  },
+  "finger_length_to_web": {
+   "use": {
+    "thumb": 54,
+    "index": 69,
+    "middle": 78,
+    "ring": 73,
+    "little": 55
+   },
+   "unit": "millimetres",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     4.4,
+     5.2,
+     5.1,
+     5.2,
+     4.4
+    ]
+   },
+   "limits": "211 US Air Force women.",
+   "sources": [
+    "N:hand_garrett_5",
+    "N:hand_garrett_6",
+    "N:hand_garrett_7",
+    "N:hand_garrett_8",
+    "N:hand_garrett_9"
+   ]
+  },
+  "finger_width": {
+   "use": {
+    "thumb_joint": 19.0,
+    "index": [
+     18.2,
+     15.4
+    ],
+    "middle": [
+     18.3,
+     15.3
+    ],
+    "ring": [
+     16.9,
+     14.3
+    ],
+    "little": [
+     14.6,
+     13.1
+    ]
+   },
+   "unit": "millimetres at the middle and end joint",
+   "status": "measured",
+   "limits": "211 US Air Force women.",
+   "sources": [
+    "N:hand_garrett_5",
+    "N:hand_garrett_6",
+    "N:hand_garrett_7",
+    "N:hand_garrett_8",
+    "N:hand_garrett_9"
+   ]
+  },
+  "range": {
+   "use": {
+    "base": {
+     "index": 84,
+     "middle": 83,
+     "ring": 84,
+     "little": 83
+    },
+    "middle_joint": {
+     "index": 104,
+     "middle": 107,
+     "ring": 107,
+     "little": 104
+    },
+    "end_joint": {
+     "index": 68,
+     "middle": 70,
+     "ring": 66,
+     "little": 69
+    },
+    "base_back": {
+     "index": 23,
+     "middle": 24,
+     "ring": 22,
+     "little": 31
+    }
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "controls": "finger joints",
+   "limits": "Base joints: 31 adults. Middle and end joints: a review of older studies.",
+   "sources": [
+    "N:hand_latz_1",
+    "N:hand_latz_2",
+    "N:hand_latz_3",
+    "N:hand_latz_4",
+    "N:hand_rev15_1",
+    "N:hand_rev15_2"
+   ]
+  },
+  "spread": {
+   "use": {
+    "index": 31,
+    "ring": 28,
+    "little": 48,
+    "middle_to_thumb_side": 13,
+    "middle_to_little_side": 20
+   },
+   "unit": "degrees from straight, at most",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     9.8,
+     10.7,
+     17.0,
+     7.0,
+     9.9
+    ]
+   },
+   "controls": "finger spread",
+   "limits": "31 adults. Index toward the thumb, ring and little toward the little side.",
+   "sources": [
+    "N:hand_latz_1",
+    "N:hand_latz_2",
+    "N:hand_latz_3",
+    "N:hand_latz_4"
+   ]
+  },
+  "palm_cup": {
+   "use": 25,
+   "unit": "degrees the little-finger side of the palm folds",
+   "status": "measured",
+   "variation": {
+    "sd": 3.6
+   },
+   "controls": "palm",
+   "limits": "Abstract only, largest cupping.",
+   "sources": [
+    "N:hand_arc_1"
+   ]
+  },
+  "thumb_range": {
+   "use": {
+    "out": 71,
+    "back": 58,
+    "in": 40,
+    "base": 61,
+    "end": 81
+   },
+   "unit": "degrees",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     10.1,
+     9.1,
+     8.7,
+     14,
+     1
+    ]
+   },
+   "controls": "thumb",
+   "limits": "Root joint: 18 thumbs. Base and end joints: review.",
+   "sources": [
+    "N:hand_serra_1",
+    "N:hand_rev15_4"
+   ]
+  }
+ },
+ "gesture": {
+  "per_minute": {
+   "use": {
+    "telling_a_story": 22,
+    "tv_host": [
+     22.5,
+     25.3
+    ]
+   },
+   "unit": "gestures a minute",
+   "status": "derived",
+   "trigger": "talking",
+   "controls": "arms",
+   "working": "Story: 14.82 meaning gestures + 7.42 beats = 22.2 (16 adults, listener in view). TV hosts: 229 in 9:04 = 25.3 and 192 in 8:31 = 22.5.",
+   "studies_disagree": [
+    "One for about every 8 words in route giving",
+    "Picture-like gestures alone: 6.05 for each 100 words, 0 to 19 between people (122 adults)",
+    "Over half of talk stretches held one in one pair, about 15% in another"
+   ],
+   "limits": "People differ more than settings do. Cartoon stories and TV hosts sit at the busy end.",
+   "sources": [
+    "V:gt_41",
+    "V:gt_31",
+    "V:gt_43",
+    "V:gt_52",
+    "V:gt_47"
+   ]
+  },
+  "move_time": {
+   "use": 0.34,
+   "unit": "seconds for each moving part: getting ready, stroke, or going back",
+   "status": "measured",
+   "variation": {
+    "sd": 0.2
+   },
+   "controls": "arms",
+   "limits": "4 Dutch speakers. The parts were not split.",
+   "sources": [
+    "V:kita_1"
+   ]
+  },
+  "get_ready_time": {
+   "use": {
+    "measured_gap_before_stroke": 0.45,
+    "inside_a_run": 0.4,
+    "from_rest": 0.8
+   },
+   "unit": "seconds",
+   "status": "derived",
+   "controls": "arms",
+   "working": "Hand start 0.644 s before the word less stroke start 0.193 s = 0.45 s (Dutch); 0.814 - 0.370 = 0.44 s (second study).",
+   "limits": "0.4 and 0.8 s are settings of a well rated gesture system (Neff 2008), not measurements.",
+   "sources": [
+    "V:gt_1",
+    "V:gt_2",
+    "V:gt_4",
+    "V:gt_14",
+    "V:gt_32"
+   ]
+  },
+  "stroke_time": {
+   "use": {
+    "mean": 0.58,
+    "median": 0.42
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "controls": "arms",
+   "studies_disagree": [
+    "1.4 s for story gestures picked for a viewing test"
+   ],
+   "limits": "6,106 strokes, 38 Dutch speakers. Many short, a few long.",
+   "sources": [
+    "V:gt_20",
+    "V:gt_21"
+   ]
+  },
+  "hold_time": {
+   "use": {
+    "mean": 0.54
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 0.58
+   },
+   "controls": "arms",
+   "studies_disagree": [
+    "0.575 s after strokes in story clips"
+   ],
+   "limits": "4 speakers. Uneven: many short, a few long.",
+   "sources": [
+    "V:kita_1",
+    "V:gt_22",
+    "V:gt_21"
+   ]
+  },
+  "return_time": {
+   "use": {
+    "from": 0.48,
+    "to": 0.62
+   },
+   "unit": "seconds, hand back after pointing",
+   "status": "measured",
+   "controls": "arms",
+   "studies_disagree": [
+    "0.98 s from face to rest",
+    "1.00 s (SD 0.14) back to the lap after putting down a glass"
+   ],
+   "limits": "2 speakers pointing. No spontaneous return time was found.",
+   "sources": [
+    "V:gt_23",
+    "V:gt_24",
+    "V:gt_71",
+    "V:gt_72"
+   ]
+  },
+  "time_shares": {
+   "use": {
+    "getting_ready": 0.21,
+    "stroke": 0.57,
+    "going_back": 0.21
+   },
+   "unit": "share of gesturing time",
+   "status": "measured",
+   "limits": "38 Dutch speakers. Short time windows, holds not split out.",
+   "sources": [
+    "S:gap_ghaleb_share"
+   ]
+  },
+  "hand_starts_before_word": {
+   "use": {
+    "mean": 0.64
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 0.65
+   },
+   "trigger": "the word it goes with",
+   "controls": "arms",
+   "studies_disagree": [
+    "0.81 s (Donnellan 2022, 24 adults)"
+   ],
+   "limits": "34 Dutch pairs, picture-like gestures. 94% start before their word.",
+   "sources": [
+    "V:gt_1",
+    "V:gt_14"
+   ]
+  },
+  "stroke_starts_before_word": {
+   "use": {
+    "mean": 0.19
+   },
+   "unit": "seconds",
+   "status": "measured",
+   "variation": {
+    "sd": 0.62
+   },
+   "trigger": "the word it goes with",
+   "controls": "arms",
+   "studies_disagree": [
+    "0.37 s (Donnellan 2022)",
+    "0.36 s before the stressed syllable (2 German men)"
+   ],
+   "limits": "60% before the word, 40% with or after it. Draw from the spread; a fixed lead is not what people do.",
+   "sources": [
+    "V:gt_2",
+    "V:gt_14",
+    "V:gt_5"
+   ]
+  },
+  "peak_on_stress": {
+   "use": {
+    "inside_syllable": 0.55,
+    "within_one_syllable": 0.85
+   },
+   "unit": "share of stroke peaks",
+   "status": "measured",
+   "trigger": "stressed syllable",
+   "controls": "arms",
+   "studies_disagree": [
+    "83% of strokes overlap a stressed syllable (one lecturer)",
+    "Peak hand speed 0.010 s from the pitch peak on average, SD 0.385"
+   ],
+   "limits": "One German speaker, one talk.",
+   "sources": [
+    "V:gt_15",
+    "V:gt_8",
+    "V:gt_9",
+    "V:gt_10",
+    "V:gt_11"
+   ]
+  },
+  "run_gap": {
+   "use": {
+    "from": 0.87,
+    "to": 1.12
+   },
+   "unit": "seconds from the end of a stroke to the next",
+   "status": "measured",
+   "controls": "arms",
+   "limits": "One lecturer. Shorter for beats.",
+   "sources": [
+    "V:gt_25"
+   ]
+  },
+  "runs": {
+   "use": {
+    "single": [
+     0.33,
+     0.36
+    ],
+    "most_in_a_run": "more than 6 in 9 to 11%"
+   },
+   "unit": "share of outings from rest",
+   "status": "measured",
+   "controls": "arms",
+   "studies_disagree": [
+    "56% single in McNeill's speakers, as cited"
+   ],
+   "limits": "2 TV hosts.",
+   "sources": [
+    "V:gt_29",
+    "V:gt_30"
+   ]
+  },
+  "rest_places": {
+   "use": [
+    "on the lap or on furniture",
+    "folded or clasped in front",
+    "hanging at the sides when standing",
+    "on the own body or face"
+   ],
+   "unit": "places, most common not known",
+   "status": "measured",
+   "trigger": "rest",
+   "controls": "arms",
+   "limits": "The places are named in coding rules. No study with shares was open.",
+   "sources": [
+    "V:kita_2",
+    "V:hladek_1",
+    "V:gt_54",
+    "V:gt_80"
+   ]
+  },
+  "hands_at_rest_share": {
+   "use": {
+    "around_breaks_in_speech": 0.64
+   },
+   "unit": "share",
+   "status": "measured",
+   "studies_disagree": [
+    "Actors in interviews: hands stopped for 1 s or more in 12% of the time, 30% in a recited monologue"
+   ],
+   "limits": "6 students. No share for ordinary talk as a whole was found.",
+   "sources": [
+    "V:gt_48",
+    "S:gap_cant_free",
+    "S:gap_cant_recited"
+   ]
+  },
+  "kinds_in_chat": {
+   "use": {
+    "beat": 0.53,
+    "picture_like": 0.23,
+    "pointing_in_space": 0.11,
+    "pointing": 0.11,
+    "metaphor": 0.02
+   },
+   "unit": "share",
+   "status": "measured",
+   "trigger": "talking",
+   "studies_disagree": [
+    "Story telling: picture-like 7.2, beats 4.2, metaphor 1.7 for each 100 words",
+    "Talks: beats 46%, metaphor 38%"
+   ],
+   "limits": "5 chats, Mandarin.",
+   "sources": [
+    "V:gt_45",
+    "V:gt_40",
+    "V:gt_46",
+    "V:gt_42"
+   ]
+  },
+  "strength": {
+   "use": {
+    "weak": 0.455,
+    "ordinary": 0.458,
+    "strong": 0.087
+   },
+   "unit": "share of strokes",
+   "status": "measured",
+   "limits": "One talk, one woman.",
+   "sources": [
+    "V:gt_33"
+   ]
+  },
+  "size": {
+   "use": {
+    "reach_across": [
+     0.15,
+     0.19
+    ],
+    "path": [
+     0.25,
+     0.32
+    ]
+   },
+   "unit": "metres, left and right hand",
+   "status": "measured",
+   "variation": {
+    "sd_path": [
+     0.3,
+     0.34
+    ]
+   },
+   "controls": "arms",
+   "limits": "2 men, 6 hours. The spread is as large as the mean.",
+   "sources": [
+    "V:gt_61",
+    "V:gt_62"
+   ]
+  },
+  "peak_speed": {
+   "use": {
+    "left": 0.59,
+    "right": 0.7
+   },
+   "unit": "metres a second",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     0.46,
+     0.49
+    ]
+   },
+   "controls": "arms",
+   "limits": "2 men.",
+   "sources": [
+    "V:gt_60",
+    "V:gt_65"
+   ]
+  },
+  "hands_used": {
+   "use": {
+    "two_hands": [
+     0.24,
+     0.34
+    ],
+    "left_of_one_handed": [
+     0.25,
+     0.39
+    ]
+   },
+   "unit": "share",
+   "status": "measured",
+   "studies_disagree": [
+    "16 to 27% two-handed for women in one older study"
+   ],
+   "limits": "Older studies as cited by Lausberg and Kita 2003.",
+   "sources": [
+    "V:gt_51",
+    "V:gt_50",
+    "V:gt_44"
+   ]
+  },
+  "speed_curve": {
+   "use": {
+    "going_out_peak_at": 0.27,
+    "coming_back_peak_at": 0.58,
+    "going_out_time": 1.03,
+    "going_out_peak": 0.81
+   },
+   "unit": "share of the movement; seconds; metres a second",
+   "status": "measured",
+   "variation": {
+    "sd_peak_at": [
+     0.059,
+     0.09
+    ],
+    "sd_time": 0.21
+   },
+   "controls": "arms",
+   "studies_disagree": [
+    "Peak at 34% (SD 6), 1.21 s, 0.55 m/s",
+    "Peak at 41% (SD 6), 0.65 m/s"
+   ],
+   "limits": "14 women reaching for a glass, unhurried. Out: early peak and a long soft landing. Back: peak past the middle.",
+   "sources": [
+    "V:gt_70",
+    "V:gt_71",
+    "V:gt_72",
+    "V:gt_73"
+   ]
+  },
+  "elbows_out": {
+   "use": {
+    "left": 14,
+    "right": 22
+   },
+   "unit": "degrees out from the body",
+   "status": "measured",
+   "variation": {
+    "sd": [
+     16,
+     14
+    ]
+   },
+   "controls": "elbow",
+   "limits": "2 men.",
+   "sources": [
+    "V:gt_64"
+   ]
+  },
+  "self_touch": {
+   "use": {
+    "share_of_talk": 0.245,
+    "time_to_face": 0.91,
+    "contact": 1.76,
+    "time_back": 0.98
+   },
+   "unit": "share; seconds",
+   "status": "measured",
+   "variation": {
+    "sd_share": 0.25,
+    "sd_times": [
+     0.35,
+     1.53,
+     0.59
+    ]
+   },
+   "studies_disagree": [
+    "36% when talking through a social problem"
+   ],
+   "limits": "127 adults talking; touch times from 54 adults, not talking. More touching went with more self-reported worry.",
+   "sources": [
+    "V:gt_85",
+    "V:gt_80",
+    "V:gt_86",
+    "V:gt_87"
+   ]
+  },
+  "african_speakers": {
+   "use": {
+    "isizulu_per_clause": 1.3
+   },
+   "unit": "gestures for each clause",
+   "status": "measured",
+   "variation": {
+    "sd": 0.4
+   },
+   "limits": "12 adults retelling a cartoon, no pointing. In Ghana many hold pointing with the left hand taboo (abstract). No measured study of Swahili speakers or of Tanzania was found.",
+   "sources": [
+    "V:gt_101",
+    "V:gt_102",
+    "V:gt_105",
+    "V:gt_103",
+    "V:gt_100",
+    "V:gt_104",
+    "V:gt_106"
+   ]
+  }
+ },
+ "sources": {
+  "N:hand_arc_1": {
+   "paper": "Authors not shown on the page (2022). Metacarpal Arc Motion: Comparison of Different Measurement Methods. J Hand Microsurg 14(1):79-84",
+   "url": "https://thieme-connect.de/products/ejournals/html/10.1055/s-0040-1715918",
+   "read": "abstract only",
+   "who": "healthy people, n not shown on the page read",
+   "how": "maximum palmar flexion of the fifth CMC joint, living",
+   "as_printed": "optical 24.9 (6.2), electrogoniometer 24.3 (3.6), ultrasound 25.1 (3.5) deg",
+   "checked": "once"
+  },
+  "N:hand_garrett_1": {
+   "paper": "Garrett JW (1970). Anthropometry of the Air Force Female Hand. AMRL-TR-69-26, Aerospace Medical Research Laboratory, Wright-Patterson AFB, Ohio",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Garrett_1970b.pdf",
+   "read": "full text",
+   "who": "211 women, U.S. Air Force, right hands",
+   "how": "hand measurements, right hand; method details not read",
+   "as_printed": "179.3 (8.6) mm",
+   "keep_in_mind": "211 US Air Force women, right hand, 1968; report prints cm and inches."
+  },
+  "N:hand_garrett_2": {
+   "paper": "Garrett JW (1970). Anthropometry of the Air Force Female Hand. AMRL-TR-69-26, Aerospace Medical Research Laboratory, Wright-Patterson AFB, Ohio",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Garrett_1970b.pdf",
+   "read": "full text",
+   "who": "211 women, U.S. Air Force, right hands",
+   "how": "hand measurements, right hand; method details not read",
+   "as_printed": "77.1 (3.8) mm; circumference 187.1 (8.3) mm",
+   "keep_in_mind": "211 US Air Force women, right hand, 1968; report prints cm and inches."
+  },
+  "N:hand_garrett_5": {
+   "paper": "Garrett JW (1970). Anthropometry of the Air Force Female Hand. AMRL-TR-69-26, Aerospace Medical Research Laboratory, Wright-Patterson AFB, Ohio",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Garrett_1970b.pdf",
+   "read": "full text",
+   "who": "211 women, U.S. Air Force, right hands",
+   "how": "hand measurements, right hand; method details not read",
+   "as_printed": "length 53.7 (4.4) mm; joint width 19.0, depth 16.6 mm",
+   "keep_in_mind": "211 US Air Force women, right hand, 1968; report prints cm and inches. IP joint breadth 1.90 cm, depth 1.66 cm."
+  },
+  "N:hand_garrett_6": {
+   "paper": "Garrett JW (1970). Anthropometry of the Air Force Female Hand. AMRL-TR-69-26, Aerospace Medical Research Laboratory, Wright-Patterson AFB, Ohio",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Garrett_1970b.pdf",
+   "read": "full text",
+   "who": "211 women, U.S. Air Force, right hands",
+   "how": "hand measurements, right hand; method details not read",
+   "as_printed": "length 69.0 (5.2) mm; PIP width 18.2, depth 16.2; DIP width about 15.4, depth about 12.8 mm (scan hard to read)"
+  },
+  "N:hand_garrett_7": {
+   "paper": "Garrett JW (1970). Anthropometry of the Air Force Female Hand. AMRL-TR-69-26, Aerospace Medical Research Laboratory, Wright-Patterson AFB, Ohio",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Garrett_1970b.pdf",
+   "read": "full text",
+   "who": "211 women, U.S. Air Force, right hands",
+   "how": "hand measurements, right hand; method details not read",
+   "as_printed": "length 77.9 (5.1) mm; PIP width 18.3, depth 16.7; DIP width 15.3, depth 13.1 mm",
+   "keep_in_mind": "211 US Air Force women, right hand, 1968; report prints cm and inches. PIP 1.83 and 1.67, DIP 1.53 and 1.31 cm."
+  },
+  "N:hand_garrett_8": {
+   "paper": "Garrett JW (1970). Anthropometry of the Air Force Female Hand. AMRL-TR-69-26, Aerospace Medical Research Laboratory, Wright-Patterson AFB, Ohio",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Garrett_1970b.pdf",
+   "read": "full text",
+   "who": "211 women, U.S. Air Force, right hands",
+   "how": "hand measurements, right hand; method details not read",
+   "as_printed": "length 73.1 (5.2) mm; PIP width 16.9, depth 15.7; DIP width 14.3, depth about 12.5 (garbled scan) mm",
+   "keep_in_mind": "211 US Air Force women, right hand, 1968; report prints cm and inches. DIP depth is printed '0.44 in.; 125 cm' in the scan; the median 0.49 in (12.4 mm) backs 12.5 mm."
+  },
+  "N:hand_garrett_9": {
+   "paper": "Garrett JW (1970). Anthropometry of the Air Force Female Hand. AMRL-TR-69-26, Aerospace Medical Research Laboratory, Wright-Patterson AFB, Ohio",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Garrett_1970b.pdf",
+   "read": "full text",
+   "who": "211 women, U.S. Air Force, right hands",
+   "how": "hand measurements, right hand; method details not read",
+   "as_printed": "length 54.6 (4.4) mm; PIP width 14.6, depth 13.9; DIP width 13.1, depth 11.3 mm",
+   "keep_in_mind": "211 US Air Force women, right hand, 1968; report prints cm and inches. PIP 1.46 and 1.39, DIP 1.31 and 1.13 cm."
+  },
+  "N:hand_hager_1": {
+   "paper": "Häger-Ross C, Schieber MH (2000). Quantifying the independence of human finger movements: comparisons of digits, hands, and movement frequencies. J Neurosci 20(22):8542-8550",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6773164",
+   "read": "full text",
+   "who": "10 right-handed subjects, 4 men and 6 women, mean 32.6 years (24 to 45)",
+   "how": "video motion analysis 60 fps plus instrumented glove 54 Hz; asked to move one finger only; index 1 = other fingers stay fully still",
+   "as_printed": "individuation index right hand: thumb 0.983 (0.013), index 0.982 (0.012), middle 0.937 (0.034), ring 0.907 (0.046), little 0.943 (0.042)",
+   "keep_in_mind": "All five fingers match. Mean ± SD. 1 means fully independent."
+  },
+  "N:hand_hager_2": {
+   "paper": "Häger-Ross C, Schieber MH (2000). Quantifying the independence of human finger movements: comparisons of digits, hands, and movement frequencies. J Neurosci 20(22):8542-8550",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6773164",
+   "read": "full text",
+   "who": "10 right-handed subjects, 4 men and 6 women, mean 32.6 years (24 to 45)",
+   "how": "video motion analysis 60 fps plus instrumented glove 54 Hz; asked to move one finger only; index 1 = other fingers stay fully still",
+   "as_printed": "stationarity index right hand: thumb 0.994 (0.005), index 0.967 (0.021), middle 0.941 (0.031), ring 0.908 (0.054), little 0.943 (0.036)",
+   "keep_in_mind": "All five fingers match. Mean ± SD."
+  },
+  "N:hand_ingram_1": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail)",
+   "as_printed": "below 10 deg/s about 50 percent of the time; rarely above 100 deg/s",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity. Also: 'it was rare to see angular velocity exceed 100 deg/s.'"
+  },
+  "N:hand_ingram_10": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 34, SD 17, min -20, max 79, range 99 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_11": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 38, SD 14, min 2, max 87, range 85 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_12": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 16, SD 12, min -8, max 70, range 77 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_13": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 21, SD 15, min -18, max 66, range 84 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_14": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 40, SD 16, min 3, max 96, range 93 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_15": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 12, SD 10, min -10, max 55, range 65 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_16": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 19, SD 20, min -25, max 80, range 105 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_17": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 38, SD 16, min -3, max 92, range 95 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_18": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 20, SD 12, min -6, max 68, range 74 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_2": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail)",
+   "as_printed": "100 deg/s",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_3": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail)",
+   "as_printed": "moving 40 percent of the time",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity. The 40 percent is for any digit moving; a single digit moves less."
+  },
+  "N:hand_ingram_4": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail)",
+   "as_printed": "2 PCs 60.2 (4.1) percent; 3rd adds 6.8 (1.0); 10 PCs 93.5 (1.1) percent",
+   "keep_in_mind": "Components are of joint angular velocities, not postures. Ten PCs 93.5 ± 1.1%. The third PC (6.8 ± 1.0%) was found in four of six subjects."
+  },
+  "N:hand_ingram_5": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail)",
+   "as_printed": "highest for immediate neighbours; values only in figures",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_7": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 32, SD 16, min -25, max 78, range 103 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_8": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 34, SD 13, min -1, max 84, range 84 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_ingram_9": {
+   "paper": "Ingram JN, Körding KP, Howard IS, Wolpert DM (2008). The statistics of natural hand movements. Exp Brain Res 188(2):223-236",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636901",
+   "read": "full text",
+   "who": "6 healthy men, 31 to 43 years",
+   "how": "glove worn in free daily life, 84 Hz, 16 h 57 min; zero = the hand held in a calibration posture (not checked in detail); row columns: joint | mean | SD | min | max | range | skewness",
+   "as_printed": "mean 15, SD 10, min -23, max 59, range 82 deg",
+   "keep_in_mind": "Six healthy men aged 31 to 43, everyday activity."
+  },
+  "N:hand_kamper_1": {
+   "paper": "Kamper DG, Cruz EG, Siegel MP (2003). Stereotypical fingertip trajectories during grasp. J Neurophysiol 90:3702-3710",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf",
+   "read": "full text",
+   "who": "10 healthy subjects",
+   "how": "reach and grasp of five objects, 20 trials each, finger motion capture; slopes from linear fits; columns PIP-MCP slope, R2, DIP-PIP slope, R2",
+   "as_printed": "PIP per MCP 0.26 (R2 0.31); DIP per PIP 0.32 (R2 0.65)",
+   "keep_in_mind": "Columns are PIP-MCP slope, R2, DIP-PIP slope, R2. 10 living healthy adults, reach and grasp."
+  },
+  "N:hand_kamper_2": {
+   "paper": "Kamper DG, Cruz EG, Siegel MP (2003). Stereotypical fingertip trajectories during grasp. J Neurophysiol 90:3702-3710",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf",
+   "read": "full text",
+   "who": "10 healthy subjects",
+   "how": "reach and grasp of five objects, 20 trials each, finger motion capture; slopes from linear fits; columns PIP-MCP slope, R2, DIP-PIP slope, R2",
+   "as_printed": "0.37 (0.36); 0.36 (0.71)",
+   "keep_in_mind": "Columns are PIP-MCP slope, R2, DIP-PIP slope, R2. 10 living healthy adults, reach and grasp."
+  },
+  "N:hand_kamper_3": {
+   "paper": "Kamper DG, Cruz EG, Siegel MP (2003). Stereotypical fingertip trajectories during grasp. J Neurophysiol 90:3702-3710",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf",
+   "read": "full text",
+   "who": "10 healthy subjects",
+   "how": "reach and grasp of five objects, 20 trials each, finger motion capture; slopes from linear fits; columns PIP-MCP slope, R2, DIP-PIP slope, R2",
+   "as_printed": "0.72 (0.46); 0.16 (0.51)",
+   "keep_in_mind": "Columns are PIP-MCP slope, R2, DIP-PIP slope, R2. 10 living healthy adults, reach and grasp."
+  },
+  "N:hand_kamper_4": {
+   "paper": "Kamper DG, Cruz EG, Siegel MP (2003). Stereotypical fingertip trajectories during grasp. J Neurophysiol 90:3702-3710",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf",
+   "read": "full text",
+   "who": "10 healthy subjects",
+   "how": "reach and grasp of five objects, 20 trials each, finger motion capture; slopes from linear fits; columns PIP-MCP slope, R2, DIP-PIP slope, R2",
+   "as_printed": "0.70 (0.47); 0.25 (0.59)",
+   "keep_in_mind": "Columns are PIP-MCP slope, R2, DIP-PIP slope, R2. 10 living healthy adults, reach and grasp."
+  },
+  "N:hand_kamper_5": {
+   "paper": "Kamper DG, Cruz EG, Siegel MP (2003). Stereotypical fingertip trajectories during grasp. J Neurophysiol 90:3702-3710",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf",
+   "read": "full text",
+   "who": "10 healthy subjects",
+   "how": "reach and grasp of five objects, 20 trials each, finger motion capture; slopes from linear fits; columns PIP-MCP slope, R2, DIP-PIP slope, R2",
+   "as_printed": "0.3",
+   "keep_in_mind": "The paper does not print 'two thirds';"
+  },
+  "N:hand_kamper_6": {
+   "paper": "Kamper DG, Cruz EG, Siegel MP (2003). Stereotypical fingertip trajectories during grasp. J Neurophysiol 90:3702-3710",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Kamper_etal_2003.pdf",
+   "read": "full text",
+   "who": "10 healthy subjects",
+   "how": "same task; columns MCP (I M R L), PIP (I M R L), DIP (I M R L)",
+   "as_printed": "MCP correlation: index-middle 0.92, middle-ring 0.93, index-ring 0.82, ring-little 0.61, middle-little 0.53, index-little 0.44; PIP: 0.82, 0.83, 0.72, 0.85, 0.76, 0.64",
+   "keep_in_mind": "They are r, not R2; square them before comparing with Table 2."
+  },
+  "N:hand_latz_1": {
+   "paper": "Latz D, Koukos C, Boeckers P, Jungbluth P, Schiffner E, Kaufmann R, Gehrmann SV (2019). Influence of Wrist Position on the Metacarpophalangeal Joint Motion of the Index Through Small Finger. Hand (N Y) 14(2):259-263 (online 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6436119",
+   "read": "full text",
+   "who": "31 healthy subjects, men and women not separated, 18 to 70 years",
+   "how": "biaxial electrogoniometers, active motion, five wrist positions; row columns: wrist | ulnar deviation | radial deviation | flexion | extension | area",
+   "as_printed": "flexion 83.5 (8.7), extension 23.4 (10.4), ulnar 20.7 (11.7), radial 31.2 (9.8) deg",
+   "keep_in_mind": "Living, 31 healthy men and women, active motion, brackets are SD."
+  },
+  "N:hand_latz_2": {
+   "paper": "Latz D, Koukos C, Boeckers P, Jungbluth P, Schiffner E, Kaufmann R, Gehrmann SV (2019). Influence of Wrist Position on the Metacarpophalangeal Joint Motion of the Index Through Small Finger. Hand (N Y) 14(2):259-263 (online 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6436119",
+   "read": "full text",
+   "who": "31 healthy subjects, men and women not separated, 18 to 70 years",
+   "how": "biaxial electrogoniometers, active motion, five wrist positions; row columns: wrist | ulnar deviation | radial deviation | flexion | extension | area",
+   "as_printed": "flexion 83.4 (10.6), extension 22.4 (8.2), ulnar 28.0 (10.7), radial 8.1 (5.8) deg",
+   "keep_in_mind": "Living, 31 healthy men and women, active motion, brackets are SD."
+  },
+  "N:hand_latz_3": {
+   "paper": "Latz D, Koukos C, Boeckers P, Jungbluth P, Schiffner E, Kaufmann R, Gehrmann SV (2019). Influence of Wrist Position on the Metacarpophalangeal Joint Motion of the Index Through Small Finger. Hand (N Y) 14(2):259-263 (online 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6436119",
+   "read": "full text",
+   "who": "31 healthy subjects, men and women not separated, 18 to 70 years",
+   "how": "biaxial electrogoniometers, active motion, five wrist positions; row columns: wrist | ulnar deviation | radial deviation | flexion | extension | area",
+   "as_printed": "flexion 84.0 (8.6), extension 31.3 (15.3), ulnar 48.5 (17.0), radial 14.8 (12.8) deg",
+   "keep_in_mind": "Living, 31 healthy men and women, active motion, brackets are SD."
+  },
+  "N:hand_latz_4": {
+   "paper": "Latz D, Koukos C, Boeckers P, Jungbluth P, Schiffner E, Kaufmann R, Gehrmann SV (2019). Influence of Wrist Position on the Metacarpophalangeal Joint Motion of the Index Through Small Finger. Hand (N Y) 14(2):259-263 (online 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6436119",
+   "read": "full text",
+   "who": "31 healthy subjects, men and women not separated, 18 to 70 years",
+   "how": "biaxial electrogoniometers, active motion, five wrist positions; row columns: wrist | ulnar deviation | radial deviation | flexion | extension | area",
+   "as_printed": "flexion 82.6 (10.4), extension 23.7 (13.6), ulnar 19.5 (9.9), radial 12.6 (7.0) deg",
+   "keep_in_mind": "Living, 31 healthy men and women, active motion, brackets are SD."
+  },
+  "N:hand_lee14_1": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive; row columns: forearm posture | shoulder flexion | MCP | PIP | DIP",
+   "as_printed": "forearm neutral MCP 27 (4), PIP 26 (8), DIP 10 (5); pronated 26 (7), 25 (8), 10 (5); overall 28 (9), 30 (12), 11 (6) deg, mean (SD)",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell."
+  },
+  "N:hand_lee14_2": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive; row columns: forearm posture | shoulder flexion | MCP | PIP | DIP",
+   "as_printed": "neutral MCP 32 (4), PIP 27 (11), DIP 10 (5); pronated 32 (5), 28 (9), 10 (5); overall 33 (9), 32 (14), 12 (7) deg, mean (SD)",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell."
+  },
+  "N:hand_lee14_3": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive; row columns: forearm posture | shoulder flexion | MCP | PIP | DIP",
+   "as_printed": "neutral MCP 24 (5), PIP 32 (9), DIP 8 (4); pronated 23 (5), 30 (11), 8 (4); overall 25 (7), 36 (14), 10 (6) deg, mean (SD)",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell."
+  },
+  "N:hand_lee14_4": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive; row columns: forearm posture | shoulder flexion | MCP | PIP | DIP",
+   "as_printed": "neutral MCP 29 (7), PIP 34 (11), DIP 12 (7); pronated 29 (7), 36 (8), 10 (6); overall 31 (8), 39 (10), 13 (8) deg, mean (SD)",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell. 32 (7) and 37 (8) in the same table are the neutral-forearm averages, not the overall row."
+  },
+  "N:hand_lee14_5": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive; quoted row is the index finger",
+   "as_printed": "supinated, shoulder 45 deg: index 26 (10), 42 (9), 14 (5); middle 35 (11), 45 (10), 16 (7); ring 29 (9), 44 (17), 12 (7); little 27 (11), 49 (7), 19 (11) deg (MCP, PIP, DIP)",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell."
+  },
+  "N:hand_lee14_6": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive; quoted row is the index finger",
+   "as_printed": "pronated, shoulder 45 deg: index 27 (4), 24 (8), 9 (5); middle 29 (7), 27 (9), 10 (5); ring 21 (6), 31 (8), 8 (3); little 30 (7), 36 (5), 10 (5) deg (MCP, PIP, DIP)",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell."
+  },
+  "N:hand_lee14_7": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive; columns CMC MCP IP",
+   "as_printed": "neutral, shoulder 0: CMC 47 (10), MCP 43 (10), IP 9 (6); overall 47 (12), 39 (13), 11 (8) deg",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell."
+  },
+  "N:hand_lee14_8": {
+   "paper": "Lee K.-S., Jung M.-C. (2014). Flexion and Extension Angles of Resting Fingers and Wrist. International Journal of Occupational Safety and Ergonomics 20(1):91-101",
+   "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-785f4b91-56ad-477b-8b98-36d5dc7e344c/c/Lee.pdf",
+   "read": "full text",
+   "who": "40 right-handed students, 20 men and 20 women; angles pooled over sex",
+   "how": "Vicon motion capture 50 Hz, 25 markers, subject lets hand rest with elbow straight and no support, 5 s average; flexion positive",
+   "as_printed": "shoulder 0: neutral -16 (6), pronated -15 (8), supinated -17 (6); shoulder 45: +16 (8), +8 (5), -26 (7); shoulder 90: +17 (7), +16 (8), -33 (12) deg; negative = extension",
+   "keep_in_mind": "Living adults, 40 students (20 men, 20 women), sitting upright on a chair, so 'arm hanging' means shoulder 0 deg while seated. Checked cell by cell. Flexion positive, extension negative."
+  },
+  "N:hand_leez_1": {
+   "paper": "Lee S-W, Zhang X (2005). Development and evaluation of an optimization-based model for power-grip posture prediction. Journal of Biomechanics 38:1591-1597",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Lee_Zhang_2005.pdf",
+   "read": "full text",
+   "who": "28 adults, 14 men and 14 women, 23.6 (3.3) years",
+   "how": "5-camera Vicon, joint centres of rotation computed from skin markers; columns are digits 2, 3, 4, 5 (Table 5)",
+   "as_printed": "index 0.2822, middle 0.3299, ring 0.2978, little 0.2502",
+   "keep_in_mind": "Mean ratios, 28 living adults, joint centre to joint centre. Hand length is digit 3 tip to the groove between lunate and capitate, not to the wrist crease."
+  },
+  "N:hand_leez_2": {
+   "paper": "Lee S-W, Zhang X (2005). Development and evaluation of an optimization-based model for power-grip posture prediction. Journal of Biomechanics 38:1591-1597",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Lee_Zhang_2005.pdf",
+   "read": "full text",
+   "who": "28 adults, 14 men and 14 women, 23.6 (3.3) years",
+   "how": "5-camera Vicon, joint centres of rotation computed from skin markers; columns are digits 2, 3, 4, 5 (Table 5)",
+   "as_printed": "index 0.1713, middle 0.1928, ring 0.1963, little 0.1404",
+   "keep_in_mind": "Mean ratios, 28 living adults, joint centre to joint centre. Hand length is digit 3 tip to the groove between lunate and capitate, not to the wrist crease."
+  },
+  "N:hand_leez_3": {
+   "paper": "Lee S-W, Zhang X (2005). Development and evaluation of an optimization-based model for power-grip posture prediction. Journal of Biomechanics 38:1591-1597",
+   "url": "https://www.ece.uvic.ca/~bctill/papers/mocap/Lee_Zhang_2005.pdf",
+   "read": "full text",
+   "who": "28 adults, 14 men and 14 women, 23.6 (3.3) years",
+   "how": "5-camera Vicon, joint centres of rotation computed from skin markers; columns are digits 2, 3, 4, 5 (Table 5)",
+   "as_printed": "index 0.1709, middle 0.1740, ring 0.1722, little 0.1553",
+   "keep_in_mind": "Mean ratios, 28 living adults, joint centre to joint centre. Hand length is digit 3 tip to the groove between lunate and capitate, not to the wrist crease."
+  },
+  "N:hand_li23_1": {
+   "paper": "Li X. et al. (2023). Finger Kinematics during Human Hand Grip and Release. Biomimetics 8:244",
+   "url": "https://hub.hku.hk/bitstream/10722/337849/1/content.pdf",
+   "read": "full text",
+   "who": "22 right-handed adults, 9 women and 13 men, 28.32 (6.40) years",
+   "how": "sensor glove, 15 sensors, fastest possible full grip and release, 10 cycles in 5 s; columns thumb IP, thumb MCP, long finger DIP, PIP, MCP",
+   "as_printed": "flexion DIP 1110 (256), PIP 1394 (297), MCP 1260 (333); thumb IP 738 (196), MCP 375 (154) deg/s",
+   "checked": "once"
+  },
+  "N:hand_licht_1": {
+   "paper": "Lichtig A, Mejia A, Lipman M, Jacome FP, Amirouche F (2023). Predicting Metacarpal Anatomic Lengths via Adjacent Metacarpals. Journal of Hand Surgery Global Online 6(1):74-78",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10837299",
+   "read": "full text",
+   "who": "50 hands (25 men, 25 women), adults, mean 54.7 years; 58.7 percent Black or African American, 39.1 percent White",
+   "how": "hand X-rays, clinic patients without fracture; columns metacarpal 2, 3, 4, 5",
+   "as_printed": "index 67.7 (3.6), middle 65.4 (3.6), ring 58.2 (3.4), little 52.7 (3.1) mm; men 72.7 (5.6), 70.4 (5.6), 62.8 (5.0), 57.5 (4.0) mm",
+   "keep_in_mind": "Source is in cm; Brackets are SD (women 0.36, 0.36, 0.34, 0.31; men 0.56, 0.56, 0.5, 0.4 cm). Living patients, hand X-rays, 25 women and 25 men."
+  },
+  "N:hand_rev15_1": {
+   "paper": "Authors not shown on the page (2015). Table 3. Range of motion of finger flexion (paper title not shown on the table page). PMC4372184",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4372184/table/tbl3",
+   "read": "as cited by this paper",
+   "who": "review of 2 to 5 older studies per joint",
+   "how": "table compiling published maximum flexion",
+   "as_printed": "index PIP 104 (5); middle 107 (6), ring 107 (3), little 104 (6) deg",
+   "keep_in_mind": "Brackets are SD between studies, not between people. Table does not say active or passive."
+  },
+  "N:hand_rev15_2": {
+   "paper": "Authors not shown on the page (2015). Table 3. Range of motion of finger flexion (paper title not shown on the table page). PMC4372184",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4372184/table/tbl3",
+   "read": "as cited by this paper",
+   "who": "review of 2 to 5 older studies per joint",
+   "how": "table compiling published maximum flexion",
+   "as_printed": "index DIP 68 (11); middle 70 (12), ring 66 (9), little 69 (10) deg",
+   "keep_in_mind": "Brackets are SD between studies, not between people. Table does not say active or passive."
+  },
+  "N:hand_rev15_4": {
+   "paper": "Authors not shown on the page (2015). Table 3. Range of motion of finger flexion (paper title not shown on the table page). PMC4372184",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4372184/table/tbl3",
+   "read": "as cited by this paper",
+   "who": "review of 2 to 5 older studies per joint",
+   "how": "table compiling published maximum flexion",
+   "as_printed": "thumb IP 81 (1), thumb MCP 61 (14), thumb CMC 49 (6) deg",
+   "keep_in_mind": "Brackets are SD between studies, not between people. Table does not say active or passive. Thumb CMC 49 (6) and IP 81 (1) rest on 2 studies each, MCP 61 (14) on 3."
+  },
+  "N:hand_sant_1": {
+   "paper": "Santello M, Flanders M, Soechting JF (1998). Postural hand synergies for tool use. Journal of Neuroscience 18(23):10105-10115",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6793309",
+   "read": "full text",
+   "who": "5 right-handed subjects, 3 men and 2 women, 30 to 41 years",
+   "how": "CyberGlove, 15 joint angles, 57 imagined objects, 12 ms sampling, static hand shapes",
+   "as_printed": "first two PCs about 84 percent, first three about 90 percent of variance; 15 angles measured",
+   "keep_in_mind": "Table 2 average rechecked: 84.4 and 90.8. Five living adults, imagined objects."
+  },
+  "N:hand_sant_2": {
+   "paper": "Santello M, Flanders M, Soechting JF (1998). Postural hand synergies for tool use. Journal of Neuroscience 18(23):10105-10115",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6793309",
+   "read": "full text",
+   "who": "5 right-handed subjects, 3 men and 2 women, 30 to 41 years",
+   "how": "CyberGlove, 15 joint angles, 57 imagined objects, 12 ms sampling, static hand shapes",
+   "as_printed": "at least five to six effective degrees of freedom",
+   "keep_in_mind": "Authors' inference from sorting objects by hand shape."
+  },
+  "N:hand_serra_1": {
+   "paper": "Serra Lopez V.M. et al. (2021). Dynamic Thumb Circumduction Measured With a Wearable Motion Sensor. J Hand Surg Glob Online 3(4):190-194",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8991865",
+   "read": "full text",
+   "who": "18 control thumbs from 12 people, 75 percent women",
+   "how": "magnetic sensor on a thumb splint, 5 circles; columns abduction, extension, flexion",
+   "as_printed": "abduction 70.8 (10.1), extension 58.4 (9.1), flexion 39.9 (8.7) deg",
+   "checked": "once"
+  },
+  "N:hand_tendon_1": {
+   "paper": "Nimbarte AD, Kaz R, Li ZM (2008). Finger joint motion generated by individual extrinsic muscles: A cadaveric study. J Orthop Surg Res 3:27",
+   "url": "https://link.springer.com/doi/10.1186/1749-799X-3-27",
+   "read": "full text",
+   "who": "10 fresh-frozen cadaver hands, 6 female 4 male, 55.2 (5.6) years",
+   "how": "tendons pulled with weights, Vicon 460",
+   "as_printed": "slope 0.692 (0.358), correlation 0.979 (0.028)",
+   "keep_in_mind": "Cadaver, 10 fresh-frozen hands, index finger only, other fingers pinned, tendon pulled by hand. Not living motion."
+  },
+  "N:hand_tiru_1": {
+   "paper": "Tiruneh C. et al. (2024). Prediction of Body Height Using Hand Length and Hand Breadth in Pharmacy and Nursing Students at Misrake Ghion College, Northeast Ethiopia: An Anthropometry Study. Acad Forensic Pathol 14(1):10-20",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10947709",
+   "read": "full text",
+   "who": "316 students, 160 men and 156 women, 18 to 25 years, Ethiopia",
+   "how": "columns min, max, mean, SD in cm",
+   "as_printed": "women right 167 (8.3), left 167.4 (9.0) mm, range 150 to 188; men right 184.9 (9.3) mm",
+   "checked": "once"
+  },
+  "N:hand_tiru_2": {
+   "paper": "Tiruneh C. et al. (2024). Prediction of Body Height Using Hand Length and Hand Breadth in Pharmacy and Nursing Students at Misrake Ghion College, Northeast Ethiopia: An Anthropometry Study. Acad Forensic Pathol 14(1):10-20",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10947709",
+   "read": "full text",
+   "who": "316 students, 160 men and 156 women, 18 to 25 years, Ethiopia",
+   "how": "columns min, max, mean, SD in cm",
+   "as_printed": "women right 77.5 (5.2), left 75.7 (4.4) mm; men right 87.0 (5.9) mm",
+   "checked": "once"
+  },
+  "S:bb_bra_1": {
+   "paper": "Braman JP, Engel SC, LaPrade RF, Ludewig PM (2009). In Vivo Assessment of Scapulohumeral Rhythm During Unconstrained Overhead Reaching in Asymptomatic Subjects. J Shoulder Elbow Surg 18(6):960-967",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), mean age 29.3",
+   "how": "living, bone pins, self-chosen overhead reach",
+   "as_printed": "raising, mean SD: min-30 3.71 (2.15); 30-60 2.36 (0.75); 60-90 2.71 (0.85); 90-120 2.50 (0.90); whole 2.37 (0.44)",
+   "keep_in_mind": "Living, 12 subjects (7 men, 5 women), bone pins, free overhead reach. Columns: Min-Max, 30-Max, Min-30, 30-60, 60-90, 90-120."
+  },
+  "S:bb_cdc_1": {
+   "paper": "Soucie JM, Wang C, Forsyth A, Funk S, Denney M, Roach KE, Boone D, Hemophilia Treatment Center Network (2010). Range of motion measurements: reference values and a database for comparison studies. Haemophilia, e-pub 11 Nov 2010 (data page: CDC, Normal Joint Range of Motion Study)",
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html",
+   "read": "full text",
+   "who": "more than 600 people, USA; n per cell not on page",
+   "how": "living, goniometer; brackets are 95% CI",
+   "as_printed": "women 172.0 (170.9-173.1), men 168.8 (167.3-170.3) deg",
+   "keep_in_mind": "Brackets are 95% confidence limits of the mean, not a spread between people. Page does not say active or passive, nor name the instrument. Living healthy volunteers."
+  },
+  "S:bb_cdc_2": {
+   "paper": "Soucie JM, Wang C, Forsyth A, Funk S, Denney M, Roach KE, Boone D, Hemophilia Treatment Center Network (2010). Range of motion measurements: reference values and a database for comparison studies. Haemophilia, e-pub 11 Nov 2010 (data page: CDC, Normal Joint Range of Motion Study)",
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html",
+   "read": "full text",
+   "who": "more than 600 people, USA; n per cell not on page",
+   "how": "living, goniometer; brackets are 95% CI",
+   "as_printed": "women 150.0 (149.1-150.9), men 144.6 (143.6-145.6) deg",
+   "keep_in_mind": "Brackets are 95% confidence limits of the mean, not a spread between people. Page does not say active or passive, nor name the instrument. Living healthy volunteers."
+  },
+  "S:bb_cdc_3": {
+   "paper": "Soucie JM, Wang C, Forsyth A, Funk S, Denney M, Roach KE, Boone D, Hemophilia Treatment Center Network (2010). Range of motion measurements: reference values and a database for comparison studies. Haemophilia, e-pub 11 Nov 2010 (data page: CDC, Normal Joint Range of Motion Study)",
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html",
+   "read": "full text",
+   "who": "more than 600 people, USA; n per cell not on page",
+   "how": "living, goniometer; brackets are 95% CI",
+   "as_printed": "women 4.7 (3.9-5.5) beyond straight, men 0.8 (0.1-1.5) deg",
+   "keep_in_mind": "Brackets are 95% confidence limits of the mean, not a spread between people. Page does not say active or passive, nor name the instrument. Living healthy volunteers."
+  },
+  "S:bb_cdc_4": {
+   "paper": "Soucie JM, Wang C, Forsyth A, Funk S, Denney M, Roach KE, Boone D, Hemophilia Treatment Center Network (2010). Range of motion measurements: reference values and a database for comparison studies. Haemophilia, e-pub 11 Nov 2010 (data page: CDC, Normal Joint Range of Motion Study)",
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html",
+   "read": "full text",
+   "who": "more than 600 people, USA; n per cell not on page",
+   "how": "living, goniometer; brackets are 95% CI",
+   "as_printed": "women 82.0 (81.0-83.0), men 76.9 (75.6-78.2) deg",
+   "keep_in_mind": "Brackets are 95% confidence limits of the mean, not a spread between people. Page does not say active or passive, nor name the instrument. Living healthy volunteers."
+  },
+  "S:bb_cdc_5": {
+   "paper": "Soucie JM, Wang C, Forsyth A, Funk S, Denney M, Roach KE, Boone D, Hemophilia Treatment Center Network (2010). Range of motion measurements: reference values and a database for comparison studies. Haemophilia, e-pub 11 Nov 2010 (data page: CDC, Normal Joint Range of Motion Study)",
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html",
+   "read": "full text",
+   "who": "more than 600 people, USA; n per cell not on page",
+   "how": "living, goniometer; brackets are 95% CI",
+   "as_printed": "women 90.6 (89.2-92.0), men 85.0 (83.8-86.2) deg",
+   "keep_in_mind": "Brackets are 95% confidence limits of the mean, not a spread between people. Page does not say active or passive, nor name the instrument. Living healthy volunteers."
+  },
+  "S:bb_dran_4": {
+   "paper": "Dranetz J, Chen S, Choi H (2024). Impact of model geometry and joint center locations on inverse kinematic/dynamic predictions: A comparative study of sexually dimorphic models. J Biomech 169:112147",
+   "url": "https://par.nsf.gov/servlets/purl/10519008",
+   "read": "full text",
+   "who": "4 adults (2 women, 2 men)",
+   "how": "Dumas scaling applied to participants, model values",
+   "as_printed": "women: shoulder 1.3 cm forward, 35.4 up, 18.1 sideways from the lumbar joint; elbow 22.95 cm below shoulder; wrist 24.7 below elbow. men: 2.1, 40.5, 20.9; 26.1; 28.4 cm",
+   "checked": "once"
+  },
+  "S:bb_font_1": {
+   "paper": "Fontana AD, Hoyen HA, Blauth M, et al. (2020). The variance of clavicular surface morphology is predictable: an analysis of dependent and independent metadata variables. JSES International 4(3):413-421",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479165",
+   "read": "full text",
+   "who": "350 adult clavicles (about 63% male), Japan, Germany, Austria, Belgium, USA",
+   "how": "CT and dry bone",
+   "as_printed": "women 136.0 SD 8.3, men 148.4 SD 9.1 mm",
+   "checked": "once"
+  },
+  "S:bb_john_1": {
+   "paper": "Johnbull TO, Onyema NC (2025). Determination of sex from clavicular and scapular parameters from normal posteroanterior chest radiographs of adults in Bayelsa State, Nigeria. J Exp Clin Anat 22(1)",
+   "url": "https://www.ajol.info/index.php/jeca/article/download/292400/275182",
+   "read": "full text",
+   "who": "250 women, 250 men, mean age about 40, Nigeria",
+   "how": "living, chest radiographs",
+   "as_printed": "women right 145.32 SD 4.58, left 146.12 SD 4.49; men 161.28 SD 5.56, 162.31 SD 5.40 mm",
+   "checked": "once"
+  },
+  "S:bb_leva_4": {
+   "paper": "de Leva P (1996). Adjustments to Zatsiorsky-Seluyanov's segment inertia parameters. Journal of Biomechanics, pp. 1223-1230 (journal name not legible in the copy read)",
+   "url": "https://ebm.ufabc.edu.br/wp-content/uploads/2013/12/Leva-1996.pdf",
+   "read": "full text",
+   "who": "15 women (mean age 19, 61.9 kg, 173.5 cm), 100 men (mean age 24, 73.0 kg, 174.1 cm), Caucasian college-aged",
+   "how": "living, gamma-ray scan data adjusted to joint centres",
+   "as_printed": "length mm women 275.1, men 281.7; mass % women 2.55, men 2.71; centre of mass % from upper end women 57.54, men 57.72; radii of gyration sagittal/transverse/longitudinal % length: women 27.8/26.0/14.8, men 28.5/26.9/15.8",
+   "keep_in_mind": "Living college-aged Caucasians, gamma-ray scan data re-adjusted by calculation, not newly measured. Mean stature 173.5 cm women (printed '173.5 m' in caption), 174.1 cm men; body mass 61.9 and 73.0 kg."
+  },
+  "S:bb_leva_5": {
+   "paper": "de Leva P (1996). Adjustments to Zatsiorsky-Seluyanov's segment inertia parameters. Journal of Biomechanics, pp. 1223-1230 (journal name not legible in the copy read)",
+   "url": "https://ebm.ufabc.edu.br/wp-content/uploads/2013/12/Leva-1996.pdf",
+   "read": "full text",
+   "who": "15 women (mean age 19, 61.9 kg, 173.5 cm), 100 men (mean age 24, 73.0 kg, 174.1 cm), Caucasian college-aged",
+   "how": "living, gamma-ray scan data adjusted to joint centres",
+   "as_printed": "length mm women 264.3, men 268.9; mass % women 1.38, men 1.62; centre of mass % from upper end women 45.59, men 45.74; radii of gyration sagittal/transverse/longitudinal % length: women 26.1/25.7/9.4, men 27.6/26.5/12.1",
+   "keep_in_mind": "Living college-aged Caucasians, gamma-ray scan data re-adjusted by calculation, not newly measured. Mean stature 173.5 cm women (printed '173.5 m' in caption), 174.1 cm men; body mass 61.9 and 73.0 kg."
+  },
+  "S:bb_lud_1": {
+   "paper": "Paula M. Ludewig, Vandana Phadke, Jonathan P. Braman, Daniel R. Hassett, Cort J. Cieminski, Robert F. LaPrade (2009). Motion of the Shoulder Complex During Multiplanar Humeral Elevation. J Bone Joint Surg Am 91(2):378-389",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), age 29.3 SD 6.8",
+   "how": "living, electromagnetic sensors on bone pins",
+   "as_printed": "mean, SE: SC retraction 19.2 (2), elevation 5.9 (1), posterior rotation 0.1; scapula on thorax internal rotation 41.1 (2), upward rotation 5.4 (1), anterior tilt 13.5 (2); GH elevation 0.8 (1), plane 3.1 (2), external rotation 14.1 (4)",
+   "keep_in_mind": "Bracket is standard error, not SD. Living adults, 12 subjects (one left out for collarbone data), bone pins with motion sensors."
+  },
+  "S:bb_lud_2": {
+   "paper": "Paula M. Ludewig, Vandana Phadke, Jonathan P. Braman, Daniel R. Hassett, Cort J. Cieminski, Robert F. LaPrade (2009). Motion of the Shoulder Complex During Multiplanar Humeral Elevation. J Bone Joint Surg Am 91(2):378-389",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), age 29.3 SD 6.8",
+   "how": "living, electromagnetic sensors on bone pins",
+   "as_printed": "23 to 39 deg",
+   "keep_in_mind": "Living adults, 12 subjects (one left out for collarbone data), bone pins with motion sensors. Start value is at the beginning of the raise, not the resting value. Curves are plotted to 120 deg of arm elevation."
+  },
+  "S:bb_lud_3": {
+   "paper": "Paula M. Ludewig, Vandana Phadke, Jonathan P. Braman, Daniel R. Hassett, Cort J. Cieminski, Robert F. LaPrade (2009). Motion of the Shoulder Complex During Multiplanar Humeral Elevation. J Bone Joint Surg Am 91(2):378-389",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), age 29.3 SD 6.8",
+   "how": "living, electromagnetic sensors on bone pins",
+   "as_printed": "11 to 17 deg",
+   "keep_in_mind": "Living adults, 12 subjects (one left out for collarbone data), bone pins with motion sensors. Start value is at the beginning of the raise, not the resting value. Curves are plotted to 120 deg of arm elevation."
+  },
+  "S:bb_lud_4": {
+   "paper": "Paula M. Ludewig, Vandana Phadke, Jonathan P. Braman, Daniel R. Hassett, Cort J. Cieminski, Robert F. LaPrade (2009). Motion of the Shoulder Complex During Multiplanar Humeral Elevation. J Bone Joint Surg Am 91(2):378-389",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), age 29.3 SD 6.8",
+   "how": "living, electromagnetic sensors on bone pins",
+   "as_printed": "0 to 31 deg",
+   "keep_in_mind": "Living adults, 12 subjects (one left out for collarbone data), bone pins with motion sensors."
+  },
+  "S:bb_lud_5": {
+   "paper": "Paula M. Ludewig, Vandana Phadke, Jonathan P. Braman, Daniel R. Hassett, Cort J. Cieminski, Robert F. LaPrade (2009). Motion of the Shoulder Complex During Multiplanar Humeral Elevation. J Bone Joint Surg Am 91(2):378-389",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), age 29.3 SD 6.8",
+   "how": "living, electromagnetic sensors on bone pins",
+   "as_printed": "11 to 50 deg",
+   "keep_in_mind": "The Discussion rounds the total to 40 deg. Start value is at the beginning of the raise, not the resting value. Curves are plotted to 120 deg of arm elevation."
+  },
+  "S:bb_lud_6": {
+   "paper": "Paula M. Ludewig, Vandana Phadke, Jonathan P. Braman, Daniel R. Hassett, Cort J. Cieminski, Robert F. LaPrade (2009). Motion of the Shoulder Complex During Multiplanar Humeral Elevation. J Bone Joint Surg Am 91(2):378-389",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), age 29.3 SD 6.8",
+   "how": "living, electromagnetic sensors on bone pins",
+   "as_printed": "-13 to 8 deg",
+   "keep_in_mind": "Living adults, 12 subjects (one left out for collarbone data), bone pins with motion sensors. Start value is at the beginning of the raise, not the resting value. Curves are plotted to 120 deg of arm elevation."
+  },
+  "S:bb_lud_8": {
+   "paper": "Paula M. Ludewig, Vandana Phadke, Jonathan P. Braman, Daniel R. Hassett, Cort J. Cieminski, Robert F. LaPrade (2009). Motion of the Shoulder Complex During Multiplanar Humeral Elevation. J Bone Joint Surg Am 91(2):378-389",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311",
+   "read": "full text",
+   "who": "12 healthy (7 men, 5 women), age 29.3 SD 6.8",
+   "how": "living, electromagnetic sensors on bone pins",
+   "as_printed": "2.1:1 abduction, 2.4:1 flexion, 2.2:1 scapular plane",
+   "keep_in_mind": "Ratio is the slope of glenohumeral elevation against scapular upward rotation."
+  },
+  "S:bb_mcc_1": {
+   "paper": "McClure PW, Michener LA, Sennett BJ, Karduna AR (2001). Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. J Shoulder Elbow Surg 10(3):269-277",
+   "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf",
+   "read": "full text",
+   "who": "8 healthy (5 men, 3 women), mean age 32.6",
+   "how": "living, bone pins",
+   "as_printed": "1.7:1 scapular plane; 2.0 flexion",
+   "keep_in_mind": "8 living adults (5 men, 3 women), sensors on bone pins in the scapula."
+  },
+  "S:bb_mcc_2": {
+   "paper": "McClure PW, Michener LA, Sennett BJ, Karduna AR (2001). Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. J Shoulder Elbow Surg 10(3):269-277",
+   "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf",
+   "read": "full text",
+   "who": "8 healthy (5 men, 3 women), mean age 32.6",
+   "how": "living, bone pins",
+   "as_printed": "50 SD 4.8; 30 SD 13.0; 24 SD 12.8 deg",
+   "keep_in_mind": "8 living adults (5 men, 3 women), sensors on bone pins in the scapula. Abstract also gives posterior tilt 30 [13.0] and external rotation 24 [12.8]. Active raise in the scapular plane."
+  },
+  "S:bb_mcc_3": {
+   "paper": "McClure PW, Michener LA, Sennett BJ, Karduna AR (2001). Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. J Shoulder Elbow Surg 10(3):269-277",
+   "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf",
+   "read": "full text",
+   "who": "8 healthy (5 men, 3 women), mean age 32.6",
+   "how": "living, bone pins",
+   "as_printed": "about 10 deg (9 flexion, 10 scapular plane)",
+   "keep_in_mind": "8 living adults (5 men, 3 women), sensors on bone pins in the scapula. Pins were in the scapula, so clavicle motion is derived, not pinned directly."
+  },
+  "S:bb_mcc_4": {
+   "paper": "McClure PW, Michener LA, Sennett BJ, Karduna AR (2001). Direct 3-dimensional measurement of scapular kinematics during dynamic movements in vivo. J Shoulder Elbow Surg 10(3):269-277",
+   "url": "https://pages.uoregon.edu/biomech/obl/articles/2001_mcclure_jses2001.pdf",
+   "read": "full text",
+   "who": "8 healthy (5 men, 3 women), mean age 32.6",
+   "how": "living, bone pins",
+   "as_printed": "about 20 deg, greatest at 130 to 150 deg of raise",
+   "keep_in_mind": "8 living adults (5 men, 3 women), sensors on bone pins in the scapula. Text: 'the clavicle retracted approximately 20 deg'. Table shows it as protraction -21 and -20 deg, same direction."
+  },
+  "S:bb_ncsu_10": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 12.24/13.9/15.75 in, SD 1.05 (converted 311/353/400 mm, SD 26.7); men 12.13/13.54/15.24 in, SD 0.95 (converted 308/344/387 mm, SD 24.1)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public. The sheet does not say whether hip breadth is standing or sitting."
+  },
+  "S:bb_ncsu_11": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 8.07/9.65/11.65 in, SD 1.08 (converted 205/245/296 mm, SD 27.4); men 8.31/9.96/11.73 in, SD 1.03 (converted 211/253/298 mm, SD 26.2)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_12": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 7.24/8.94/11.22 in, SD 1.24 (converted 184/227/285 mm, SD 31.5); men 7.87/9.88/12.6 in, SD 1.47 (converted 200/251/320 mm, SD 37.3)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_16": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 7.01/7.48/7.95 in, SD 0.29 (converted 178/190/202 mm, SD 7.4); men 7.4/7.87/8.31 in, SD 0.28 (converted 188/200/211 mm, SD 7.1)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_17": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 5.51/5.79/6.14 in, SD 0.2 (converted 140/147/156 mm, SD 5.1); men 5.75/6.06/6.42 in, SD 0.22 (converted 146/154/163 mm, SD 5.6)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_18": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 6.5/7.09/7.83 in, SD 0.4 (converted 165/180/199 mm, SD 10.2); men 6.97/7.6/8.27 in, SD 0.39 (converted 177/193/210 mm, SD 9.9)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_19": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 2.83/3.07/3.35 in, SD 0.15 (converted 72/78/85 mm, SD 3.8); men 3.19/3.46/3.78 in, SD 0.17 (converted 81/88/96 mm, SD 4.3)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_4": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 31.61/33.74/35.91 in, SD 1.37 (converted 803/857/912 mm, SD 34.8); men 33.86/36.14/38.46 in, SD 1.41 (converted 860/918/977 mm, SD 35.8)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_5": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 27.48/29.45/31.46 in, SD 1.2 (converted 698/748/799 mm, SD 30.5); men 29.53/31.65/33.86 in, SD 1.31 (converted 750/804/860 mm, SD 33.3)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_6": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 20.28/22.2/23.98 in, SD 1.1 (converted 515/564/609 mm, SD 27.9); men 21.73/23.74/25.71 in, SD 1.21 (converted 552/603/653 mm, SD 30.7)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_8": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 15.98/17.72/19.65 in, SD 1.13 (converted 406/450/499 mm, SD 28.7); men 18.07/20.04/22.32 in, SD 1.28 (converted 459/509/567 mm, SD 32.5)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_ncsu_9": {
+   "paper": "Gordon CC et al. (survey); table by The Ergonomics Center, NC State (2014). Anthropometric Data for U.S. Adults (all dimensions in inches), from 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics. NC State Ergonomics Center PDF, 11/2024",
+   "url": "https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf",
+   "read": "full text",
+   "who": "US Army personnel, 2012 survey; full survey 1,986 women and 4,082 men (n read in the source report)",
+   "how": "living, tape and anthropometer; inches in source",
+   "as_printed": "women 5th/50th/95th 13.19/14.37/15.59 in, SD 0.72 (converted 335/365/396 mm, SD 18.3); men 15.12/16.34/17.6 in, SD 0.75 (converted 384/415/447 mm, SD 19.0)",
+   "keep_in_mind": "Header per block: 5th, 50th, 95th %ile, SD; men first, women second. Sheet does not tie sex to columns; the order fits the sizes. Inch to mm and stature shares rechecked. People are US Army personnel (2012 survey), not the general US public."
+  },
+  "S:bb_nige_1": {
+   "paper": "Eliakim-Ikechukwu C, Atu L, Etika M, Udo-affah G (2012). The Carrying Angle of the Ibo and Yoruba Ethnic Groups of Nigeria and its Relationship with the Height of Individuals. J Biol Agric Healthcare 2(11)",
+   "url": "https://core.ac.uk/download/234658629.pdf",
+   "read": "full text",
+   "who": "504 students aged 18 to 35, Nigeria (229 women, 275 men)",
+   "how": "living, improvised goniometer",
+   "as_printed": "women right 18.67 SEM 0.35, left 16.64 SEM 0.33 (n 129; SD 4.0, 3.7); men 17.63, 15.05 deg (n 170)",
+   "checked": "once"
+  },
+  "S:bb_sch_1": {
+   "paper": "Schwartz C, Croisier JL, Rigaux E, Bruls O, Denoel V, Forthomme B (no year on the page). Gender effect on the scapular 3D posture and kinematic in healthy subjects. Clin Physiol Funct Imaging (year not shown in the copy read)",
+   "url": "https://orbi.uliege.be/bitstream/2268/172993/1/Gender%20effects%20on%20the%20scapular%203D%20motion%20in%20healthy%20subjects_orbi.pdf",
+   "read": "full text",
+   "who": "11 men (22.4 SD 2.5) and 11 women (22.2 SD 1.8), healthy, sedentary",
+   "how": "living, motion capture, dominant shoulder",
+   "as_printed": "women upward 4.5 SD 5.5, internal 34 SD 12; men 0.5 SD 6.5, 29 SD 7 deg; anterior tilt 8 SD 4.5 and 9 SD 3.5 (order women, men not certain)",
+   "checked": "once"
+  },
+  "S:bb_sch_2": {
+   "paper": "Schwartz C, Croisier JL, Rigaux E, Bruls O, Denoel V, Forthomme B (no year on the page). Gender effect on the scapular 3D posture and kinematic in healthy subjects. Clin Physiol Funct Imaging (year not shown in the copy read)",
+   "url": "https://orbi.uliege.be/bitstream/2268/172993/1/Gender%20effects%20on%20the%20scapular%203D%20motion%20in%20healthy%20subjects_orbi.pdf",
+   "read": "full text",
+   "who": "11 men (22.4 SD 2.5) and 11 women (22.2 SD 1.8), healthy, sedentary",
+   "how": "living, motion capture, dominant shoulder",
+   "as_printed": "women 165 SD 10, men 152 SD 12 deg",
+   "checked": "once"
+  },
+  "S:bb_sch_3": {
+   "paper": "Schwartz C, Croisier JL, Rigaux E, Bruls O, Denoel V, Forthomme B (no year on the page). Gender effect on the scapular 3D posture and kinematic in healthy subjects. Clin Physiol Funct Imaging (year not shown in the copy read)",
+   "url": "https://orbi.uliege.be/bitstream/2268/172993/1/Gender%20effects%20on%20the%20scapular%203D%20motion%20in%20healthy%20subjects_orbi.pdf",
+   "read": "full text",
+   "who": "11 men (22.4 SD 2.5) and 11 women (22.2 SD 1.8), healthy, sedentary",
+   "how": "living, motion capture, dominant shoulder",
+   "as_printed": "women 157 SD 6, men 150 SD 10 deg",
+   "checked": "once"
+  },
+  "S:bb_smal_1": {
+   "paper": "Smal SA (2020). Assessing the sexual dimorphism of the upper limb in a Free State skeletal population using univariate measurements. Dissertation, University of the Free State",
+   "url": "https://scholar.ufs.ac.za/bitstreams/11f4dce7-c556-4636-9641-aa48859e43d5/download",
+   "read": "full text",
+   "who": "30 female, 30 male skeletons, Free State, South Africa",
+   "how": "dry bone",
+   "as_printed": "women 140 SD 8.21, men 156 SD 9.44 mm",
+   "checked": "once"
+  },
+  "S:bb_smal_2": {
+   "paper": "Smal SA (2020). Assessing the sexual dimorphism of the upper limb in a Free State skeletal population using univariate measurements. Dissertation, University of the Free State",
+   "url": "https://scholar.ufs.ac.za/bitstreams/11f4dce7-c556-4636-9641-aa48859e43d5/download",
+   "read": "full text",
+   "who": "30 female, 30 male skeletons, Free State, South Africa",
+   "how": "dry bone",
+   "as_printed": "women 136 SD 8.10, men 154 SD 9.62 mm",
+   "checked": "once"
+  },
+  "S:bb_smal_3": {
+   "paper": "Smal SA (2020). Assessing the sexual dimorphism of the upper limb in a Free State skeletal population using univariate measurements. Dissertation, University of the Free State",
+   "url": "https://scholar.ufs.ac.za/bitstreams/11f4dce7-c556-4636-9641-aa48859e43d5/download",
+   "read": "full text",
+   "who": "30 female, 30 male skeletons, Free State, South Africa",
+   "how": "dry bone",
+   "as_printed": "women 95.27 SD 5.30, men 103.37 SD 5.89 mm",
+   "checked": "once"
+  },
+  "S:bb_thak_1": {
+   "paper": "Thakur TS, Singh MP, Sharma MK, et al. (2025). Elbow Joint Anthropometry in Central Indian Population: A Cross-Sectional Study. J Pharm Bioallied Sci 17(Suppl 1):S846-S848",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12156686",
+   "read": "full text",
+   "who": "300 right-handed adults 18 to 50, central India",
+   "how": "living, radiographs",
+   "as_printed": "women 13.44 SD 0.610, men 10.19 SD 1.175; other side 13.38 SD 0.634, 9.72 SD 1.063 deg",
+   "checked": "once"
+  },
+  "S:bb_wri_1": {
+   "paper": "Authors not shown on the page (no year on the page). Table 2, wrist range of motion, goniometer against gyroscope (article title not shown on the page read). PMC6535937",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6535937/table/table2-1558944717730604",
+   "read": "full text",
+   "who": "n not shown on the table page",
+   "how": "living, goniometer and gyroscope",
+   "as_printed": "74.03 SD 13.0; 66.71 SD 14.1; 28.84 SD 10.8; 39.40 SD 11.8 deg",
+   "checked": "once"
+  },
+  "S:bb_yang_1": {
+   "paper": "Yang JCS, Lin KJ, Wei HW, Tsai CL, Lin KP, Lee PY (2017). Morphometric Analysis of the Clavicles in Chinese Population. BioMed Research International",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5405352",
+   "read": "full text",
+   "who": "50 male, 50 female clavicles, Chinese",
+   "how": "CT",
+   "as_printed": "women length 14.3 cm SD 1.3 (143 mm), midshaft 12 SD 1 mm, sternal end 23 SD 3, acromial end 22 SD 3; men 156 SD 9, 14, 25, 26 mm",
+   "checked": "once"
+  },
+  "S:bb_yos_1": {
+   "paper": "Yoshida et al. (2022). Three-dimensional alignment of the upper extremity in the standing neutral position in healthy subjects. Journal of Orthopaedic Surgery and Research 17:239",
+   "url": "https://link.springer.com/content/pdf/10.1186/s13018-022-03113-5.pdf",
+   "read": "full text",
+   "who": "79 healthy volunteers (25 men, 54 women), 158 arms",
+   "how": "living, upright CT, relaxed standing neutral",
+   "as_printed": "women median 15.2 (IQR 12.8-17.3), men 16.1 (13.6-18.7) deg",
+   "keep_in_mind": "Columns are Total, Male, Female, P. Median (IQR). Living adults, standing CT. Sexes do not differ."
+  },
+  "S:bb_yos_3": {
+   "paper": "Yoshida et al. (2022). Three-dimensional alignment of the upper extremity in the standing neutral position in healthy subjects. Journal of Orthopaedic Surgery and Research 17:239",
+   "url": "https://link.springer.com/content/pdf/10.1186/s13018-022-03113-5.pdf",
+   "read": "full text",
+   "who": "79 healthy volunteers (25 men, 54 women), 158 arms",
+   "how": "living, upright CT, relaxed standing neutral",
+   "as_printed": "women 10.4 (7.8-13.1), men 8.1 (5.3-10.5) deg, p<0.001",
+   "keep_in_mind": "Columns are Total, Male, Female, P. Median (IQR). Living adults, standing CT."
+  },
+  "S:bb_yos_4": {
+   "paper": "Yoshida et al. (2022). Three-dimensional alignment of the upper extremity in the standing neutral position in healthy subjects. Journal of Orthopaedic Surgery and Research 17:239",
+   "url": "https://link.springer.com/content/pdf/10.1186/s13018-022-03113-5.pdf",
+   "read": "full text",
+   "who": "79 healthy volunteers (25 men, 54 women), 158 arms",
+   "how": "living, upright CT, relaxed standing neutral",
+   "as_printed": "women 9.4 (5.3-12.9), men 8.6 (5.0-11.8) deg",
+   "keep_in_mind": "Columns are Total, Male, Female, P. Median (IQR). Living adults, standing CT. Sexes do not differ."
+  },
+  "S:bb_yos_5": {
+   "paper": "Yoshida et al. (2022). Three-dimensional alignment of the upper extremity in the standing neutral position in healthy subjects. Journal of Orthopaedic Surgery and Research 17:239",
+   "url": "https://link.springer.com/content/pdf/10.1186/s13018-022-03113-5.pdf",
+   "read": "full text",
+   "who": "79 healthy volunteers (25 men, 54 women), 158 arms",
+   "how": "living, upright CT, relaxed standing neutral",
+   "as_printed": "women 28.7 (24.8-33.6), men 29.3 (24.8-32.6) deg",
+   "keep_in_mind": "Columns are Total, Male, Female, P. Median (IQR). Living adults, standing CT. Sexes do not differ."
+  },
+  "S:bb_yos_6": {
+   "paper": "Yoshida et al. (2022). Three-dimensional alignment of the upper extremity in the standing neutral position in healthy subjects. Journal of Orthopaedic Surgery and Research 17:239",
+   "url": "https://link.springer.com/content/pdf/10.1186/s13018-022-03113-5.pdf",
+   "read": "full text",
+   "who": "79 healthy volunteers (25 men, 54 women), 158 arms",
+   "how": "living, upright CT, relaxed standing neutral",
+   "as_printed": "women 7.0 (3.3-10.2), men 10.7 (5.6-14.1) deg, p<0.001",
+   "keep_in_mind": "Columns are Total, Male, Female, P. Median (IQR). Living adults, standing CT."
+  },
+  "S:bb_zwe_1": {
+   "paper": "Zwerus EL, Willigenburg NW, Scholtes VA, Somford MP, Eygendaal D, van den Bekerom MPJ (2017). Normative values and affecting factors for the elbow range of motion. Shoulder & Elbow 11(3):215-224",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6555111",
+   "read": "full text",
+   "who": "352 healthy adults 18 to 79, 52.8% women",
+   "how": "living, goniometer, active, dominant side; brackets are 95% CI",
+   "as_printed": "flexion 149 (148-151), extension -8 (-10 to -6), pronation 83 (82-85), supination 92 (90-93) deg",
+   "checked": "once"
+  },
+  "S:faa_head": {
+   "paper": "Federal Aviation Administration (2009). Human Factors Design Standard, chapter 14: Anthropometry and biomechanics. FAA, amended October 2009, data from DOD-HDBK-743A (1991)",
+   "url": "https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch14_Anthropometry_and_biomechanics_Oct2009.pdf",
+   "read": "full text",
+   "who": "US military women and men, 1988 to 1991 surveys",
+   "how": "measured with a headboard, 1st to 99th percentiles",
+   "as_printed": "women 5th/50th/95th 204/218/232 mm; men 218/232/247 mm"
+  },
+  "S:faa_notch": {
+   "paper": "Federal Aviation Administration (2009). Human Factors Design Standard, chapter 14: Anthropometry and biomechanics. FAA, amended October 2009, data from DOD-HDBK-743A (1991)",
+   "url": "https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch14_Anthropometry_and_biomechanics_Oct2009.pdf",
+   "read": "full text",
+   "who": "US military women and men, 1988 to 1991 surveys",
+   "how": "floor to the lowest point of the notch",
+   "as_printed": "women 5th/50th/95th 1241/1329/1425 mm; men 1343/1437/1537 mm"
+  },
+  "S:faa_shoulder": {
+   "paper": "Federal Aviation Administration (2009). Human Factors Design Standard, chapter 14: Anthropometry and biomechanics. FAA, amended October 2009, data from DOD-HDBK-743A (1991)",
+   "url": "https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch14_Anthropometry_and_biomechanics_Oct2009.pdf",
+   "read": "full text",
+   "who": "US military women and men, 1988 to 1991 surveys",
+   "how": "bideltoid breadth",
+   "as_printed": "women 5th/50th/95th 397/431/472 mm"
+  },
+  "S:faa_stature": {
+   "paper": "Federal Aviation Administration (2009). Human Factors Design Standard, chapter 14: Anthropometry and biomechanics. FAA, amended October 2009, data from DOD-HDBK-743A (1991)",
+   "url": "https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch14_Anthropometry_and_biomechanics_Oct2009.pdf",
+   "read": "full text",
+   "who": "US military women and men, 1988 to 1991 surveys",
+   "how": "standing",
+   "as_printed": "women 5th/50th/95th 1528/1627/1737 mm; men 1647/1755/1867 mm"
+  },
+  "S:gap_cant_free": {
+   "paper": "Cantalini G, Moneglia M (2020). The annotation of gesture and gesture / prosody synchronization in multimodal speech corpora. Journal of Speech Sciences 9:07-30",
+   "url": "https://flore.unifi.it/bitstream/2158/1206430/1/193-1167-1-PB%20%281%29.pdf",
+   "read": "full text",
+   "who": "3 interviews with Italian theatre actors, about 10 minutes",
+   "how": "video annotation; interruption means the gesture halts for 1 s or more",
+   "as_printed": "gesturing 08:52.015, interrupted 01:13.787, total 10:05.802; 87.8% and 12.2%",
+   "checked": "once"
+  },
+  "S:gap_cant_recited": {
+   "paper": "Cantalini G, Moneglia M (2020). The annotation of gesture and gesture / prosody synchronization in multimodal speech corpora. Journal of Speech Sciences 9:07-30",
+   "url": "https://flore.unifi.it/bitstream/2158/1206430/1/193-1167-1-PB%20%281%29.pdf",
+   "read": "full text",
+   "who": "Italian theatre monologue, about 7.8 minutes",
+   "how": "video annotation; interruption means the gesture halts for 1 s or more",
+   "as_printed": "gesturing 05:27.209, interrupted 02:22.136, total 07:49.345; 69.7% and 30.3%",
+   "checked": "once"
+  },
+  "S:gap_ghaleb_share": {
+   "paper": "Ghaleb E, Burenko I, Rasenberg M, Pouw W, Uhrig P, Holler J, Toni I, Ozyurek A, Fernandez R (2023). Co-Speech Gesture Detection through Multi-Phase Sequence Labeling. arXiv 2308.10680",
+   "url": "https://arxiv.org/pdf/2308.10680.pdf",
+   "read": "full text",
+   "who": "38 people in 19 face to face task dialogues, over 16 hours of footage",
+   "how": "video, 18-frame sliding windows labelled by phase",
+   "as_printed": "windows: preparation 19,103 (2.3%), stroke 51,325 (6.0%), retraction 19,212 (2.3%), neutral 759,000 (89.4%); of the gesturing windows 21%, 57%, 21%",
+   "checked": "once"
+  },
+  "S:gap_niosh_black_face_breadth": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "US women respirator users by race, unweighted, all ages; group n not shown in this table",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "Black women mean 137.54 mm, SD 6.24; White women mean 133.75, SD 6.17",
+   "checked": "once"
+  },
+  "S:gap_niosh_black_face_height": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "US women respirator users by race, unweighted, all ages; group n not shown in this table",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "Black women mean 116.54 mm, SD 6.37; White women mean 112.98, SD 5.78",
+   "checked": "once"
+  },
+  "S:gap_niosh_black_head_breadth": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "US women respirator users by race, unweighted, all ages; group n not shown in this table",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "Black women mean 146.69 mm, SD 5.68; White women mean 146.47, SD 5.47",
+   "checked": "once"
+  },
+  "S:gap_niosh_black_head_length": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "US women respirator users by race, unweighted, all ages; group n not shown in this table",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "Black women mean 189.97 mm, SD 6.93; White women mean 188.25, SD 6.79",
+   "checked": "once"
+  },
+  "S:gap_niosh_black_neck_circumference": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "US women respirator users by race, unweighted, all ages; group n not shown in this table",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "Black women mean 356.52 mm, SD 30.43; White women mean 334.30, SD 30.09",
+   "checked": "once"
+  },
+  "S:gap_niosh_face_breadth": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "1453 US women aged 18 to 66, weighted to the US population",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "mean 135.1 mm, SD 6.5, range 115 to 157, n 1453"
+  },
+  "S:gap_niosh_face_height": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "1453 US women aged 18 to 66, weighted to the US population",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "mean 113.4 mm, SD 6.1, range 91 to 135, n 1453"
+  },
+  "S:gap_niosh_head_breadth": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "1453 US women aged 18 to 66, weighted to the US population",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "mean 146.8 mm, SD 5.6, range 129 to 165, n 1453"
+  },
+  "S:gap_niosh_head_length": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "1453 US women aged 18 to 66, weighted to the US population",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "mean 187.5 mm, SD 7.2, range 152 to 215, n 1453"
+  },
+  "S:gap_niosh_neck_circumference": {
+   "paper": "Bradtmiller B, Friess M (2004). A Head-and-Face Anthropometric Survey of U.S. Respirator Users (final report). Anthrotech for NIOSH/NPPTL",
+   "url": "https://nap.nationalacademies.org/resource/11815/Anthrotech_report.pdf",
+   "read": "full text",
+   "who": "793 US women aged 18 to 66, weighted to the US population",
+   "how": "landmarked living people, calipers and tape",
+   "as_printed": "mean 339.5 mm, SD 30.9, range 260 to 505, n 793"
+  },
+  "S:usaarl_neck": {
+   "paper": "US Army Aeromedical Research Laboratory (1988). Anthropometry and Mass Distribution for Human Analogues, Volume I: Military Male Aviators. USAARL report 88-5",
+   "url": "https://smf.org/docs/articles/hic/USAARL_88-5.pdf",
+   "read": "full text",
+   "who": "male US military aviators",
+   "how": "regression to small, mid and large sizes",
+   "as_printed": "front neck length 83 (small), 84 (mid), 85 (large) mm; chin to crown 223, 228, 233 mm",
+   "keep_in_mind": "Men only."
+  },
+  "U:surf_ham_1": {
+   "paper": "Hamming D, Braman JP, Phadke V, LaPrade RF, Ludewig PM (2012). The accuracy of measuring glenohumeral motion with a surface humeral cuff. J Biomech 45(7):1161-1168",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3327809",
+   "read": "full text",
+   "who": "19 adults, 9 men and 10 women, mean age 34.9 (21 to 59)",
+   "how": "surface cuff near the elbow against bone pins in the humerus, living",
+   "as_printed": "9.2% to 15.3% of arc; about 10% at 15 degrees; > 30% past 90 degrees",
+   "checked": "once"
+  },
+  "U:surf_kul_1": {
+   "paper": "Kulesh PN, Fletcher MDA, Solomin LN (2015). Avoidance of external fixation pin induced rotational stiffness in the forearm; a cadaver study of soft tissue displacement relative to the varying position of radius and ulna fixation. SICOT-J",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4849262",
+   "read": "full text",
+   "who": "34 pairs cadaver upper limbs, donor age standardised 20 to 40 years, sex not reported",
+   "how": "cadaver, elbow extended, start neutral; skin mark displacement relative to the RADIUS; level I = neck of radius (near elbow), VIII = distal metaepiphysis (near wrist)",
+   "as_printed": "70 degrees pronation, levels I to VIII: 72, 52, 43, 32, 25, 20, 17, 10 mm; supination: 63, 60, 45, 39, 33, 30, 19, 15 mm",
+   "checked": "once"
+  },
+  "U:surf_kul_2": {
+   "paper": "Kulesh PN, Fletcher MDA, Solomin LN (2015). Avoidance of external fixation pin induced rotational stiffness in the forearm; a cadaver study of soft tissue displacement relative to the varying position of radius and ulna fixation. SICOT-J",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4849262",
+   "read": "full text",
+   "who": "34 pairs cadaver upper limbs, donor age standardised 20 to 40 years, sex not reported",
+   "how": "cadaver, elbow extended, start neutral; skin mark displacement relative to the RADIUS; level I = neck of radius (near elbow), VIII = distal metaepiphysis (near wrist)",
+   "as_printed": "70 degrees pronation, levels I to VIII: 81, 76, 65, 53, 46, 35, 21, 12 mm; supination: 40, 40, 34, 30, 27, 16, 15, 7 mm",
+   "checked": "once"
+  },
+  "U:surf_kul_3": {
+   "paper": "Kulesh PN, Fletcher MDA, Solomin LN (2015). Avoidance of external fixation pin induced rotational stiffness in the forearm; a cadaver study of soft tissue displacement relative to the varying position of radius and ulna fixation. SICOT-J",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4849262",
+   "read": "full text",
+   "who": "34 pairs cadaver upper limbs, donor age standardised 20 to 40 years, sex not reported",
+   "how": "cadaver, elbow extended, start neutral; skin mark displacement relative to the RADIUS; level I = neck of radius (near elbow), VIII = distal metaepiphysis (near wrist)",
+   "as_printed": "70 degrees pronation, levels I to VIII: 80, 67, 56, 45, 32, 35, 15, 10 mm",
+   "checked": "once"
+  },
+  "U:surf_war_1": {
+   "paper": "Warner MB, Heller MO (2025). The effect of elastic deformation and rigid displacement soft tissue artefact on glenohumeral axial rotation. Journal of Biomechanics 191, 112893",
+   "url": "https://eprints.soton.ac.uk/505073/2/1-s2.0-S0021929025004051-main.pdf",
+   "read": "full text",
+   "who": "13 wheelchair users (3 women, 10 men), 26 arms, mean age 30 +/- 10",
+   "how": "living, optical motion capture, full internal to external rotation; error against forearm-defined humerus frame",
+   "as_printed": "76.0 +/- 14.7 vs 124.7 +/- 18.3 degrees",
+   "checked": "once"
+  },
+  "U:surf_war_2": {
+   "paper": "Warner MB, Heller MO (2025). The effect of elastic deformation and rigid displacement soft tissue artefact on glenohumeral axial rotation. Journal of Biomechanics 191, 112893",
+   "url": "https://eprints.soton.ac.uk/505073/2/1-s2.0-S0021929025004051-main.pdf",
+   "read": "full text",
+   "who": "13 wheelchair users (3 women, 10 men), 26 arms, mean age 30 +/- 10",
+   "how": "living, optical motion capture, full internal to external rotation; error against forearm-defined humerus frame",
+   "as_printed": "98.5 +/- 16.1 vs 124.4 +/- 18.6 degrees",
+   "checked": "once"
+  },
+  "V:gt_1": {
+   "paper": "Marlijn ter Bekke, Linda Drijvers, Judith Holler (2024). Hand Gestures Have Predictive Potential During Conversation: An Investigation of the Timing of Gestures in Relation to Speech. Cognitive Science 48(1), e13407",
+   "url": "https://pure.mpg.de/pubman/item/item_3565972_2/component/file_3565973/TerBekke_Drijvers_Holler_2024_hand%20gestures%20have....pdf",
+   "read": "full text",
+   "who": "34 pairs of friends, 51 female and 17 male, mean age 23.1, native Dutch",
+   "how": "free, discussion and planning talk, 60 min per pair, video 25 fps, 439+359 representational gestures",
+   "as_printed": "644 ms before (SD 648); 94% start before the word",
+   "keep_in_mind": "Mean. Dutch, picture-like gestures only, 34 pairs who knew each other."
+  },
+  "V:gt_10": {
+   "paper": "Stefanie Jannedy, Norma Mendoza-Denton (2005). Structuring Information through Gesture and Intonation. Interdisciplinary Studies on Information Structure 03:199-244",
+   "url": "https://core.ac.uk/download/14510013.pdf",
+   "read": "full text",
+   "who": "1 woman speaking at a public meeting, USA",
+   "how": "130 s of video, standing speaker with strong feeling",
+   "as_printed": "95.7% of peaks have an accent; 69.4% of accents have a peak",
+   "keep_in_mind": "One US English speaker, a 130 second political speech."
+  },
+  "V:gt_100": {
+   "paper": "Brookes H, Agyepong D, White M, Yalala S (names seen on the university's record of the published version) (2023). The development of speech and gesture in Sesotho oral narratives. Gesture (published as 'The development of speech and gesture in Sesotho narratives'; year 2023 is from the first record, the pure.ug.edu.gh record gives 2024)",
+   "url": "https://ugspace.ug.edu.gh/items/43cf9304-01cf-419e-a9c0-c5a882b1dc75",
+   "read": "abstract only",
+   "who": "12 children 5-6, 12 children 9-10, 12 adults, Sesotho speakers",
+   "how": "retelling of a wordless cartoon",
+   "as_printed": "no figure in the open abstract; 12 adults"
+  },
+  "V:gt_101": {
+   "paper": "Ramona Kunene-Nicolas (2015). Zulu oral narrative development from a speech and gesture perspective. Per Linguam 31(3):1-18",
+   "url": "https://perlinguam.journals.ac.za/pub/article/view/560/658",
+   "read": "full text",
+   "who": "46 isiZulu speakers in KwaZulu-Natal, South Africa: 34 children and 12 adults",
+   "how": "retelling of a wordless cartoon, video annotation",
+   "as_printed": "adults 1.3 per clause (SD 0.4), 48.9 clauses (SD 7.9); age 11-12: 0.8 (0.4); 9-10: 0.5 (0.3); 5-6: 0.3 (0.3)",
+   "keep_in_mind": "12 adults."
+  },
+  "V:gt_102": {
+   "paper": "Ramona Kunene-Nicolas (2015). Zulu oral narrative development from a speech and gesture perspective. Per Linguam 31(3):1-18",
+   "url": "https://perlinguam.journals.ac.za/pub/article/view/560/658",
+   "read": "full text",
+   "who": "46 isiZulu speakers in KwaZulu-Natal, South Africa: 34 children and 12 adults",
+   "how": "retelling of a wordless cartoon, video annotation",
+   "as_printed": "no deictic gestures"
+  },
+  "V:gt_103": {
+   "paper": "Kunene Nicolas R, Guidetti M, Colletta JM (2017). A cross-linguistic study of the development of gesture and speech in Zulu and French oral narratives. J Child Lang 44(1):36-62",
+   "url": "https://www.cambridge.org/core/product/55CC7651CA63617E2BE2346C123FEADA/core-reader",
+   "read": "abstract only",
+   "who": "72 speakers, isiZulu and French adults and children",
+   "how": "story retelling",
+   "as_printed": "no figure in the open part; 72 stories",
+   "keep_in_mind": "Abstract only. The 72 stories are Zulu and French together. Zulu stories were also longer, so this is not a rate."
+  },
+  "V:gt_104": {
+   "paper": "Authors not shown on the page (2001). Pointing left in Ghana: How a taboo on the use of the left hand influences gestural practice (title from our first record). Gesture 1(1)",
+   "url": "https://www.jbe-platform.com/content/journals/10.1075/gest.1.1.06kit",
+   "read": "abstract only",
+   "who": "people giving route directions in Ghana; number not in the open abstract",
+   "how": "natural route directions, video",
+   "as_printed": "no figure in the open abstract",
+   "keep_in_mind": "Abstract only. It says 'many people' hold the taboo and left-hand pointing 'is not suppressed fully'."
+  },
+  "V:gt_105": {
+   "paper": "Ahmed S (2015). Multimodal-bilingual oral narrative development of Zulu children and adults. Master's thesis, University of the Witwatersrand",
+   "url": "https://wiredspace.wits.ac.za/server/api/core/bitstreams/d5dfb017-b587-4d2a-97c7-67544214b64a/content",
+   "read": "full text",
+   "who": "55 isiZulu speakers, children and adults",
+   "how": "retelling a wordless cartoon in isiZulu or English",
+   "as_printed": "one instance in 55 videos",
+   "keep_in_mind": "Counts deictic gestures at things present in the room. 55 isiZulu speakers, 30 telling in isiZulu and 25 in English. Cartoon retelling, so nothing was there to point at."
+  },
+  "V:gt_106": {
+   "paper": "Victoria Nyst (2016). The depiction of size and shape in gestures accompanying object descriptions in Anyi (Côte d’Ivoire) and in Dutch (The Netherlands). Gesture 15(2):156-191",
+   "url": "https://benjamins.com/catalog/gest.15.2.02nys",
+   "read": "abstract only",
+   "who": "Anyi speakers, Ivory Coast, and Dutch speakers; numbers not in the abstract",
+   "how": "describing objects",
+   "as_printed": "all Anyi speakers, no Dutch speakers",
+   "keep_in_mind": "Abstract only, full text not open. The abstract says body parts, the arm example was not checked."
+  },
+  "V:gt_11": {
+   "paper": "Shattuck-Hufnagel S, Ren A (2018). The Prosodic Characteristics of Non-referential Co-speech Gestures in a Sample of Academic-Lecture-Style Speech. Front Psychol 9:1514",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6137092",
+   "read": "full text",
+   "who": "1 male lecturer, English",
+   "how": "standing behind a podium, about 23.5 min usable video, 1,334 gestures",
+   "as_printed": "83.1% overlap, 17% do not (1,108 of 1,333)",
+   "keep_in_mind": "One male lecturer."
+  },
+  "V:gt_14": {
+   "paper": "Ed Donnellan, Levent Emir Özder, Hillarie Man, Beata Grzyb, Yan Gu, Gabriella Vigliocco (2022). Timing relationships between representational gestures and speech: A corpus based investigation. Proceedings of the Annual Meeting of the Cognitive Science Society 44",
+   "url": "https://escholarship.org/content/qt7w349725/qt7w349725.pdf",
+   "read": "full text",
+   "who": "24 adults (14 women, 10 men), mean age 24.5, English",
+   "how": "conversation about objects, 1,803 meaning-bearing gestures",
+   "as_printed": "preparation 814 ms; stroke 370 ms before",
+   "keep_in_mind": "Also 'the estimated latency between stroke and LA is around 370ms'. Both are mixed-model estimates, 1,803 picture-like gestures, 24 speakers. The language was not found stated in the text."
+  },
+  "V:gt_15": {
+   "paper": "Myslyvyi K, Lorenzen J, Baumann S (2026). Multimodal prosody in German - Evidence for the additive nature of gestural and accentual prominence in form and timing. Speech Prosody 2026, pp. 559-563",
+   "url": "https://www.isca-archive.org/speechprosody_2026/myslyvyi26_speechprosody.pdf",
+   "read": "full text",
+   "who": "1 woman about 30, German",
+   "how": "TED talk, 8 min 35 s, standing, 378 strokes, video annotation",
+   "as_printed": "inside 55.43% (199); next syllable 29.53% (106); farther 15.04% (54)",
+   "keep_in_mind": "Adjacent 106 (29.53), non-adjacent 54 (15.04). Adjacent means before or after, not only the next one. One German woman speaker."
+  },
+  "V:gt_2": {
+   "paper": "Marlijn ter Bekke, Linda Drijvers, Judith Holler (2024). Hand Gestures Have Predictive Potential During Conversation: An Investigation of the Timing of Gestures in Relation to Speech. Cognitive Science 48(1), e13407",
+   "url": "https://pure.mpg.de/pubman/item/item_3565972_2/component/file_3565973/TerBekke_Drijvers_Holler_2024_hand%20gestures%20have....pdf",
+   "read": "full text",
+   "who": "34 pairs of friends, 51 female and 17 male, mean age 23.1, native Dutch",
+   "how": "free, discussion and planning talk, 60 min per pair, video 25 fps, 439+359 representational gestures",
+   "as_printed": "193 ms before (SD 616); 60% before the word",
+   "keep_in_mind": "Mean. Dutch."
+  },
+  "V:gt_20": {
+   "paper": "Ghaleb, Burenko, Rasenberg, Pouw, Toni, Uhrig, Wilson, Holler, Ozyurek, Fernandez (2024). Leveraging Speech for Gesture Detection in Multimodal Communication. arXiv 2404.14952v1",
+   "url": "https://arxiv.org/html/2404.14952v1",
+   "read": "full text",
+   "who": "38 people, 19 pairs, Dutch",
+   "how": "face-to-face object description task, 16 h video, 6,106 strokes, 29.97 fps",
+   "as_printed": "mean 0.58 s; median 0.42 s; 6,106 strokes",
+   "keep_in_mind": "The numbers describe the Rasenberg et al. (2022) dialogue data, 19 pairs doing a task. Language not stated in the paper."
+  },
+  "V:gt_21": {
+   "paper": "Gullberg M, Kita S (2009). Attention to Speech-Accompanying Gestures: Eye Movements and Information Uptake. J Nonverbal Behav 33(4):251-277",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2766498",
+   "read": "full text",
+   "who": "clips from Dutch speakers retelling stories; viewers 30 and 45 Dutch students",
+   "how": "video coded at 25 fps (40 ms); values are the target gestures chosen for the test",
+   "as_printed": "central no hold 1,385 ms (SD 493); peripheral no hold 1,370 (696); with hold 1,460 + 570 (677 + 428) central, 1,490 + 580 (962 + 334) peripheral",
+   "keep_in_mind": "These are the chosen test clips, not a corpus average; the page does not spell out that the sum is stroke plus hold."
+  },
+  "V:gt_22": {
+   "paper": "Gullberg M, Kita S (2009). Attention to Speech-Accompanying Gestures: Eye Movements and Information Uptake. J Nonverbal Behav 33(4):251-277",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2766498",
+   "read": "full text",
+   "who": "clips from Dutch speakers retelling stories; viewers 30 and 45 Dutch students",
+   "how": "video coded at 25 fps (40 ms); values are the target gestures chosen for the test",
+   "as_printed": "575 ms mean"
+  },
+  "V:gt_23": {
+   "paper": "Krivokapić J, Tiede MK, Tyrone ME (2017). A kinematic study of prosodic structure in articulatory and manual gestures: results from a novel method of data collection. Laboratory Phonology 8(1):3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5472837",
+   "read": "full text",
+   "who": "2 native speakers of American English: 1 male 27, 1 female 23",
+   "how": "pointing at a target while reading sentences, articulograph plus motion capture",
+   "as_printed": "out 453 to 514 ms (SD 67 to 88); plateau 170 to 264 ms; return 484 to 616 ms (speaker 2)",
+   "keep_in_mind": "Speaker 2 only. Out brackets are SD; plateau 170 to 264.17 (SE 21.46) and return 483.65 to 615.95 (SE 21.02) are SE. Return is not strictly longer with emphasis: deaccented 512.5 exceeds broad 483.65."
+  },
+  "V:gt_24": {
+   "paper": "Krivokapić J, Tiede MK, Tyrone ME (2017). A kinematic study of prosodic structure in articulatory and manual gestures: results from a novel method of data collection. Laboratory Phonology 8(1):3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5472837",
+   "read": "full text",
+   "who": "2 native speakers of American English: 1 male 27, 1 female 23",
+   "how": "pointing at a target while reading sentences, articulograph plus motion capture",
+   "as_printed": "515.65, 525.91, 561.2 ms (SE about 10) for broad, narrow, contrastive (speaker 1)",
+   "keep_in_mind": "SE, one speaker."
+  },
+  "V:gt_25": {
+   "paper": "Shattuck-Hufnagel S, Ren A (2018). The Prosodic Characteristics of Non-referential Co-speech Gestures in a Sample of Academic-Lecture-Style Speech. Front Psychol 9:1514",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6137092",
+   "read": "full text",
+   "who": "1 male lecturer, English",
+   "how": "standing behind a podium, about 23.5 min usable video, 1,334 gestures",
+   "as_printed": "870 ms beat-like; 992 ms somewhat beat-like; 1,119 ms not beat-like (end of stroke to next start)",
+   "keep_in_mind": "Means, no SD given; 'measured from the end of one stroke to the beginning of the next' inside a gesture group. One male lecturer."
+  },
+  "V:gt_29": {
+   "paper": "Michael Neff, Michael Kipp, Irene Albrecht, Hans-Peter Seidel (2008). Gesture Modeling and Animation Based on a Probabilistic Recreation of Speaker Style. ACM Transactions on Graphics (author copy, volume not printed)",
+   "url": "https://www.cs.ucdavis.edu/~neff/papers/gestureTOG.pdf",
+   "read": "full text",
+   "who": "2 male US talk show hosts, 9:04 and 8:31 min",
+   "how": "seated TV talk, video annotation, 229 and 192 gestures",
+   "as_printed": "share with 1,2,3,4,5,6,>6 gestures: speaker JL 35.7, 15.7, 17.1, 5.7, 11.4, 5.7, 8.6%; MR 33.3, 16.7, 11.1, 14.8, 9.3, 3.7, 11.1%",
+   "keep_in_mind": "Two speakers only."
+  },
+  "V:gt_30": {
+   "paper": "Kipp M, Neff M, Kipp KH, Albrecht I (2007). Towards Natural Gesture Synthesis: Evaluating Gesture Units in a Data-Driven Approach to Gesture Synthesis. IVA 2007 (Intelligent Virtual Agents)",
+   "url": "https://www.cs.ucdavis.edu/~neff/papers/GestureSynthesisIVA07.pdf",
+   "read": "as cited by this paper",
+   "who": "2 male US talk show hosts; McNeill's subjects for comparison",
+   "how": "seated TV talk, 18 min, video annotation",
+   "as_printed": "56, 14, 8, 8, 4, 2, 8% for 1,2,3,4,5,6,>6",
+   "keep_in_mind": "Cited from McNeill 1992, original not read. The paper's own two TV hosts: 35.7 and 33.3% single gestures."
+  },
+  "V:gt_31": {
+   "paper": "Michael Neff, Michael Kipp, Irene Albrecht, Hans-Peter Seidel (2008). Gesture Modeling and Animation Based on a Probabilistic Recreation of Speaker Style. ACM Transactions on Graphics (author copy, volume not printed)",
+   "url": "https://www.cs.ucdavis.edu/~neff/papers/gestureTOG.pdf",
+   "read": "full text",
+   "who": "2 male US talk show hosts, 9:04 and 8:31 min",
+   "how": "seated TV talk, video annotation, 229 and 192 gestures",
+   "as_printed": "JL 574 phases, 229 gestures, 70 units in 9:04; MR 496, 192, 54 in 8:31"
+  },
+  "V:gt_32": {
+   "paper": "Michael Neff, Michael Kipp, Irene Albrecht, Hans-Peter Seidel (2008). Gesture Modeling and Animation Based on a Probabilistic Recreation of Speaker Style. ACM Transactions on Graphics (author copy, volume not printed)",
+   "url": "https://www.cs.ucdavis.edu/~neff/papers/gestureTOG.pdf",
+   "read": "full text",
+   "who": "2 male US talk show hosts, 9:04 and 8:31 min",
+   "how": "seated TV talk, video annotation, 229 and 192 gestures",
+   "as_printed": "strokes moved 0.3 s earlier (after-strokes 0.12 s); preparation 0.4 s inside a chain, 0.8 s from rest; gestures under 1.5 s apart are chained",
+   "keep_in_mind": "The 1.5 s threshold merges gesture units closer than that, 'We found θunit = 1.5 seconds to be a good value'. These are system settings, not measurements."
+  },
+  "V:gt_33": {
+   "paper": "Myslyvyi K, Lorenzen J, Baumann S (2026). Multimodal prosody in German - Evidence for the additive nature of gestural and accentual prominence in form and timing. Speech Prosody 2026, pp. 559-563",
+   "url": "https://www.isca-archive.org/speechprosody_2026/myslyvyi26_speechprosody.pdf",
+   "read": "full text",
+   "who": "1 woman about 30, German",
+   "how": "TED talk, 8 min 35 s, standing, 378 strokes, video annotation",
+   "as_printed": "weak 45.5%, typical 45.8%, strong 8.7% of 378; 103 gesture units",
+   "keep_in_mind": "'103 G-units and 378 strokes'. One German woman speaker."
+  },
+  "V:gt_4": {
+   "paper": "Marlijn ter Bekke, Linda Drijvers, Judith Holler (2024). Hand Gestures Have Predictive Potential During Conversation: An Investigation of the Timing of Gestures in Relation to Speech. Cognitive Science 48(1), e13407",
+   "url": "https://pure.mpg.de/pubman/item/item_3565972_2/component/file_3565973/TerBekke_Drijvers_Holler_2024_hand%20gestures%20have....pdf",
+   "read": "full text",
+   "who": "34 pairs of friends, 51 female and 17 male, mean age 23.1, native Dutch",
+   "how": "free, discussion and planning talk, 60 min per pair, video 25 fps, 439+359 representational gestures",
+   "as_printed": "644 minus 193 = 451 ms",
+   "keep_in_mind": "the paper does not print it."
+  },
+  "V:gt_40": {
+   "paper": "Alibali MW, Heath DC, Myers HJ (2001). Effects of visibility between speaker and listener on gesture production: some gestures are meant to be seen. Journal of Memory and Language 44:169-188",
+   "url": "https://alibali.psych.wisc.edu/wp-content/uploads/sites/371/2018/02/AlibaliHeathMyers2001.pdf",
+   "read": "full text",
+   "who": "16 narrators, 8 male and 8 female, US undergraduates",
+   "how": "cartoon retelling, face to face against behind a screen",
+   "as_printed": "per 100 words: iconic 7.19 (SE 0.74); beat 4.24 (0.73); metaphoric 1.68 (0.30); spatial pointing 1.13 or 0.62 (order)",
+   "keep_in_mind": "Beat 4.24 leaves out beats laid on top of other gestures. Pointing 1.13 if face to face came first, 0.62 if the screen came first."
+  },
+  "V:gt_41": {
+   "paper": "Alibali MW, Heath DC, Myers HJ (2001). Effects of visibility between speaker and listener on gesture production: some gestures are meant to be seen. Journal of Memory and Language 44:169-188",
+   "url": "https://alibali.psych.wisc.edu/wp-content/uploads/sites/371/2018/02/AlibaliHeathMyers2001.pdf",
+   "read": "full text",
+   "who": "16 narrators, 8 male and 8 female, US undergraduates",
+   "how": "cartoon retelling, face to face against behind a screen",
+   "as_printed": "meaning-bearing 14.82 per min (SE 1.72); beats 7.42 (SE 1.27); together about 22",
+   "keep_in_mind": "Beats 7.42 (SE 1.27), counting superimposed beats. Cartoon retelling, so higher than ordinary talk may be."
+  },
+  "V:gt_42": {
+   "paper": "Shattuck-Hufnagel S, Ren A (2018). The Prosodic Characteristics of Non-referential Co-speech Gestures in a Sample of Academic-Lecture-Style Speech. Front Psychol 9:1514",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6137092",
+   "read": "full text",
+   "who": "1 male lecturer, English",
+   "how": "standing behind a podium, about 23.5 min usable video, 1,334 gestures",
+   "as_printed": "94.6% non-referential, 5.4% referential, 1,334 gestures",
+   "keep_in_mind": "'and 70 (5.4%) as Referential'; percentages are of 1,333. One male lecturer."
+  },
+  "V:gt_43": {
+   "paper": "Andy Lücking, Kirsten Bergman, Florian Hahn, Stefan Kopp, Hannes Rieser (2010). The Bielefeld Speech and Gesture Alignment Corpus (SaGA). LREC workshop",
+   "url": "https://core.ac.uk/download/15987386.pdf",
+   "read": "full text",
+   "who": "25 dialogues, German",
+   "how": "route giving after a virtual town ride, 280 min video",
+   "as_printed": "4,961 iconic or pointing and about 1,000 discourse gestures; 39,435 words; 280 min",
+   "keep_in_mind": "Also 'approximately 1000 discourse gestures and 39,435 words'. One per 8 words is picture-like and pointing only (39,435 / 4,961 = 7.9); with discourse gestures it is about 6.6."
+  },
+  "V:gt_44": {
+   "paper": "Andy Lücking, Kirsten Bergman, Florian Hahn, Stefan Kopp, Hannes Rieser (2010). The Bielefeld Speech and Gesture Alignment Corpus (SaGA). LREC workshop",
+   "url": "https://core.ac.uk/download/15987386.pdf",
+   "read": "full text",
+   "who": "25 dialogues, German",
+   "how": "route giving after a virtual town ride, 280 min video",
+   "as_printed": "direction only",
+   "keep_in_mind": "Also 'Both Router and Follower predominantly use their right hands.'"
+  },
+  "V:gt_45": {
+   "paper": "Chui K (2005). Topicality and Gesture in Chinese Conversational Discourse. Language and Linguistics 6(4):635-654",
+   "url": "https://ah.lib.nccu.edu.tw/bitstream/140.119/29443/1/100.pdf",
+   "read": "full text",
+   "who": "5 chats among Taiwan students",
+   "how": "free chat among friends, about 20 min each, 1,475 gestures",
+   "as_printed": "beats 52.9%; iconic 23.3%; spatial 11.3%; deictic 10.7%; metaphoric 1.8%; 1,475 gestures",
+   "keep_in_mind": "they add up."
+  },
+  "V:gt_46": {
+   "paper": "Hensel LB, Cheng S, Marsella S (2025). A richly annotated dataset of co-speech hand gestures across diverse speaker contexts. Scientific Data 12:1748",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12589646/",
+   "read": "full text",
+   "who": "9 US English speakers (3 lecturers, 3 politicians, 3 clinicians; 5 women, 4 men)",
+   "how": "public talks and clinician videos, 3 h 46 min, 2,373 gestures, video annotation",
+   "as_printed": "beats 45.74%; metaphoric 37.56% of 2,373",
+   "keep_in_mind": "Speakers are lecturers, politicians in televised speeches, and clinicians in mock therapy with actors."
+  },
+  "V:gt_47": {
+   "paper": "House D, Alexanderson S, Beskow J (2015). On the temporal domain of co-speech gestures: syllable, phrase or talk spurt?. Proceedings of Fonetik 2015, Lund University, pp. 63-68",
+   "url": "https://journals.lub.lu.se/LWPL/article/download/19774/17860/47202",
+   "read": "full text",
+   "who": "2 Swedish pairs",
+   "how": "free dialogue, 5 min each, motion capture 100 fps",
+   "as_printed": "over half of talk stretches in one dialogue, about 15% in the other",
+   "keep_in_mind": "Dialogue 1: 'well over half of all the talk spurts'. Swedish, 2 dialogues only."
+  },
+  "V:gt_48": {
+   "paper": "Kosmala L., Candea M., Morgenstern A. (2019). Synchronization of (dis)fluent speech and gesture: A multimodal approach to (dis)fluency. Proceedings of the 6th Gesture and Speech in Interaction, GESPIN 6, pp. 56-61",
+   "url": "https://digital.ub.uni-paderborn.de/hs/download/pdf/3197526",
+   "read": "full text",
+   "who": "6 students 18 to 21 (3 French, 3 American)",
+   "how": "talk in pairs in first and second language, 10 videos, about 40 min; sample is moments around speech breaks",
+   "as_printed": "64%",
+   "keep_in_mind": "Six students only, French and English, first and second language."
+  },
+  "V:gt_5": {
+   "paper": "Ebert C, Evert S, Wilmes K (2011). Focus Marking via Gestures. Proceedings of Sinn & Bedeutung 15, pp. 193-208, Universaar, Saarbruecken",
+   "url": "https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/download/372/305/615",
+   "read": "full text",
+   "who": "2 men, German, one SaGA dialogue",
+   "how": "20 min route description, 275 gestures, video",
+   "as_printed": "0.36 s before; SD about 0.55 s"
+  },
+  "V:gt_50": {
+   "paper": "Lausberg H, Kita S (2003). The content of the message influences the hand choice in co-speech gestures and in gesturing without speaking. Brain and Language 86:57-69 (venue from the first record, not seen again)",
+   "url": "https://pure.mpg.de/pubman/item/item_58630_2/component/file_58631/Lausberg_2003_content.pdf",
+   "read": "as cited by this paper",
+   "who": "own test: 10 right-handed adults, 5 women; ranges from earlier studies of right-handers",
+   "how": "describing short films; earlier studies: free talk",
+   "as_printed": "left share of one-hand gestures 25% to 39%",
+   "keep_in_mind": "Cited figures: Kimura 1973a 25%, Dalby 1980 25%, Lavergne and Kimura 1987 39%. The 31% and 34% are for representational and iconic gestures only."
+  },
+  "V:gt_51": {
+   "paper": "Lausberg H, Kita S (2003). The content of the message influences the hand choice in co-speech gestures and in gesturing without speaking. Brain and Language 86:57-69 (venue from the first record, not seen again)",
+   "url": "https://pure.mpg.de/pubman/item/item_58630_2/component/file_58631/Lausberg_2003_content.pdf",
+   "read": "as cited by this paper",
+   "who": "own test: 10 right-handed adults, 5 women; ranges from earlier studies of right-handers",
+   "how": "describing short films; earlier studies: free talk",
+   "as_printed": "24% to 34% of all; one study: men 21 to 22%, women 16 to 27%",
+   "keep_in_mind": "Cited figures: 24% Kimura, 34% Sousa-Poza. Lower values are listed too: Dalby men 21-22%, women 16-27%; Stephens 22%. So 16% to 34% is the true spread."
+  },
+  "V:gt_52": {
+   "paper": "Chu M, Meyer A, Foulkes L, Kita S (2013). Individual Differences in Frequency and Saliency of Speech-Accompanying Gestures: The Role of Cognitive Abilities and Empathy. J Exp Psychol Gen 143(2):694-709",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3970852",
+   "read": "full text",
+   "who": "122 native British English speakers, 71 women and 51 men, mean age 19.4",
+   "how": "explaining phrase meanings and solving social problems aloud, 8,646 gestures, video",
+   "as_printed": "per 100 words: picture-like 6.05 (SD 4.48, 0 to 19.07); hand-over 1.47 (SD 1.48); palm-showing 0.80 (SD 0.75)"
+  },
+  "V:gt_54": {
+   "paper": "Dosso JA, Whishaw IQ (2012). Resting hand postures: An index of what a speaker may do next. Gesture 12(1):84-95",
+   "url": "https://benjamins.com/catalog/gest.12.1.05dos",
+   "read": "abstract only",
+   "who": "pairs of adults, Canada; number not in the abstract",
+   "how": "debating a topic, video",
+   "as_printed": "no figure in the abstract: Collected goes with going on, Stationed with finishing",
+   "keep_in_mind": "Abstract only. 'A Stationed hand posture was frequently associated with a speaker's concluding statements.' A tendency, worded as 'might reflect an intention'."
+  },
+  "V:gt_60": {
+   "paper": "Ferstl Y, Neff M, McDonnell R (2020). Understanding the Predictability of Gesture Parameters from Speech and their Perceptual Importance. IVA '20, ACM, 8 pages",
+   "url": "https://arxiv.org/pdf/2010.00995",
+   "read": "full text",
+   "who": "2 right-handed male English speakers; 6 h and 4 h of motion capture; almost 23,700 strokes",
+   "how": "conversational monologue, motion capture",
+   "as_printed": "left 0.59 m/s (SD 0.46, MAD 0.34); right 0.70 m/s (SD 0.49, MAD 0.37)",
+   "keep_in_mind": "It is the maximum in the stroke. The paper says 'hand'; the wrist is named only for path length."
+  },
+  "V:gt_61": {
+   "paper": "Ferstl Y, Neff M, McDonnell R (2020). Understanding the Predictability of Gesture Parameters from Speech and their Perceptual Importance. IVA '20, ACM, 8 pages",
+   "url": "https://arxiv.org/pdf/2010.00995",
+   "read": "full text",
+   "who": "2 right-handed male English speakers; 6 h and 4 h of motion capture; almost 23,700 strokes",
+   "how": "conversational monologue, motion capture",
+   "as_printed": "left 0.25 m (SD 0.30); right 0.32 m (SD 0.34)",
+   "keep_in_mind": "Right: 0.32 m (std=0.34 m). Summed wrist movement."
+  },
+  "V:gt_62": {
+   "paper": "Ferstl Y, Neff M, McDonnell R (2020). Understanding the Predictability of Gesture Parameters from Speech and their Perceptual Importance. IVA '20, ACM, 8 pages",
+   "url": "https://arxiv.org/pdf/2010.00995",
+   "read": "full text",
+   "who": "2 right-handed male English speakers; 6 h and 4 h of motion capture; almost 23,700 strokes",
+   "how": "conversational monologue, motion capture",
+   "as_printed": "left 0.15 m (SD 0.14); right 0.19 m (SD 0.15)",
+   "keep_in_mind": "Right: 0.19 m (std=0.15 m)."
+  },
+  "V:gt_64": {
+   "paper": "Ferstl Y, Neff M, McDonnell R (2020). Understanding the Predictability of Gesture Parameters from Speech and their Perceptual Importance. IVA '20, ACM, 8 pages",
+   "url": "https://arxiv.org/pdf/2010.00995",
+   "read": "full text",
+   "who": "2 right-handed male English speakers; 6 h and 4 h of motion capture; almost 23,700 strokes",
+   "how": "conversational monologue, motion capture",
+   "as_printed": "left 14.43 deg (SD 16.28); right -21.58 deg (SD 13.61)",
+   "keep_in_mind": "Right -21.58 (13.61). Swivel about the shoulder to wrist axis; outward is positive on the left and negative on the right, so both elbows are out."
+  },
+  "V:gt_65": {
+   "paper": "Ferstl Y, Neff M, McDonnell R (2020). Understanding the Predictability of Gesture Parameters from Speech and their Perceptual Importance. IVA '20, ACM, 8 pages",
+   "url": "https://arxiv.org/pdf/2010.00995",
+   "read": "full text",
+   "who": "2 right-handed male English speakers; 6 h and 4 h of motion capture; almost 23,700 strokes",
+   "how": "conversational monologue, motion capture",
+   "as_printed": "left 0.16 m/s2 (SD 0.58); right 0.22 m/s2 (SD 0.61)",
+   "keep_in_mind": "Right 0.22 (0.61). Mean acceleration up to the first major speed peak."
+  },
+  "V:gt_70": {
+   "paper": "Authors not shown on the page (2023). Age- and sex-related differences in upper-body joint and endpoint kinematics during a drinking task in healthy adults. PeerJ",
+   "url": "https://peerj.com/articles/16571",
+   "read": "full text",
+   "who": "32 healthy adults, 14 women and 18 men, Japan",
+   "how": "seated on a stool, drinking task, motion capture",
+   "as_printed": "women: peak 811 mm/s (SD 105), 1.03 s (SD 0.21), peak at 27.3% (SD 5.9); men 864 (144), 1.15 (0.24), 30.8 (8.7); younger 858 (139), 1.01 (0.22), 32.2 (8.6)",
+   "keep_in_mind": "Reach for a glass. What the percent is taken of is not spelled out in the paper."
+  },
+  "V:gt_71": {
+   "paper": "Authors not shown on the page (2023). Age- and sex-related differences in upper-body joint and endpoint kinematics during a drinking task in healthy adults. PeerJ",
+   "url": "https://peerj.com/articles/16571",
+   "read": "full text",
+   "who": "32 healthy adults, 14 women and 18 men, Japan",
+   "how": "seated on a stool, drinking task, motion capture",
+   "as_printed": "peak at 55.6% (SD 6.8) younger, 57.8% (SD 9.0) women; peak speed 807 mm/s (SD 212) women",
+   "keep_in_mind": "Phase is 'withdrawing' (glass let go, hand back to start). The paper's 'returning' phase is putting the glass down, with other numbers. Mean ± SD. What the percent is taken of is not spelled out in the paper."
+  },
+  "V:gt_72": {
+   "paper": "Murphy MA, Sunnerhagen KS, Johnels B, Willén C (2006). Three-dimensional kinematic motion analysis of a daily activity drinking from a glass: a pilot study. J Neuroeng Rehabil 3:18",
+   "url": "https://jneuroengrehab.biomedcentral.com/articles/10.1186/1743-0003-3-18/tables/2",
+   "read": "full text",
+   "who": "healthy adults; number not on the table page",
+   "how": "seated, reaching for a glass and drinking, motion capture",
+   "as_printed": "reach 1.21 s (SD 0.22), peak 551 mm/s (SD 78.3) at 34.3% (SD 5.7); return 1.00 s (SD 0.14), 560 mm/s (SD 79.1)",
+   "keep_in_mind": "20 healthy adults reaching for a glass; speed of a hand marker on the middle knuckle."
+  },
+  "V:gt_73": {
+   "paper": "Authors not shown on the page (2021). not shown on the table page (Table 3 only). Journal of NeuroEngineering and Rehabilitation, article s12984-021-00895-3",
+   "url": "https://jneuroengrehab.biomedcentral.com/articles/10.1186/s12984-021-00895-3/tables/3",
+   "read": "full text",
+   "who": "44 non-disabled adults",
+   "how": "seated drinking task",
+   "as_printed": "peak 651 mm/s (SD 116) main arm, 632 (SD 91) other arm; peak at 41% (SD 6) and 42% (SD 8)",
+   "keep_in_mind": "Time to peak row: 41 (6), 42 (8), 42 (5) percent. n=44 non-disabled. Bracket type not stated on the page, SD assumed. Task not shown on this page."
+  },
+  "V:gt_8": {
+   "paper": "Pouw W, Trujillo JP, Dixon JA (2019). The quantification of gesture-speech synchrony: A tutorial and validation of multimodal data acquisition using device-based and video-based motion tracking. Behavior Research Methods (journal not shown in the text read)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148275",
+   "read": "full text",
+   "who": "male speakers only, 392 gestures; number of speakers not in the text read",
+   "how": "cartoon retelling, magnetic tracker (Polhemus) and video tracking",
+   "as_printed": "-10 ms (SD 385) magnetic tracker; 39 ms (401) video network; -14 ms (359) pixel change",
+   "keep_in_mind": "Page does not define the sign;"
+  },
+  "V:gt_80": {
+   "paper": "Mueller SM, Martin S, Grunwald M (2019). Self-touch: Contact durations and point of touch of spontaneous facial self-touches differ depending on cognitive and emotional load. PLoS One 14(3):e0213677",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6413902",
+   "read": "full text",
+   "who": "54 of 60 right-handed volunteers touched the face; 30 men and 30 women, mean age 25.7, Germany",
+   "how": "memory task with unpleasant sounds, alone, muscle sensors and video; NOT talking",
+   "as_printed": "contact 1.76 s (SD 1.53); to face 0.91 s (SD 0.35); away 0.98 s (SD 0.59)",
+   "keep_in_mind": "Across all phases."
+  },
+  "V:gt_85": {
+   "paper": "Pang HT, Canarslan F, Chu M (2022). Individual Differences in Conversational Self-Touch Frequency Correlate with State Anxiety. J Nonverbal Behav 46:299-319",
+   "url": "https://aura.abdn.ac.uk/bitstreams/e9a83322-3da7-41e0-8776-d1fb4ca4db92/download",
+   "read": "full text",
+   "who": "127 adults, 94 women and 33 men, mean age 21.5, mostly native English, UK",
+   "how": "telling cartoon stories and solving social problems aloud to a listener sitting opposite",
+   "as_printed": "24.50% (SD 25) story; 36.40% (SD 25) social problem; share of talk time",
+   "keep_in_mind": "Brackets are SD, skewness, kurtosis; SD printed as 0.25, a share, so 25 points. Self touch while talking, 127 people."
+  },
+  "V:gt_86": {
+   "paper": "Pang HT, Canarslan F, Chu M (2022). Individual Differences in Conversational Self-Touch Frequency Correlate with State Anxiety. J Nonverbal Behav 46:299-319",
+   "url": "https://aura.abdn.ac.uk/bitstreams/e9a83322-3da7-41e0-8776-d1fb4ca4db92/download",
+   "read": "full text",
+   "who": "127 adults, 94 women and 33 men, mean age 21.5, mostly native English, UK",
+   "how": "telling cartoon stories and solving social problems aloud to a listener sitting opposite",
+   "as_printed": "story 5.48 (SD 4.84), 81.5% of trials with one or more; social problem 14.52 (SD 9.61), 95.67%",
+   "keep_in_mind": "Social problem figures come from the social dilemma task."
+  },
+  "V:gt_87": {
+   "paper": "Pang HT, Canarslan F, Chu M (2022). Individual Differences in Conversational Self-Touch Frequency Correlate with State Anxiety. J Nonverbal Behav 46:299-319",
+   "url": "https://aura.abdn.ac.uk/bitstreams/e9a83322-3da7-41e0-8776-d1fb4ca4db92/download",
+   "read": "full text",
+   "who": "127 adults, 94 women and 33 men, mean age 21.5, mostly native English, UK",
+   "how": "telling cartoon stories and solving social problems aloud to a listener sitting opposite",
+   "as_printed": "r = .32 with state anxiety, .27 with trait anxiety",
+   "keep_in_mind": "Both tasks pooled, N = 127. 'Reads as nervous' to a viewer is not what was measured; it is self-reported anxiety."
+  },
+  "V:gt_9": {
+   "paper": "Rohrer PL, Hong Y, Bosker HR (2024). Gestures time to vowel onset and change the acoustics of the word in Mandarin. Speech Prosody (venue and year not printed in the copy read)",
+   "url": "https://pure.mpg.de/pubman/item/item_3582991_2/component/file_3582992/Rohrer_etal_MultimodalMandarin_SP.pdf",
+   "read": "full text",
+   "who": "4 native Mandarin women, mean age 29",
+   "how": "one-word utterances with a forceful downward right-fist beat, video 50 fps",
+   "as_printed": "12 ms after vowel start (SD 95); about 125 ms after word start (SD 101)",
+   "keep_in_mind": "Also 125 ms after word onset (SD 101). 4 Mandarin women, single words, beats made on request, 20 ms video frames. The SD is far larger than the mean, so 'almost exactly' holds only for the average."
+  },
+  "V:hladek_1": {
+   "paper": "Hládek Ľ, Seeber BU (2025). Head, posture, and full-body gestures in unscripted dyadic conversations in noise. arXiv 2512.03636",
+   "url": "https://arxiv.org/pdf/2512.03636",
+   "read": "full text",
+   "who": "8 adults (4 women, 4 men), Germany, standing",
+   "how": "30 minute free talk in virtual reality",
+   "as_printed": "labels only; no shares in the text"
+  },
+  "V:kita_1": {
+   "paper": "Kita S, van Gijn I, van der Hulst H (1998). Movement Phases in Signs and Co-speech Gestures, and Their Transcription by Human Coders. Gesture and Sign Language in Human-Computer Interaction, Springer",
+   "url": "https://pure.mpg.de/rest/items/item_3018209_1/component/file_3018210/content",
+   "read": "full text",
+   "who": "4 Dutch speakers",
+   "how": "short stretches of talk coded picture by picture",
+   "as_printed": "preparation, stroke and retraction together: mean 8.5 frames (SD 4.9) = 0.34 s (SD 0.20); holds 13.6 frames (SD 14.4) = 0.54 s (SD 0.58); 1 frame = 40 ms"
+  },
+  "V:kita_2": {
+   "paper": "Kita S, van Gijn I, van der Hulst H (1998). Movement Phases in Signs and Co-speech Gestures, and Their Transcription by Human Coders. Gesture and Sign Language in Human-Computer Interaction, Springer",
+   "url": "https://pure.mpg.de/rest/items/item_3018209_1/component/file_3018210/content",
+   "read": "full text",
+   "who": "4 Dutch speakers",
+   "how": "coding rules",
+   "as_printed": "no shares given"
+  }
+ }
+}

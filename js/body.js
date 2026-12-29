@@ -12,9 +12,9 @@ const TYPES = { int16: Int16Array, int8: Int8Array, uint16: Uint16Array, uint8: 
 import { JOINTS as JT } from './joints.js';
 import { Cloth } from './cloth.js';
 export const HANDS = {
-  rest: { at: [.082, 1.068, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .28, .34, .40, .46], spread: .05 },
-  open: { at: [.215, 1.165, .285], to: [.22, .42, .88], palm: [-.42, .84, -.34], elbow: [.38, -.80, -.46], curl: [.12, .14, .20, .26, .32], spread: .16 },
-  offer: { at: [.165, 1.130, .300], to: [.10, .20, .97], palm: [-.50, .82, -.10], elbow: [.40, -.80, -.45], curl: [.15, .16, .20, .24, .30], spread: .14 },
+  rest: { at: [.082, 1.068, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
+  open: { at: [.215, 1.165, .285], to: [.22, .42, .88], palm: [-.42, .84, -.34], elbow: [.38, -.80, -.46], curl: [.18, .20, .25, .30, .34], spread: .14 },
+  offer: { at: [.165, 1.130, .300], to: [.10, .20, .97], palm: [-.50, .82, -.10], elbow: [.40, -.80, -.45], curl: [.20, .22, .27, .31, .35], spread: .12 },
   beat: { at: [.150, 1.190, .270], to: [-.30, .52, .80], palm: [-.88, -.08, -.46], elbow: [.46, -.76, -.46], curl: [.30, .34, .44, .50, .55], spread: .07 },
   self: { at: [.115, 1.265, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
   small: { at: [.120, 1.120, .245], to: [-.45, .10, .88], palm: [-.72, .52, -.44], elbow: [.44, -.74, -.50], curl: [.22, .24, .32, .38, .42], spread: .08 },
@@ -23,6 +23,8 @@ const PARTS = ['at', 'to', 'palm', 'elbow', 'curl'];
 export function blendHands(list) {   // [[pose, share]], shares adding to 1
   const o = { spread: 0 }; for (const p of PARTS) o[p] = HANDS.rest[p].map(() => 0); for (const [h, k] of list) { for (const p of PARTS) h[p].forEach((v, i) => { o[p][i] += v * k; }); o.spread += h.spread * k; } return o;
 }
+// one curl shared over the three joints of a finger, each finger in its own way
+const bend = (f, g) => { const F = JT.finger, m = Math.min(F.most[1], g * F.middle); return [Math.min(F.most[0], g * F.knuckle[f]), m, m * F.end[f]]; };
 export class Body {
   constructor(meta, buffer) {
     const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }; Object.assign(this, { pos: get('pos'), normal: get('normal'), uv: get('uv'), bone: get('bone'), weight: get('weight'), kind: get('kind'), tri: get('tri'), netAt: get('netAt'), net: get('net'), unit: meta.blocks.pos.scale, verts: meta.verts, names: meta.bones, parents: meta.parents, fit: meta.fit });
@@ -42,13 +44,14 @@ export class Body {
     const id = this.id, share = JT.spine; for (const n in share) { const k = share[n], T = M.vec(chest.map(v => v * k)), i = id[n]; this.put(i, T, V.add(V.add(M.on(T, V.sub(this.J[i], pivot)), pivot), travel, k)); }
     this.child(id.Neck, M.vec(neck.map(v => v * JT.neck))); const top = this.R[id.Spine2], over = p => V.add(V.add(M.on(top, V.sub(p, pivot)), pivot), travel);
     for (const s of ['L', 'R']) {
-      const a = this.side[s], h = s === 'L' ? L : R, m = a.m, mir = v => [v[0] * m, v[1], v[2]], raise = up[s === 'L' ? 0 : 1]; this.child(a.i.C, M.about([0, 0, 1], m * raise / JT.collarbone.length)); this.child(a.i.S);
+      const a = this.side[s], h = s === 'L' ? L : R, m = a.m, mir = v => [v[0] * m, v[1], v[2]], raise = up[s === 'L' ? 0 : 1] + JT.collarbone.length * JT.shoulder.lift * Math.max(0, (a.high ?? 0) - .15); this.child(a.i.C, M.about([0, 0, 1], m * raise / JT.collarbone.length)); this.child(a.i.S);
       const S = this.at[a.i.S], goal = over(mir(this.place(h.at))), d = V.sub(goal, S), far = Math.min(V.len(d), (a.l1 + a.l2) * JT.arm.straight), dir = V.unit(d), pole = M.on(top, mir(h.elbow)), q = V.unit(V.sub(pole, dir.map(v => v * V.dot(pole, dir)))), c = (a.l1 * a.l1 + far * far - a.l2 * a.l2) / (2 * a.l1 * far), cos = Math.max(-1, Math.min(1, c)), sin = Math.sqrt(1 - cos * cos), E = V.add(V.add(S, dir, a.l1 * cos), q, a.l1 * sin), W = V.add(S, dir, far);
-      const bend = V.cross(V.sub(E, S), V.sub(W, E)), up1 = M.mul(M.frame(V.sub(E, S), bend), a.upper), low = M.mul(M.frame(V.sub(W, E), bend), a.lower), to = M.on(top, mir(h.to)), palm = M.on(top, mir(h.palm)), hand = M.mul(M.frame(to, palm), a.hand);
+      a.high = Math.acos(Math.max(-1, Math.min(1, -(E[1] - S[1]) / a.l1)));   // how far the arm is raised. The shoulder follows it
+      const plane = V.cross(V.sub(E, S), V.sub(W, E)), up1 = M.mul(M.frame(V.sub(E, S), plane), a.upper), low = M.mul(M.frame(V.sub(W, E), plane), a.lower), to = M.on(top, mir(h.to)), palm = M.on(top, mir(h.palm)), hand = M.mul(M.frame(to, palm), a.hand);
       // the forearm takes part of the hand's roll, as the two bones in it do
       const ax = V.unit(V.sub(W, E)), rel = M.mul(hand, M.flip(low)), sinT = (rel[7] - rel[5]) * ax[0] + (rel[2] - rel[6]) * ax[1] + (rel[3] - rel[1]) * ax[2], roll = Math.atan2(sinT / 2, (rel[0] + rel[4] + rel[8] - 1) / 2);
       this.put(a.i.S, up1, S); this.put(a.i.E, M.mul(M.about(ax, Math.max(-JT.forearm.most, Math.min(JT.forearm.most, roll * JT.forearm.roll))), low), E); this.put(a.i.H, hand, W);
-      a.fingers.forEach((f, k) => { const g = h.curl[k], fan = (k - 2.2) * -h.spread * m * (k ? JT.finger : JT.thumb).fan; f.j.forEach((i, n) => { const p = this.parents[i], turn = M.about(M.on(this.R[p], f.axis), g * (k ? JT.finger : JT.thumb).bend[n]), fanned = n ? turn : M.mul(turn, M.about(M.on(this.R[p], f.side), fan)); this.child(i, fanned); }); });
+      a.fingers.forEach((f, k) => { const g = h.curl[k], fan = (k - 2.2) * -h.spread * m * (k ? JT.finger : JT.thumb).fan; f.j.forEach((i, n) => { const p = this.parents[i], turn = M.about(M.on(this.R[p], f.axis), k ? bend(k - 1, g)[n] : g * JT.thumb.bend[n]), fanned = n ? turn : M.mul(turn, M.about(M.on(this.R[p], f.side), fan)); this.child(i, fanned); }); });
     }
     this.over = over; return this;
   }
@@ -92,7 +95,7 @@ void main(){
   // one soft window, high and in front, as on her face
   vec3 key=normalize(vec3(.10,.62,.78)), side=normalize(vec3(-.8,.2,.55)); float d=dot(n,key), soft=max(0.,(d+.30)/1.30), s2=max(0.,(dot(n,side)+.4)/1.4), sky=.5+.5*n.y, nv=max(dot(n,v),0.); vec3 h=normalize(key+v), c;
   if(k==1) c=a*(.60+.36*soft+.07*s2);
-  else if(k==4){ vec3 l=vec3(.40,.35,.335)+vec3(.50,.52,.53)*soft+vec3(.10)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.05; }
+  else if(k==4){ vec3 l=vec3(.47,.415,.395)+vec3(.45,.47,.48)*soft+vec3(.10)*s2+.05*sky; c=a*l*1.03+pow(max(dot(n,h),0.),22.)*.05; }
   else if(k==2||k==6) c=a*(vec3(.44,.455,.48)+vec3(.50,.49,.475)*soft+.06*s2+.04*sky)+(k==6?pow(max(dot(n,h),0.),40.)*.25:0.);
   else c=a*(vec3(.34,.35,.37)+vec3(1.18,1.16,1.12)*pow(soft,1.45)+.20*s2+.16*sky)+vec3(.115,.12,.135)*pow(1.-nv,3.2)*(.35+.65*soft);   // wool scatters a little light at its edges
   if(!gl_FrontFacing) c*=k==2?vec3(1.,.975,.945):vec3(.45); o=vec4(min(c,1.),1.); }`;

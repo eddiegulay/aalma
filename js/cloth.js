@@ -10,7 +10,7 @@ export class Cloth {
     const armOf = i => { let l = 0, r = 0; for (let q = i * 4; q < i * 4 + 4; q++) { const s = arm[bone[q]]; if (s === 'L') l += weight[q]; else if (s === 'R') r += weight[q]; } return l > r ? ['L', l / 255] : ['R', r / 255]; };
     // how loose the cloth is here, and which way its folds are stacked
     const nature = i => {
-      const [x, y] = at(i), [s, on] = armOf(i), k = kind[i]; if (on > .5) { const g = along[s], p = at(i), dot = (d, o) => d[0] * (p[0] - o[0]) + d[1] * (p[1] - o[1]) + d[2] * (p[2] - o[2]), t = dot(g.up[0], g.a) / g.up[1], u = dot(g.low[0], g.b) / g.low[1], low = u > 0 && t > .8; return { loose: C.sleeve * (low ? 1 - .55 * soft(.45, 1.0, u) : soft(.12, .85, t)), axis: low ? g.low[0] : g.up[0] }; }
+      const [x, y] = at(i), [s, on] = armOf(i), k = kind[i]; if (on > .5) { const g = along[s], p = at(i), dot = (d, o) => d[0] * (p[0] - o[0]) + d[1] * (p[1] - o[1]) + d[2] * (p[2] - o[2]), t = dot(g.up[0], g.a) / g.up[1], u = dot(g.low[0], g.b) / g.low[1], past = soft(-.35, .35, u), axis = g.up[0].map((v, q) => v + (g.low[0][q] - v) * past); return { loose: C.sleeve * soft(.12, .85, t) * (1 - .55 * soft(.45, 1.0, u)), axis }; }   // the axis turns gently through the elbow
       return { loose: k === 2 || k === 6 ? C.shirt * soft(1.50, 1.42, y) : k === 5 ? C.lapel : Math.max(C.chest * soft(1.44, 1.32, y), C.hem * soft(1.20, 1.02, y)), axis: [0, 1, 0] };
     };
     // ---- the points: spread evenly over each layer

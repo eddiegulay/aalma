@@ -2,13 +2,14 @@
 import { HANDS, blendHands } from './body.js';
 import { jerk } from './acting.js';
 import { JOINTS as JT } from './joints.js';
+// * going out, a hand is fastest a quarter of the way and glides in; coming back it is fastest just past the middle
 const mixPose = (a, b, g) => { const o = { spread: a.spread + (b.spread - a.spread) * g.spread }; for (const p of ['at', 'to', 'palm', 'elbow', 'curl']) o[p] = a[p].map((v, i) => v + (b[p][i] - v) * g[p]); return o; };
 export class Hands {
   constructor(face) { this.face = face; this.now = { L: structuredClone(HANDS.rest), R: structuredClone(HANDS.rest) }; this.slow = { L: structuredClone(HANDS.rest), R: structuredClone(HANDS.rest) }; this.hand = {}; }
   // act: { plan, t } of the line being said
   at(now, dt, act, state) {
     const out = {}; for (const s of ['L', 'R']) {
-      const list = []; let sum = 0; for (const g of act?.plan?.hands || []) { if (g.side !== 'both' && g.side !== s) continue; const x = act.t - g.from - (g.side === 'both' && s === g.late ? .07 : 0); if (x <= 0 || x >= g.up + g.hold + g.down) continue; const k = (g.size * (x < g.up ? jerk(x / g.up) : x < g.up + g.hold ? 1 : 1 - jerk((x - g.up - g.hold) / g.down))); if (k > 0) { list.push([HANDS[g.kind], k]); sum += k; } }
+      const list = []; let sum = 0; for (const g of act?.plan?.hands || []) { if (g.side !== 'both' && g.side !== s) continue; const x = act.t - g.from - (g.side === 'both' && s === g.late ? .07 : 0); if (x <= 0 || x >= g.up + g.hold + g.down) continue; const k = (g.size * (x < g.up ? jerk((x / g.up) ** .55) : x < g.up + g.hold ? 1 : 1 - jerk(((x - g.up - g.hold) / g.down) ** 1.27))); if (k > 0) { list.push([HANDS[g.kind], k]); sum += k; } }
       if (sum > 1) for (const q of list) q[1] /= sum; const left = Math.max(0, 1 - sum);   // one gesture can flow into the next
       list.push([HANDS.rest, left]); const want = blendHands(list), i = s === 'L' ? 0 : 1, m = i ? -1 : 1, w = (a, b) => Math.sin(now * a + b + i * 1.7);
       want.at = [want.at[0] + .0022 * w(.53, 0), want.at[1] + .0020 * w(.41, 2) + .004 * (state.weights.breathIn || 0) + (i ? -.016 : .012) * left, want.at[2] + .0018 * w(.61, 4) + (i ? -.012 : .018) * left];   // at rest one hand lies over the other, and neither is ever quite still
