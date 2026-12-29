@@ -45,6 +45,7 @@ From code: `face.face.hand.jawOpen = 0.5` moves one shape, `face.face.handNeck =
 | Every time and size in that movement | `js/timing.js` | One table. Change the movement here |
 | Sound times for Era | `js/guess-times.js` | Estimated |
 | Sounds to tongue places | `js/tongue.js` | Estimated, see above |
+| Muscles, soft skin, lips that touch, the weight of the head | `js/flesh.js`, `js/lips.js`, `js/expression.js` | 650 points on springs between skin and bone. Every number is in `js/physics.js`, and each layer has its own switch there |
 | The extra points | `js/skin.js`, `tools/spread.py` | 40 points with a soft edge, and expressions spread wider over the skin |
 | The blueprint | `js/blueprint.js` | Net, points, sliders, shoulders and breath, side drawing |
 | Motion to a head, neck and shoulders | `js/head-pose.js`, `js/head-gl.js` | 20,000 soft points from a LAM head, drawn with WebGL 2 |
@@ -67,6 +68,10 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 - Shoulders and chest follow the head later and less. She breathes in before a line and lets it out through the words.
 - Brow raises are timed to the stressed word, as in people: https://pmc.ncbi.nlm.nih.gov/articles/PMC9854528/
 - The eyes jump, rest and hold on the viewer. They turn back by as much as the head turns.
+- The eyes often look away about when a line starts, come back once the thought is formed, and are back on the viewer about two seconds before the end.
+- Smiles come in bouts, before the words and at pauses. Lip corners move first, then the cheeks, then the lower lids, and a smile fades slower than it comes.
+- Skin has weight. Cheeks lag, settle and swell where they are squeezed, and the light on them follows. On m, b and p the lips really meet, and they part a little late.
+- She turns up to about 17 degrees each way. The head has no good sides beyond that.
 - The voice model names each sound about 80 ms after it is heard, so its times are moved earlier. Without that, lips closed late on m, b and p.
 - This head was made with weak expressions, so smiles and brows are strengthened in `js/head-pose.js`.
 

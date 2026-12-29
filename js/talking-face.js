@@ -97,7 +97,7 @@ export class TalkingFace extends EventTarget {
       let part; try { part = await p; } catch (e) { if (turn !== this.turn) return; throw e; }
       const { audio, frames, tongue, plan: acting } = part; if (turn !== this.turn) return; if (!frames.length) continue;
       const buf = this.ctx.createBuffer(1, audio.length, RATE); buf.copyToChannel(audio, 0); const src = this.ctx.createBufferSource(); src.buffer = buf; src.connect(this.ctx.destination);
-      at = Math.max(at, this.ctx.currentTime + (i ? 0.06 : kept ? 0.12 : 0.3)); if (i === 0) this.face.think(false); src.start(at); this.queue.push({ start: at, end: at + buf.duration, frames, tongue, plan: acting, src }); if (i === 0) { this.stats.wait = (performance.now() - began) / 1000; this.tell('speaking', { language: lang }); }
+      at = Math.max(at, this.ctx.currentTime + (i ? 0.06 : 0.45)); if (i === 0) this.face.think(false, acting); src.start(at); this.queue.push({ start: at, end: at + buf.duration, frames, tongue, plan: acting, src }); if (i === 0) { this.stats.wait = (performance.now() - began) / 1000; this.tell('speaking', { language: lang }); }
       at += buf.duration;
     }
     while (turn === this.turn && this.ctx.currentTime < at) await new Promise(r => setTimeout(r, 50));
@@ -110,7 +110,8 @@ export class TalkingFace extends EventTarget {
     const now = performance.now() / 1000; let m = null, tongue = null;
     if (this.queue.length) {
       const t = this.ctx.currentTime - (this.ctx.outputLatency || this.ctx.baseLatency || 0) + 0.03, q = this.queue.find(q => t >= q.start && t < q.end);
-      if (q) this.act = q; if (q) { m = between(q.frames, FPS, t - q.start); tongue = q.tongue(t - q.start);
+      if (q) this.act = q; else if (!this.act && this.queue[0] && t < this.queue[0].start) this.act = this.queue[0];   // the breath, the smile and the eyes begin before the first word
+      if (q) { m = between(q.frames, FPS, t - q.start); tongue = q.tongue(t - q.start);
         if (q !== this.playing) { this.shift = this.pose ? ['neck', 'chest', 'travel'].map(k => this.pose[k].map((v, i) => v - m[k][i])) : null; this.shiftAt = now; this.playing = q; }
         if (this.shift) { const f = Math.exp(-(now - this.shiftAt) / 0.25); ['neck', 'chest', 'travel'].forEach((k, a) => { m[k] = m[k].map((v, i) => v + this.shift[a][i] * f); }); }   // glide between sentences instead of jumping
         this.pose = m; }

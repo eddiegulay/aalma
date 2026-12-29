@@ -1,6 +1,9 @@
 // Moves the soft coloured points of the head: face shapes, eyes, tongue, then the turn of the head and neck.
 import { pullPoints } from './skin.js';
 import { TIMING as T } from './timing.js';
+import { Flesh } from './flesh.js';
+import { Lips } from './lips.js';
+import { LAYERS, PHYSICS } from './physics.js';
 const S = [T.neck.nod, T.neck.turn, T.neck.tilt];   // the top of the neck's share of a nod, a turn and a tilt
 const TYPES = { float32: Float32Array, int16: Int16Array, uint16: Uint16Array };
 export function parseHead(meta, buffer) {
@@ -36,6 +39,14 @@ function bodyOf(h) {
     if (!h.part[i] && z > .06 && Math.abs(x) > .010 && Math.abs(x) < .030 && y > 1.614 && y < 1.633 && light < .5 && h.color[i * 3 + 2] > h.color[i * 3] * .80) for (const c of [0, 1, 2]) h.color[i * 3 + c] = h.color[i * 3 + c] * .25 + lip[c] * .75;
   }
   h.body = { at: Uint16Array.from(at), mask: Float32Array.from(mask) };
+  // Along the edge of the cheeks and jaw some ovals took the pale colour of the wall behind her. From the front they are a thin rim.
+  // Turned, they would show as white lines, so each one also gets the colour of the skin round it, used only as the head turns
+  const near = [], edge = []; for (let i = 0; i < h.count; i++) { const [x, y, z] = [0, 1, 2].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]); if (h.part[i] === 0 && Math.abs(x) > .036 && Math.abs(x) < .082 && y > 1.545 && y < 1.725 && z > -.05) near.push([i, x, y, z, (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605, h.color[i * 3 + 2] / (h.color[i * 3] + 1)]); }
+  const cells = new Map(), key = (x, y, z) => Math.floor(x / .009) * 1e6 + Math.floor(y / .009) * 1e3 + Math.floor(z / .009); for (const q of near) { const k = key(q[1], q[2], q[3]); cells.has(k) ? cells.get(k).push(q) : cells.set(k, [q]); }
+  for (const q of near) { if (Math.abs(q[1]) < .050 || Math.abs(q[1]) > .0735 || q[2] > 1.678 || q[3] < -.02) continue; const l = []; for (const a of [-.009, 0, .009]) for (const b of [-.009, 0, .009]) for (const c of [-.009, 0, .009]) for (const r of cells.get(key(q[1] + a, q[2] + b, q[3] + c)) || []) if (r[4] > .3) l.push(r); if (l.length < 8) continue; l.sort((a, b) => a[4] - b[4]); const mid = l[l.length >> 1]; if (q[4] > mid[4] + .05 && q[5] > mid[5] - .02) { const near = l.slice(l.length * .4 | 0, l.length * .65 + 1 | 0), clean = [0, 1, 2].map(c => near.reduce((s, r) => s + h.color[r[0] * 3 + c], 0) / near.length); edge.push({ i: q[0], side: Math.sign(q[1]), was: [0, 1, 2].map(c => h.color[q[0] * 3 + c]), clean }); } }
+  h.edge = edge;
+  // and a few dark clouds of hair float behind her neck, hidden from the front. They fade as she turns
+  h.behind = []; for (let i = 0; i < h.count; i++) { const [x, y, z] = [0, 1, 2].map(c => h.surface[i * 3 + c] + h.offset[i * 3 + c]); if (h.part[i] === 0 && z < -.05 && y < 1.71 && y > 1.55 && (h.color[i * 3] + h.color[i * 3 + 1] + h.color[i * 3 + 2]) / 196605 < .42) h.behind.push(i); }
 }
 // shoulders up and down, breath in the chest, and the throat when swallowing. All in metres
 export function bodyMove(w) {
@@ -44,7 +55,7 @@ export function bodyMove(w) {
   return (p, k, m, j) => { const B = m[j], l = m[j + 1] * B, r = m[j + 2] * B; p[k] += -.28 * (L * l - R * r) + .0022 * b * (l - r); p[k + 1] += L * (l + .10 * B) + R * (r + .10 * B) + b * B * (.0026 + .0028 * (m[j + 1] + m[j + 2])) + .007 * g * m[j + 4]; p[k + 2] += b * B * .005 * m[j + 3] - .10 * (L * l + R * r); };
 }
 export class Poser {
-  constructor(head) { if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; }
+  constructor(head) { if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; this.layers = { ...LAYERS }; this.flesh = new Flesh(head); this.lips = new Lips(head); }
   // Turn one point with the head. Two thirds of the turn is at the base of the skull and one third lower in the neck, as in a person.
   frameOf({ neck = [0, 0, 0], chest = [0, 0, 0], travel = [0, 0, 0] }) {
     const { head: a, neckLower: b, chestUpper: c } = this.h.pivots, A = turn(neck.map((v, i) => v * S[i])), B = turn(neck.map((v, i) => v * (1 - S[i]))), C = turn(chest);
@@ -55,7 +66,7 @@ export class Poser {
       u = x - c[0]; v = y - c[1]; w = z - c[2]; p[k] = C[0] * u + C[1] * v + C[2] * w + c[0] + travel[0]; p[k + 1] = C[3] * u + C[4] * v + C[5] * w + c[1] + travel[1]; p[k + 2] = C[6] * u + C[7] * v + C[8] * w + c[2] + travel[2];
     };
   }
-  // now: { weights: { shapeName: 0..1 }, neck and chest: axis-angle in radians, travel: metres }
+  // now: { weights: { shapeName: 0..1 }, neck and chest: axis-angle in radians, travel: metres, time: seconds, for what swings and settles }
   pose(now) {
     this.now = now; const { h, pos, axes } = this, { surface, offset, count } = h, weights = now.weights || {}, neck = now.neck || [0, 0, 0], chest = now.chest || [0, 0, 0];
     for (let i = 0; i < pos.length; i++) pos[i] = surface[i] + offset[i];
@@ -64,11 +75,13 @@ export class Poser {
       const { at, move } = s, k = v * s.scale; for (let j = 0, m = 0; j < at.length; j++) { const p = at[j] * 3; pos[p] += move[m++] * k; pos[p + 1] += move[m++] * k; pos[p + 2] += move[m++] * k; }
     }
     for (const name in now.pulls) { const [x, y] = now.pulls[name], q = h.pulls[name]; if (q && (x || y)) for (let j = 0; j < q.at.length; j++) { const p = q.at[j] * 3; pos[p] += x * q.weight[j]; pos[p + 1] += y * q.weight[j]; } }   // points moved by hand
+    const flesh = this.flesh, on = this.layers; if (on.skin) flesh.settle(pos); if (on.contact) { this.lips.touch(pos, now.time, now.shut); this.lidsOverBall(weights); }
     const shift = bodyMove(weights), body = h.body; if (shift) for (let j = 0; j < body.at.length; j++) shift(pos, body.at[j] * 3, body.mask, j * 5);
     // the eyeball sits slightly in front of the lids in this kind of head, so tuck it back as the lids close
     const shut = [0, weights.eyeBlinkLeft || 0, weights.eyeBlinkRight || 0].map(b => Math.min(1, Math.max(0, (b - 0.25) / 0.6)));
     const open = Math.max(0, (weights.jawOpen || 0) - (weights.mouthClose || 0)) * 1.5 + Math.max(weights.mouthLowerDownLeft || 0, weights.mouthUpperUpLeft || 0) * 0.5;
     const inside = Math.min(1, open / 0.06), move = this.frameOf(now);   // the inside of the mouth is hidden while the lips are together
+    if (on.skin) flesh.swing(move, now.time); else flesh.started = false; this.light = null; if (on.skin && on.light) { flesh.shade(); this.light = flesh.light; }
     for (let i = 0; i < count; i++) {
       const k = i * 3, g = h.part[i], full = h.opacity[i] / 65535, w1 = h.headWeight[i] / 65535, w2 = h.neckWeight[i] / 65535;
       if (g === 3) this.opacity[i] = full * inside; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
@@ -77,7 +90,13 @@ export class Poser {
       const m = i => S[i] * w1 + (1 - S[i]) * w2, rx = neck[0] * m(0) + chest[0], ry = neck[1] * m(1) + chest[1], rz = neck[2] * m(2) + chest[2], a = i * 9, src = h.axes;
       for (let c = a; c < a + 9; c += 3) { const x = src[c], y = src[c + 1], z = src[c + 2]; axes[c] = x - rz * y + ry * z; axes[c + 1] = y + rz * x - rx * z; axes[c + 2] = z - ry * x + rx * y; }
     }
+    if (on.skin) flesh.give(pos, flesh.sway);
+    if (this.much) for (const i of h.behind) this.opacity[i] *= 1 - this.much; const side = Math.abs(neck[1] + chest[1]), much = on.light ? Math.min(1, Math.max(0, (side - .015) / .07)) : 0; if (much !== this.much) { this.much = much; for (const e of h.edge) for (let c = 0; c < 3; c++) h.color[e.i * 3 + c] = e.was[c] + (e.clean[c] - e.was[c]) * much; }
     return this;
+  }
+  // A lid slides over a ball. Its shape moves each point along a straight line, which would cut through the eye half way, so lift it by the arc
+  lidsOverBall(weights) {
+    for (const s of ['Left', 'Right']) { const v = weights['eyeBlink' + s] || 0, q = this.h.shapes['eyeBlink' + s]; if (v < .02 || v > .99 || !q) continue; q.rise ??= Float32Array.from(q.at, (_, j) => { const l2 = (q.move[j * 3 + 1] * q.scale) ** 2; return Math.min(.0016, l2 / (8 * PHYSICS.lids.radius)); }); const a = 4 * v * (1 - v); for (let j = 0; j < q.at.length; j++) this.pos[q.at[j] * 3 + 2] += a * q.rise[j]; }
   }
   // The skin itself at the same moment, for the blueprint: only the listed points, without the soft blobs' own offsets
   skin(list) {
@@ -86,6 +105,7 @@ export class Poser {
     const out = list.out; list.forEach((v, i) => { out[i * 3] = h.surface[v * 3]; out[i * 3 + 1] = h.surface[v * 3 + 1]; out[i * 3 + 2] = h.surface[v * 3 + 2]; });
     for (const n in w) { const s = list.parts[n], k = w[n]; if (!s || Math.abs(k) < 1e-3) continue; for (let j = 0; j < s.at.length; j++) { out[s.at[j]] += s.mv[j * 3] * k; out[s.at[j] + 1] += s.mv[j * 3 + 1] * k; out[s.at[j] + 2] += s.mv[j * 3 + 2] * k; } }
     for (const n in this.now.pulls) { const [x, y] = this.now.pulls[n], q = this.h.pulls[n]; if (!q || !(x || y)) continue; q.lists ??= new Map(); let l = q.lists.get(list); if (!l) { const where = new Map([...list].map((v, i) => [v, i])); l = []; q.at.forEach((v, j) => { const i = where.get(v); if (i !== undefined) l.push([i * 3, q.weight[j]]); }); q.lists.set(list, l); } for (const [i, k] of l) { out[i] += x * k; out[i + 1] += y * k; } }
+    if (this.layers.skin && this.flesh.busy) this.flesh.addTo(out, list, this.flesh.push);
     return out;
   }
   turnSkin(list, out) { const move = this.frameOf(this.now), h = this.h; list.forEach((v, i) => move(out, i * 3, h.headWeight[v] / 65535, h.neckWeight[v] / 65535)); return out; }

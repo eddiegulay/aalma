@@ -3,6 +3,8 @@
 import { EYE, FOV } from './head-gl.js';
 import { SPELL } from './tongue.js';
 import { EXTRA_NAMES } from './skin.js';
+import { PHYSICS } from './physics.js';
+const NECK = PHYSICS.head.most;
 const LR = ['Left', 'Right'], both = n => LR.map(s => n + s);
 // what each point does when pulled up, down, away from the middle of the face, or towards it
 const POINTS = {
@@ -43,7 +45,7 @@ export class Blueprint {
     this.over = this.find(e); this.c.style.cursor = this.held ? 'grabbing' : this.over ? 'grab' : ''; if (!this.held) return;
     const { p, x, y, hand, neck } = this.held, [X, Y] = this.at(e), m = this.metre, dx = (X - x) / m, up = (y - Y) / m, H = this.face.hand;
     if (p.kind === 'pull') { this.pull(p, this.held.pulled[0] + dx, this.held.pulled[1] + up); return this.changed?.(); }
-    if (p.kind === 'forehead') { this.face.handNeck = [Math.max(-.45, Math.min(.45, neck[0] - up * 8)), Math.max(-.6, Math.min(.6, neck[1] + dx * 8)), neck[2]]; return this.changed?.(); }
+    if (p.kind === 'forehead') { this.face.handNeck = [Math.max(-NECK[0], Math.min(NECK[0], neck[0] - up * 8)), Math.max(-NECK[1], Math.min(NECK[1], neck[1] + dx * 8)), neck[2]]; return this.changed?.(); }
     // one pull works a pair of opposite shapes as a single line from -1 to 1
     const pull = (plus, minus, move, axis, dir = 1) => { const val = n => n ? hand[n[0]] || 0 : 0, reach = n => p.body !== undefined ? .02 : n ? Math.max(.0025, Math.abs(this.poser.reach(p.v, n[0].replace(/(Left|Right)$/, s => p.side || s))[axis])) : .008, from = val(plus) - val(minus), to = Math.max(minus ? -1 : 0, Math.min(plus ? 1 : 0, from + dir * move / reach(from + dir * move >= 0 ? plus : minus))); for (const n of plus || []) H[n] = Math.max(0, to); for (const n of minus || []) H[n] = Math.max(0, -to); };
     if (p.kind === 'eye') { pull(['eyeLookOutLeft', 'eyeLookInRight'], ['eyeLookInLeft', 'eyeLookOutRight'], dx, 0); pull(both('eyeLookUp'), both('eyeLookDown'), up, 1); }
