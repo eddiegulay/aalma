@@ -82,7 +82,7 @@ export const CLOTH = {
 // Values marked * were measured on people: docs/research/body-spec.json
 export const JOINTS = {
   spine: { Pelvis: [0, 0, 0], Spine: [.25, .05, .25], Spine1: [.6, .50, .6], Spine2: [1, 1, 1] },   // how much of the chest's bend, turn and tilt has happened by each joint, from the hips up. * The low back bends but hardly turns
-  neck: .35,                                                 // how much of the head's turn the base of the neck does
+  pivots: { chest: [0, 1.3608, -.0248], neck: [0, 1.5433, -.0398], head: [0, 1.6255, -.0184] },   // where her chest, the foot of her neck and her head turn
   // * one raise of the arm moves three parts. lift, back: turn of the collarbone for each degree of the arm. blade: turn of the shoulder blade below and above 30 degrees. below: the shoulder joint sits this far under the bony tip
   // from: where the collarbone meets the breastbone, on her left. Its roll is left out: it turns under the skin and the jacket doesn't show it
   girdle: { lift: .05, back: .13, blade: [.21, .286], turnsAt: .5236, below: .0337, from: [.025, 1.502, .028], hangs: .15 },

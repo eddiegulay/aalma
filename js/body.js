@@ -1,13 +1,8 @@
 // Her body from the hips to the collar, with arms, hands and every finger. A solid surface with a photographed cloth,
 // moved by a skeleton. The hands are placed by where the wrist should be, and the shoulder and elbow follow from that.
-const V = { add: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], len: a => Math.hypot(...a), unit: a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, mix: (a, b, t) => a.map((v, i) => v + (b[i] - v) * t) };
-// 3 by 3 turns, row by row
-const M = { id: [1, 0, 0, 0, 1, 0, 0, 0, 1], mul: (a, b) => { const o = Array(9); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) o[r * 3 + c] = a[r * 3] * b[c] + a[r * 3 + 1] * b[c + 3] + a[r * 3 + 2] * b[c + 6]; return o; }, on: (m, v) => [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]], flip: m => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]],
-  about: (a, t) => { const [x, y, z] = V.unit(a), C = Math.cos(t), S = Math.sin(t), v = 1 - C; return [C + x * x * v, x * y * v - z * S, x * z * v + y * S, x * y * v + z * S, C + y * y * v, y * z * v - x * S, x * z * v - y * S, y * z * v + x * S, C + z * z * v]; },
-  // the turn whose first axis is a and whose second lies towards b
-  frame: (a, b) => { const x = V.unit(a), z = V.unit(V.cross(x, b)), y = V.cross(z, x); return [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]]; }, vec: r => { const t = V.len(r); return t < 1e-7 ? M.id : M.about(r, t); } };
 const TYPES = { int16: Int16Array, int8: Int8Array, uint16: Uint16Array, uint8: Uint8Array };
 import { JOINTS as JT, HANDS } from './settings.js';
+import { V, M, trunk, shoulders } from './skeleton.js';
 import { Cloth } from './cloth.js';
 const PARTS = ['at', 'to', 'palm', 'elbow', 'curl'];
 export function blendHands(list) {   // [[pose, share]], shares adding to 1
@@ -16,8 +11,8 @@ export function blendHands(list) {   // [[pose, share]], shares adding to 1
 // one curl shared over the three joints of a finger, each finger in its own way
 const bend = (f, g) => { const F = JT.finger, m = Math.min(F.most[1], g * F.middle); return [Math.min(F.most[0], g * F.knuckle[f]), m, m * F.end[f]]; };
 export class Body {
-  constructor(meta, buffer) {
-    const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }; Object.assign(this, { pos: get('pos'), normal: get('normal'), uv: get('uv'), bone: get('bone'), weight: get('weight'), kind: get('kind'), tri: get('tri'), netAt: get('netAt'), net: get('net'), unit: meta.blocks.pos.scale, verts: meta.verts, names: meta.bones, parents: meta.parents, fit: meta.fit });
+  constructor(meta, buffer, pivots) {
+    this.pivots = pivots; const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); }; Object.assign(this, { pos: get('pos'), normal: get('normal'), uv: get('uv'), bone: get('bone'), weight: get('weight'), kind: get('kind'), tri: get('tri'), netAt: get('netAt'), net: get('net'), unit: meta.blocks.pos.scale, verts: meta.verts, names: meta.bones, parents: meta.parents, fit: meta.fit });
     this.J = meta.joints.map(p => [...p]); this.names = [...this.names]; this.parents = [...this.parents]; this.bone = this.bone.slice(); this.weight = this.weight.slice(); this.rollers(); this.n = this.names.length; this.mats = new Float32Array(this.n * 12); this.at = this.J.map(p => [...p]); this.R = this.J.map(() => M.id); const id = this.id = Object.fromEntries(this.names.map((n, i) => [n, i]));
     this.side = { L: this.arm('L', 1), R: this.arm('R', -1) }; this.id = id; this.pose({}); this.cloth = new Cloth(this);
   }
@@ -37,10 +32,11 @@ export class Body {
   put(i, R, at) { this.R[i] = R; this.at[i] = at; const p = this.J[i], q = M.on(R, p), o = i * 12, m = this.mats; for (let r = 0; r < 3; r++) { m[o + r * 4] = R[r * 3]; m[o + r * 4 + 1] = R[r * 3 + 1]; m[o + r * 4 + 2] = R[r * 3 + 2]; m[o + r * 4 + 3] = at[r] - q[r]; } }
   child(i, turn = null) { const p = this.parents[i], at = V.add(this.at[p], M.on(this.R[p], V.sub(this.J[i], this.J[p]))); this.put(i, turn ? M.mul(turn, this.R[p]) : this.R[p], at); }
   place(p) { const { size, at } = this.fit; return p.map((v, i) => v * size + at[i]); }   // the hand places above are for an unscaled body
-  // chest and travel as the head uses them. L and R: a blend of the hand places above. up: how far each shoulder is raised, in metres
-  pose({ chest = [0, 0, 0], travel = [0, 0, 0], hips = [0, 0, 0], hipTilt = 0, pivot = [0, 1.3608, -.0248], neck = [0, 0, 0], up = [0, 0], L = HANDS.rest, R = HANDS.rest } = {}) {
-    const id = this.id, share = JT.spine; for (const n in share) { const s = share[n], k = s[0], T = M.vec(chest.map((v, c) => v * s[c] + (c === 2 ? hipTilt * (1 - k) : 0))), i = id[n]; this.put(i, T, V.add(V.add(V.add(M.on(T, V.sub(this.J[i], pivot)), pivot), hips, 1 - k), travel, k)); }
-    this.child(id.Neck, M.vec(neck.map(v => v * JT.neck))); const top = this.R[id.Spine2], over = p => V.add(V.add(M.on(top, V.sub(p, pivot)), pivot), travel);
+  // state: the one description of her at this moment, the same that moves her head. L and R in it: a blend of the hand places
+  pose(state = {}) {
+    const { chest = [0, 0, 0], travel = [0, 0, 0], hips = [0, 0, 0], hipTilt = 0, L = HANDS.rest, R = HANDS.rest } = state, id = this.id, share = JT.spine, t = state.trunk ??= trunk(state, this.pivots), pivot = t.pivots.chest, up = state.up || shoulders(state.weights);
+    for (const n in share) { const s = share[n], k = s[0], T = M.vec(chest.map((v, c) => v * s[c] + (c === 2 ? hipTilt * (1 - k) : 0))), i = id[n]; this.put(i, T, V.add(V.add(V.add(M.on(T, V.sub(this.J[i], pivot)), pivot), hips, 1 - k), travel, k)); }
+    this.put(id.Neck, t.neck, t.low(this.J[id.Neck])); const top = this.R[id.Spine2], over = t.over;   // the foot of her neck turns with her head's neck, so the collar and the skin stay together
     this.back = top; for (const s of ['L', 'R']) {
       const a = this.side[s], h = s === 'L' ? L : R, m = a.m, mir = v => [v[0] * m, v[1], v[2]], G = JT.girdle, from = mir(G.from), root = over(from), goal = over(mir(this.place(h.at))), pole = M.on(top, mir(h.elbow)), J = this.J, shrug = up[s === 'L' ? 0 : 1] / JT.collarbone.length;
       // one raise of the arm lifts the collarbone, swings it back and turns the shoulder blade. They depend on each other, so it settles in a few rounds

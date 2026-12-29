@@ -1,14 +1,13 @@
 // Moves the soft coloured points of the head: face shapes, eyes, tongue, then the turn of the head and neck.
 import { pullPoints } from './skin.js';
-import { TIMING as T } from './settings.js';
 import { Flesh } from './flesh.js';
 import { Lips } from './lips.js';
-import { LAYERS, PHYSICS } from './settings.js';
-const S = [T.neck.nod, T.neck.turn, T.neck.tilt];   // the top of the neck's share of a nod, a turn and a tilt
+import { JOINTS as JT, LAYERS, PHYSICS } from './settings.js';
+import { shared, trunk } from './skeleton.js';
 const TYPES = { float32: Float32Array, int16: Int16Array, uint16: Uint16Array };
 export function parseHead(meta, buffer) {
   const get = n => { const b = meta.blocks[n]; return new TYPES[b.type](buffer, b.offset, b.length); };
-  const h = { count: meta.count, pivots: meta.pivots, names: meta.shapes, marks: meta.marks, surface: get('surface'), offset: get('offset'), color: get('color'), opacity: get('opacity'),
+  const h = { count: meta.count, pivots: { chest: meta.pivots.chestUpper, neck: meta.pivots.neckLower, head: meta.pivots.head }, names: meta.shapes, marks: meta.marks, surface: get('surface'), offset: get('offset'), color: get('color'), opacity: get('opacity'),
     headWeight: get('headWeight'), neckWeight: get('neckWeight'), part: get('part'), net: get('net'), profileTop: get('profileTop'), profileLow: get('profileLow'), shapes: {} };
   // This kind of head was made with timid expressions: a full smile hardly shows. Strengthen them as far as the face still looks right.
   const more = n => /^brow/.test(n) ? 1.5 : /^mouthSmile/.test(n) ? 1.35 : /^(mouthDimple|cheekSquint|eyeSquint)/.test(n) ? 1.2 : /^eyeWide/.test(n) ? 1.3 : 1;
@@ -20,11 +19,6 @@ export function parseHead(meta, buffer) {
     h.axes.set([(1 - 2 * (y * y + z * z)) * a, 2 * (x * y + w * z) * a, 2 * (x * z - w * y) * a, 2 * (x * y - w * z) * b, (1 - 2 * (x * x + z * z)) * b, 2 * (y * z + w * x) * b, 2 * (x * z + w * y) * c, 2 * (y * z - w * x) * c, (1 - 2 * (x * x + y * y)) * c], i * 9);
   }
   return h;
-}
-function turn([x, y, z]) {   // axis-angle to a 3x3, row by row
-  const t = Math.hypot(x, y, z); if (t < 1e-7) return [1, 0, 0, 0, 1, 0, 0, 0, 1];
-  const a = x / t, b = y / t, c = z / t, C = Math.cos(t), S = Math.sin(t), v = 1 - C;
-  return [C + a * a * v, a * b * v - c * S, a * c * v + b * S, a * b * v + c * S, C + b * b * v, b * c * v - a * S, a * c * v - b * S, b * c * v + a * S, C + c * c * v];
 }
 // ---- the body. The head came with weights for the face and neck only, so the chest and shoulders get theirs here, once.
 const soft = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -43,7 +37,7 @@ function bodyOf(h) {
 }
 // shoulders up and down, breath in the chest, and the throat when swallowing. All in metres
 export function bodyMove(w) {
-  const L = .020 * ((w.shoulderUpLeft || 0) - .5 * (w.shoulderDownLeft || 0)), R = .020 * ((w.shoulderUpRight || 0) - .5 * (w.shoulderDownRight || 0)), b = w.breathIn || 0, g = w.swallow || 0;
+  const C = JT.collarbone, L = C.raise * ((w.shoulderUpLeft || 0) - C.drop * (w.shoulderDownLeft || 0)), R = C.raise * ((w.shoulderUpRight || 0) - C.drop * (w.shoulderDownRight || 0)), b = w.breathIn || 0, g = w.swallow || 0;
   if (!L && !R && !b && !g) return null;
   return (p, k, m, j) => { const B = m[j], l = m[j + 1] * B, r = m[j + 2] * B; p[k] += -.28 * (L * l - R * r) + .0022 * b * (l - r); p[k + 1] += L * (l + .10 * B) + R * (r + .10 * B) + b * B * (.0026 + .0028 * (m[j + 1] + m[j + 2])) + .007 * g * m[j + 4]; p[k + 2] += b * B * .005 * m[j + 3] - .10 * (L * l + R * r); };
 }
@@ -53,9 +47,9 @@ function joinOf(h) { const j = new Float32Array(h.count).fill(1); for (let i = 0
 export class Poser {
   worn = 0; air = 0;
   constructor(head) { slideJaw(head); if (!head.pulls) head.pulls = pullPoints(head); bodyOf(head); this.h = head; this.pos = new Float32Array(head.count * 3); this.axes = new Float32Array(head.count * 9); this.opacity = new Float32Array(head.count); this.now = {}; this.layers = { ...LAYERS }; this.flesh = new Flesh(head); this.lips = new Lips(head); }
-  // Turn one point with the head. Two thirds of the turn is at the base of the skull and one third lower in the neck, as in a person.
-  frameOf({ neck = [0, 0, 0], chest = [0, 0, 0], travel = [0, 0, 0] }) {
-    const { head: a, neckLower: b, chestUpper: c } = this.h.pivots, A = turn(neck.map((v, i) => v * S[i])), B = turn(neck.map((v, i) => v * (1 - S[i]))), C = turn(chest);
+  // Turn one point with the skeleton: w1 with the head, w2 with the neck, and all of it with the chest
+  frameOf(state) {
+    const { A, B, C, pivots: { head: a, neck: b, chest: c } } = state.trunk ??= trunk(state, this.h.pivots), travel = state.travel || [0, 0, 0];
     return (p, k, w1, w2) => {
       let x = p[k], y = p[k + 1], z = p[k + 2], u, v, w;
       if (w1 > 0) { u = x - a[0]; v = y - a[1]; w = z - a[2]; x += (A[0] * u + A[1] * v + A[2] * w - u) * w1; y += (A[3] * u + A[4] * v + A[5] * w - v) * w1; z += (A[6] * u + A[7] * v + A[8] * w - w) * w1; }
@@ -87,7 +81,7 @@ export class Poser {
       if (g === 3) this.opacity[i] = full * inside; else if (g === 4) this.opacity[i] = full * show; else { const s = shut[g]; this.opacity[i] = full * (1 - s); if (s) pos[k + 2] -= 0.008 * s; }
       move(pos, k, w1, w2);
       // the soft spot's own direction turns by its share of the neck's two joints. Spots with nearly the same share use the same turn
-      const key = Math.round(w1 * 24) * 25 + Math.round(w2 * 24), R = turns[key] ??= turn([0, 1, 2].map(q => neck[q] * (S[q] * w1 + (1 - S[q]) * w2) + chest[q])), a = i * 9, src = h.axes; if (m && g !== 4) this.opacity[i] *= 1 - show * (1 - h.sideShow[i]);
+      const key = Math.round(w1 * 24) * 25 + Math.round(w2 * 24), R = turns[key] ??= shared(now, w1, w2), a = i * 9, src = h.axes; if (m && g !== 4) this.opacity[i] *= 1 - show * (1 - h.sideShow[i]);
       for (let c = a; c < a + 9; c += 3) { let x = src[c], y = src[c + 1], z = src[c + 2]; if (m) { const gr = 1 + m * (h.sideGrow[i] - 1), t = h.sideTurn; x = x * gr + m * t[c]; y = y * gr + m * t[c + 1]; z = z * gr + m * t[c + 2]; } axes[c] = R[0] * x + R[1] * y + R[2] * z; axes[c + 1] = R[3] * x + R[4] * y + R[5] * z; axes[c + 2] = R[6] * x + R[7] * y + R[8] * z; }
     }
     if (this.worn) { const j = h.join ??= joinOf(h), k = this.worn; for (let i = 0; i < last; i++) if (j[i] < 1) this.opacity[i] *= 1 - k * (1 - j[i]); }   // with the body on, her neck runs down into its collar and the painted jacket goes
@@ -111,7 +105,7 @@ export class Poser {
   }
   turnSkin(list, out) { const move = this.frameOf(this.now), h = this.h; list.forEach((v, i) => move(out, i * 3, h.headWeight[v] / 65535, h.neckWeight[v] / 65535)); return out; }
   // where the neck's two joints are now: low in the neck, and at the base of the skull
-  neckLine() { const move = this.frameOf(this.now), { neckLower: b, head: a } = this.h.pivots; return [[b, 0, 0], [a, 0, 1]].map(([p, w1, w2]) => { const q = [...p]; move(q, 0, w1, w2); return q; }); }
+neckLine() { this.frameOf(this.now); const t = this.now.trunk; return [t.low(t.pivots.neck), t.high(t.pivots.head)]; }
   // The chest, shoulders and neck as a grid, for the blueprint. The head file has no net there, so one is laid over its points
   bodyGrid() {
     if (this.grid) return this.grid; const { h } = this, dx = .0125, dy = .0115, cols = 31, rows = 13, y0 = 1.578, P = [], W = [], M = [], id = new Map(), lines = [];
