@@ -22,7 +22,7 @@ export const CONTROLS = [   // [group, [[label, shapes for plus, shapes for minu
   ['Jaw and tongue', [['Open', ['jawOpen']], ['Forward', ['jawForward']], ['Jaw sideways', ['jawLeft'], ['jawRight']], ['Tongue tip up', ['tongueUp']], ['Tongue out', ['tongueOut']]]],
   ['Head', [['Turn', 1], ['Nod', 0], ['Tilt', 2]]],
   ['Arms and hands', [['Hands up', { hand: 'at', i: 1, most: .22 }], ['Hands apart', { hand: 'at', i: 0, most: .16 }], ['Hands forward', { hand: 'at', i: 2, most: .16 }], ['Elbows out', { hand: 'elbow', i: 0, most: 1 }], ['Turn palms', { hand: 'palm', i: null, most: 1.3 }], ['Close fingers', { hand: 'curl', i: 'all', most: .8 }], ['Spread fingers', { hand: 'spread', i: null, most: .25 }]]],
-  ['Body', [['Shoulders', both('shoulderUp'), both('shoulderDown')], ['Breath in', ['breathIn']]]],
+  ['Shoulders and breath', [['Shoulders', both('shoulderUp'), both('shoulderDown')], ['Breath in', ['breathIn']]]],
 ];
 const INK = '#dcebf5', DIM = 'rgba(150,196,226,.34)', FAR = 'rgba(150,196,226,.12)', HOT = '#ffb545';
 export class Blueprint {
