@@ -25,12 +25,15 @@ for f, k in zip(faces, mats): of[f] = k
 for e in ('Left', 'Right'): q = np.isin(of, [names.index('Sclera' + e), names.index('Iris' + e)]); m_[q] = m_[q].mean(0)
 v = v + m_; lm = lambda *i: v[L[list(i)]].mean(0)
 rest = .11   # her lids at rest sit a little lower than FaceKit's, as in the picture; a blink then has that much less to go
+nv = np.zeros_like(v); t3 = np.array([(f[0], f[k], f[k + 1]) for f, m in zip(faces, mats) if names[m] == 'Face' for k in range(1, len(f) - 1)]); cr = np.cross(v[t3[:, 1]] - v[t3[:, 0]], v[t3[:, 2]] - v[t3[:, 0]]); [np.add.at(nv, t3[:, k], cr) for k in range(3)]; nv /= np.linalg.norm(nv, axis=1)[:, None] + 1e-12
 kind_ = lambda *n: np.isin(of, [names.index(x) for x in n]); slack = {}
 for e in ('Left', 'Right'):   # lids slide round the ball and never go into it. Lashes ride on the lid point they grow from
     q = np.nonzero(kind_('Sclera' + e))[0]; p = v[q]; o = p[:, 2] < p[:, 2].max() - .35; s_ = np.linalg.lstsq(np.c_[2 * p[o], np.ones(o.sum())], (p[o] ** 2).sum(1), rcond=None)[0]; c = s_[:3]; r = float(np.sqrt(s_[3] + c @ c)); bulge = np.linalg.norm(p - c, axis=1).max() - r; iris = v[kind_('Iris' + e)].mean(0); fr = p[p[:, 2] > iris[2]]; ahead = fr[np.argmin(np.hypot(*(fr[:, :2] - iris[:2]).T))] - c; ahead /= np.linalg.norm(ahead)
-    d = D['eyeBlink' + e]; near = (np.linalg.norm(v - c, axis=1) < r + 1.0) & (v[:, 2] > c[2]); F_ = np.nonzero(kind_('Face') & near)[0]; ride = np.nonzero(kind_('EyeLashes', 'LacrimalFluid', 'EyeBlend', 'EyeOcclusion') & near)[0]
-    far = np.linalg.norm(v[F_] - c, axis=1); to = v[F_] + d[F_] * rest - c; w_ = to / np.linalg.norm(to, axis=1)[:, None]; need = r + .03 + bulge * np.exp(-(np.arccos(np.clip(w_ @ ahead, -1, 1)) / .5) ** 2); new = c + w_ * np.maximum(far, need)[:, None]; push = new - v[F_]
-    at_ = np.concatenate([np.argmin(((v[ride[i:i + 300], None] - v[F_][None]) ** 2).sum(2), 1) for i in range(0, len(ride), 300)]); slack[e] = (float((far - need).min().round(3)), float(np.linalg.norm(push, axis=1).max().round(3))); v = v.copy(); v[ride] += push[at_]; v[F_] = new; far_ = ~near; v[far_] += d[far_] * rest * kind_('Face')[far_, None]; D['eyeBlink' + e] = d * (1 - rest)
+    d = D['eyeBlink' + e]; near = (np.linalg.norm(v - c, axis=1) < r + 1.0) & (v[:, 2] > c[2]); skin_ = np.zeros(len(v), bool); skin_[[i for f, k in zip(faces, mats) if names[k] == 'Face' for i in f]] = True; F_ = np.nonzero(skin_ & near)[0]; ride = np.nonzero(kind_('EyeLashes', 'LacrimalFluid', 'EyeBlend', 'EyeOcclusion') & near & ~skin_)[0]
+    far = np.linalg.norm(v[F_] - c, axis=1); to = v[F_] + d[F_] * rest - c; w_ = to / np.linalg.norm(to, axis=1)[:, None]; need = r + .036 + bulge * np.exp(-(np.arccos(np.clip(w_ @ ahead, -1, 1)) / .5) ** 2); out_ = (nv[F_] * w_).sum(1) > .15; new = c + w_ * np.where(out_, np.where(far < need, need + .04 * np.exp((far - need) / .1), np.maximum(far, need + .04)), far)[:, None];   # only the outer skin: the lining behind it stays behind, and the lid keeps its thickness
+    push = new - v[F_]
+    at_ = np.concatenate([np.argmin(((v[ride[i:i + 300], None] - v[F_][None]) ** 2).sum(2), 1) for i in range(0, len(ride), 300)]); slack[e] = (float((far - need).min().round(3)), float(np.linalg.norm(push, axis=1).max().round(3))); v = v.copy(); v[ride] += push[at_]; v[F_] = new; far_ = ~near; v[far_] += d[far_] * rest * skin_[far_, None]; 
+    D['eyeBlink' + e] = d * (1 - rest)
 print('  lids: deepest into the eyeball before, and furthest moved (cm)', slack)
 chin, mouth = lm(8), lm(48, 54)
 M = np.full(len(v), -1)
@@ -48,7 +51,7 @@ C = np.zeros((len(v), 3)); skin = np.array([.80, .60, .50]); C[:] = skin
 for n, c in dict(GumsTongue=(.72, .36, .36), Teeth=(.93, .90, .84), ScleraLeft=(.93, .92, .90), ScleraRight=(.93, .92, .90), LacrimalFluid=(.95, .95, .95), EyeBlend=(.78, .55, .48), EyeOcclusion=(.25, .12, .10), EyeLashes=(.07, .05, .045)).items(): C[is_(n)] = c
 # inside the mouth it gets dark quickly: little light passes the lips
 rng = np.random.default_rng(9); T_, G = np.nonzero(is_('Teeth'))[0], np.nonzero(is_('GumsTongue'))[0]; back = lambda i: s(v[T_, 2].max() - 5.6, v[T_, 2].max() - .2, v[i, 2] - .45 * np.abs(v[i, 0]))
-C[T_] = np.array([.80, .755, .67]) * (.12 + .88 * back(T_))[:, None]; C[G] = np.array([.56, .25, .23]) * (.10 + .90 * back(G))[:, None]
+C[T_] = np.array([.80, .755, .67]) * back(T_)[:, None] + np.array([.15, .055, .045]) * (1 - back(T_))[:, None]; C[G] = np.array([.56, .25, .23]) * back(G)[:, None] + np.array([.12, .04, .035]) * (1 - back(G))[:, None]
 C[tongue] = np.array([.62, .31, .285]) * (.20 + .80 * back(tongue))[:, None] * (1 - .20 * np.exp(-(v[tongue, 0] / .16) ** 2) + rng.normal(size=len(tongue)) * .035)[:, None]
 eyes = {}; A = np.ones(len(v))   # for the eyes: how far from the middle of the iris, in 1.5 cm. The shader draws iris and pupil from it, so their edges are sharp
 for e in ('Left', 'Right'):
@@ -85,6 +88,12 @@ for number, ps in enumerate(sets.values()):
     u = np.array([lash[p] for p in ps]); t = (u[:, 1] - u[:, 1].min()) / np.ptp(u[:, 1]); q = v[ps]; z_ = q[:, 2] - np.polyval(np.polyfit(q[:, 0], q[:, 2], 2), q[:, 0]); t = t if (z_ * (t - .5)).sum() > 0 else 1 - t
     t = t * (1.0 if u[:, 1].mean() % 1 > .5 else 2.0)   # the lower lashes are shorter
     for p, a, b in zip(ps, u[:, 0] % 1, t): lash[p] = (-(2 + a + number), b)
+# each lash point hangs on the lid point under the foot of its hair, so lashes go wherever the lid goes
+hang = {}; F_ = np.nonzero(skin_)[0]
+for ps in sets.values():
+    ps = np.array(ps); u, t = np.array([lash[p] for p in ps]).T; foot = ps[t < .08]; uf = u[t < .08]; near = F_[np.argmin(((v[foot, None] - v[F_][None]) ** 2).sum(2), 1)]
+    for p, a in zip(ps, u): hang[int(p)] = int(near[np.argmin(np.abs(uf - a))])
+print('  lashes', len(hang), 'points; foot of a hair to the lid, at most', round(float(max(np.linalg.norm(v[p] - v[r]) for p, r in hang.items() if lash[p][1] < .08)), 3), 'cm')
 order = np.argsort(mats, kind='stable'); tri, edge, groups, k, ke = [], [], {}, 0, 0
 # a point on a seam of the picture is drawn once for each side of the seam: extra points after the real ones, each knowing whose copy it is
 same, UV, copy = list(range(len(v))), [(-1., -1.)] * len(v), {}
@@ -100,6 +109,7 @@ for m, n in enumerate(names):
     fs = [faces[i] for i in order if mats[i] == m]; T = [(f[0], f[q], f[q + 1]) for f in (draw[i] for i in order if mats[i] == m) for q in range(1, len(f) - 1)]; E = sorted({(min(a, b), max(a, b)) for f in fs for a, b in zip(f, f[1:] + f[:1])}); tri += T; edge += E; groups[n] = [k, len(T) * 3, ke, len(E) * 2]; k += len(T) * 3; ke += len(E) * 2
 add('pos', v.astype('<f4')); add('color', np.concatenate([np.clip(C * 255, 0, 255), np.round(A * 255)[:, None]], 1).astype('u1')); add('tri', np.array(tri, '<u2')); add('same', np.array(same, '<u2')); add('hair', np.frombuffer(grow(v, cut(faces), hair).tobytes(), 'u1')); add('uv', (np.array(UV) * [.5, -1] + [0, 1]).astype('<f4')); assert len(same) < 65536; add('edge', np.array(edge, '<u2')); shapes = {}
 for i, b in enumerate(balls): add(f'ball{i}', b.pop('ball').astype('<u2')); add(f'lids{i}', b.pop('lids').astype('<u2'))
+add('lashAt', np.array(list(hang.keys()), '<u2')); add('lashRoot', np.array(list(hang.values()), '<u2'))
 h_, at_, w_ = brows(brow, v, np.nonzero(f_)[0], cut(faces)); add('brow', np.frombuffer(h_.tobytes(), 'u1')); add('browAt', at_); add('browHold', w_)
 for n in sorted(D):
     x = D[n]; at = np.nonzero(np.abs(x).max(1) > .002)[0]; big = float(np.abs(x).max()); add('i:' + n, at.astype('<u2')); add('d:' + n, np.round(x[at] / big * 32767).astype('<i2')); shapes[n] = dict(scale=big, move={m: [round(float(c), 3) for c in x[i]] for m, i in marks.items() if np.abs(x[i]).max() > .02})

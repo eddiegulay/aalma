@@ -41,9 +41,9 @@ def grow(v, tri, hair, seed=11):
     # close to the scalp: straight-ish hair pulled back, so no skin shows between the curls
     p, ln = sweep(roots(3600, .42, 9), rng.uniform(4, 8, 3600), rng.uniform(.02, .16, 3600), 16); curls(p, rng.uniform(.03, .07, 3600), ln / 1.9, 1, .055, np.full(3600, .12), .015)
     # the curls themselves
-    for count, lift, hairs in ((1150, .30, 13), (620, .66, 13)): p, ln = sweep(roots(count, .58, 9), rng.uniform(4.5, 8.5, count), lift * rng.uniform(.6, 1.35, count), 30); curls(p, rng.uniform(.26, .52, count), ln / rng.uniform(2.3, 4.2, count), hairs, .019, .34 + lift * .35 + rng.normal(size=count) * .12, .02, .6, .75, .12)
+    for count, lift, hairs in ((1150, .30, 13), (620, .66, 13)): p, ln = sweep(roots(count, .58, 9), rng.uniform(4.5, 8.5, count), lift * rng.uniform(.6, 1.35, count), 30); curls(p, rng.uniform(.24, .46, count), ln / rng.uniform(1.9, 3.0, count), hairs, .017, .34 + lift * .35 + rng.normal(size=count) * .12, .02, .6, .75, .12)
     # the hairline: fine short hairs, sparse at the front edge, some curling onto the skin
-    p, ln = sweep(roots(7000, .10, .80), rng.uniform(1.8, 4.6, 7000), rng.uniform(.01, .12, 7000), 14, .05); curls(p, rng.uniform(.03, .10, 7000), ln / rng.uniform(1.3, 2.4, 7000), 1, .0075, np.full(7000, .95), .01, .5, .7, .05)
+    p, ln = sweep(roots(7000, .10, .80), rng.uniform(1.8, 4.6, 7000), rng.uniform(.01, .12, 7000), 16, .16); curls(p, rng.uniform(.05, .19, 7000), ln / rng.uniform(1.4, 2.6, 7000), 1, .0075, np.full(7000, .95), .01, .5, .7, .05)
     p, ln = sweep(roots(420, .30, .70), rng.uniform(1.6, 3.4, 420), rng.uniform(.03, .2, 420), 22, .12); curls(p, rng.uniform(.10, .26, 420), ln / 1.7, 3, .0075, np.full(420, .9), .012, .5, 0., .05)
     # stray hairs that stand off the outline and soften it
     p, ln = sweep(roots(520, .7, 9), rng.uniform(3, 7, 520), rng.uniform(.5, 1.1, 520), 24, .3); curls(p, rng.uniform(.25, .6, 520), ln / rng.uniform(2, 3.5, 520), 1, .010, np.full(520, .75), .02)
@@ -51,4 +51,7 @@ def grow(v, tri, hair, seed=11):
     for count, inside, hairs in ((420, .74, 9), (520, .95, 14), (130, 1.06, 9), (160, 1.12, 1)):
         d = unit(rng.normal(size=(count, 3))); d = d[(d @ unit(mid - BUN)) < .75]; count = len(d); M = 32; s = np.linspace(-1, 1, M); a = unit(np.cross(d, rng.normal(size=(count, 3)))); ln = rng.uniform(.4, .85, count); q = unit(d[:, None] * np.cos(s * ln[:, None])[..., None] + a[:, None] * np.sin(s * ln[:, None])[..., None]); size = BALL * inside * np.array([1.16, .86, 1.08]) * (1 + rng.normal(size=count) * .05)[:, None]
         curls(BUN + q * size[:, None], rng.uniform(.42, .78, count), rng.uniform(1.0, 1.9, count), hairs, .019 if hairs > 1 else .010, np.clip(inside * 1.1 - .66 + rng.normal(size=count) * .12, 0, 1))
+    k = 150; d = unit(rng.normal(size=(k * 3, 3))); d = d[(d @ unit(mid - BUN)) < .35][:k]; k = len(d); a = unit(np.cross(d, rng.normal(size=(k, 3)))); s = np.linspace(-.25, 1.15, 34) * 2 * np.pi; r = rng.uniform(.45, .85, k); base = BUN + d * BALL * np.array([1.16, .86, 1.08]) * .93 + d * (r * .15)[:, None]
+    ring = base[:, None] + (d[:, None] * np.sin(s)[None, :, None] + a[:, None] * np.cos(s)[None, :, None]) * r[:, None, None] + np.cross(d, a)[:, None] * (np.linspace(-.35, .35, 34)[None] * rng.choice([-1, 1], k)[:, None])[..., None]; curls(ring, np.full(k, .035), np.full(k, 2.), 16, .017, rng.uniform(.4, .8, k))
+    p, _ = sweep(roots(210, .75, 9), rng.uniform(1.6, 2.6, 210), rng.uniform(.22, .38, 210), 24, .2); curls(p, rng.uniform(.28, .46, 210), rng.uniform(1.0, 1.7, 210), 13, .016, rng.uniform(.4, .75, 210), .02)
     h = np.concatenate(out); print('  hair', sum(len(o) for o in out), 'points', h[:, :3].min(0).round(1), h[:, :3].max(0).round(1)); return pack(h)

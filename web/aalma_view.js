@@ -114,6 +114,25 @@ export class Viewer {
         wasm.viewer_heat(this.__wbg_ptr, ptr0, len0);
     }
     /**
+     * Lashes: each point `at` hangs on the lid point `root`, and turns with it round the eye. Call after `eye`.
+     * @param {Uint16Array | number[]} at
+     * @param {Uint16Array | number[]} root
+     */
+    lashes(at, root) {
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passArray16ToWasm0(at, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passArray16ToWasm0(root, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 2, 2); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 2, 2); }
+            throw e;
+        }
+        wasm.viewer_lashes(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+    }
+    /**
      * 0 the person, 1 the blueprint, 2 both side by side.
      * @param {number} side
      */
@@ -237,23 +256,6 @@ export class Viewer {
         const ptr0 = passArray8ToWasm0(how, wasm.__wbindgen_malloc);
         const len0 = WASM_VECTOR_LEN;
         wasm.viewer_show(this.__wbg_ptr, ptr0, len0, val2);
-    }
-    /**
-     * Sees her from where a picture was taken (see `see` in tools/fit_person.py). `left`, `top`: the pixel of the picture at the canvas corner; `across`, `down`: how many of its pixels the canvas covers. Empty: the free camera.
-     * @param {Float32Array | number[]} q
-     * @param {number} left
-     * @param {number} top
-     * @param {number} across
-     * @param {number} down
-     */
-    still(q, left, top, across, down) {
-        const val2 = +left;
-        const val3 = +top;
-        const val4 = +across;
-        const val5 = +down;
-        const ptr0 = passArrayF32ToWasm0(q, wasm.__wbindgen_malloc);
-        const len0 = WASM_VECTOR_LEN;
-        wasm.viewer_still(this.__wbg_ptr, ptr0, len0, val2, val3, val4, val5);
     }
     /**
      * Centimetres across the height of the picture, at her face.

@@ -50,10 +50,10 @@ impl Camera {
 #[wasm_bindgen]
 pub struct Viewer {
     surface: wgpu::Surface<'static>, device: wgpu::Device, queue: wgpu::Queue, config: wgpu::SurfaceConfiguration,
-    solid: wgpu::RenderPipeline, front: wgpu::RenderPipeline, veil: wgpu::RenderPipeline, wire: wgpu::RenderPipeline, curls: wgpu::RenderPipeline, lashes: wgpu::RenderPipeline, hair: wgpu::Buffer, locks: u32, head: Mat4, balls: Vec<Ball>, brows: Brows, brow: Option<wgpu::Buffer>,
+    solid: wgpu::RenderPipeline, front: wgpu::RenderPipeline, veil: wgpu::RenderPipeline, wire: wgpu::RenderPipeline, curls: wgpu::RenderPipeline, lashes: wgpu::RenderPipeline, hair: wgpu::Buffer, locks: u32, head: Mat4, balls: Vec<Ball>, brows: Brows, hang: Vec<(usize, usize, usize)>, brow: Option<wgpu::Buffer>,
     points: wgpu::Buffer, places: wgpu::Buffer, corners: wgpu::Buffer, lines: wgpu::Buffer, scenes: [(wgpu::Buffer, wgpu::BindGroup); 2], color: wgpu::TextureView, depth: wgpu::TextureView,
     rest: Vec<Vec3>, now_at: Vec<Vec3>, normals: Vec<Vec3>, out: Vec<Point>, tri: Vec<u16>, same: Vec<u16>, shapes: Vec<Shape>, groups: Vec<Group>, neck: [f32; 2],
-    side: u8, curly: bool, still: Option<(Mat4, Vec3)>, now: Camera, to: Camera,
+    side: u8, curly: bool, now: Camera, to: Camera,
 }
 fn target(device: &wgpu::Device, c: &wgpu::SurfaceConfiguration, format: wgpu::TextureFormat) -> wgpu::TextureView {
     device.create_texture(&wgpu::TextureDescriptor { label: None, size: wgpu::Extent3d { width: c.width, height: c.height, depth_or_array_layers: 1 }, mip_level_count: 1, sample_count: SAMPLES, dimension: wgpu::TextureDimension::D2, format, usage: wgpu::TextureUsages::RENDER_ATTACHMENT, view_formats: &[], texture_binding_view_dimension: None }).create_view(&Default::default())
@@ -110,7 +110,7 @@ impl Viewer {
             fragment: Some(wgpu::FragmentState { module: &module, entry_point: Some("strand"), compilation_options: Default::default(), targets: &[Some(wgpu::ColorTargetState { format: config.format, blend: None, write_mask: wgpu::ColorWrites::ALL })] }),
         });
         let (color, depth) = (target(&device, &config, config.format), target(&device, &config, DEPTH)); let camera = Camera { target: Vec3::new(0.0, 0.0, 0.0), turn: 0.0, nod: 0.0, far: 90.0 };
-        Ok(Self { surface, device, queue, config, solid, front, veil, wire, curls, lashes, hair, locks, head: Mat4::IDENTITY, balls: vec![], brows: Brows::default(), brow: None, points, places, corners, lines, scenes, color, depth, now_at: rest.clone(), normals: vec![Vec3::ZERO; rest.len()], rest, out, tri, same, shapes: vec![], groups: vec![], neck: [neck[0], neck[1]], side: 0, curly: true, still: None, now: camera, to: camera })
+        Ok(Self { surface, device, queue, config, solid, front, veil, wire, curls, lashes, hair, locks, head: Mat4::IDENTITY, balls: vec![], brows: Brows::default(), hang: vec![], brow: None, points, places, corners, lines, scenes, color, depth, now_at: rest.clone(), normals: vec![Vec3::ZERO; rest.len()], rest, out, tri, same, shapes: vec![], groups: vec![], neck: [neck[0], neck[1]], side: 0, curly: true, now: camera, to: camera })
     }
     /// Adds one expression and returns its number. `moves` are whole numbers, `scale` cm at 32767.
     pub fn shape(&mut self, points: Vec<u16>, moves: Vec<i16>, scale: f32) -> usize {
@@ -120,6 +120,11 @@ impl Viewer {
     pub fn eye(&mut self, middle: &[f32], size: f32, bulge: f32, front: usize, ball: &[u16], lids: &[u16]) {
         if middle.len() != 3 || front >= self.rest.len() || ball.iter().chain(lids).any(|i| *i as usize >= self.rest.len()) { return; }
         let middle = Vec3::from_slice(middle); let far = |l: &[u16]| l.iter().map(|i| (*i as usize, self.rest[*i as usize].distance(middle))).collect(); let (points, lids) = (far(ball), far(lids)); self.balls.push(Ball { middle, size, bulge, front, points, lids });
+    }
+    /// Lashes: each point `at` hangs on the lid point `root`, and turns with it round the eye. Call after `eye`.
+    pub fn lashes(&mut self, at: &[u16], root: &[u16]) {
+        let n = self.rest.len(); if self.balls.is_empty() || at.len() != root.len() || at.iter().chain(root).any(|i| *i as usize >= n) { return; }
+        self.hang = at.iter().zip(root).map(|(a, r)| { let p = self.rest[*r as usize]; let near = (0..self.balls.len()).min_by(|x, y| p.distance(self.balls[*x].middle).total_cmp(&p.distance(self.balls[*y].middle))).unwrap_or(0); (*a as usize, *r as usize, near) }).collect();
     }
     pub fn brows(&mut self, hair: &[u8], at: Vec<u16>, hold: Vec<f32>) {
         if hair.len() % 8 != 0 || at.len() != hold.len() || at.len() % 3 != 0 || (hair.len() / 8).saturating_sub(4) != at.len() / 3 * 6 || at.iter().any(|i| *i as usize >= self.rest.len()) { return; }
@@ -144,16 +149,7 @@ impl Viewer {
     pub fn zoom(&mut self, by: f32) { self.to.far = (self.to.far * by).clamp(12.0, 220.0); }
     pub fn focus(&mut self, x: f32, y: f32, z: f32, radius: f32, turn: f32, nod: f32) { self.to = Camera { target: Vec3::new(x, y, z), turn, nod, far: radius * 2.3 / FOV / self.wide().min(1.0) }; }
     fn wide(&self) -> f32 { self.config.width as f32 / self.config.height as f32 / if self.side == 2 { 2.0 } else { 1.0 } }
-    /// Sees her from where a picture was taken (see `see` in tools/fit_person.py). `left`, `top`: the pixel of the picture at the canvas corner; `across`, `down`: how many of its pixels the canvas covers. Empty: the free camera.
-    pub fn still(&mut self, q: &[f32], left: f32, top: f32, across: f32, down: f32) {
-        self.still = if q.len() != 7 || across <= 0.0 || down <= 0.0 { None } else {
-            let far = 150.0; let turn = Mat4::from_rotation_z(q[2]) * Mat4::from_rotation_y(q[1]) * Mat4::from_rotation_x(q[0]); let e = q[5].exp() * far; let (near, end) = (far - 60.0, far + 60.0); let k = end / (near - end); let (a, b) = (2.0 / across, 2.0 / down);
-            let (cx, cy) = (a * (q[3] * 1000.0 - left) - 1.0, 1.0 - b * (q[4] * 1000.0 - top));   // where the middle of her head falls, from -1 to 1
-            let m = Mat4::from_cols(Vec4::new(a * e * q[6].exp(), 0.0, 0.0, 0.0), Vec4::new(0.0, b * e, 0.0, 0.0), Vec4::new(-cx, -cy, k, -1.0), Vec4::new(cx * far, cy * far, k * (near - far), far)); Some((m * turn, turn.inverse().transform_point3(Vec3::Z * far)))
-        };
-    }
-    fn stand(&self) -> Vec3 { self.still.map_or(self.now.eye(), |s| s.1) }
-    fn lens(&self) -> Mat4 { if let Some((m, _)) = self.still { return m; } let c = &self.now; lens(FOV, self.wide(), c.far * 0.1, c.far + 60.0) * look(c.eye(), c.target, c.rotation() * Vec3::Y) }
+    fn lens(&self) -> Mat4 { let c = &self.now; lens(FOV, self.wide(), c.far * 0.1, c.far + 60.0) * look(c.eye(), c.target, c.rotation() * Vec3::Y) }
 
     /// `weights`: how strong each expression is, in the order they were added. `nod`, `turn`, `tilt`: her head, in radians.
     pub fn pose(&mut self, weights: &[f32], nod: f32, turn: f32, tilt: f32) {
@@ -162,8 +158,11 @@ impl Viewer {
         // an eye turns, it does not slide: every point keeps its distance from the middle, and the lids are lifted clear of it
         for b in &self.balls {
             for (i, r) in &b.points { let d = self.now_at[*i] - b.middle; self.now_at[*i] = b.middle + d.normalize_or(Vec3::Z) * *r; } let gaze = (self.now_at[b.front] - b.middle).normalize_or(Vec3::Z);
-            for (i, r) in &b.lids { let d = self.now_at[*i] - b.middle; let far = d.length(); let way = d / far.max(1e-4); let stand = |way: Vec3, gaze: Vec3| { let off = way.dot(gaze).clamp(-1.0, 1.0).acos() / 0.5; b.size + 0.035 + b.bulge * (-off * off).exp() }; let calm = stand((self.rest[*i] - b.middle) / r.max(1e-4), (self.rest[b.front] - b.middle).normalize_or(Vec3::Z)); let need = r + (stand(way, gaze) - calm).clamp(0.0, 0.22); // at rest nothing is lifted, so the eyes keep their own opening
+            for (i, r) in &b.lids { let d = self.now_at[*i] - b.middle; let far = d.length(); let way = d / far.max(1e-4); let stand = |way: Vec3, gaze: Vec3| { let off = way.dot(gaze).clamp(-1.0, 1.0).acos() / 0.5; b.size + 0.035 + b.bulge * (-off * off).exp() }; let calm = stand((self.rest[*i] - b.middle) / r.max(1e-4), (self.rest[b.front] - b.middle).normalize_or(Vec3::Z)); let need = if *r >= calm { stand(way, gaze) + (r - calm).min(0.15) + 0.03 * (d.distance(self.rest[*i] - b.middle) / 0.3).min(1.0) } else { r + (stand(way, gaze) - calm).clamp(0.0, 0.22) }; // at rest nothing is lifted, so the eyes keep their own opening
                 if far < need { self.now_at[*i] = b.middle + way * need; } }
+        }
+        for (a, r, k) in &self.hang {
+            let c = self.balls[*k].middle; let turn = glam::Quat::from_rotation_arc((self.rest[*r] - c).normalize_or(Vec3::Z), (self.now_at[*r] - c).normalize_or(Vec3::Z)); self.now_at[*a] = self.now_at[*r] + turn * (self.rest[*a] - self.rest[*r]);
         }
         // the neck twists along its length: nothing at its foot, all of it under the skull
         let pivot = Vec3::new(0.0, self.neck[1] + 1.0, -1.5); self.head = Mat4::from_translation(pivot) * Mat4::from_euler(glam::EulerRot::YXZ, turn, nod, tilt) * Mat4::from_translation(-pivot); let ease = |t: f32| { let t = t.clamp(0.0, 1.0); t * t * (3.0 - 2.0 * t) };
@@ -177,7 +176,7 @@ impl Viewer {
     }
     /// Where these points are on the canvas: x and y from 0 to 1, and whether each faces the viewer.
     pub fn find(&self, points: &[u16]) -> Vec<f32> {
-        let (m, eye) = (self.lens(), self.stand()); points.iter().flat_map(|i| { let i = (*i as usize).min(self.now_at.len() - 1); let p = self.now_at[i]; let q = m.project_point3(p); let x = q.x * 0.5 + 0.5; [if self.side == 2 { 0.5 + x / 2.0 } else { x }, 0.5 - q.y * 0.5, Vec3::from(self.out[i].normal).dot((eye - p).normalize())] }).collect()
+        let (m, eye) = (self.lens(), self.now.eye()); points.iter().flat_map(|i| { let i = (*i as usize).min(self.now_at.len() - 1); let p = self.now_at[i]; let q = m.project_point3(p); let x = q.x * 0.5 + 0.5; [if self.side == 2 { 0.5 + x / 2.0 } else { x }, 0.5 - q.y * 0.5, Vec3::from(self.out[i].normal).dot((eye - p).normalize())] }).collect()
     }
     /// Centimetres across the height of the picture, at her face.
     pub fn tall(&self) -> f32 { 2.0 * (self.now.far - 8.0).max(4.0) * (FOV / 2.0).tan() }
@@ -192,8 +191,8 @@ impl Viewer {
     pub fn frame(&mut self, seconds: f32) {
         let to = self.to; self.now.toward(&to, 1.0 - (-seconds.min(0.1) * 9.0).exp()); use wgpu::CurrentSurfaceTexture as T;
         let picture = match self.surface.get_current_texture() { T::Success(t) | T::Suboptimal(t) => t, T::Outdated | T::Lost => { self.surface.configure(&self.device, &self.config); return; } _ => return };
-        self.queue.write_buffer(&self.points, 0, cast_slice(&self.out)); if let Some(b) = &self.brow { self.queue.write_buffer(b, 0, cast_slice(&self.brows.now)); } let sun = Vec3::new(0.42, 0.62, 0.95).normalize(); let view = self.lens().to_cols_array_2d(); let eye = self.stand().extend(1.0).to_array();
-        for (i, (b, _)) in self.scenes.iter().enumerate() { self.queue.write_buffer(b, 0, bytes_of(&Scene { view, head: self.head.to_cols_array_2d(), eye, sun: sun.extend(0.0).to_array(), how: [i as f32, 0.0, 1.0, 0.0] })); }
+        self.queue.write_buffer(&self.points, 0, cast_slice(&self.out)); if let Some(b) = &self.brow { self.queue.write_buffer(b, 0, cast_slice(&self.brows.now)); } let sun = Vec3::new(0.42, 0.62, 0.95).normalize(); let view = self.lens().to_cols_array_2d(); let eye = self.now.eye().extend(1.0).to_array();
+        for (i, (b, _)) in self.scenes.iter().enumerate() { self.queue.write_buffer(b, 0, bytes_of(&Scene { view, head: self.head.to_cols_array_2d(), eye, sun: sun.extend(0.0).to_array(), how: [i as f32, 0.0, 1.0, 2.0 / self.config.height as f32] })); }
         let screen = picture.texture.create_view(&Default::default()); let mut e = self.device.create_command_encoder(&Default::default()); let (w, h) = (self.config.width as f32, self.config.height as f32);
         {
             let mut p = e.begin_render_pass(&wgpu::RenderPassDescriptor { color_attachments: &[Some(wgpu::RenderPassColorAttachment { view: &self.color, depth_slice: None, resolve_target: Some(&screen), ops: wgpu::Operations { load: wgpu::LoadOp::Clear(wgpu::Color { r: 0.043, g: 0.106, b: 0.157, a: 1.0 }), store: wgpu::StoreOp::Discard } })], depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment { view: &self.depth, depth_ops: Some(wgpu::Operations { load: wgpu::LoadOp::Clear(1.0), store: wgpu::StoreOp::Discard }), stencil_ops: None }), ..Default::default() });

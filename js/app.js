@@ -10,7 +10,7 @@ const parts = () => part === 'Whole face' ? every.map(([, p]) => p) : [PARTS[par
 function choose(name) {
   part = name; const P = PARTS[name]; for (const b of $('parts').children) b.setAttribute('aria-pressed', b.textContent === name); $('title').textContent = name;
   const at = P.at || [0, 1, 2].map(k => P.from.reduce((s, m) => s + her.places[m][k], 0) / P.from.length); view.focus(...at, P.size, P.turn || 0, 0);
-  view.show(Uint8Array.from(Object.keys(her.groups), g => /EyeBlend|EyeOcclusion/.test(g) ? 0 : P.glass && /Iris|Sclera|Lash|Lacrimal/.test(g) ? 0 : /Lash/.test(g) ? 3 : /Lacrimal/.test(g) || P.glass && /Face|BackHead/.test(g) ? 2 : 1), !P.glass); view.heat(new Uint32Array());
+  view.show(Uint8Array.from(Object.keys(her.groups), g => /EyeBlend|EyeOcclusion|Lacrimal/.test(g) ? 0 : P.glass && /Iris|Sclera|Lash|Lacrimal/.test(g) ? 0 : /Lash/.test(g) ? 3 : P.glass && /Face|BackHead/.test(g) ? 2 : 1), !P.glass); view.heat(new Uint32Array());
   rows = []; $('controls').replaceChildren(...parts().flatMap((p, i) => [...(name === 'Whole face' ? [Object.assign(document.createElement('h2'), { textContent: every[i][0], style: 'font-size:14px;margin:12px 0 2px' })] : []), ...p.sliders.map(slider)]));
   dots = []; $('dots').replaceChildren(...parts().flatMap(p => Object.entries(p.points)).flatMap(([kind, does]) => ['Left', 'Right', ''].filter(s => her.marks[kind + s] !== undefined).map(s => dot(kind, does, s)))); place();
 }
@@ -64,7 +64,7 @@ for (const b of document.querySelectorAll('[data-say]')) b.addEventListener('cli
 let last = performance.now(), beat = 0;
 function tick(t) {
   requestAnimationFrame(tick); const s = she.moment(), w = s.weights; for (const n of BOTH) if (w[n]) for (const e of ['Left', 'Right']) w[n + e] = clamp((w[n + e] || 0) + w[n]);
-  view.pose(Float32Array.from(names, n => window.frozen ? 0 : w[n] || 0), ...(window.frozen ? [0, 0, 0] : s.neck)); view.frame((t - last) / 1000); last = t;
+  view.pose(Float32Array.from(names, n => w[n] || 0), ...s.neck); view.frame((t - last) / 1000); last = t;
   const at = view.find(Uint16Array.from(dots, d => her.marks[d.mark])); dots.forEach((d, i) => { const seen = side > 0 && (at[i * 3 + 2] > .12 || d.does.through); d.b.hidden = !seen; if (seen) d.b.style.transform = `translate(${at[i * 3] * canvas.clientWidth}px,${at[i * 3 + 1] * canvas.clientHeight}px)`; });
   if (++beat % 3 === 0) for (const r of rows) { const v = clamp(r.turn ? s.neck[r.plus] / MOST[r.plus] : top(r.plus, w) - top(r.minus, w), -1, 1), both = r.turn || r.minus, a = Math.abs(v) * (both ? 50 : 100); r.live.style.left = (both ? (v < 0 ? 50 - a : 50) : 0) + '%'; r.live.style.width = a + '%'; }
 }
@@ -72,18 +72,10 @@ try {
   if (!navigator.gpu) throw new Error('This browser has no WebGPU. Use a current Chrome, Edge or Safari');
   const size = () => { const k = Math.min(devicePixelRatio, 2); return [Math.round(canvas.clientWidth * k), Math.round(canvas.clientHeight * k)]; }, get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f + ' is missing'); return r; }; [canvas.width, canvas.height] = size();
   let bin, skin; [her, bin, skin] = await Promise.all([get('./face/her.json').then(r => r.json()), get('./face/her.bin').then(r => r.arrayBuffer()), get('./face/her-skin.jpg').then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none' })), init()]); const paper = new OffscreenCanvas(skin.width, skin.height).getContext('2d', { willReadFrequently: true }); paper.drawImage(skin, 0, 0); const wide = skin.width, pixels = new Uint8Array(paper.getImageData(0, 0, wide, skin.height).data.buffer); const block = (n, T) => new T(bin, ...her.blocks[n]);
-  view = window.view = await Viewer.open(canvas, block('pos', Float32Array), block('color', Uint8Array), block('tri', Uint16Array), block('edge', Uint16Array), Float32Array.from(her.neck), block('uv', Float32Array), block('same', Uint16Array), pixels, wide, block('hair', Uint8Array)); her.eyes.forEach((e, i) => view.eye(Float32Array.from(e.middle), e.size, e.bulge, e.front, block('ball' + i, Uint16Array), block('lids' + i, Uint16Array))); view.brows(block('brow', Uint8Array), block('browAt', Uint16Array), block('browHold', Float32Array));
+  view = window.view = await Viewer.open(canvas, block('pos', Float32Array), block('color', Uint8Array), block('tri', Uint16Array), block('edge', Uint16Array), Float32Array.from(her.neck), block('uv', Float32Array), block('same', Uint16Array), pixels, wide, block('hair', Uint8Array)); her.eyes.forEach((e, i) => view.eye(Float32Array.from(e.middle), e.size, e.bulge, e.front, block('ball' + i, Uint16Array), block('lids' + i, Uint16Array))); view.lashes(block('lashAt', Uint16Array), block('lashRoot', Uint16Array)); view.brows(block('brow', Uint8Array), block('browAt', Uint16Array), block('browHold', Float32Array));
   for (const n in her.shapes) { number[n] = view.shape(block('i:' + n, Uint16Array), block('d:' + n, Int16Array), her.shapes[n].scale); names.push(n); } for (const g of Object.values(her.groups)) view.group(...g); view.look(side);
   for (const n in PARTS) { const b = document.createElement('button'); b.textContent = n; b.addEventListener('click', () => choose(n)); $('parts').append(b); } choose(part); she.mood = $('mood').value; buttons(); state('');
   new ResizeObserver(() => { const [w, h] = size(); canvas.width = w; canvas.height = h; view.resize(w, h); }).observe(canvas); requestAnimationFrame(tick);
-  // the ghost: her picture over the model, seen from where that picture was taken
-  const ghost = await get('./portrait/fit.json').then(r => r.json()), spots = await get('./portrait/points.json').then(r => r.json()), veil = $('ghost'), pick = $('compare'), much = $('much');
-  const place = () => {
-    const n = pick.value; veil.hidden = much.parentElement.hidden = !n; view.still(new Float32Array(), 0, 0, 0, 0); window.frozen = !!n; if (!n) return; if (side !== 0) document.querySelector('[name=view][value="0"]').click();
-    const [x0, y0, x1, y1] = spots.boxes[n], W = canvas.clientWidth, H = canvas.clientHeight, k = Math.min(W / (x1 - x0), H / (y1 - y0)), w = (x1 - x0) * k, h = (y1 - y0) * k, left = (W - w) / 2, top_ = (H - h) / 2; veil.src = `./portrait/views/${n}-red.webp`; Object.assign(veil.style, { left: canvas.offsetLeft + left + 'px', top: canvas.offsetTop + top_ + 'px', width: w + 'px', height: h + 'px', opacity: much.value });
-    view.still(Float32Array.from(ghost.views[n]), x0 - left / k, y0 - top_ / k, W / k, H / k);
-  };
-  pick.addEventListener('change', place); much.addEventListener('input', () => { veil.style.opacity = much.value; }); new ResizeObserver(place).observe(canvas);
   she.findEra().then(e => { if (e) $('era').textContent = `Swahili voice: Era, ${e.voice}`; else if (she.eraNote) console.info('Era: ' + she.eraNote); }, e => console.error(e));
   const file = await she.findVoice(); if (file) { state('Getting the voice ready'); await she.loadVoice(file); ready = true; state(''); } else ready = null;
 } catch (e) { console.error(e); state((view ? 'The voice could not start. ' : 'Her face could not load. ') + (e.message || e)); }

@@ -1,4 +1,4 @@
-struct Scene { view: mat4x4f, head: mat4x4f, eye: vec4f, sun: vec4f, how: vec4f }   // how: 1 for the blueprint, see-through share, heat share, 0
+struct Scene { view: mat4x4f, head: mat4x4f, eye: vec4f, sun: vec4f, how: vec4f }   // how: 1 for the blueprint, see-through share, heat share, the height of a pixel (2 for the whole canvas)
 @group(0) @binding(0) var<uniform> scene: Scene;
 @group(0) @binding(1) var skin: texture_2d<f32>;
 @group(0) @binding(2) var smooth_: sampler;
@@ -51,13 +51,14 @@ fn dice(n: f32) -> f32 { return fract(sin(n * 12.9898) * 43758.547); }
 struct Lock { @builtin(position) at: vec4f, @location(0) world: vec3f, @location(1) along: vec3f, @location(2) across: f32, @location(3) shade: f32 }
 @vertex fn lock(@builtin(vertex_index) k: u32, @location(0) p0: vec4f, @location(1) i0: vec4f, @location(2) p1: vec4f, @location(3) i1: vec4f, @location(4) p2: vec4f, @location(5) i2: vec4f, @location(6) p3: vec4f, @location(7) i3: vec4f) -> Lock {
   let end = k >= 2u; let side = f32(k & 1u) * 2.0 - 1.0; let s = 32.767; let a = select(p1.xyz, p2.xyz, end) * s; let was = select(select(p0.xyz, p1.xyz, i0.z == 0.0), p1.xyz, end); let next = select(p2.xyz, select(p3.xyz, p2.xyz, i2.z == 0.0), end); let info = select(i1, i2, end);
-  let world = (scene.head * vec4f(a, 1)).xyz; let along = normalize((scene.head * vec4f(next - was + vec3f(1e-6), 0)).xyz); let v = normalize(scene.eye.xyz - world); let out = normalize(cross(along, v) + vec3f(1e-6)); let wide = select(info.z * .1275, 0.0, i1.z == 0.0);
+  let world = (scene.head * vec4f(a, 1)).xyz; let along = normalize((scene.head * vec4f(next - was + vec3f(1e-6), 0)).xyz); let v = normalize(scene.eye.xyz - world); let out = normalize(cross(along, v) + vec3f(1e-6)); let at = scene.view * vec4f(world, 1); let dot_ = at.w * scene.how.w / length(vec3f(scene.view[0].y, scene.view[1].y, scene.view[2].y));   // a pixel, in cm. A hair is never drawn finer than about half of one, so it stays a line and not dots
+  let real = info.z * .1275; let wide = select(max(real, dot_ * .6), 0.0, i1.z == 0.0 || real == 0.0);
   return Lock(scene.view * vec4f(world + out * side * wide * .5, 1), world, along, side, info.w);
 }
 @fragment fn strand(i: Lock) -> @location(0) vec4f {
   let v = normalize(scene.eye.xyz - i.world); let t = normalize(i.along); let sun = scene.sun.xyz; let out = normalize(cross(t, v)); let n = normalize(cross(out, t) * sqrt(max(1.0 - i.across * i.across, 0.0)) + out * i.across);
   let deep = i.shade; let ts = dot(t, sun); let lit = sqrt(max(1.0 - ts * ts, 0.0)); let round = clamp(dot(n, sun) * .6 + .4, 0.0, 1.0);
-  let h = normalize(sun + v); let th = dot(normalize(t + n * .10), h); let th2 = dot(normalize(t - n * .16), h); let spec = pow(sqrt(max(1.0 - th * th, 0.0)), 150.0) * .16; let warm2 = pow(sqrt(max(1.0 - th2 * th2, 0.0)), 45.0) * .035;
+  let h = normalize(sun + v); let th = dot(normalize(t + n * .10), h); let th2 = dot(normalize(t - n * .16), h); let spec = pow(sqrt(max(1.0 - th * th, 0.0)), 120.0) * .075; let warm2 = pow(sqrt(max(1.0 - th2 * th2, 0.0)), 24.0) * .050;
   let base = mix(vec3f(.0012, .0008, .0006), vec3f(.0105, .0060, .0038), deep * deep); let head = normalize((scene.head * vec4f(0.0, 0.0, 0.0, 0.0)).xyz + i.world - (scene.head * vec4f(0.0, 6.0, 0.0, 1.0)).xyz); let day = clamp(dot(head, sun) * .6 + .5, .08, 1.0); let open = mix(.06, 1.0, smoothstep(.05, .8, deep));
-  var c = base * (vec3f(.34, .33, .34) * open + lit * round * day * vec3f(1.9, 1.75, 1.6)) + (spec * vec3f(1.0, .95, .9) + warm2 * vec3f(.95, .55, .34)) * round * day * open * open; c = c * (1.0 + c * .10) / (1.0 + c * .55); return vec4f(pow(c, vec3f(1.0 / 2.2)), 1.0);
+  var c = base * (vec3f(.34, .33, .34) * open + lit * round * day * vec3f(1.9, 1.75, 1.6)) + (spec * vec3f(1.0, .95, .9) + warm2 * vec3f(.95, .60, .40)) * round * day * open * open; c = c * (1.0 + c * .10) / (1.0 + c * .55); return vec4f(pow(c, vec3f(1.0 / 2.2)), 1.0);
 }

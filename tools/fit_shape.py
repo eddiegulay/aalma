@@ -100,3 +100,7 @@ if __name__ == '__main__':
     swing = np.linalg.norm(P(src + '/jawOpen.obj') - P(src + '/generic_neutral_mesh.obj'), axis=1); low_ = swing > (swing[L[62]] + swing[L[66]]) / 2; x = v[:, 0]; far = np.hypot(v[:, 1] - np.interp(x, line_[:, 0], line_[:, 1]), (v[:, 2] - np.interp(x, line_[:, 0], line_[:, 2])) * .6)
     print('  lips were apart by', gap.max().round(3), 'cm'); m[:, 1] += np.where(low_, .5, -.5) * np.interp(x, line_[:, 0], gap, 0, 0) * np.exp(-(far / .5) ** 2) * face
     v = v0 + m; last = report(v, 'after'); json.dump({k: [first.get(k), d] for k, d in last.items()}, open(who + '/score.json', 'w'), indent=0); print('  moved at most', np.linalg.norm(m[skin], axis=1).max().round(2), 'cm'); np.save(who + '/shape.npy', m.astype(np.float32)); F['views'] = {k: c.round(6).tolist() for k, c in q.items()}; json.dump(F, open(who + '/fit.json', 'w'))
+    # where the bun sits: the middle of it, marked in four views
+    x = np.array([0, 13, -4.]); f = lambda x: np.concatenate([(see(x[None], q[n_])[0][0] - c) / 62 * (.5 if n_ == 'back' else 1) for n_, c in dict(front=(2875, 195), half=(1615, 215), side=(325, 275), back=(5110, 255)).items()])
+    for _ in range(9): e = f(x); x = x - np.linalg.lstsq(np.stack([(f(x + d) - e) / 1e-4 for d in np.eye(3) * 1e-4], 1), e, rcond=None)[0]
+    x[0] = 0; json.dump(dict(bun=x.round(2).tolist()), open(who + '/hair.json', 'w')); print('  bun', x.round(2))

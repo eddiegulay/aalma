@@ -20,6 +20,6 @@ Voices: asha, neema, baraka, juma. `sources/era` is github.com/eddiegulay/era. `
 | `tools/fit_person.py`, `skin.py`, `hair.py` | Shape the head to her picture; lay her skin on it, each patch from the view that saw it best, in one even tone; grow her hair and brows as 3D strands |
 | `docs/` | Research on how people move and look |
 
-To rebuild her: `python3 tools/fit_person.py sources/ict-facekit/FaceXModel portrait`, `python3 tools/fit_shape.py sources/ict-facekit/FaceXModel portrait` (moves the head onto her outline and scores 38 small parts in `portrait/score.json`), then `python3 tools/build_face.py sources/ict-facekit/FaceXModel face portrait`.
+To rebuild her: `python3 tools/fit_person.py sources/ict-facekit/FaceXModel portrait`, `python3 tools/fit_shape.py sources/ict-facekit/FaceXModel portrait` (moves the head onto her outline and scores 40 small parts in `portrait/score.json`), then `python3 tools/build_face.py sources/ict-facekit/FaceXModel face portrait`.
 
 Not there yet: a body, and hair that swings. The tongue shapes are ours and their timing is estimated. Label the output as AI-made wherever it is shown.
