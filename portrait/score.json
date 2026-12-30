@@ -1,0 +1,162 @@
+{
+"jaw right": [
+0.7,
+0.3
+],
+"jaw left": [
+0.5,
+0.4
+],
+"cheek right": [
+0.6,
+0.2
+],
+"cheek left": [
+0.8,
+0.6
+],
+"neck right": [
+5.9,
+0.6
+],
+"neck left": [
+7.9,
+0.4
+],
+"forehead top outline": [
+1.2,
+0.8
+],
+"forehead middle outline": [
+0.7,
+0.3
+],
+"brow ridge outline": [
+0.7,
+0.6
+],
+"nose root outline": [
+1.9,
+1.5
+],
+"nose bridge outline": [
+1.1,
+0.7
+],
+"nose tip outline": [
+0.8,
+0.5
+],
+"under nose outline": [
+0.9,
+0.9
+],
+"upper lip outline": [
+0.4,
+0.5
+],
+"lower lip outline": [
+0.7,
+0.8
+],
+"lip-chin fold outline": [
+0.7,
+0.9
+],
+"chin outline": [
+1.0,
+0.6
+],
+"throat outline": [
+4.3,
+1.9
+],
+"back of the neck": [
+11.5,
+1.3
+],
+"shoulders": [
+11.3,
+3.4
+],
+"nose bridge": [
+1.6,
+0.9
+],
+"nose tip": [
+2.2,
+2.2
+],
+"nose wing": [
+2.0,
+1.0
+],
+"nostril": [
+1.5,
+1.0
+],
+"nose base": [
+1.9,
+1.5
+],
+"eye corner outer": [
+1.7,
+1.1
+],
+"upper lid": [
+1.5,
+1.0
+],
+"eye corner inner": [
+2.2,
+1.3
+],
+"lower lid": [
+0.8,
+0.7
+],
+"mouth corner": [
+1.1,
+0.9
+],
+"upper lip edge": [
+1.6,
+1.2
+],
+"cupid's bow": [
+1.0,
+0.8
+],
+"lower lip side": [
+1.0,
+1.1
+],
+"lower lip edge": [
+1.0,
+0.7
+],
+"lip line": [
+1.4,
+1.0
+],
+"ear top": [
+1.4,
+0.4
+],
+"ear back": [
+2.7,
+1.5
+],
+"ear lobe": [
+2.1,
+0.6
+],
+"ear lobe join": [
+5.0,
+1.6
+],
+"ear notch": [
+3.8,
+0.5
+]
+}

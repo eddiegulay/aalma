@@ -15,7 +15,11 @@ Voices: asha, neema, baraka, juma. `sources/era` is github.com/eddiegulay/era. `
 | `js/parts.js` | The blueprints: sliders, points and view for each part |
 | `js/app.js`, `js/speaker.js` | The page, and her voice and behaviour. **Speech still runs on code and models in `archive/`** |
 | `engine/view` | The engine: blends expressions, turns the head, draws. `engine/build.sh` builds it into `web/` |
-| `tools/build_face.py` | Makes `face/` from FaceKit: who she is, tongue shapes, colours, drag points. Needs `sources/ict-facekit` (github.com/USC-ICT/ICT-FaceKit), not in git |
+| `tools/build_face.py` | Makes `face/` from FaceKit and her picture: tongue shapes, eyeballs, skin, hair, drag points. Needs `sources/ict-facekit` (github.com/USC-ICT/ICT-FaceKit), not in git |
+| `portrait/` | One AI-made picture of an invented woman, where her features are in it (`points.json`), and the head shape and cameras worked out from it (`fit.json`). It shows one side of her: the other is its mirror |
+| `tools/fit_person.py`, `skin.py`, `hair.py` | Shape the head to her picture; lay her skin on it, each patch from the view that saw it best, in one even tone; grow her hair and brows as 3D strands |
 | `docs/` | Research on how people move and look |
 
-Not there yet: real skin, hair, body. The tongue shapes are ours and their timing is estimated. Label the output as AI-made wherever it is shown.
+To rebuild her: `python3 tools/fit_person.py sources/ict-facekit/FaceXModel portrait`, `python3 tools/fit_shape.py sources/ict-facekit/FaceXModel portrait` (moves the head onto her outline and scores 38 small parts in `portrait/score.json`), then `python3 tools/build_face.py sources/ict-facekit/FaceXModel face portrait`.
+
+Not there yet: a body, and hair that swings. The tongue shapes are ours and their timing is estimated. Label the output as AI-made wherever it is shown.
