@@ -26,7 +26,7 @@ textarea{height:54px;resize:none;padding:8px 10px;border:1px solid var(--line);b
 .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:14px}select{background:var(--back);border:1px solid var(--line);border-radius:7px;padding:5px 8px;margin-left:6px}
 @media(max-width:900px){body{grid-template:auto minmax(0,1fr) 34% auto/minmax(0,1fr)}nav,aside,form{grid-column:1;grid-row:auto}nav{display:flex;gap:4px;padding:8px;overflow-x:auto}nav h1,nav p{display:none}nav #parts{display:flex}nav button{width:auto;white-space:nowrap;margin:0}}
 </style></head><body>
-<nav aria-label="Blueprints"><h1>Blueprint</h1><div id="parts"></div><p>The first talking face is in the <a href="./archive/">archive</a>.</p></nav>
+<nav aria-label="Blueprints"><h1>Blueprint</h1><div id="parts"></div></nav>
 <main><canvas id="face" tabindex="0" role="img" aria-label="Her face in 3D. Drag or use the arrow keys to turn, scroll to come closer. The sliders do the same as the points."></canvas><div id="dots"></div>
 <fieldset id="view" class="seg" aria-label="What to show"><label><input type="radio" name="view" value="0"><span>Person</span></label><label><input type="radio" name="view" value="2" checked><span>Both</span></label><label><input type="radio" name="view" value="1"><span>Blueprint</span></label></fieldset><p id="state" role="status">Loading her face</p></main>
 <aside aria-label="Controls"><div class="head"><h2 id="title"></h2><button type="button" class="plain" id="reset">Reset all</button></div>

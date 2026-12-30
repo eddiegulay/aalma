@@ -33,12 +33,12 @@ class Era:
         with wave.open(out, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(self.kit.SAMPLE_RATE); w.writeframes((x * 32767).astype('<i2').tobytes())
         return out.getvalue()
 era, why = None, ''
-ERA = '/era', '/archive/era'
+ERA = '/era',
 
 class Page(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.mjs': 'text/javascript', '.js': 'text/javascript', '.wasm': 'application/wasm'}
     def translate_path(self, path):
-        if path.split('?')[0] in ('/' + VOICE, '/archive/' + VOICE):   # the first person, in archive/, asks beside its own page
+        if path.split('?')[0] == '/' + VOICE:
             return str(voice() or here / VOICE)
         return super().translate_path(path)
     def send(self, code, kind, body):

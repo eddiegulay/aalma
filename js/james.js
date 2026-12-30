@@ -1,6 +1,6 @@
 // James (NVIDIA Audio2Face-3D v2.3.1): hears a voice and moves the whole face and the tongue. It takes sound in pieces of any length, so a live voice
 // works the same way as a finished line. Each frame hears .26 seconds to either side of its moment. tools/build_james.py makes the table.
-import { Resampler } from '../archive/vendor/callable-lipsync/resample.js';
+import { Resampler } from '../vendor/callable-lipsync/resample.js';
 export const FPS = 30;
 const EMOTION = { calm: {}, warm: { joy: .25 }, happy: { joy: .7 }, concern: { sadness: .45 } };
 class Mix {   // the best mix of her shapes for James's numbers: each between 0 and 1, close to the last frame, and none used without need

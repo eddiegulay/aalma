@@ -1,9 +1,12 @@
 talking-face-voice*.bin
-private/
-__pycache__/
-.DS_Store
-*.zip
-archive/samples/asha.*
+models/james/network.onnx
+models/lam/
+*.part
 sources/
 engine/target/
+private/
+samples/asha.*
+__pycache__/
+.DS_Store
 .claude/
+*.zip

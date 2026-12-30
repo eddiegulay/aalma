@@ -1,10 +1,10 @@
 # Every setting
 
-Written by `tools/settings.mjs` from [js/settings.js](../js/settings.js). Do not edit by hand.
+Written by `tools/check_settings.mjs` from [js/settings.js](../js/settings.js). Do not edit by hand.
 
 Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means anywhere from a to b. "Our own" means nobody measured it for us: we set it by eye and kept it calm.
 
-33 settings are the measured value, 33 are guided by one, 5 are calmer than one on purpose, and 273 are our own.
+19 settings are the measured value, 31 are guided by one, 5 are calmer than one on purpose, and 187 are our own.
 
 ## ENERGY
 
@@ -14,17 +14,6 @@ Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means
 | `concern` | 0.75 | our own |
 | `warm` | 1 | our own |
 | `happy` | 1.2 | our own |
-
-## VIEW
-
-| setting | value | from |
-| --- | --- | --- |
-| `close.eye` | [0, 1.664, 1] | our own |
-| `close.look` | 1.664 | our own |
-| `close.fov` | 18.5 | our own |
-| `waist.eye` | [0, 1.645, 2.62] | our own |
-| `waist.look` | 1.418 | our own |
-| `waist.fov` | 19.9 | our own |
 
 ## TIMING
 
@@ -278,114 +267,3 @@ Times are seconds, places metres, face shapes shares from 0 to 1. `[a, b]` means
 | `jaw.lipLeft` | 0.74 | our own |
 | `head.force` | 95 | our own |
 | `head.most` | [0.3, 0.7, 0.26] | our own |
-
-## CLOTH
-
-| setting | value | from |
-| --- | --- | --- |
-| `step` | 0.0111 | our own |
-| `gap` | 0.026 | our own |
-| `sleeve` | 1 | our own |
-| `chest` | 0.22 | our own |
-| `lapel` | 0.12 | our own |
-| `hem` | 0.85 | our own |
-| `shirt` | 0.3 | our own |
-| `firm` | 15 | our own |
-| `free` | 2.3 | our own |
-| `dampFirm` | 0.9 | our own |
-| `dampFree` | 0.34 | our own |
-| `link` | 0.55 | our own |
-| `air` | 0.18 | our own |
-| `hang` | 0.022 | our own |
-| `most` | 0.028 | our own |
-| `inside` | 0.0025 | our own |
-| `fold` | 3.4 | our own |
-| `always` | 0.13 | our own |
-
-## JOINTS
-
-| setting | value | from |
-| --- | --- | --- |
-| `spine.Pelvis` | [0, 0, 0] | our own |
-| `spine.Spine` | [0.25, 0.05, 0.25] | our own |
-| `spine.Spine1` | [0.6, 0.5, 0.6] | our own |
-| `spine.Spine2` | [1, 1, 1] | our own |
-| `pivots.chest` | [0, 1.3608, -0.0248] | our own |
-| `pivots.neck` | [0, 1.5433, -0.0398] | our own |
-| `pivots.head` | [0, 1.6255, -0.0184] | our own |
-| `girdle.lift` | 0.05 | [body](research/body-spec.md) shoulder, collarbone per arm degree: {lifts:0.05, swings_back:0.13, rolls_back:0.26} degrees for each degree of raise |
-| `girdle.back` | 0.13 | [body](research/body-spec.md) shoulder, collarbone per arm degree: {lifts:0.05, swings_back:0.13, rolls_back:0.26} degrees for each degree of raise |
-| `girdle.blade` | [0.21, 0.286] | [body](research/body-spec.md) shoulder, arm to blade ratio: {whole_raise:2.2, under_30_deg:3.7, over_30_deg:2.5} degrees of arm-in-socket for each degree the shoulder blade turns up |
-| `girdle.turnsAt` | 0.5236 | our own |
-| `girdle.below` | 0.0337 | [body](research/body-spec.md) arm, shoulder centre below tip: 33.7 millimetres down the upper arm from the bony shoulder tip |
-| `girdle.from` | [0.025, 1.502, 0.028] | our own |
-| `girdle.hangs` | 0.15 | our own |
-| `bladeShape.tall` | 0.136 | [body](research/body-spec.md) proportions, shoulder blade: {height:136, width:95} millimetres |
-| `bladeShape.wide` | 0.095 | our own |
-| `bladeShape.turnedIn` | 0.501 | [body](research/body-spec.md) shoulder, at rest: {blade_turned_up:9.4, blade_turned_in:28.7, blade_tipped_forward:7} degrees |
-| `bladeShape.tipped` | 0.122 | our own |
-| `bladeShape.turnedUp` | 0.164 | our own |
-| `collarbone.length` | 0.11 | our own |
-| `collarbone.raise` | 0.02 | our own |
-| `collarbone.drop` | 0.5 | our own |
-| `collarbone.breath` | 0.0035 | our own |
-| `arm.straight` | 0.985 | our own |
-| `arm.bent` | 2.618 | [body](research/body-spec.md) elbow, range: {bend:150, past_straight:4.7} degrees |
-| `forearm.at` | [0, 0.14, 0.43, 0.71, 1] | our own |
-| `forearm.share` | [0, 0.17, 0.45, 0.62, 0.86] | [body](research/body-spec.md) forearm, roll share: {place_from_elbow_to_wrist:[0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1], skin_share_of_turn:[0, 0.17, 0.3, 0.45, share of the wrist's turn that the skin shows |
-| `forearm.down` | 1.431 | [body](research/body-spec.md) forearm, range: {palm_down:82, palm_up:91} degrees from thumb up |
-| `forearm.up` | 1.588 | [body](research/body-spec.md) forearm, range: {palm_down:82, palm_up:91} degrees from thumb up |
-| `wrist.forward` | 1.292 | [body](research/body-spec.md) wrist, range: {forward:74, back:67} degrees |
-| `wrist.back` | 1.169 | [body](research/body-spec.md) wrist, range: {forward:74, back:67} degrees |
-| `finger.knuckle` | [1.42, 1.6, 1.15, 1.3] | our own |
-| `finger.middle` | 1.6 | our own |
-| `finger.end` | [0.32, 0.36, 0.16, 0.25] | [body](research/body-spec.md) hand, end joint follows middle: {index:0.32, middle:0.36, ring:0.16, little:0.25} degrees of end joint for each degree of middle joint |
-| `finger.most` | [1.45, 1.8] | [body](research/body-spec.md) hand, range: {base:{index:84, middle:83, ring:84, little:83}, middle_joint:{index:104, middle:107, ring:107, little:104}, e degrees. Ours is guided by it, not equal |
-| `finger.fan` | 1 | our own |
-| `finger.close` | [-0.075, 0, 0.02, 0.13] | our own |
-| `thumb.bend` | [0.45, 0.55, 0.7] | our own |
-| `thumb.fan` | 0.5 | our own |
-| `alone` | [0.98, 0.98, 0.94, 0.91, 0.94] | [body](research/body-spec.md) hand, how alone each finger moves: {thumb:0.98, index:0.98, middle:0.94, ring:0.91, little:0.94} 1 = moves with no other finger moving |
-| `curl` | [-0.1, 1] | our own |
-| `palm` | 1.3 | our own |
-
-## HANDS
-
-| setting | value | from |
-| --- | --- | --- |
-| `rest.at` | [0.082, 1.047, 0.205] | our own |
-| `rest.to` | [-0.86, -0.4, 0.3] | our own |
-| `rest.palm` | [-0.3, -0.35, -0.88] | our own |
-| `rest.elbow` | [0.42, -0.62, -0.66] | our own |
-| `rest.curl` | [0.25, 0.29, 0.3, 0.34, 0.37] | [body](research/body-spec.md) hand, rest pose: {index:[27, 26, 10], middle:[32, 27, 10], ring:[24, 32, 8], little:[29, 34, 12], thumb:[47, 43, 9]} degrees of bend: base, middle, end joint (thumb: root, base, end). Ours is guided by it, not equal |
-| `rest.spread` | 0.05 | our own |
-| `open.at` | [0.15, 1.15, 0.27] | our own |
-| `open.to` | [-0.25, 0.22, 0.94] | our own |
-| `open.palm` | [-0.62, 0.76, 0.1] | our own |
-| `open.elbow` | [0.38, -0.8, -0.46] | our own |
-| `open.curl` | [0.2, 0.23, 0.25, 0.28, 0.32] | our own |
-| `open.spread` | 0.004 | our own |
-| `offer.at` | [0.12, 1.115, 0.285] | our own |
-| `offer.to` | [-0.15, 0.05, 0.98] | our own |
-| `offer.palm` | [-0.35, 0.92, 0.1] | our own |
-| `offer.elbow` | [0.4, -0.8, -0.45] | our own |
-| `offer.curl` | [0.18, 0.19, 0.21, 0.24, 0.28] | our own |
-| `offer.spread` | 0.004 | our own |
-| `beat.at` | [0.105, 1.17, 0.255] | our own |
-| `beat.to` | [-0.55, 0.35, 0.75] | our own |
-| `beat.palm` | [-0.8, -0.1, -0.55] | our own |
-| `beat.elbow` | [0.46, -0.76, -0.46] | our own |
-| `beat.curl` | [0.26, 0.33, 0.36, 0.39, 0.43] | our own |
-| `beat.spread` | 0 | our own |
-| `self.at` | [0.115, 1.244, 0.2] | our own |
-| `self.to` | [-0.82, 0.46, -0.1] | our own |
-| `self.palm` | [-0.1, -0.1, -0.99] | our own |
-| `self.elbow` | [0.62, -0.74, -0.25] | our own |
-| `self.curl` | [0.2, 0.14, 0.16, 0.2, 0.26] | our own |
-| `self.spread` | 0.08 | our own |
-| `small.at` | [0.1, 1.1, 0.24] | our own |
-| `small.to` | [-0.62, 0.1, 0.78] | our own |
-| `small.palm` | [-0.62, 0.45, -0.6] | our own |
-| `small.elbow` | [0.44, -0.74, -0.5] | our own |
-| `small.curl` | [0.22, 0.27, 0.3, 0.33, 0.37] | our own |
-| `small.spread` | 0.002 | our own |

@@ -1,12 +1,9 @@
-// Every number that decides how she stands, moves, hangs and is seen. One file for the whole of her: change her here.
+// Every number that decides how she moves. One file for the whole of her: change her here.
 // SOURCES, at the end, names the measurement behind a value. A value that isn't in that list is our own choice, set by eye and kept calm.
-// docs/settings.md lists them all and is written by tools/settings.mjs.
+// docs/settings.md lists them all and is written by tools/check_settings.mjs.
 
 // ---- one energy for all of her. A mood scales her head, brows, hands and weight together, so a calm line is calm everywhere
 export const ENERGY = { calm: .70, concern: .75, warm: 1, happy: 1.2 };
-
-// ---- how close you see her: a portrait, or down to the waist
-export const VIEW = { close: { eye: [0, 1.664, 1.0], look: 1.664, fov: 18.5 }, waist: { eye: [0, 1.645, 2.62], look: 1.418, fov: 19.9 } };   // eye: the camera, level with her eyes. look: the height in the middle of the picture
 
 // ---- time
 // Every size and time that decides how the face moves, in one place. Seconds, degrees, and shares from 0 to 1.
@@ -70,50 +67,12 @@ export const PHYSICS = {
   head: { force: 95, most: [.30, .70, .26] },   // most: how far she nods, turns and tilts, in radians. force: degrees a second each second: the most the neck can push, so a larger move takes longer
 };
 // Her clothes. loose: 0 sits firmly on her, 1 hangs free
-export const CLOTH = {
-  step: 1 / 90, gap: .026,                                    // seconds between steps, and metres between the points that carry the cloth
-  sleeve: 1, chest: .22, lapel: .12, hem: .85, shirt: .30,     // how loose each part is at its loosest
-  firm: 15, free: 2.3, dampFirm: .9, dampFree: .34,           // cycles a second and damping, from firm to free. Wool swings about twice, then rests
-  link: .55, air: .18,                                        // how much neighbours move together, and how much the air holds loose cloth back
-  hang: .022, most: .028, inside: .0025,                      // metres: how far a loose underside falls, the furthest cloth may stand off her, and how far it may press in
-  fold: 3.4, always: .13,                                     // how quickly squeezing raises folds, and the folds loose cloth always has
-};
-
 // ---- joints
 // Her skeleton below the head, in one table: how a bend is shared between joints and how far each one goes. Radians, metres, and shares from 0 to 1.
 // Values marked * were measured on people: docs/research/body-spec.json
-export const JOINTS = {
-  spine: { Pelvis: [0, 0, 0], Spine: [.25, .05, .25], Spine1: [.6, .50, .6], Spine2: [1, 1, 1] },   // how much of the chest's bend, turn and tilt has happened by each joint, from the hips up. * The low back bends but hardly turns
-  pivots: { chest: [0, 1.3608, -.0248], neck: [0, 1.5433, -.0398], head: [0, 1.6255, -.0184] },   // where her chest, the foot of her neck and her head turn
-  // * one raise of the arm moves three parts. lift, back: turn of the collarbone for each degree of the arm. blade: turn of the shoulder blade below and above 30 degrees. below: the shoulder joint sits this far under the bony tip
-  // from: where the collarbone meets the breastbone, on her left. Its roll is left out: it turns under the skin and the jacket doesn't show it
-  girdle: { lift: .05, back: .13, blade: [.21, .286], turnsAt: .5236, below: .0337, from: [.025, 1.502, .028], hangs: .15 },
-  // * her left shoulder blade in the blueprint: height and width in metres, then how it sits: turned in, tipped forward, turned up. It slides on her back
-  bladeShape: { tall: .136, wide: .095, turnedIn: .501, tipped: .122, turnedUp: .164 },
-  collarbone: { length: .11, raise: .020, drop: .5, breath: .0035 },   // length: what lifts the shoulder. The rest: how high a full lift, a full drop (share of a lift) and a breath go
-  arm: { straight: .985, bent: 2.618 },                                   // an arm never locks: the most of its length it uses. bent *: the furthest an elbow closes
-  // * the skin of the forearm turns with the hand, a little at the elbow and most of it at the wrist. at: place from elbow to wrist. share: of the hand's turn. down, up: how far a palm turns from thumb-up
-  forearm: { at: [0, .14, .43, .71, 1], share: [0, .17, .45, .62, .86], down: 1.431, up: 1.588 },
-  wrist: { forward: 1.292, back: 1.169 },                    // * how far the hand bends towards the palm and away from it
-  // * for a curl of 1: how far the knuckle and the middle joint bend, and how much of the middle joint's bend the end joint adds. Every finger has its own mix
-  finger: { knuckle: [1.42, 1.60, 1.15, 1.30], middle: 1.60, end: [.32, .36, .16, .25], most: [1.45, 1.80], fan: 1, close: [-.075, 0, .02, .13] },   // index, middle, ring, little. close: the body file holds its fingers apart, so this turns them back beside each other
-  thumb: { bend: [.45, .55, .70], fan: .5 },
-  alone: [.98, .98, .94, .91, .94],                          // * how much a finger moves alone when one is pulled, thumb to little. Its neighbours take the rest
-  curl: [-.1, 1], palm: 1.3,                                 // how far a finger opens past straight and closes. palm: how far the palm can be turned by hand
-};
-
 // ---- the places a hand goes
 // Where a hand can be, for the left side; the right is its mirror. at: the wrist, in metres. to: where the fingers point. palm: which way the palm faces.
 // elbow: which way the elbow points. curl: thumb to little finger, 0 straight to 1 closed
-export const HANDS = {
-  rest: { at: [.082, 1.047, .205], to: [-.86, -.40, .30], palm: [-.30, -.35, -.88], elbow: [.42, -.62, -.66], curl: [.25, .29, .30, .34, .37], spread: .05 },
-  open: { at: [.150, 1.150, .270], to: [-.25, .22, .94], palm: [-.62, .76, .10], elbow: [.38, -.80, -.46], curl: [.20, .23, .25, .28, .32], spread: .004 },
-  offer: { at: [.120, 1.115, .285], to: [-.15, .05, .98], palm: [-.35, .92, .10], elbow: [.40, -.80, -.45], curl: [.18, .19, .21, .24, .28], spread: .004 },
-  beat: { at: [.105, 1.170, .255], to: [-.55, .35, .75], palm: [-.80, -.10, -.55], elbow: [.46, -.76, -.46], curl: [.26, .33, .36, .39, .43], spread: 0 },
-  self: { at: [.115, 1.244, .200], to: [-.82, .46, -.10], palm: [-.10, -.10, -.99], elbow: [.62, -.74, -.25], curl: [.20, .14, .16, .20, .26], spread: .08 },
-  small: { at: [.100, 1.100, .240], to: [-.62, .10, .78], palm: [-.62, .45, -.60], elbow: [.44, -.74, -.50], curl: [.22, .27, .30, .33, .37], spread: .002 },
-};
-
 // ---- where the measured ones come from
 // setting: file:entry in docs/research. No mark: the value is the measured one. ~: guided by it, not equal. *: calmer than what was measured, on purpose
 export const SOURCES = {
@@ -132,8 +91,5 @@ export const SOURCES = {
   'PHYSICS.region': 'physics:skin.stiffness_by_region ~', 'PHYSICS.region.cheek': 'physics:skin.wobble_frequency ~', 'PHYSICS.region.underChin': 'physics:skin.wobble_damping_ratio', 'PHYSICS.sag': 'physics:skin.sag_with_tilt', 'PHYSICS.thick': 'physics:skin.thickness ~',
   'PHYSICS.lips.bySound': 'physics:lips.press_by_sound', 'PHYSICS.smile.cheekLater': 'physics:muscles.smile_and_eye_ring_together', 'PHYSICS.smile.lidLater': 'physics:muscles.smile_and_eye_ring_together',
   'PHYSICS.against': 'physics:muscles.smile_quiets_frown ~', 'PHYSICS.jaw.forward': 'physics:jaw.slides_as_it_opens ~',
-  'JOINTS.girdle.lift': 'body:shoulder.collarbone_per_arm_degree', 'JOINTS.girdle.back': 'body:shoulder.collarbone_per_arm_degree', 'JOINTS.girdle.blade': 'body:shoulder.arm_to_blade_ratio', 'JOINTS.girdle.below': 'body:arm.shoulder_centre_below_tip',
-  'JOINTS.bladeShape.tall': 'body:proportions.shoulder_blade', 'JOINTS.bladeShape.turnedIn': 'body:shoulder.at_rest', 'JOINTS.arm.bent': 'body:elbow.range', 'JOINTS.forearm.share': 'body:forearm.roll_share', 'JOINTS.forearm.down': 'body:forearm.range', 'JOINTS.forearm.up': 'body:forearm.range',
-  'JOINTS.wrist.forward': 'body:wrist.range', 'JOINTS.wrist.back': 'body:wrist.range', 'JOINTS.finger.end': 'body:hand.end_joint_follows_middle', 'JOINTS.finger.most': 'body:hand.range ~', 'JOINTS.alone': 'body:hand.how_alone_each_finger_moves', 'HANDS.rest.curl': 'body:hand.rest_pose ~',
   
 };

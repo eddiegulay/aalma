@@ -1,9 +1,9 @@
 // The living face: takes the speech motion and the acting plan, and adds eyes that hold on the listener, blinks,
 // breath, a smile that comes and goes, and small reactions while the person types.
-// Copied from archive/js, where the first face keeps its own. Here her head has one owner at a time: rest while she is quiet, speech while a line plays.
-import { ENERGY, LAYERS, MOODS, PHYSICS as P, TIMING as T } from '../archive/js/settings.js';
-import { Posture } from '../archive/js/posture.js';
-import { jerk, strokesAt, feeling } from '../archive/js/acting.js';
+// Her head has one owner at a time: rest while she is quiet, speech while a line plays.
+import { ENERGY, LAYERS, MOODS, PHYSICS as P, TIMING as T } from './settings.js';
+import { Posture } from './posture.js';
+import { jerk, strokesAt, feeling } from './acting.js';
 const EASE = {}; for (const part in T.ease) for (const end of ['', 'Left', 'Right', ...(part === 'shoulder' ? ['UpLeft', 'UpRight', 'DownLeft', 'DownRight'] : [])]) EASE[part + end] = T.ease[part];
 const DEG = Math.PI / 180, ease = t => t * t * (3 - 2 * t), wave = (t, s) => Math.sin(t * .43 + s) * .5 + Math.sin(t * .71 + s * 2.3) * .3 + Math.sin(t * .19 + s * 4.1) * .4;   // slow only: nothing here may tremble
 const HAND = { speech: .4, rest: 1.2, line: 1, thought: 4 };   // seconds: for speech to take the head, for rest to take it back, and to glide from one line into the next. thought: degrees a second back from thinking, which turns her head too far to undo in .4 s

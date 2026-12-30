@@ -13,7 +13,7 @@ const jobs = {
     const session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
     voice = new Voice(ort, session, styles); return true;
   },
-  async loadMotion() { motion = await Motion.load(ort, root + 'models/lipsync/'); return motion.names; },
+  async loadMotion() { motion = await Motion.load(ort, root + 'models/callable/'); return motion.names; },
   async say({ text, language, voice: name, speed }) { return voice.say(await toSounds(text, language), { voice: name, speed }); },
   async times({ audio, text, language }) { return guessTimes(audio, await toSounds(text, language)); },
   async move({ audio, acting }) { motion.start(); return { frames: steady([...await motion.hear(audio), ...await motion.finish()], motion.names), plan: plan({ audio, ...acting }) }; },

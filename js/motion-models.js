@@ -1,8 +1,8 @@
 // The face-motion models that can be compared on her. The first is the one she normally uses; the others are only offered when their files are on this computer.
 export const MODELS = {
   callable: { name: 'Callable (18 MB, today’s)' },
-  james: { name: 'NVIDIA James (159 MB)', needs: 'sources/james/network.onnx', size: 159044768 },
-  lam: { name: 'LAM (404 MB)', needs: 'sources/lam/wav2arkit_cpu.onnx.data', size: 402063360 },
+  james: { name: 'NVIDIA James (159 MB)', needs: 'models/james/network.onnx', size: 159044768 },
+  lam: { name: 'LAM (404 MB)', needs: 'models/lam/wav2arkit_cpu.onnx.data', size: 402063360 },
 };
 const root = new URL('../', import.meta.url).href;
 export const found = async () => (await Promise.all(Object.entries(MODELS).map(async ([id, m]) => !m.needs || +(await fetch(root + m.needs, { method: 'HEAD', cache: 'no-store' }).catch(() => null))?.headers.get('content-length') === m.size ? id : null))).filter(Boolean);
