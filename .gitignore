@@ -3,4 +3,6 @@ private/
 __pycache__/
 .DS_Store
 *.zip
-samples/asha.*
+archive/samples/asha.*
+sources/
+engine/target/

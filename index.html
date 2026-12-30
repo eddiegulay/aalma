@@ -1,156 +1,37 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Aalma</title>
-<meta name="claude:search" content="A near realistic 3D face that speaks typed text. A person types a line in English or Swahili and the face says it with lips, eyes, brows and head moving with the voice. A blueprint view shows the net of the face, points and sliders that move it by hand, and the mouth from the side. Everything runs in the browser. Also known as a talking head, digital human or avatar.">
+<html lang="en"><head><meta charset="utf-8"><title>Aalma: face blueprint</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="modulepreload" href="./js/talking-face.js">
-<link rel="modulepreload" href="./js/blueprint.js">
-<link rel="modulepreload" href="./js/head-pose.js">
-<link rel="modulepreload" href="./js/head-gl.js">
-<link rel="modulepreload" href="./js/skin.js">
-<link rel="modulepreload" href="./js/expression.js">
-<link rel="modulepreload" href="./js/text.js">
-<link rel="modulepreload" href="./js/tongue.js">
-<link rel="modulepreload" href="./js/acting.js">
-<link rel="modulepreload" href="./js/settings.js">
-<link rel="modulepreload" href="./js/skeleton.js">
-<link rel="modulepreload" href="./js/details.js">
-<link rel="modulepreload" href="./js/posture.js">
-<link rel="modulepreload" href="./js/cloth.js">
-<link rel="modulepreload" href="./js/parts.js">
-<link rel="modulepreload" href="./js/body.js">
-<link rel="modulepreload" href="./js/hands.js">
-<link rel="modulepreload" href="./js/sides.js">
-<link rel="modulepreload" href="./js/flesh.js">
-<link rel="modulepreload" href="./js/lips.js">
-<link rel="modulepreload" href="./js/motion.js">
 <style>
 *{box-sizing:border-box;min-width:0}
-:root{--ink:#142426;--panel:#f7f5f1;--line:#c9c4ba;--go:#c2412d;--plan:#10354f}
-body{margin:0;color-scheme:light;background:#b9cdd0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;height:100vh;height:100dvh;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden}
-#stage{position:relative;grid-area:1/1;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 50% 38%,#d6e2e2,#a9c1c5)}
-#face{position:absolute;inset:0;width:100%;height:100%;display:block}
-#top{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
-#made{margin:0;font-size:14px}
-#sees{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;pointer-events:auto}
-.seg{display:flex;border:0;margin:0;padding:3px;border-radius:10px;background:#fff}
-.seg label{gap:0;font-weight:500}.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{padding:7px 14px;border-radius:8px;cursor:pointer}.seg :checked+span{background:var(--plan);color:#fff}.seg :focus-visible+span{outline:3px solid #1d6f7a;outline-offset:2px}
-#open{border:0;border-radius:10px;padding:0 16px;min-height:44px;background:#fff;color:inherit;font-weight:500}#open[aria-expanded=true]{background:var(--plan);color:#fff}
-#state{position:absolute;left:0;right:0;bottom:14px;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:6px 14px;border-radius:8px;background:#142426;color:#fff;font-size:15px;text-align:center}
-#state:empty{display:none}
-[data-voice=on] #load{display:none}
-#load input{position:absolute;opacity:0;width:1px;height:1px}#load{cursor:pointer;font-weight:500;border:1px solid var(--ink);border-radius:10px;min-height:44px;padding:0 14px}#load:focus-within{outline:3px solid #1d6f7a;outline-offset:2px}
-.over #stage{outline:4px dashed var(--go);outline-offset:-10px}
-#panel{position:absolute;right:16px;top:68px;bottom:16px;width:clamp(330px,32vw,420px);display:grid;grid-template-rows:auto minmax(220px,46%) minmax(0,1fr);background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:0 10px 34px rgba(16,40,52,.28)}
-#bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;background:var(--plan);color:#fff}#bar h2{margin:0;font-size:16px}
-#bar .seg{background:#0a2a40}#bar .seg :checked+span{background:#fff;color:var(--plan)}#bar .seg span{padding:5px 12px;font-size:14px}
-#shut{border:0;background:none;color:#fff;font-size:24px;line-height:1;min-width:44px;min-height:40px;border-radius:8px}
-#box{position:relative;background:var(--plan);overflow:hidden}#plan{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#hand{overflow-y:auto;padding:12px 16px 18px}
-#hand h2{font-size:15px;font-weight:600;margin:16px 0 2px}#hand p{margin:0 0 8px;font-size:14px}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.c{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:8px;font-size:14px;min-height:34px}
-.c div{position:relative;height:26px}.c input{position:absolute;inset:0;width:100%;margin:0;accent-color:var(--plan);background:none;height:22px}
-.c b{position:absolute;left:0;bottom:0;height:3px;border-radius:2px;background:#e08a00;width:0}
-form{grid-area:2/1;background:var(--panel);border-top:1px solid var(--line);padding:14px 16px 16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto}
-textarea{grid-column:1;width:100%;height:76px;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;background:#fff}
-button{font:inherit;cursor:pointer}
-#go{grid-column:2;min-width:112px;border:0;border-radius:10px;background:var(--go);color:#fff;font-weight:600;font-size:17px}
-#go:disabled{background:#6f6c66;cursor:default}
-.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
-label{display:flex;align-items:center;gap:8px;font-size:15px}select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:inherit}
-.try{border:0;background:none;padding:0;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:15px}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid #1d6f7a;outline-offset:2px}
-@media(min-width:900px){form{padding:16px max(16px,calc(50vw - 440px)) 18px}}
-@media(max-width:760px){form{padding:10px 12px 12px;gap:8px}textarea{height:52px}#go{min-width:88px}#top{left:10px;right:10px}#made{font-size:13px;line-height:1.2}#sees .seg span{padding:7px 10px}#open{padding:0 12px}
-#panel{left:8px;right:8px;bottom:8px;top:auto;width:auto;height:58%}}
+:root{--back:#0b1b28;--panel:#122a3b;--line:#28475c;--ink:#e9f1f5;--soft:#a9c0cd;--hot:#ffb545;--go:#c2412d}
+body{margin:0;height:100dvh;overflow:hidden;color-scheme:dark;background:var(--back);color:var(--ink);font:15px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;grid-template:minmax(0,1fr) auto/180px minmax(0,1fr) 310px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+h1{font-size:18px;margin:0 0 12px}h2{font-size:16px;margin:0}
+nav,aside{background:var(--panel);padding:16px;overflow-y:auto}nav{grid-row:1/3}aside{grid-row:1/3;grid-column:3}
+nav button{display:block;width:100%;text-align:left;padding:9px 12px;margin-bottom:4px;border:0;border-radius:8px;background:none}nav button:hover{background:#1a3a50}nav [aria-pressed=true]{background:var(--ink);color:var(--back);font-weight:600}
+nav p,.note{color:var(--soft);font-size:13px}nav a{color:inherit}
+main{position:relative;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}canvas:focus-visible{outline-offset:-3px}
+#dots button{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;background:none;touch-action:none;cursor:grab}#dots button::after{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--hot);border:2px solid var(--back)}#dots button:hover::after,#dots .held::after{inset:4px}
+#dots span{position:absolute;left:24px;top:3px;padding:1px 7px;border-radius:5px;background:var(--panel);font-size:13px;white-space:nowrap;display:none;pointer-events:none}#dots button:hover span,#dots .held span,#dots :focus-visible span{display:block}
+.seg{display:flex;border:0;margin:0;padding:3px;border-radius:9px;background:var(--panel)}.seg input{position:absolute;opacity:0;width:1px;height:1px}.seg span{display:block;padding:6px 13px;border-radius:7px;cursor:pointer}.seg :checked+span{background:var(--ink);color:var(--back);font-weight:600}.seg :focus-visible+span{outline:2px solid var(--hot)}
+#view{position:absolute;top:14px;left:0;right:0;margin:auto;width:fit-content}
+#state{position:absolute;left:0;right:0;bottom:14px;margin:auto;width:fit-content;max-width:90%;padding:6px 14px;border-radius:8px;background:var(--panel)}#state:empty{display:none}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.plain{border:0;background:none;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.c{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:8px;min-height:36px;font-size:14px;border-radius:6px}.c.on{color:var(--hot)}
+.c div{position:relative;height:26px}.c input{position:absolute;inset:0;width:100%;margin:0;height:20px;accent-color:var(--hot);background:none}.c b{position:absolute;left:0;bottom:0;height:3px;border-radius:2px;background:#59b8e6;width:0}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0}
+form{grid-column:2;background:var(--panel);border:solid var(--back);border-width:0 1px;padding:12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto}
+textarea{height:54px;resize:none;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--back)}#go{min-width:96px;border:0;border-radius:8px;background:var(--go);color:#fff;font-weight:600}#go:disabled{background:#47606f}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:14px}select{background:var(--back);border:1px solid var(--line);border-radius:7px;padding:5px 8px;margin-left:6px}
+@media(max-width:900px){body{grid-template:auto minmax(0,1fr) 34% auto/minmax(0,1fr)}nav,aside,form{grid-column:1;grid-row:auto}nav{display:flex;gap:4px;padding:8px;overflow-x:auto}nav h1,nav p{display:none}nav #parts{display:flex}nav button{width:auto;white-space:nowrap;margin:0}}
 </style></head><body>
-<main id="stage"><canvas id="face" role="img" aria-label="A realistic face that speaks what you type"></canvas>
-  <div id="top"><p id="made">AI-made face and voice</p><div id="sees"><fieldset id="far" class="seg" aria-label="How close" hidden><label><input type="radio" name="far" value="0"><span>Close up</span></label><label><input type="radio" name="far" value="1" checked><span>Waist up</span></label></fieldset><button type="button" id="open" aria-expanded="false" aria-controls="panel">Blueprint</button></div></div>
-  <p id="state" role="status">Loading the face</p>
-  <aside id="panel" aria-label="Blueprint" hidden>
-    <div id="bar"><h2>Blueprint</h2><fieldset id="part" class="seg" aria-label="How close the drawing is" hidden><label><input type="radio" name="part" value="0"><span>Close up</span></label><label><input type="radio" name="part" value="1" checked><span>Waist up</span></label></fieldset><button type="button" id="shut" aria-label="Close the blueprint">&times;</button></div>
-    <div id="box"><canvas id="plan" role="img" aria-label="The same person as a blueprint, with points you can drag. The sliders under it do the same."></canvas></div>
-    <div id="hand"><p>Drag a point, or use a slider. The orange line shows what she is doing now.</p><div class="tools"><label><input type="checkbox" id="mirror" checked> Move both sides</label><button type="button" class="try" id="reset">Reset</button></div><div id="controls"></div></div>
-  </aside></main>
-<form id="form">
-  <textarea id="text" maxlength="1200" aria-label="What should the face say?" placeholder="Type what the face should say">Hello. You type a line, and I say it for you.</textarea>
-  <button id="go" disabled>Speak</button>
-  <div class="row">
-    <label id="load"><input type="file" id="file" accept=".bin"><span>Load voice file</span></label>
-    <label>Mood <select id="mood"><option value="warm">Warm</option><option value="happy">Happy</option><option value="calm">Calm</option><option value="concern">Concerned</option></select></label>
-    <label>Language <select id="language"><option value="auto">Work it out</option><option value="en">English</option><option value="sw">Swahili</option></select></label>
-    <button type="button" class="try" data-say="Good morning. Please bring my blue bag, and I will tell you a wonderful story.">Try English</button>
-    <button type="button" class="try" id="asha" hidden>Hear Asha</button>
-    <button type="button" class="try" data-say="Habari za leo. Karibu Tanzania. Mimi ni msaidizi wako, na ninaweza kuongea Kiswahili.">Try Swahili</button>
-  </div>
-</form>
-<script type="module">
-import { TalkingFace } from './js/talking-face.js';
-import { CONTROLS } from './js/blueprint.js';
-import { HANDS, PHYSICS } from './js/settings.js';
-const MOST = PHYSICS.head.most;
-const $ = id => document.getElementById(id), state = t => { $('state').textContent = t; };
-const face = window.face = new TalkingFace($('face'), $('plan'));
-let ready = false, talking = false, head = false, loaded = '';
-const buttons = () => { $('go').disabled = !head; $('go').textContent = talking ? 'Stop' : 'Speak'; };
-face.addEventListener('loading', ({ detail: { share, again } }) => { if (!head) state(again ? 'The connection dropped. Trying again' : share < 1 ? `Loading the head, ${Math.floor(share * 100)}%` : 'Building the head'); });
-face.addEventListener('trouble', e => state(`The face stopped: ${e.detail}. Reload the page.`));
-face.addEventListener('ready', () => { ready = true; loaded = ''; document.body.dataset.voice = 'on'; state(''); buttons(); });
-face.addEventListener('thinking', () => state('Preparing the voice'));
-face.addEventListener('speaking', () => state(''));
-// ---- the voice comes from a file on this computer
-const NEED = 'To say your own words, load talking-face-voice.bin from your Downloads. The example lines work without it.';
-let busy = false;
-async function load(file) {
-  if (!file || busy || ready) return; busy = true; state(loaded = 'Reading the voice file, and fetching the lip motion parts (34 MB the first time)');
-  try { await face.loadVoice(file); } catch (e) { console.error(e); state(e.message); loaded = ''; } busy = false; $('file').value = '';
-}
-$('file').addEventListener('change', e => load(e.target.files[0]));
-addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('over'); });
-addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('over'); });
-addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('over'); load(e.dataTransfer.files[0]); });
-$('asha').addEventListener('click', () => { if (head) { if (talking) face.stop(); talking = false; speak('asha'); } });
-let go = 0;
-async function speak(clip = null) {
-  if (talking) { go++; face.stop(); talking = false; state(loaded); return buttons(); }
-  const text = clip ? 'clip' : $('text').value.trim(); if (!text) return $('text').focus();
-  if (!clip && !face.can(text, $('language').value)) return state(busy ? 'The voice is still getting ready' : NEED);
-  const mine = ++go; talking = true; buttons();
-  try { await face.say(text, { language: clip ? 'sw' : $('language').value, clip }); } catch (e) { if (mine !== go) return; console.error(e); state('That line did not work: ' + e.message); talking = false; return buttons(); }
-  if (mine !== go) return;   // another line has taken over
-  talking = false; state(loaded); buttons();
-}
-$('form').addEventListener('submit', e => { e.preventDefault(); speak(); });
-$('text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (head && !talking) speak(); } });
-$('text').addEventListener('input', () => face.face?.hear($('text').value));   // it attends while you type
-$('mood').addEventListener('change', e => { face.mood = e.target.value; });
-for (const b of document.querySelectorAll('[data-say]')) b.addEventListener('click', () => { $('text').value = b.dataset.say; if (head) { if (talking) face.stop(); talking = false; speak(); } });
-// ---- the hand controls: a slider and its point are two ways to move the same thing
-const rows = [], groups = [];
-for (const [group, items] of CONTROLS) {
-  const h = document.createElement('h2'), part = document.createElement('section'); h.textContent = group; part.append(h); groups.push(part);
-  for (const [label, plus, minus] of items) {
-    const head = typeof plus === 'number', limb = plus.hand && plus, row = document.createElement('label'), box = document.createElement('div'), input = document.createElement('input'), live = document.createElement('b');
-    row.className = 'c'; row.append(label, box); box.append(input, live); Object.assign(input, { type: 'range', min: minus || head || limb ? -100 : 0, max: 100, value: 0 }); part.append(row); rows.push({ plus, minus, head, limb, input, live });
-    input.addEventListener('input', () => { const v = input.value / 100; if (limb) { for (const s of face.blueprint.mirror ? ['L', 'R'] : ['L']) for (const i of limb.i === 'all' ? [0, 1, 2, 3, 4] : [limb.i]) face.hands.set(s, limb.hand, i, v * limb.most); } else if (head) face.face.handNeck[plus] = v * MOST[plus]; else { for (const n of plus) face.face.hand[n] = Math.max(0, v); for (const n of minus || []) face.face.hand[n] = Math.max(0, -v); } });
-  }
-}
-const place = () => { const f = face.face; for (const r of rows) r.input.value = 100 * (r.limb ? face.hands.get('L', r.limb.hand, r.limb.i === 'all' ? 2 : r.limb.i) / r.limb.most : r.head ? f.handNeck[r.plus] / MOST[r.plus] : Math.max(...r.plus.map(n => f.hand[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => f.hand[n] || 0))); };
-setInterval(() => { const s = face.state; if (!s || face.show === 'face') return; for (const r of rows) { const v = r.limb ? (n => (r.limb.i === null ? r.limb.hand === 'palm' ? face.hands.get('L', 'palm', null) : n.spread - .05 : r.limb.i === 'all' ? n.curl[2] - .34 : n[r.limb.hand][r.limb.i] - HANDS.rest[r.limb.hand][r.limb.i]) / r.limb.most)(face.hands.now.L) : r.head ? s.neck[r.plus] / MOST[r.plus] : Math.max(...r.plus.map(n => s.weights[n] || 0)) - Math.max(0, ...(r.minus || []).map(n => s.weights[n] || 0)), two = r.minus || r.head || r.limb, a = Math.min(1, Math.abs(v)) * (two ? 50 : 100); r.live.style.left = (two ? (v < 0 ? 50 - a : 50) : 0) + '%'; r.live.style.width = a + '%'; } }, 66);
-$('reset').addEventListener('click', () => { face.face.hand = {}; face.face.pulls = {}; face.face.handNeck = [0, 0, 0]; face.hands.hand = {}; place(); });
-$('mirror').addEventListener('change', e => { face.blueprint.mirror = e.target.checked; });
-// the same two choices for her and for the drawing. The drawing starts with hers and follows it; its own choice moves only the drawing
-const drawn = v => { for (const r of document.querySelectorAll('[name=part]')) r.checked = +r.value === v; if (face.blueprint) face.blueprint.far = v; $('controls').append(...(v ? [...groups.slice(-3), ...groups.slice(0, -3)] : groups)); };   // the sliders for what you are looking at come first
-for (const r of document.querySelectorAll('[name=far]')) r.addEventListener('change', () => { face.far = +r.value; drawn(face.far); });
-// the blueprint opens in its own panel over the page, so she stays where she is, at the same size
-const panel = on => { $('panel').hidden = !on; $('open').setAttribute('aria-expanded', on); face.show = on ? 'both' : 'face'; };
-$('open').addEventListener('click', () => panel($('panel').hidden)); $('shut').addEventListener('click', () => { panel(false); $('open').focus(); });
-$('panel').addEventListener('keydown', e => { if (e.key === 'Escape') { panel(false); $('open').focus(); } });
-for (const r of document.querySelectorAll('[name=part]')) r.addEventListener('change', () => drawn(+r.value));
-drawn(0);
-try { await face.showHead(); face.blueprint.changed = place; face.mood = $('mood').value; head = true; buttons(); state(''); face.dress().then(() => { $('far').hidden = $('part').hidden = false; drawn(face.far); }, e => console.error(e)); fetch('samples/asha.json').then(r => { $('asha').hidden = !r.ok; }, () => {});   // her recording is private, so not every copy has it
-  face.findEra().then(e => { if (e) state(`Swahili speaks with Era, ${e.voice}`); else if (face.eraNote) console.info('Era: ' + face.eraNote); }, e => console.error(e));
-  const mine = await face.findVoice(); if (mine) await load(mine); } catch (e) { console.error(e); state('The face could not load: ' + e.message + '. Reload the page to try again.'); }
-</script></body></html>
+<nav aria-label="Blueprints"><h1>Blueprint</h1><div id="parts"></div><p>The first talking face is in the <a href="./archive/">archive</a>.</p></nav>
+<main><canvas id="face" tabindex="0" role="img" aria-label="Her face in 3D. Drag or use the arrow keys to turn, scroll to come closer. The sliders do the same as the points."></canvas><div id="dots"></div>
+<fieldset id="view" class="seg" aria-label="What to show"><label><input type="radio" name="view" value="0"><span>Person</span></label><label><input type="radio" name="view" value="2" checked><span>Both</span></label><label><input type="radio" name="view" value="1"><span>Blueprint</span></label></fieldset><p id="state" role="status">Loading her face</p></main>
+<aside aria-label="Controls"><div class="head"><h2 id="title"></h2><button type="button" class="plain" id="reset">Reset all</button></div>
+<div id="controls"></div><label class="check"><input type="checkbox" id="mirror" checked> Move both sides</label>
+<p class="note">Drag a point, or use a slider. The colour shows what a control moves. The blue line is what she is doing now.</p><p class="note">Invented person, made from ICT FaceKit (USC Institute for Creative Technologies, MIT). Plain skin and no hair yet. The tongue shapes are ours, and their timing is estimated.</p></aside>
+<form id="form"><textarea id="text" maxlength="1200" aria-label="What should she say?">Good morning. Please bring my blue bag, and I will tell you a wonderful story.</textarea><button id="go" disabled>Speak</button>
+<div class="row"><label>Mood<select id="mood"><option value="calm">Calm</option><option value="warm" selected>Warm</option><option value="happy">Happy</option><option value="concern">Concerned</option></select></label><label>Language<select id="language"><option value="auto">Work it out</option><option value="en">English</option><option value="sw">Swahili</option></select></label><button type="button" class="plain" data-say="Good morning. Please bring my blue bag, and I will tell you a wonderful story.">Try English</button><button type="button" class="plain" data-say="Habari za leo. Karibu Tanzania. Mimi ni msaidizi wako, na ninaweza kuongea Kiswahili.">Try Swahili</button><span id="era" class="note"></span></div></form>
+<script type="module" src="./js/app.js"></script></body></html>

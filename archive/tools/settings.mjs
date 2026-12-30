@@ -1,7 +1,7 @@
 // Checks that every source in js/settings.js exists, then writes docs/settings.md: node tools/settings.mjs
 import fs from 'fs';
 import * as S from '../js/settings.js';
-const root = new URL('../', import.meta.url), spec = Object.fromEntries(['motion', 'physics', 'body'].map(n => [n, JSON.parse(fs.readFileSync(new URL(`docs/research/${n}-spec.json`, root)))]));
+const root = new URL('../../', import.meta.url), spec = Object.fromEntries(['motion', 'physics', 'body'].map(n => [n, JSON.parse(fs.readFileSync(new URL(`docs/research/${n}-spec.json`, root)))]));
 const walk = (o, path) => path.split('.').reduce((v, k) => v?.[k], o), show = v => JSON.stringify(v, (k, x) => typeof x === 'number' ? +x.toFixed(4) : x).replace(/"/g, '').replace(/,/g, ', ').replace(/\|/g, '/');
 const bad = [], source = {};
 for (const [path, from] of Object.entries(S.SOURCES)) {

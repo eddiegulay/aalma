@@ -33,20 +33,22 @@ class Era:
         with wave.open(out, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(self.kit.SAMPLE_RATE); w.writeframes((x * 32767).astype('<i2').tobytes())
         return out.getvalue()
 era, why = None, ''
+ERA = '/era', '/archive/era'
 
 class Page(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.mjs': 'text/javascript', '.js': 'text/javascript', '.wasm': 'application/wasm'}
     def translate_path(self, path):
-        if path.split('?')[0] == '/' + VOICE: return str(voice() or here / VOICE)
+        if path.split('?')[0] in ('/' + VOICE, '/archive/' + VOICE):   # the first person, in archive/, asks beside its own page
+            return str(voice() or here / VOICE)
         return super().translate_path(path)
     def send(self, code, kind, body):
         self.send_response(code); self.send_header('Content-Type', kind); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
     def do_GET(self):
-        if self.path != '/era': return super().do_GET()
+        if self.path not in ERA: return super().do_GET()
         self.send(200, 'application/json', json.dumps({'ready': bool(era), 'voice': era.name.title() if era else None, 'why': why}).encode())
     def do_POST(self):
         # only this page may ask: another site open in the same browser sends its own address here
-        if self.path != '/era' or self.headers.get('Origin') not in (f'http://localhost:{port}', f'http://127.0.0.1:{port}'): return self.send(403, 'text/plain', b'Not allowed')
+        if self.path not in ERA or self.headers.get('Origin') not in (f'http://localhost:{port}', f'http://127.0.0.1:{port}'): return self.send(403, 'text/plain', b'Not allowed')
         if not era: return self.send(503, 'text/plain', (why or 'Era is not running').encode())
         try: text = str(json.loads(self.rfile.read(min(int(self.headers.get('Content-Length', 0)), 20000)))['text']).strip()[:600]; self.send(200, 'audio/wav', era.say(text))
         except BrokenPipeError: pass
