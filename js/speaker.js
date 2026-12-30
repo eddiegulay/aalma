@@ -1,11 +1,12 @@
-// Her voice and behaviour. The speech, lip motion and acting are those of the first face, in archive/js; only what draws her is new.
+// Her voice and behaviour. The speech, lip motion and acting are those of the first face, in archive/js; what draws her is new, and expression.js keeps her resting and speaking motion apart.
 import { TalkingFace } from '../archive/js/talking-face.js';
-import { Face, between } from '../archive/js/expression.js';
+import { between, Face, level } from './expression.js';
 import { remake } from './motion-models.js';
 import { PHYSICS as P } from '../archive/js/settings.js';
 const FPS = 25;
 export class Speaker extends TalkingFace {
-  constructor() { super(null, null); this.face = new Face([]); }
+  constructor() { super(null, null); this.face = new Face([]); this.addEventListener('speaking', () => { this.saying = true; }); this.addEventListener('done', () => { this.saying = false; }); }
+  stop() { super.stop(); this.saying = false; }
   model = 'callable';   // which one moves her face; see motion-models.js
   async startMotion() {
     const h = await super.startMotion(); if (h.any) return h; h.any = true; const make = h.do.bind(h);
@@ -25,9 +26,10 @@ export class Speaker extends TalkingFace {
     const now = performance.now() / 1000, heard = this.ctx ? this.ctx.currentTime - (this.ctx.outputLatency || this.ctx.baseLatency || 0) + .03 : 0; let m = null, tongue = null;
     if (this.queue.length) {
       const q = this.queue.find(q => heard >= q.start && heard < q.end); if (q) this.act = q; else if (!this.act && heard < this.queue[0].start) this.act = this.queue[0];
-      if (q) { m = between(this.redone || q.frames, FPS, heard - q.start); tongue = q.tongue(heard - q.start); }
+      if (q) { const frames = this.redone || q.frames; m = (q.level ??= level(frames))(between(frames, FPS, heard - q.start)); tongue = q.tongue(heard - q.start); }
     }
-    const act = this.act && { plan: this.act.plan, t: heard - this.act.start }; if (act && act.t > act.plan.end + 4) this.act = null;
+    const act = this.act && { plan: this.act.plan, t: heard - this.act.start, more: this.saying && (this.queue.at(-1) !== this.act || heard - this.act.end < 2) };   // a sentence still being made is waited for, but not for ever
+    if (act && act.t > act.plan.end + 4) this.act = null;
     return this.state = this.face.at(now, m, tongue, act);
   }
 }
