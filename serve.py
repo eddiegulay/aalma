@@ -60,7 +60,7 @@ class Page(http.server.SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('port', nargs='?', type=int, default=8080)
     a.add_argument('--era', help='the Era repo folder'); a.add_argument('--release', help='the folder with the Era model files'); a.add_argument('--voice', default='asha', help='asha, neema, baraka or juma'); a = a.parse_args(); port = a.port
-    print('Voice file: ' + (str(voice()) if voice() else 'not found. Put talking-face-voice.bin in Downloads, or choose it on the page.'))
+    print('Voice file: ' + (str(voice()) if voice() else 'not found. Get it with: python3 tools/get_models.py voice'))
     if a.era:
         try: era = Era(a.era, a.release, a.voice); print(f'Era: ready, {a.voice}')
         except Exception as e: why = f'{type(e).__name__}: {e}'; print('Era: did not start. ' + why)

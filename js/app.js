@@ -56,7 +56,7 @@ $('reset').addEventListener('click', () => { for (const n in hand) delete hand[n
 const buttons = () => { $('go').disabled = !view; $('go').textContent = talking ? 'Stop' : 'Speak'; };
 async function speak() {
   if (talking) { go++; she.stop(); talking = false; state(''); return buttons(); } const text = $('text').value.trim(), language = $('language').value; if (!text) return $('text').focus();
-  if (!she.can(text, language)) return state(ready === null ? 'The voice file is not here. Put talking-face-voice.bin in the project folder and reload. The two example lines work without it.' : 'The voice is still getting ready');
+  if (!she.can(text, language)) return state(ready === null ? 'The voice file is not here. Run python3 tools/get_models.py voice, then reload. The two example lines work without it.' : 'The voice is still getting ready');
   const mine = ++go; talking = true; buttons(); try { await she.say(text, { language }); } catch (e) { console.error(e); if (mine === go) state('That line did not work: ' + e.message); } if (mine === go) { talking = false; buttons(); }
 }
 found().then(ids => $('model').replaceChildren(...ids.map(id => new Option(MODELS[id].name, id)))); $('model').addEventListener('change', e => { if (talking) { go++; she.stop(); talking = false; buttons(); } she.model = e.target.value; state(''); });
