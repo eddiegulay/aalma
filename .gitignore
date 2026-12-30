@@ -6,3 +6,4 @@ __pycache__/
 archive/samples/asha.*
 sources/
 engine/target/
+.claude/

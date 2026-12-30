@@ -25,6 +25,47 @@ struct Brows { rest: Vec<[i16; 4]>, now: Vec<[i16; 4]>, at: Vec<u16>, hold: Vec<
 struct Group { corners: [u32; 2], lines: [u32; 2], show: u8 }
 
 /// Right-handed, depth from 0 to 1.
+/// Keeps the lips in front of the teeth: how far forward the teeth and gums reach is drawn on a small grid, and lip points behind it are pushed ahead.
+#[derive(Default)]
+struct Guard { hard: Vec<usize>, lips: Vec<(usize, f32, f32)>, ties: Vec<[usize; 2]>, count: Vec<f32>, grid: Vec<f32>, push: Vec<f32>, sum: Vec<f32>, inside: Vec<(usize, usize, [u8; 4])>, shade: Vec<f32> }
+impl Guard {
+    const X: f32 = -3.2; const Y: f32 = -8.5; const STEP: f32 = 0.1; const WIDE: usize = 65; const TALL: usize = 90; const NONE: f32 = -99.0;
+    fn draw(&mut self, at: &[Vec3]) {
+        self.grid.clear(); self.grid.resize(Self::WIDE * Self::TALL, Self::NONE);
+        for h in &self.hard {
+            let p = at[*h]; let (x, y) = ((p.x - Self::X) / Self::STEP, (p.y - Self::Y) / Self::STEP); let (i0, j0) = (x.round() as i32, y.round() as i32);
+            for j in (j0 - 3).max(0)..=(j0 + 3).min(Self::TALL as i32 - 1) { for i in (i0 - 3).max(0)..=(i0 + 3).min(Self::WIDE as i32 - 1) {
+                let d = ((i as f32 - x).powi(2) + (j as f32 - y).powi(2)) / 9.0; if d <= 1.0 { let g = &mut self.grid[j as usize * Self::WIDE + i as usize]; *g = g.max(p.z - 0.45 * d * d); }
+            } }
+        }
+    }
+    fn reach(&self, p: Vec3) -> f32 {
+        let (x, y) = (((p.x - Self::X) / Self::STEP).clamp(0.0, Self::WIDE as f32 - 1.001), ((p.y - Self::Y) / Self::STEP).clamp(0.0, Self::TALL as f32 - 1.001)); let (i, j) = (x as usize, y as usize); let (a, b) = (x - i as f32, y - j as f32); let g = |i: usize, j: usize| self.grid[j * Self::WIDE + i];
+        (g(i, j) * (1.0 - a) + g(i + 1, j) * a) * (1.0 - b) + (g(i, j + 1) * (1.0 - a) + g(i + 1, j + 1) * a) * b
+    }
+    fn hold(&mut self, at: &mut [Vec3]) {
+        if self.lips.is_empty() { return; } self.draw(at); let mut push = std::mem::take(&mut self.push); push.clear(); push.extend(self.lips.iter().map(|(i, need, side)| (self.reach(at[*i]) + need - at[*i].z).clamp(0.0, 0.8) * side));
+        if push.iter().any(|p| *p > 0.0) {
+            for _ in 0..4 { self.sum.clear(); self.sum.resize(push.len(), 0.0); for [a, b] in &self.ties { self.sum[*a] += push[*b]; self.sum[*b] += push[*a]; } for ((p, s), n) in push.iter_mut().zip(&self.sum).zip(&self.count) { *p = p.max(s / n.max(1.0)); } }   // the skin around follows, so nothing creases
+            for ((i, _, _), p) in self.lips.iter().zip(&push) { at[*i].z += p; }
+        }
+        self.push = push; self.shadow(at);
+    }
+    /// The lips shade what is behind them, softly and further down than up, since the light comes from above.
+    fn shadow(&mut self, at: &[Vec3]) {
+        self.shade.clear(); self.shade.resize(Self::WIDE * Self::TALL, 0.0);
+        for (i, _, _) in &self.lips {
+            let p = at[*i]; let (x, y) = ((p.x - Self::X) / Self::STEP, (p.y - Self::Y) / Self::STEP); let (i0, j0) = (x.round() as i32, y.round() as i32);
+            for j in (j0 - 6).max(0)..=(j0 + 3).min(Self::TALL as i32 - 1) { let dy = j as f32 - y; let dy = dy / if dy < 0.0 { 6.0 } else { 3.0 }; for i in (i0 - 3).max(0)..=(i0 + 3).min(Self::WIDE as i32 - 1) {
+                let d = ((i as f32 - x) / 3.5).powi(2) + dy * dy; if d < 1.0 { let g = &mut self.shade[j as usize * Self::WIDE + i as usize]; *g = g.max((1.0 - d) * (1.0 - d)); }
+            } }
+        }
+    }
+    fn dim(&self, p: Vec3) -> f32 {
+        let (x, y) = ((p.x - Self::X) / Self::STEP, (p.y - Self::Y) / Self::STEP); if x < 0.0 || y < 0.0 || x >= Self::WIDE as f32 - 1.0 || y >= Self::TALL as f32 - 1.0 { return 0.0; } let (i, j) = (x as usize, y as usize); let (a, b) = (x - i as f32, y - j as f32); let g = |i: usize, j: usize| self.shade[j * Self::WIDE + i];
+        (g(i, j) * (1.0 - a) + g(i + 1, j) * a) * (1.0 - b) + (g(i, j + 1) * (1.0 - a) + g(i + 1, j + 1) * a) * b
+    }
+}
 fn lens(tall: f32, wide: f32, near: f32, far: f32) -> Mat4 {
     let f = 1.0 / (tall / 2.0).tan(); let k = far / (near - far);
     Mat4::from_cols(Vec4::new(f / wide, 0.0, 0.0, 0.0), Vec4::new(0.0, f, 0.0, 0.0), Vec4::new(0.0, 0.0, k, -1.0), Vec4::new(0.0, 0.0, near * k, 0.0))
@@ -50,7 +91,7 @@ impl Camera {
 #[wasm_bindgen]
 pub struct Viewer {
     surface: wgpu::Surface<'static>, device: wgpu::Device, queue: wgpu::Queue, config: wgpu::SurfaceConfiguration,
-    solid: wgpu::RenderPipeline, front: wgpu::RenderPipeline, veil: wgpu::RenderPipeline, wire: wgpu::RenderPipeline, curls: wgpu::RenderPipeline, lashes: wgpu::RenderPipeline, hair: wgpu::Buffer, locks: u32, head: Mat4, balls: Vec<Ball>, brows: Brows, hang: Vec<(usize, usize, usize)>, brow: Option<wgpu::Buffer>,
+    solid: wgpu::RenderPipeline, front: wgpu::RenderPipeline, veil: wgpu::RenderPipeline, wire: wgpu::RenderPipeline, curls: wgpu::RenderPipeline, lashes: wgpu::RenderPipeline, hair: wgpu::Buffer, locks: u32, head: Mat4, balls: Vec<Ball>, brows: Brows, guard: Guard, hang: Vec<(usize, usize, usize)>, brow: Option<wgpu::Buffer>,
     points: wgpu::Buffer, places: wgpu::Buffer, corners: wgpu::Buffer, lines: wgpu::Buffer, scenes: [(wgpu::Buffer, wgpu::BindGroup); 2], color: wgpu::TextureView, depth: wgpu::TextureView,
     rest: Vec<Vec3>, now_at: Vec<Vec3>, normals: Vec<Vec3>, out: Vec<Point>, tri: Vec<u16>, same: Vec<u16>, shapes: Vec<Shape>, groups: Vec<Group>, neck: [f32; 2],
     side: u8, curly: bool, now: Camera, to: Camera,
@@ -110,7 +151,7 @@ impl Viewer {
             fragment: Some(wgpu::FragmentState { module: &module, entry_point: Some("strand"), compilation_options: Default::default(), targets: &[Some(wgpu::ColorTargetState { format: config.format, blend: None, write_mask: wgpu::ColorWrites::ALL })] }),
         });
         let (color, depth) = (target(&device, &config, config.format), target(&device, &config, DEPTH)); let camera = Camera { target: Vec3::new(0.0, 0.0, 0.0), turn: 0.0, nod: 0.0, far: 90.0 };
-        Ok(Self { surface, device, queue, config, solid, front, veil, wire, curls, lashes, hair, locks, head: Mat4::IDENTITY, balls: vec![], brows: Brows::default(), hang: vec![], brow: None, points, places, corners, lines, scenes, color, depth, now_at: rest.clone(), normals: vec![Vec3::ZERO; rest.len()], rest, out, tri, same, shapes: vec![], groups: vec![], neck: [neck[0], neck[1]], side: 0, curly: true, now: camera, to: camera })
+        Ok(Self { surface, device, queue, config, solid, front, veil, wire, curls, lashes, hair, locks, head: Mat4::IDENTITY, balls: vec![], brows: Brows::default(), guard: Guard::default(), hang: vec![], brow: None, points, places, corners, lines, scenes, color, depth, now_at: rest.clone(), normals: vec![Vec3::ZERO; rest.len()], rest, out, tri, same, shapes: vec![], groups: vec![], neck: [neck[0], neck[1]], side: 0, curly: true, now: camera, to: camera })
     }
     /// Adds one expression and returns its number. `moves` are whole numbers, `scale` cm at 32767.
     pub fn shape(&mut self, points: Vec<u16>, moves: Vec<i16>, scale: f32) -> usize {
@@ -125,6 +166,18 @@ impl Viewer {
     pub fn lashes(&mut self, at: &[u16], root: &[u16]) {
         let n = self.rest.len(); if self.balls.is_empty() || at.len() != root.len() || at.iter().chain(root).any(|i| *i as usize >= n) { return; }
         self.hang = at.iter().zip(root).map(|(a, r)| { let p = self.rest[*r as usize]; let near = (0..self.balls.len()).min_by(|x, y| p.distance(self.balls[*x].middle).total_cmp(&p.distance(self.balls[*y].middle))).unwrap_or(0); (*a as usize, *r as usize, near) }).collect();
+    }
+    /// teeth, gums, face: [first corner, how many] of each. tongue: its points, which the lips need not avoid.
+    pub fn teeth(&mut self, teeth: &[u32], gums: &[u32], face: &[u32], tongue: &[u16]) {
+        let corners = |g: &[u32]| -> Vec<usize> { self.tri[g[0] as usize..(g[0] + g[1]) as usize].iter().map(|c| self.same[*c as usize] as usize).collect() }; let one = |mut v: Vec<usize>| { v.sort_unstable(); v.dedup(); v };
+        let front = corners(teeth).iter().map(|i| self.rest[*i].z).fold(-99.0, f32::max); let mut hard = corners(gums); hard.retain(|i| !tongue.contains(&(*i as u16))); hard.extend(corners(teeth)); hard.retain(|i| self.rest[*i].z > front - 2.6 && self.rest[*i].x.abs() < 3.2);
+        let mut g = Guard { hard: one(hard), ..Default::default() }; g.draw(&self.rest); let skin = corners(face); let mut place = vec![usize::MAX; self.rest.len()];
+        for i in one(skin.clone()) {
+            let p = self.rest[i]; if p.x.abs() >= 3.0 || p.z <= front - 1.8 || p.y <= -7.0 || p.y >= -0.5 { continue; } let clear = p.z - g.reach(p); let side = (3.0 - p.x.abs()).clamp(0.0, 1.0);
+            place[i] = g.lips.len(); g.lips.push((i, (0.05 + 0.42 * clear).min(0.42), if clear > 0.0 && clear < 2.2 { side * side * (3.0 - 2.0 * side) } else { 0.0 }));
+        }
+        g.count = vec![0.0; g.lips.len()]; for t in skin.chunks_exact(3) { for (a, b) in [(0, 1), (1, 2), (2, 0)] { let (a, b) = (place[t[a]], place[t[b]]); if a != usize::MAX && b != usize::MAX { g.ties.push([a, b]); g.count[a] += 1.0; g.count[b] += 1.0; } } }
+        let mut within = corners(teeth); within.extend(corners(gums)); let within = one(within); g.inside = self.same.iter().enumerate().filter(|(_, i)| within.binary_search(&(**i as usize)).is_ok()).map(|(o, i)| (o, *i as usize, self.out[o].color)).collect(); self.guard = g;
     }
     pub fn brows(&mut self, hair: &[u8], at: Vec<u16>, hold: Vec<f32>) {
         if hair.len() % 8 != 0 || at.len() != hold.len() || at.len() % 3 != 0 || (hair.len() / 8).saturating_sub(4) != at.len() / 3 * 6 || at.iter().any(|i| *i as usize >= self.rest.len()) { return; }
@@ -164,6 +217,8 @@ impl Viewer {
         for (a, r, k) in &self.hang {
             let c = self.balls[*k].middle; let turn = glam::Quat::from_rotation_arc((self.rest[*r] - c).normalize_or(Vec3::Z), (self.now_at[*r] - c).normalize_or(Vec3::Z)); self.now_at[*a] = self.now_at[*r] + turn * (self.rest[*a] - self.rest[*r]);
         }
+        self.guard.hold(&mut self.now_at);
+        for (o, i, c) in &self.guard.inside { let d = self.guard.dim(self.now_at[*i]); let c = *c; self.out[*o].color = [(c[0] as f32 * (1.0 - 0.28 * d)) as u8, (c[1] as f32 * (1.0 - 0.36 * d)) as u8, (c[2] as f32 * (1.0 - 0.38 * d)) as u8, c[3]]; }
         // the neck twists along its length: nothing at its foot, all of it under the skull
         let pivot = Vec3::new(0.0, self.neck[1] + 1.0, -1.5); self.head = Mat4::from_translation(pivot) * Mat4::from_euler(glam::EulerRot::YXZ, turn, nod, tilt) * Mat4::from_translation(-pivot); let ease = |t: f32| { let t = t.clamp(0.0, 1.0); t * t * (3.0 - 2.0 * t) };
         for (p, r) in self.now_at.iter_mut().zip(&self.rest) { let k = ease((r.y - self.neck[0]) / (self.neck[1] + 2.5 - self.neck[0])).max(ease((r.z - 3.0) / 3.0) * ease((r.y - self.neck[1] + 1.5) / 1.5)); if k > 0.0 { *p = Quat::from_euler(glam::EulerRot::YXZ, turn * k, nod * k, tilt * k) * (*p - pivot) + pivot; } }
