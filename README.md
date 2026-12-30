@@ -60,4 +60,4 @@ Only needed to change her face. It needs `numpy` and `pillow`, and [ICT-FaceKit]
 
 ## Contributing and licences
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The licences of what we use are in `licences/`. One matters if you ship this: `vendor/phonemizer.js` contains eSpeak NG, which is GPL 3.0. **Aalma itself has no licence yet**, so nobody else may reuse it until its owner adds one. The first version of the talking face, with a body, is in the git history before `archive/` was removed.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The licences of what we use are in `licences/`. One matters if you ship this: `vendor/phonemizer.js` contains eSpeak NG, which is GPL 3.0. **Aalma itself is open for all, MIT i suppose **
