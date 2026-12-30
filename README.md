@@ -40,6 +40,7 @@ The **Face motion** menu on the page chooses the model. James and LAM appear onc
 | `models/`, `vendor/` | Small models and libraries, kept in git. Large models are fetched |
 | `samples/` | The example lines, recorded |
 | `docs/` | Research on how people move, and `settings.md`: where each number came from |
+| `docs/assessment/`, `docs/clips/`, `docs/pictures/` | How the first face grew: eight rounds of scoring, clips and early looks. Face and voice are AI-made in all of them |
 
 ## Rebuild her head
 
