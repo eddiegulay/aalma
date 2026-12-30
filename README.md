@@ -94,6 +94,13 @@ A voice must give 24,000 samples a second. The lips need only the sound.
 
 `docs/research/` holds the sources, our measurements and why each part was chosen. `docs/digest/` holds what was taken from each source.
 
+## Progress so far
+
+- `docs/assessment/`: eight rounds of scoring and refining her against a real person, with the frames, and what would lift her further.
+- `docs/clips/`: her clips from the first version on. Face and voice are AI-made in all of them.
+- `docs/pictures/`: early looks that were not used on the page.
+- `tests/`: the checks we run on her.
+
 ## Where the parts come from
 
 - Head "Jane": github.com/NavodPeiris/gsplat-talkinghead, MIT. **The origin of the portrait is unknown.** The author does not say who it shows or how it was made, so settle that before using it in a product.

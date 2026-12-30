@@ -1,0 +1,10 @@
+{
+  "name": "aalma-tests",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "gl": "^10.0.0-rc.4",
+    "jsdom": "^31.3.0"
+  }
+}
